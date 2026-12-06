@@ -42,4 +42,4 @@ No. 1, Sec. 3, Zhongxiao E. Rd., Da'an District, Taipei 106, Taiwan
 國立臺北科技大學 太空系統工程研究所
 106 台北市大安區忠孝東路三段 1 號
 
-For details about our Principal Investigator, see [Dr. Trong-An Bui's profile](/team/).
+For details about our Principal Investigator, see [Prof. Trong-An Bui's profile](/team/).

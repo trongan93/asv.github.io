@@ -78,10 +78,10 @@ A realistic 3D city model built by giving airborne point clouds, UAV imagery and
 The poster session also drew representatives of an international company, who showed strong interest in the lab's work on onboard image processing and edge AI. The conversation started at the conference and is continuing after TASTI as we explore opportunities to collaborate.
 
 <div style="display:flex; gap:8px; justify-content:center; margin:1em 0;">
-  <img src="/images/blogs/2026-11-12-tasti-2026-poster-discussion-1.jpg" alt="裴重恩老師於 TASTI 2026 海報區與國際企業代表討論研究 / Dr. Trong-An Bui discussing the lab's research with an industry visitor in the TASTI 2026 poster hall" style="flex:1 1 0; min-width:0; max-width:100%; height:auto; border-radius:4px;">
+  <img src="/images/blogs/2026-11-12-tasti-2026-poster-discussion-1.jpg" alt="裴重恩老師於 TASTI 2026 海報區與國際企業代表討論研究 / Prof. Trong-An Bui discussing the lab's research with an industry visitor in the TASTI 2026 poster hall" style="flex:1 1 0; min-width:0; max-width:100%; height:auto; border-radius:4px;">
   <img src="/images/blogs/2026-11-12-tasti-2026-poster-discussion-2.jpg" alt="於 T0114 海報前與國際企業代表交流 / Discussing the T0114 poster with an industry visitor" style="flex:1 1 0; min-width:0; max-width:100%; height:auto; border-radius:4px;">
 </div>
-<p align="center"><em>裴重恩老師在海報區與國際企業代表討論實驗室的研究（右圖為 T0114 海報）。<br>Dr. Trong-An Bui discussing the lab's work with an industry visitor in the poster hall (right: poster T0114).</em></p>
+<p align="center"><em>裴重恩老師在海報區與國際企業代表討論實驗室的研究（右圖為 T0114 海報）。<br>Prof. Trong-An Bui discussing the lab's work with an industry visitor in the poster hall (right: poster T0114).</em></p>
 
 ### 🤝 與 Texas A&M 博士生同場發表｜Presenting Alongside Texas A&M Ph.D. Students
 

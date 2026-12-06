@@ -2,10 +2,10 @@
 ---
 
 # Introduction
-歡迎來到 AeroSat Vision Lab，這裡是航空航太、人工智慧與衛星科技交會的創新基地。在裴重恩博士的領導下，我們專注於神經網路、電腦視覺與遙測技術的研究，推動衛星系統的智慧化與自主化。
+歡迎來到 AeroSat Vision Lab，這裡是航空航太、人工智慧與衛星科技交會的創新基地。在裴重恩老師的領導下，我們專注於神經網路、電腦視覺與遙測技術的研究，推動衛星系統的智慧化與自主化。
 我們與國內外大學與業界夥伴緊密合作，開發如OrbitAI等嵌入式 AI 系統，應用於衛星酬載中的資料壓縮、目標追蹤與多感測器融合等功能。研究計畫獲得國家科學及技術委員會等單位支持，致力於將創新研究轉化為實際應用，拓展智慧太空技術的新可能。
 
-Welcome to the AeroSat Vision Lab, where aerospace engineering, artificial intelligence, and satellite technology converge. Led by Dr. Trong-An Bui, our lab advances research in neural networks, computer vision, and remote sensing to enable smarter, more autonomous satellite systems.
+Welcome to the AeroSat Vision Lab, where aerospace engineering, artificial intelligence, and satellite technology converge. Led by Prof. Trong-An Bui, our lab advances research in neural networks, computer vision, and remote sensing to enable smarter, more autonomous satellite systems.
 We collaborate with academic and industry partners worldwide to develop embedded AI platforms like OrbitAI, supporting key functions such as data compression, object tracking, and multi-sensor fusion for satellite payloads. Supported by the National Science and Technology Council, our work transforms cutting-edge research into real-world innovation—shaping the future of intelligent space systems.
 
 {% include section.html %}

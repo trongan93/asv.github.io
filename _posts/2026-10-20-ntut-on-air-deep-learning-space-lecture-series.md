@@ -13,7 +13,7 @@ layout: post
 
 由裴重恩老師主講的 **《深度學習與太空科技應用》（Deep Learning in Space Technology Applications）** 全系列課程錄影，已由 **國立臺北科技大學 NTUT ON AIR** 製作完成並公開於 YouTube，共 **6 講**，每講約 50 至 70 分鐘。本課程為北科大 **全英語授課（EMI, English as a Medium of Instruction）** 課程，此系列錄影亦是 NTUT ON AIR 推廣與介紹本校 EMI 課程的節目之一。
 
-The complete lecture series for **Deep Learning in Space Technology Applications**, taught by Dr. Trong-An Bui, has been produced by **NTUT ON AIR** at National Taipei University of Technology and is now publicly available on YouTube — **six lectures** of roughly 50 to 70 minutes each. The course is one of Taipei Tech's **EMI (English as a Medium of Instruction)** courses, and the series is part of NTUT ON AIR's programme showcasing the university's English-taught courses.
+The complete lecture series for **Deep Learning in Space Technology Applications**, taught by Prof. Trong-An Bui, has been produced by **NTUT ON AIR** at National Taipei University of Technology and is now publicly available on YouTube — **six lectures** of roughly 50 to 70 minutes each. The course is one of Taipei Tech's **EMI (English as a Medium of Instruction)** courses, and the series is part of NTUT ON AIR's programme showcasing the university's English-taught courses.
 
 課程內容涵蓋神經網路基礎、進階深度學習架構，以及在太空資料分析與自主系統上的實際應用。無論是本校同學、其他學校的學生，或是對星載 AI 與遙測影像處理有興趣的讀者，都可以免費線上觀看。
 

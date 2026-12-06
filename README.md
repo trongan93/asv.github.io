@@ -1,7 +1,7 @@
 
 # AeroSat Vision Lab Website
 
-Website for the **AeroSat Vision Lab** at National Taipei University of Technology (Taipei Tech), led by Dr. Trong-An Bui. We research neural networks, computer vision, and remote sensing for intelligent, autonomous satellite systems.
+Website for the **AeroSat Vision Lab** at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui. We research neural networks, computer vision, and remote sensing for intelligent, autonomous satellite systems.
 
 Visit **[asvlab.com](http://asvlab.com)** 🚀
 
