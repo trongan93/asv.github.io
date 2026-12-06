@@ -1,6 +1,6 @@
 ---
 title: "裴重恩老師擔任 ICEEIS 2026 議程主席並發表無人機多目標追蹤論文 | Dr. Trong-An Bui Chairs a Session and Presents UAV Tracking Research at ICEEIS 2026"
-description: "裴重恩老師於胡志明市 ICEEIS 2026 擔任國際諮詢委員與議程主席，並發表實驗室的無人機多目標追蹤論文。 Dr. Trong-An Bui served on the International Advisory Board, chaired a technical session and presented the lab's UAV multi-object tracking paper at ICEEIS 2026 in Ho Chi Minh City."
+description: "裴重恩老師於胡志明市 ICEEIS 2026 擔任國際諮詢委員與議程主席，並發表由周書弘主導的無人機多目標追蹤論文。 Dr. Trong-An Bui served on the International Advisory Board, chaired a technical session and presented the team's UAV multi-object tracking paper, led by Shu-Hung Chou, at ICEEIS 2026 in Ho Chi Minh City."
 image: /images/blogs/2026-11-27-iceeis-2026-talk.jpg
 author: AeroSat Vision Lab
 news_category: events
@@ -49,18 +49,40 @@ From 4D radar and camera fusion, through perception-to-action for autonomous veh
 **Detector-Integrated Multi-Cue Association for Occlusion-Aware UAV Multi-Object Tracking**<br>
 Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin
 
-無人機俯視影像中的目標往往又小又密集，還經常被建物、樹木或其他車輛遮擋，使多目標追蹤容易出現身分錯置或軌跡中斷。這篇論文將偵測器與多種關聯線索整合在一起，讓追蹤器在目標被遮擋時仍能維持正確的身分與軌跡。本研究由 **周書弘**、**陳韋銘** 兩位同學與裴重恩老師、北科大 **林信標** 教授共同完成，也與書弘在 TASTI 2026 發表的遮擋感知多目標追蹤研究屬於同一條研究主線。
+📄 **預印本（arXiv）Preprint**：[arXiv:2611.00105](https://arxiv.org/abs/2611.00105)（[PDF](https://arxiv.org/pdf/2611.00105)）
 
-Objects in UAV imagery are small, densely packed and often hidden behind buildings, trees or other vehicles, which makes multi-object trackers prone to identity switches and broken tracks. This paper integrates the detector with multiple association cues so that the tracker keeps the right identities and trajectories through occlusion. The work is by **Shu-Hung Chou** and **Wei-Ming Chen** with Dr. Bui and **Prof. Hsin-Piao Lin** of Taipei Tech, and continues the line of occlusion-aware tracking that Shu-Hung also presented at TASTI 2026.
+這篇論文是團隊合作的成果，主要由 **周書弘** 同學完成。書弘在這個題目上投入了大量心力，在多段無人機飛行影像上反覆測試與調整，才讓方法在真實的空拍畫面中站得住腳。也感謝 **陳韋銘** 同學與北科大 **林信標** 教授的共同參與。
+
+The paper is the result of team work, led by **Shu-Hung Chou**. Shu-Hung worked on this topic with great care, testing and refining the method on many UAV flight sequences until it held up on real aerial footage. Our thanks also go to co-authors **Wei-Ming Chen** and **Prof. Hsin-Piao Lin** of Taipei Tech.
+
+無人機影像中的車輛又小、外觀相似，還經常被遮擋，多目標追蹤因此容易發生身分錯置（ID switch）。DeepSORT 等以外觀為主的追蹤器需要另外跑一個重新辨識（ReID）網路，逐一處理每個目標會拖慢速度，而小型或被遮擋的車輛外觀本來就不可靠。
+
+Multi-object tracking in UAV imagery is hard because vehicles are small, look alike and are often occluded, which leads to identity switches. Appearance-based trackers such as DeepSORT run a separate re-identification (ReID) network on every target, which slows them down, and the appearance of small or occluded vehicles is unreliable anyway.
+
+本研究提出「偵測器整合」的多線索追蹤架構：在 **YOLOv8n** 偵測器的頸部加上輕量投影頭，透過 ROIAlign 取得目標特徵，讓 **一次前向運算就同時產生偵測框與外觀特徵**。關聯時再結合運動、IoU 與外觀三種距離（權重由消融實驗決定），並加入低信心偵測補救與外觀記憶保護機制，讓目標在遮擋後仍能接回正確的身分。
+
+This work proposes a detector-integrated multi-cue tracker. Lightweight projection heads on the neck of the **YOLOv8n** detector extract target embeddings through ROIAlign, so **detections and embeddings come out of a single forward pass**. The association cost combines motion, IoU and appearance distances, with weights set through ablation, and adds low-score rescue and appearance-memory protection so that targets regain the right identity after occlusion.
+
+在 **UAVDT** 基準資料集上的結果（在比較的追蹤器中，MOTA、HOTA、IDF1 三項指標皆為最佳）：
+
+Results on the **UAVDT** benchmark (best among the compared trackers on all three of MOTA, HOTA and IDF1):
+
+| 項目 Metric | 結果 Result |
+| --- | --- |
+| MOTA | **28.33** |
+| HOTA | **31.16** |
+| IDF1 | **38.18** |
+| 速度 Speed | **82.59 FPS** |
+| 身分錯置 ID switches | 較 DeepSORT **減少 58.4%** / **58.4% fewer** than DeepSORT |
 
 <p align="center">
   <img src="/images/blogs/2026-11-27-iceeis-2026-talk.jpg" alt="裴重恩老師於 ICEEIS 2026 議程 BS2-B 發表無人機多目標追蹤論文 / Dr. Trong-An Bui presenting the lab's UAV multi-object tracking paper in session BS2-B at ICEEIS 2026" style="max-width:100%; height:auto;">
 </p>
-<p align="center"><em>裴重恩老師於議程 BS2-B 發表論文。<br>Dr. Trong-An Bui presenting the paper in session BS2-B.</em></p>
+<p align="center"><em>裴重恩老師於議程 BS2-B 代表團隊發表論文。<br>Dr. Trong-An Bui presenting the team's paper in session BS2-B.</em></p>
 
-論文已完成最終校對，將隨大會論文集送交 **IEEE Xplore** 收錄。
+論文已完成最終校對，將隨大會論文集送交 **IEEE Xplore** 收錄；在正式出版前，歡迎先閱讀 [arXiv 預印本](https://arxiv.org/abs/2611.00105)。
 
-The paper has passed final proofreading and is being submitted with the conference proceedings for publication in **IEEE Xplore**.
+The paper has passed final proofreading and is being submitted with the conference proceedings for publication in **IEEE Xplore**; until then, the [arXiv preprint](https://arxiv.org/abs/2611.00105) is freely available.
 
 ### 🪑 擔任議程主席｜Session Chair
 
