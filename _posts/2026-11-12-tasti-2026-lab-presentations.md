@@ -18,6 +18,11 @@ From November 8 to 11, **TASTI 2026, the Taiwan International Assembly of Space 
 </p>
 <p align="center"><em>TASTI 2026 展區的國家太空中心展館與運載火箭模型。<br>The TASA pavilion and its launch vehicle model at the TASTI 2026 expo.</em></p>
 
+<p align="center">
+  <img src="/images/blogs/2026-11-12-tasti-2026-announcement.jpg" alt="實驗室 TASTI 2026 發表預告：一場口頭報告與四篇海報 / The lab's TASTI 2026 announcement: one oral talk and four posters" style="max-width:min(100%, 560px); height:auto;">
+</p>
+<p align="center"><em>大會前發布的發表預告。<br>Our pre-conference announcement of the lab's talk and posters.</em></p>
+
 ### 🎤 口頭報告｜Oral Talk
 
 **張天佑** 於 11 月 8 日（日）的 **Inter-University Space Systems Engineering Forum** 發表〈**Intelligent Observation: From Raw Data to On-Orbit Understanding**〉，談如何讓衛星從「只會拍照下傳」，走向在軌道上就能理解自己看到了什麼。
