@@ -29,7 +29,7 @@
   - type: link
     icon: fa-regular fa-newspaper
     text: Lab News
-    link: 2026/12/06/gtsd-2026-wei-ming-chen.html
+    link: 2026/10/14/gtsd-2026-wei-ming-chen.html
 - id: doi:10.1109/MetroAeroSpace69299.2026.11646695
   title: 'NGram-MoSE: Efficient Remote Sensing Super-Resolution via N-Gram Context
     and Mixture-of-Experts'

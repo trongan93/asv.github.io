@@ -5,7 +5,9 @@ image: /images/blogs/2026-12-06-gtsd-2026-uav-cover.jpg
 author: AeroSat Vision Lab
 news_category: research
 tags: [Conference, Edge AI, FPGA, UAV, Object Detection, Student Achievement]
-date: 2026-12-06
+date: 2026-10-14
+redirect_from:
+  - /2026/12/06/gtsd-2026-wei-ming-chen.html
 layout: post
 ---
 
