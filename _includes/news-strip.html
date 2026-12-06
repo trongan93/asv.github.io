@@ -1,0 +1,32 @@
+{%- comment -%}
+  Home-page strip of the latest Lab News posts.
+  Usage: {% include news-strip.html limit=3 %}
+{%- endcomment -%}
+{%- assign ns_limit = include.limit | default: 3 -%}
+<div class="news-strip">
+  {%- for post in site.posts limit: ns_limit %}
+  <article class="news-strip-card">
+    <a href="{{ post.url | relative_url }}" class="news-strip-image" tabindex="-1" aria-hidden="true">
+      {%- if post.image %}
+      <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+      {%- endif %}
+    </a>
+    <div class="news-strip-text">
+      <div class="news-strip-meta">
+        {% include news-badge.html category=post.news_category %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      </div>
+      <a href="{{ post.url | relative_url }}" class="news-strip-title">{% include bilingual-title.html title=post.title %}</a>
+    </div>
+  </article>
+  {%- endfor %}
+</div>
+
+{%
+  include button.html
+  link="news/"
+  text="所有消息 All news"
+  icon="fa-solid fa-arrow-right"
+  flip=true
+  style="bare"
+%}

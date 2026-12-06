@@ -10,6 +10,12 @@ We collaborate with academic and industry partners worldwide to develop embedded
 
 {% include section.html %}
 
+## 最新消息 Lab News
+
+{% include news-strip.html limit=3 %}
+
+{% include section.html %}
+
 ## Highlights
 
 {% capture text %}
@@ -83,30 +89,4 @@ Our lab is composed of graduate students from the Graduate Institute of Space Sy
   link="team"
   title="Our Team"
   text=text
-%}
-
-{% capture text %}
-{% for post in site.posts limit:3 %}
-- **[{{ post.title }}]({{ post.url }})**  
-  _{{ post.date | date: "%B %d, %Y" }}_  
-  {{ post.description | default: post.excerpt | strip_html | truncatewords: 20 }}
-{% endfor %}
-
-{%
-  include button.html
-  link="blog"
-  text="View all blogs"
-  icon="fa-solid fa-arrow-right"
-  flip=true
-  style="bare"
-%}
-{% endcapture %}
-
-{%
-  include feature.html
-  image="images/noti.png"
-  link="blog"
-  title="Latest Blog Posts"
-  text=text
-  flip=true
 %}

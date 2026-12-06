@@ -1,8 +1,10 @@
 ---
 title: "賀！碩士生論文獲 IEEE MetroAeroSpace 2026 錄取並刊登於 IEEE Xplore | Master's Students' Paper Accepted at IEEE MetroAeroSpace 2026 and Published in IEEE Xplore"
+description: "黃耘宣與莊智宏的遙測超解析論文 NGram-MoSE 於 IEEE MetroAeroSpace 2026 發表並收錄於 IEEE Xplore。 NGram-MoSE, a remote-sensing super-resolution paper by Yun-Hsuan Huang and Chih-Hung Chuang, was presented at IEEE MetroAeroSpace 2026 and is in IEEE Xplore."
 image: /images/blogs/2026-09-08-metroaerospace-ngram-mose-banner.jpg
 author: AeroSat Vision Lab
-tags: [MetroAeroSpace, Remote Sensing, Super-Resolution, Mixture-of-Experts, Transformer, Landslide Detection, NTUT, Student Achievement]
+news_category: research
+tags: [Conference, Super-Resolution, Remote Sensing, Deep Learning, Student Achievement]
 date: 2026-09-08
 layout: post
 ---

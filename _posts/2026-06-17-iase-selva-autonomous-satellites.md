@@ -1,8 +1,10 @@
 ---
 title: "北科大 × 德州農工｜Seminar: Towards Autonomous Design and Operations of Satellites and Constellations"
+description: "德州農工大學 Daniel Selva 教授 7 月 29 日於北科大演講，主題為衛星與星系的自主設計與營運。 Prof. Daniel Selva of Texas A&M speaks at Taipei Tech on July 29 on the autonomous design and operation of satellites and constellations."
 image: /images/blogs/2026-07-29-iase-selva-autonomous-satellites-2.jpg
 author: Graduate Institute of Space Systems Engineering, NTUT
-tags: [Earth Observation, Satellite, Constellation, AI, Autonomy, NTUT, Texas A&M, Space Systems]
+news_category: events
+tags: [Invited Talk, Texas A&M, Autonomy, Earth Observation, Space Systems]
 date: 2026-06-17
 layout: post
 ---

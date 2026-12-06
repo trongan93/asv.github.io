@@ -1,0 +1,225 @@
+---
+---
+
+// Lab News: category colours, badges, the filter bar on /news/ and the
+// home-page strip. Categories are defined in _data/news-categories.yaml.
+//
+// Each category sets --cat. Light-mode values hold 4.5:1 or better against
+// the tinted badge background; dark-mode values are the lighter partners.
+
+[data-dark="false"] {
+  .news-cat-research { --cat: #0a5f9e; }
+  .news-cat-events { --cat: #a1520a; }
+  .news-cat-collaboration { --cat: #15803d; }
+  .news-cat-teaching { --cat: #6d28d9; }
+  .news-cat-lab-life { --cat: #be185d; }
+  .news-cat-join-us { --cat: #b91c1c; }
+}
+
+[data-dark="true"] {
+  .news-cat-research { --cat: #56c2f2; }
+  .news-cat-events { --cat: #f0b45c; }
+  .news-cat-collaboration { --cat: #4ade80; }
+  .news-cat-teaching { --cat: #c4b5fd; }
+  .news-cat-lab-life { --cat: #f9a8d4; }
+  .news-cat-join-us { --cat: #fca5a5; }
+}
+
+// ---- category badge (cards, post page, home strip) ----
+
+.news-kicker {
+  display: flex;
+  width: 100%;
+}
+
+.news-kicker.center {
+  justify-content: center;
+  margin-bottom: -0.4em;
+}
+
+.tag.news-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 3px 11px;
+  border-color: color-mix(in srgb, var(--cat, var(--primary)) 30%, transparent);
+  background: color-mix(in srgb, var(--cat, var(--primary)) 12%, var(--surface));
+  color: var(--cat, var(--primary));
+  font-family: var(--heading);
+  font-size: 0.78rem;
+  font-weight: var(--semi-bold);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.tag.news-cat .icon {
+  font-size: 0.9em;
+}
+
+.news-cat-en {
+  font-weight: var(--regular);
+  opacity: 0.85;
+}
+
+.tag.news-cat:hover,
+.tag.news-cat[data-active] {
+  border-color: var(--cat, var(--primary));
+  background: var(--cat, var(--primary));
+  color: var(--background);
+}
+
+// ---- filter bar on /news/ ----
+
+.news-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 24px;
+}
+
+.news-filter > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 6px 14px;
+  border: solid 1px var(--border);
+  border-radius: var(--round);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--heading);
+  font-size: var(--small);
+  font-weight: var(--semi-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+
+.tag.news-filter-cat .icon {
+  color: var(--cat);
+}
+
+.news-filter > a > span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: var(--regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-filter-all:hover,
+.tag.news-filter-cat:hover,
+.tag.news-filter-cat[data-active] {
+  border-color: var(--cat, var(--primary));
+  background: var(--cat, var(--primary));
+  color: var(--background);
+}
+
+.news-filter > a:hover .icon,
+.news-filter > a[data-active] .icon,
+.news-filter > a:hover > span,
+.news-filter > a[data-active] > span {
+  color: inherit;
+}
+
+// card title (the kicker now comes first, so the card's
+// ".post-excerpt-text > a:first-child" rule no longer reaches it)
+.post-excerpt-text > .post-excerpt-title {
+  width: 100%;
+  font-size: var(--large);
+  font-weight: var(--bold);
+  line-height: var(--tight);
+  text-decoration: none;
+}
+
+// two-line bilingual summary on a news card
+.news-summary > span {
+  display: block;
+}
+
+.news-summary > span + span {
+  margin-top: 0.25em;
+}
+
+// ---- home-page strip ----
+
+.news-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin: 24px 0 8px;
+  text-align: left;
+}
+
+.news-strip-card {
+  display: flex;
+  flex-direction: column;
+  border: solid 1px var(--border);
+  border-radius: var(--rounded);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.news-strip-card:hover {
+  transform: translateY(var(--lift));
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  box-shadow: var(--shadow-lg);
+}
+
+.news-strip-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--background-alt);
+}
+
+.news-strip-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.news-strip-card:hover .news-strip-image img {
+  transform: scale(1.05);
+}
+
+.news-strip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 20px;
+}
+
+.news-strip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.news-strip-meta time {
+  color: var(--text-muted);
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-strip-title {
+  color: var(--text);
+  font-family: var(--heading);
+  font-size: 1.05rem;
+  font-weight: var(--bold);
+  line-height: var(--tight);
+  text-decoration: none;
+}
+
+.news-strip-title:hover {
+  color: var(--primary);
+}
+
+.news-strip-title .title-en {
+  font-size: 0.85em;
+}

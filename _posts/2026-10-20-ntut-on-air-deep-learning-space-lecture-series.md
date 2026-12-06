@@ -1,8 +1,10 @@
 ---
 title: "《深度學習與太空科技應用》全系列課程錄影上線 | Deep Learning in Space Technology Applications — Full Lecture Series Now on YouTube"
+description: "《深度學習與太空科技應用》六講全英語課程錄影，已由 NTUT ON AIR 公開於 YouTube。 All six lectures of the English-taught course Deep Learning in Space Technology Applications are now free on YouTube, produced by NTUT ON AIR."
 image: /images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg
 author: AeroSat Vision Lab
-tags: [Course, Deep Learning, Space Technology, NTUT ON AIR, EMI, YouTube, Open Course, NTUT, Teaching]
+news_category: teaching
+tags: [Course, EMI, Deep Learning]
 date: 2026-10-20
 layout: post
 ---

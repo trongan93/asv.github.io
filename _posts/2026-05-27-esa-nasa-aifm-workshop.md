@@ -1,8 +1,10 @@
 ---
 title: "第二屆 ESA-NASA 地球觀測 AI 基礎模型研討會（亨茨維爾） | 2nd ESA-NASA Workshop on AI Foundation Models for Earth Observation, Huntsville"
+description: "參加 NASA 馬歇爾太空飛行中心主辦的第二屆 ESA-NASA 地球觀測 AI 基礎模型研討會。 Attending the 2nd ESA-NASA Workshop on AI Foundation Models for Earth Observation, hosted by NASA Marshall Space Flight Center in Huntsville."
 image: images/blogs/2026-05-27-esa-nasa-aifm-workshop-1.jpg
 author: AeroSat Vision Lab
-tags: [ESA, NASA, Earth Observation, Foundation Models, Onboard AI, Satellite Imagery, CubeSat, FPGA, MPSoC, Learned Compression]
+news_category: research
+tags: [Workshop, Foundation Models, Earth Observation, Onboard AI, FPGA, Data Compression, CubeSat]
 date: 2026-05-27
 layout: post
 ---

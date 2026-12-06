@@ -40,6 +40,10 @@
   window.normalizeTag = (tag) =>
     tag.trim().toLowerCase().replaceAll(/\s+/g, "-");
 
+  // a tag's name: its data-tag if set (e.g. a news category badge, whose
+  // visible text is a bilingual label), otherwise its text
+  const tagName = (tag) => normalizeTag(tag.dataset.tag || tag.innerText || tag.textContent);
+
   // get data attribute contents of element and children
   const getAttr = (element, attr) =>
     [element, ...element.querySelectorAll(`[data-${attr}]`)]
@@ -62,7 +66,7 @@
         .includes(string);
     // check if text matches a tag in element
     const hasTag = (string) =>
-      tagElements.some((tag) => normalizeTag(tag.innerText) === string);
+      tagElements.some((tag) => tagName(tag) === string);
 
     // match logic
     return (
@@ -168,7 +172,7 @@
     const { tags } = splitQuery(query);
     document.querySelectorAll(tagSelector).forEach((tag) => {
       // set active if tag is in query
-      if (tags.includes(normalizeTag(tag.innerText)))
+      if (tags.includes(tagName(tag)))
         tag.setAttribute("data-active", "");
       else tag.removeAttribute("data-active");
     });

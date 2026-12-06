@@ -4,6 +4,10 @@ layout: default
 
 {% include section.html background=page.image %}
 
+{% if page.news_category %}
+  <div class="news-kicker center">{% include news-badge.html category=page.news_category %}</div>
+{% endif %}
+
 <h1 class="center">{% include bilingual-title.html title=page.title %}</h1>
 
 {%

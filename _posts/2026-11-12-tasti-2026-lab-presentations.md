@@ -1,8 +1,10 @@
 ---
 title: "實驗室於 TASTI 2026 發表一場口頭報告與四篇海報 | Onboard Intelligence for Earth Observation: Our Lab at TASTI 2026"
+description: "實驗室同學於 TASTI 2026 發表一場口頭報告與四篇海報，主題為星載 AI 與邊緣運算在地球觀測上的應用。 Our students gave one oral talk and four posters at TASTI 2026 on onboard AI and edge computing for Earth observation."
 image: /images/blogs/2026-11-12-tasti-2026-group.jpg
 author: AeroSat Vision Lab
-tags: [TASTI, Conference, TASA, Onboard AI, Edge AI, FPGA, Earth Observation, CubeSat, Remote Sensing, NTUT]
+news_category: research
+tags: [Conference, TASA, Onboard AI, Edge AI, FPGA, Earth Observation, CubeSat]
 date: 2026-11-12
 layout: post
 ---

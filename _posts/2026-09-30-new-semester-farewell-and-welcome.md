@@ -1,8 +1,10 @@
 ---
 title: "新學期開始：歡送畢業生、歡迎新成員 | A New Semester Begins: Farewell and Welcome"
+description: "新學期開始，實驗室歡送今年的畢業生，也歡迎新加入的成員。 The new semester begins: the lab says goodbye to this year's graduates and welcomes its new members."
 image: /images/blogs/2026-09-30-new-semester-team-1.jpg
 author: AeroSat Vision Lab
-tags: [Lab Life, New Semester, Graduation, New Members, NTUT, Team]
+news_category: lab-life
+tags: [Graduation, New Members]
 date: 2026-09-30
 layout: post
 ---

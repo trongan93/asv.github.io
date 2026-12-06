@@ -1,0 +1,40 @@
+# Lab News categories — the single place they are defined.
+#
+# Every post sets `news_category:` to one of the ids below. The id is used by
+# news/index.md (filter bar), the category badge on news cards, the post page
+# and the home-page news strip (_includes/news-badge.html), and the search
+# links (/news/?search="tag: <id>").
+#
+# Keep ids distinct from post keyword tags, or a category filter would also
+# match posts that merely carry a keyword of the same name.
+# Colours are set per id in _styles/news.scss.
+
+- id: research
+  label: 研究成果
+  label-en: Research
+  icon: fa-solid fa-flask
+
+- id: events
+  label: 演講與活動
+  label-en: Talks & Events
+  icon: fa-solid fa-microphone-lines
+
+- id: collaboration
+  label: 國際合作
+  label-en: Collaboration
+  icon: fa-solid fa-handshake
+
+- id: teaching
+  label: 教學
+  label-en: Teaching
+  icon: fa-solid fa-chalkboard-user
+
+- id: lab-life
+  label: 實驗室生活
+  label-en: Lab Life
+  icon: fa-solid fa-mug-hot
+
+- id: join-us
+  label: 招募
+  label-en: Join Us
+  icon: fa-solid fa-user-plus

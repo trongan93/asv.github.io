@@ -1,8 +1,10 @@
 ---
 title: "受邀至北科大電機系演講：以人工智慧驅動之酬載提升衛星數據壓縮與遙感技術 | Invited Talk at NTUT Department of Electrical Engineering: Enhancing Satellite Data Compression and Remote Sensing with AI-Driven Payloads"
+description: "裴重恩老師受邀至北科大電機系演講，分享以 AI 酬載提升衛星資料壓縮與遙測能力。 Dr. Trong-An Bui gave an invited talk at NTUT's Department of Electrical Engineering on AI-driven payloads for satellite data compression and remote sensing."
 image: images/blogs/2025-02-24-ntut-ee-lab414-1.jpg
 author: AeroSat Vision Lab
-tags: [talk, AI, satellite, remote sensing, data compression, NTUT]
+news_category: events
+tags: [Invited Talk, Onboard AI, Data Compression, Remote Sensing]
 date: 2025-02-24
 layout: post
 ---

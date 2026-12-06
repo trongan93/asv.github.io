@@ -9,7 +9,7 @@
 {% endif %}
 
 <div class="post-excerpt-container">
-  <div class="post-excerpt">
+  <div class="post-excerpt"{% if post.tags.size > 0 %} data-search="{{ post.tags | join: ' ' | escape }}"{% endif %}>
     {% assign url = post.url %}
     {% assign title = post.title %}
     {% assign image = post.image %}
@@ -21,21 +21,37 @@
     {% endif %}
 
     <div class="post-excerpt-text">
-      <a href="{{ url }}">{% include bilingual-title.html title=title %}</a>
+      {% if post.news_category %}
+        <div class="news-kicker">{% include news-badge.html category=post.news_category %}</div>
+      {% endif %}
 
-      {%
-        include post-info.html
-        author=post.author
-        published=post.date
-        updated=post.last_modified_at
-        tags=post.tags
-      %}
+      <a href="{{ url | relative_url }}" class="post-excerpt-title">{% include bilingual-title.html title=title %}</a>
 
-      <p>
-        {{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}
-      </p>
+      {% comment %} every post is by the lab, so cards show the date only {% endcomment %}
+      {% include post-info.html published=post.date %}
 
-      <a href="{{ url }}" class="read-more">Read more...</a>
+      {% comment %}
+        keywords are shown on the post page only; they stay in the card,
+        hidden, so a keyword link from a post ("tag: fpga") still filters
+      {% endcomment %}
+      {% if post.tags.size > 0 %}
+        <div class="news-keywords" hidden>{% include tags.html tags=post.tags link="news/" %}</div>
+      {% endif %}
+
+      {% comment %}
+        a bilingual description ("中文句子。 English sentence.") is shown on
+        two lines; otherwise fall back to the post's opening text
+      {% endcomment %}
+      {% assign summary = post.description | split: "。 " %}
+      {% if summary.size == 2 %}
+        <p class="news-summary"><span>{{ summary[0] }}。</span><span>{{ summary[1] }}</span></p>
+      {% else %}
+        <p>
+          {{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}
+        </p>
+      {% endif %}
+
+      <a href="{{ url | relative_url }}" class="read-more">閱讀全文 Read more →</a>
     </div>
   </div>
 </div>

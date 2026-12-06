@@ -1,8 +1,10 @@
 ---
 title: "回顧參訪德州農工大學航太工程學系 | Looking Back at Our Visit to Texas A&M University's Department of Aerospace Engineering"
+description: "回顧與北科大團隊參訪德州農工大學航太工程學系，以及這次參訪帶來的合作進展。 A look back at our visit to Texas A&M's Department of Aerospace Engineering with the NTUT team, and the collaboration it has led to."
 image: images/blogs/2025-12-01-tamu-visit-1.jpg
 author: AeroSat Vision Lab
-tags: [Texas A&M, aerospace engineering, international collaboration, academic partnership, space systems, NTUT]
+news_category: collaboration
+tags: [Texas A&M, Space Systems]
 date: 2025-12-01
 layout: post
 ---

@@ -1,8 +1,10 @@
 ---
 title: "北科大 × 德州農工 ｜Workshop: Novel Architectures for Earth Observing Systems"
+description: "德州農工大學 Daniel Selva 教授於 8 月 13 日在北科大主講一日工作坊，探討地球觀測系統的新架構。 Prof. Daniel Selva of Texas A&M leads a one-day workshop at Taipei Tech on August 13 on novel architectures for Earth observing systems."
 image: /images/blogs/poster-openworkshop-ntut.jpg
 author: NTUT, IASE
-tags: Earth Observation, CubeSat, AI, NTUT, Space Systems
+news_category: events
+tags: [Workshop, Texas A&M, Earth Observation, CubeSat, Space Systems]
 date: 2025-07-14
 layout: post
 ---

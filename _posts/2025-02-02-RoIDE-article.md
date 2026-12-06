@@ -1,8 +1,10 @@
 ---
 title: "RoIDE 論文刊登於 IEEE Transactions on Geoscience and Remote Sensing | RoIDE Article Published in IEEE Transactions on Geoscience and Remote Sensing"
+description: "RoIDE 以深度學習產生並融合多重曝光，同時保留衛星影像的暗部與亮部細節，論文刊登於 IEEE TGRS 並開源程式碼。 RoIDE, a deep-learning framework that synthesizes and fuses multiple exposures to keep detail in both dark and bright regions of satellite images, is published in IEEE TGRS with open-source code."
 image: images/RoIDE.jpeg
 author: Andrew Bui
-tags: publication, remote sensing, satellite image, AI, Deep Learning
+news_category: research
+tags: [Journal, Remote Sensing, Satellite Imagery, Deep Learning]
 ---
 
 # 🎊 祝大家新年快樂！｜Happy Lunar New Year to My Dear Colleagues! 🎊

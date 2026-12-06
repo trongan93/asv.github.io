@@ -1,8 +1,10 @@
 ---
 title: "賓州州立大學 EMI 顧問協助提升全英語授課品質 | Enhancing EMI Teaching with Support from Penn State Advisors"
+description: "感謝賓州州立大學兩位 EMI 顧問整學期的一對一輔導，提升研究所全英語課程的品質。 Two EMI advisors from Penn State coached us one-on-one through the semester, improving the quality of our English-taught graduate course."
 image: images/blogs/DSC07080_compressed.jpg
 author: AeroSat Vision Lab
-tags: [teaching, EMI, aerospace engineering, higher education]
+news_category: teaching
+tags: [EMI, Course, Space Systems]
 date: 2025-05-15
 layout: post
 ---

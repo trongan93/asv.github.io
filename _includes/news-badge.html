@@ -1,0 +1,16 @@
+{%- comment -%}
+  Category badge for a Lab News post.
+  Usage: {% include news-badge.html category=post.news_category %}
+  It is a .tag carrying data-tag="<id>", so _scripts/search.js can filter
+  by it ("tag: research") and highlight the active category. Renders nothing
+  when the category is missing or unknown.
+{%- endcomment -%}
+{%- assign nb = site.data.news-categories | where: "id", include.category | first -%}
+{%- if nb -%}
+<a
+  href="{{ "news/" | relative_url }}?search=&quot;tag: {{ nb.id }}&quot;"
+  class="tag news-cat news-cat-{{ nb.id }}"
+  data-tag="{{ nb.id }}"
+  data-tooltip="All {{ nb.label-en }} news"
+>{% include icon.html icon=nb.icon %}<span>{{ nb.label }}</span><span class="news-cat-en">{{ nb.label-en }}</span></a>
+{%- endif -%}
