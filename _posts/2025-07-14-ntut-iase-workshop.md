@@ -10,7 +10,7 @@ layout: post
 # 🌍 一日工作坊｜One-Day Workshop  
 ## **Novel Architectures for Earth Observing Systems**
 
-<strong>日期 Date</strong> 📅 ：2025 年 8 月 13 日（星期三 | Wednesday）  
+<strong>日期 Date</strong> 📅 ：2025 年 8 月 13 日（星期三｜Wednesday）  
 **地點 Venue** 📍 ：臺北科技大學 合科館第三演講廳  
 **主講人 Speaker** 🎤：Dr. Daniel Selva  
 副教授，美國德州農工大學航太工程系  
@@ -33,17 +33,19 @@ Associate Professor, Dept. of Aerospace Engineering, Texas A&M University
   <img src="/images/blogs/poster-openworkshop-ntut-2.jpg" alt="一日工作坊海報 Workshop Poster" style="max-width: 100%; height: auto;">
 </p>
 
-## 🛰 活動簡介 | About the Workshop
+## 🛰 活動簡介｜About the Workshop
 
-本工作坊將深入探討創新的地球觀測系統架構設計，涵蓋衛星星座規劃、任務設計、操作協調與 AI 應用等議題。  
+本工作坊將深入探討創新的地球觀測系統架構設計，涵蓋衛星星座規劃、任務設計、操作協調與 AI 應用等議題。
+
 This workshop will explore novel architectures for Earth observation systems, including constellation design, tradespace analysis, mission operations, and applications of AI.
 
-Dr. Selva 擁有豐富的學術與業界背景，曾任 Ariane 5 發射團隊工程師，並於 MIT 與 Cornell 任教多年。  
+Dr. Selva 擁有豐富的學術與業界背景，曾任 Ariane 5 發射團隊工程師，並於 MIT 與 Cornell 任教多年。
+
 Dr. Selva brings both academic and industry experience, having worked on the Ariane 5 launch team and held faculty roles at MIT and Cornell.
 
 ---
 
-## 🗓 活動流程 | Schedule
+## 🗓 活動流程｜Schedule
 ## 🧠 Research Ideas Exchange Session｜研究構想交流會  
 
 | Time         | Speaker           | Affiliation                                                                 | Topic                                                                                     |
@@ -58,12 +60,13 @@ Dr. Selva brings both academic and industry experience, having worked on the Ari
 | 15:30–16:00  | **Trong-An Bui**   | Assistant Professor, Institute of Aerospace and Systems Engineering, NTUT   | UAAT–TAMUS Project Report: Enhancing Real-Time Maritime Object Tracking with Edge AI     |
 
 
-> 下午研究構想交流會邀請來自臺灣大學與合作夥伴的教授，介紹研究議題並尋求合作機會。  
-> The afternoon session includes professors from Taiwan and partner universities sharing ideas and seeking collaboration.
+下午研究構想交流會邀請來自臺灣大學與合作夥伴的教授，介紹研究議題並尋求合作機會。
+
+The afternoon session includes professors from Taiwan and partner universities sharing ideas and seeking collaboration.
 
 ---
 
-## 👨‍🏫 講者簡介 | About the Speaker
+## 👨‍🏫 講者簡介｜About the Speaker
 
 **Dr. Daniel Selva** 是一位專注於太空系統、人工智慧與系統工程交叉領域的學者與研究者。他專長於地球觀測任務的創新架構設計，特別致力於運用 AI 工具進行設計權衡分析與任務最佳化。
 
@@ -73,17 +76,20 @@ Dr. Selva brings both academic and industry experience, having worked on the Ari
 
 ---
 
-## 📩 報名與聯絡 | Registration & Contact
+## 📩 報名與聯絡｜Registration & Contact
 
-**北科大太空所**誠摯歡迎對航太研究有興趣的產學研夥伴，以及所有學生踴躍參與本次一日講座。  
+**北科大太空所**誠摯歡迎對航太研究有興趣的產學研夥伴，以及所有學生踴躍參與本次一日講座。
+
 **We warmly welcome students and partners from academia and industry to join this special one-day event.**
 
 🔗 **報名連結 Registration Link**：  
 [https://forms.gle/akMK966oAEFdedwV7](https://forms.gle/akMK966oAEFdedwV7)  
-👉 **本活動免費參加，敬請事先線上報名。**  
+👉 **本活動免費參加，敬請事先線上報名。**
+
 👉 **This event is free to attend, but online registration is required.**
 
-📢 **有意參與下午研究交流場發表的教授與研究人員，歡迎來信洽詢。**  
+📢 **有意參與下午研究交流場發表的教授與研究人員，歡迎來信洽詢。**
+
 📢 **Professors and researchers interested in giving a short talk during the afternoon networking session are encouraged to contact us.**
 
 📧 聯絡人 Contact: **裴重恩助理教授 (Assistant Professor Trong-An Bui)**  
