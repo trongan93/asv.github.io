@@ -1,7 +1,7 @@
 ---
 title: "賀！陳韋銘同學論文於 GTSD 2026 發表並刊登於 IEEE Xplore | Congratulations to Wei-Ming Chen: Paper Presented at GTSD 2026 and Published in IEEE Xplore"
 description: "陳韋銘的無人機邊緣 AI 車輛偵測與 900 MHz 結果傳輸論文於 GTSD 2026 發表，並收錄於 IEEE Xplore。 Wei-Ming Chen's paper on edge-AI vehicle detection on a UAV with 900 MHz result transmission was presented at GTSD 2026 and is in IEEE Xplore."
-image: /images/blogs/2026-12-06-gtsd-2026-detection-results.jpg
+image: /images/blogs/2026-12-06-gtsd-2026-uav-cover.jpg
 author: AeroSat Vision Lab
 news_category: research
 tags: [Conference, Edge AI, FPGA, UAV, Object Detection, Student Achievement]
