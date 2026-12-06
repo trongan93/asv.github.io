@@ -12,7 +12,7 @@ layout: post
 11 月 8 日至 11 日，**TASTI 2026（Taiwan International Assembly of Space Science, Technology, and Industry）** 於台南國際會議中心舉行，由國家太空中心（TASA）與台南市政府共同主辦。北科大太空系統工程研究所的同學在會中帶來 **一場口頭報告與四篇海報**，主題圍繞星載 AI 與邊緣運算在地球觀測上的應用。
 
 <p align="center">
-  <img src="/images/blogs/2026-11-12-tasti-2026-tasa-pavilion.jpg" alt="TASTI 2026 展區的國家太空中心展館與運載火箭模型 | The TASA pavilion and launch vehicle model at the TASTI 2026 expo" style="max-width:100%; height:auto;">
+  <img src="/images/blogs/2026-11-12-tasti-2026-tasa-pavilion.jpg" alt="TASTI 2026 展區的國家太空中心展館與運載火箭模型 / The TASA pavilion and launch vehicle model at the TASTI 2026 expo" style="max-width:100%; height:auto;">
 </p>
 <p align="center"><em>TASTI 2026 展區的國家太空中心展館與運載火箭模型。<br>The TASA pavilion and its launch vehicle model at the TASTI 2026 expo.</em></p>
 
@@ -21,12 +21,12 @@ layout: post
 **張天佑** 於 11 月 8 日（日）的 **Inter-University Space Systems Engineering Forum** 發表〈**Intelligent Observation: From Raw Data to On-Orbit Understanding**〉，談如何讓衛星從「只會拍照下傳」，走向在軌道上就能理解自己看到了什麼。
 
 <p align="center">
-  <img src="/images/blogs/2026-11-12-tasti-2026-tien-yu-chang-talk.jpg" alt="張天佑於 TASTI 2026 Inter-University Space Systems Engineering Forum 發表口頭報告 | Tien-Yu Chang presenting at the Inter-University Space Systems Engineering Forum, TASTI 2026" style="max-width:min(100%, 520px); height:auto;">
+  <img src="/images/blogs/2026-11-12-tasti-2026-tien-yu-chang-talk.jpg" alt="張天佑於 TASTI 2026 Inter-University Space Systems Engineering Forum 發表口頭報告 / Tien-Yu Chang presenting at the Inter-University Space Systems Engineering Forum, TASTI 2026" style="max-width:min(100%, 520px); height:auto;">
 </p>
 <p align="center"><em>張天佑於 Inter-University Space Systems Engineering Forum 發表口頭報告。<br>Tien-Yu Chang presenting at the Inter-University Space Systems Engineering Forum.</em></p>
 
 <p align="center">
-  <img src="/images/blogs/2026-11-12-tasti-2026-tien-yu-chang-qa.jpg" alt="張天佑報告結束後的問答交流 | Q&A after Tien-Yu Chang's talk at the Inter-University Space Systems Engineering Forum" style="max-width:100%; height:auto;">
+  <img src="/images/blogs/2026-11-12-tasti-2026-tien-yu-chang-qa.jpg" alt="張天佑報告結束後的問答交流 / Q&A after Tien-Yu Chang's talk at the Inter-University Space Systems Engineering Forum" style="max-width:100%; height:auto;">
 </p>
 <p align="center"><em>報告結束後的問答交流。<br>Q&amp;A after the talk.</em></p>
 
@@ -57,8 +57,8 @@ layout: post
 海報時段也吸引了國際企業的代表駐足，對實驗室在星載影像處理與邊緣 AI 上的研究表現出興趣。雙方在大會期間展開討論，並將在 TASTI 之後持續交流，探討進一步合作的可能。
 
 <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:1em 0;">
-  <img src="/images/blogs/2026-11-12-tasti-2026-poster-discussion-1.jpg" alt="裴重恩老師於 TASTI 2026 海報區與國際企業代表討論研究 | Dr. Trong-An Bui discussing the lab's research with an industry visitor in the TASTI 2026 poster hall" style="flex:1 1 320px; max-width:100%; height:auto; border-radius:4px;">
-  <img src="/images/blogs/2026-11-12-tasti-2026-poster-discussion-2.jpg" alt="於 T0114 海報前與國際企業代表交流 | Discussing the T0114 poster with an industry visitor" style="flex:1 1 320px; max-width:100%; height:auto; border-radius:4px;">
+  <img src="/images/blogs/2026-11-12-tasti-2026-poster-discussion-1.jpg" alt="裴重恩老師於 TASTI 2026 海報區與國際企業代表討論研究 / Dr. Trong-An Bui discussing the lab's research with an industry visitor in the TASTI 2026 poster hall" style="flex:1 1 320px; max-width:100%; height:auto; border-radius:4px;">
+  <img src="/images/blogs/2026-11-12-tasti-2026-poster-discussion-2.jpg" alt="於 T0114 海報前與國際企業代表交流 / Discussing the T0114 poster with an industry visitor" style="flex:1 1 320px; max-width:100%; height:auto; border-radius:4px;">
 </div>
 <p align="center"><em>裴重恩老師在海報區與國際企業代表討論實驗室的研究（右圖為 T0114 海報）。<br>Dr. Trong-An Bui discussing the lab's work with an industry visitor in the poster hall (right: poster T0114).</em></p>
 
@@ -67,7 +67,7 @@ layout: post
 本屆大會也有六位來自美國德州農工大學航太工程學系的博士生參加並發表研究，他們這次訪台的完整行程，我們將另文介紹。<!-- TODO: link to 2026-12-06-aggies-in-taiwan-tamu-student-visit once it is published -->
 
 <p align="center">
-  <img src="/images/blogs/2026-11-12-tasti-2026-group.jpg" alt="實驗室同學與 Texas A&M 博士生於 TASTI 2026 期間在台南國際會議中心前合影 | Our students and the Texas A&M Ph.D. students outside ICC Tainan during TASTI 2026" style="max-width:100%; height:auto;">
+  <img src="/images/blogs/2026-11-12-tasti-2026-group.jpg" alt="實驗室同學與 Texas A&M 博士生於 TASTI 2026 期間在台南國際會議中心前合影 / Our students and the Texas A&M Ph.D. students outside ICC Tainan during TASTI 2026" style="max-width:100%; height:auto;">
 </p>
 <p align="center"><em>TASTI 2026 期間，實驗室同學與 Texas A&M 博士生在台南國際會議中心前合影。<br>Our students and the visiting Aggies outside ICC Tainan during TASTI 2026.</em></p>
 
@@ -85,22 +85,22 @@ On Sunday, November 8, **Tien-Yu Chang** presented **"Intelligent Observation: F
 
 ### 📌 Posters (November 10)
 
-**🛰️ T0114 | Reference-Guided Selective Tile Compression for Nanosatellite Earth Observation**
+**🛰️ T0114 — Reference-Guided Selective Tile Compression for Nanosatellite Earth Observation**
 Hsi-Kai Wang, Tien-Yu Chang, Ming-Chieh Chang
 
 Repeat images of the same area usually change only locally. This work compresses and sends only the tiles that have changed, so a CubeSat makes better use of its limited downlink, and it was tested on flight-representative hardware.
 
-**🔥 T0192 | FPGA Implementation of SR-LUT for Onboard Satellite Image Super-Resolution on AMD Versal**
+**🔥 T0192 — FPGA Implementation of SR-LUT for Onboard Satellite Image Super-Resolution on AMD Versal**
 Chih-Hung Chuang
 
 Satellite image super-resolution is normally done at the ground station after downlink, hours after acquisition. This work implements **SR-LUT**, which replaces neural-network arithmetic with a precomputed look-up table, on an **AMD Versal VEK280**, with no multiply–accumulate operations at inference. It upscales a 160 × 160 RGB image 3× to 480 × 480 and **produces a complete scene in about 7.6 s without a GPU**, with wildfire detection as the application.
 
-**🚗 T0211 | FPGA-Based Onboard Edge AI for Occlusion-Aware Multi-Object Tracking on a Zynq UltraScale+ MPSoC**
+**🚗 T0211 — FPGA-Based Onboard Edge AI for Occlusion-Aware Multi-Object Tracking on a Zynq UltraScale+ MPSoC**
 Shu-Hung Chou
 
 Low-power onboard tracking of tiny moving vehicles in satellite video, keeping track of them even through occlusion.
 
-**🏙️ T0191 | Evidence-Gated Multi-Source 3D Urban Reconstruction with UAV-Referenced Facade Texturing**
+**🏙️ T0191 — Evidence-Gated Multi-Source 3D Urban Reconstruction with UAV-Referenced Facade Texturing**
 Fang-Hao Hsu, with Yu-Lin Tsai of TASA
 
 A realistic 3D city model built by giving airborne point clouds, UAV imagery and map data each the job it does best; generative AI textures a facade only where measured imagery supports it. The finished model has **304 buildings, 1,794 trees and about 3.79 million triangles**, and rebuilds exactly from its manifests.
