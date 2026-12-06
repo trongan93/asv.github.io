@@ -1,5 +1,35 @@
 # DO NOT EDIT, GENERATED AUTOMATICALLY
 
+- id: doi:10.1109/gtsd70918.2026.11722514
+  title: A Bandwidth-Aware Edge-AI Framework for UAV Vehicle Detection and 900 MHz
+    Result Transmission
+  authors:
+  - Wei-Ming Chen
+  - Trong-An Bui
+  - Shu-Hong Chou
+  - Zhao-Xian Hong
+  - Hsin-Piao Lin
+  - Rong-Terng Juang
+  - Yang-Lang Chang
+  - Pei-Jun Lee
+  - Daniel Selva
+  publisher: 2026 8th International Conference on Green Technology and Sustainable
+    Development (GTSD)
+  date: '2026-07-01'
+  link: https://doi.org/hcv7dn
+  orcid: 0000-0001-7660-4060
+  plugin: sources.py
+  file: sources.yaml
+  image: images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.jpg
+  buttons:
+  - type: link
+    icon: fa-solid fa-file-pdf
+    text: Accepted manuscript (PDF)
+    link: images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.pdf
+  - type: link
+    icon: fa-regular fa-newspaper
+    text: Lab News
+    link: 2026/12/06/gtsd-2026-wei-ming-chen.html
 - id: doi:10.1109/MetroAeroSpace69299.2026.11646695
   title: 'NGram-MoSE: Efficient Remote Sensing Super-Resolution via N-Gram Context
     and Mixture-of-Experts'

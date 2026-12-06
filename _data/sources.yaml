@@ -3,6 +3,18 @@
 # ORCID, so adding an "image" here attaches a thumbnail to that publication.
 # Images live in images/papers/.
 
+- id: doi:10.1109/gtsd70918.2026.11722514
+  image: images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.jpg
+  buttons:
+    - type: link
+      icon: fa-solid fa-file-pdf
+      text: Accepted manuscript (PDF)
+      link: images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.pdf
+    - type: link
+      icon: fa-regular fa-newspaper
+      text: Lab News
+      link: 2026/12/06/gtsd-2026-wei-ming-chen.html
+
 - id: doi:10.1109/icce-taiwan66881.2025.11207837
   image: images/papers/icce-tw-2025-1.png
 

@@ -150,6 +150,7 @@ AeroSat Vision Lab advances neural networks, computer vision, and remote sensing
         date=c.date
         link=c.link
         image=c.image
+        buttons=c.buttons
         style="rich"
       %}
     {% endfor %}
