@@ -21,7 +21,7 @@
     {% endif %}
 
     <div class="post-excerpt-text">
-      <a href="{{ url }}">{{ title }}</a>
+      <a href="{{ url }}">{% include bilingual-title.html title=title %}</a>
 
       {%
         include post-info.html
