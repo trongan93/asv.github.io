@@ -43,6 +43,7 @@
   orcid: 0000-0001-7660-4060
   plugin: sources.py
   file: sources.yaml
+  image: images/papers/metroaerospace-2026-ngram-mose.jpg
   buttons:
   - type: link
     icon: fa-solid fa-file-lines
