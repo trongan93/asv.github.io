@@ -143,6 +143,38 @@ That afternoon we went on to the **Department of Space Science and Engineering a
 </div>
 <p align="center"><em>左：兩校同學與中央大學師生在頂樓合影；右：Prof. Adam Amara 的演講。（照片：中央大學張起維教授提供）<br>Left: students from both universities with NCU hosts on the rooftop; right: Prof. Adam Amara's talk. (Photos courtesy of Prof. Loren C. Chang, NCU)</em></p>
 
+### 🏫 北科大校園與實驗室巡禮｜Campus and Lab Tour at Taipei Tech
+
+11 月 16 日，Aggies 在北科大校園度過一整天。同學們先帶他們走訪校園，在校內的歷史建築 **紅樓** 前合影，接著依序參觀多間研究實驗室與頂樓的衛星地面站。每到一間實驗室，該實驗室的同學都會介紹自己的研究與設備，兩校同學也就近交流、互相提問。
+
+On November 16, the Aggies spent the day on the Taipei Tech campus. Students first showed them around campus, stopping for a photo in front of the historic **Red House (紅樓)**, and then took them through several research labs and up to the satellite ground station on the rooftop. At each lab, its students introduced their research and equipment, and the visitors and hosts traded questions and ideas on the spot.
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-campus.jpg" alt="Texas A&M 博士生在北科大紅樓前合影 / The Aggies in front of the Red House on the Taipei Tech campus" style="max-width:100%; height:auto;">
+
+<p align="center"><em>Aggies 在北科大校內的歷史建築紅樓前合影。<br>The Aggies in front of the historic Red House on the Taipei Tech campus.</em></p>
+
+在實驗室裡，Aggies 走進測試空間，近距離看衛星硬體與通訊測試設備，聽師長與同學說明開發與測試流程，也在實驗室的工作區和同學們聊各自的研究題目。
+
+Inside the labs, the Aggies stepped into the test areas for a close look at satellite hardware and communications test equipment, heard faculty and students walk through how it is developed and tested, and talked with students in the lab workspaces about their research topics.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-lab-tour.jpg" alt="Aggies 在實驗室測試空間聽取設備說明 / The Aggies hearing about the equipment in a lab test area" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-lab-office.jpg" alt="Aggies 與北科大同學在實驗室交流 / The Aggies talking with Taipei Tech students in a lab" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：在實驗室測試空間聽取衛星硬體與設備的說明；右：與實驗室同學交流研究。<br>Left: hearing about satellite hardware and test equipment in a lab test area. Right: talking research with lab students.</em></p>
+
+最後一站是頂樓的 **衛星地面站**。大家站在天線罩旁，遠眺台北市景與億光大樓，一起留下合影。
+
+The last stop was the **satellite ground station** on the rooftop, where everyone gathered beside the antenna radomes, with the Taipei skyline and the Everlight Building behind them, for a group photo.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ground-station.jpg" alt="兩校師生在北科大頂樓衛星地面站合影 / Students and faculty from both universities at the rooftop ground station at Taipei Tech" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ground-station-2.jpg" alt="Aggies 在北科大頂樓衛星地面站合影 / The Aggies at the rooftop ground station at Taipei Tech" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>兩校師生在北科大頂樓的衛星地面站合影。<br>Students and faculty from both universities at the satellite ground station on the Taipei Tech rooftop.</em></p>
+
 ### 👋 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
 
 訪問尾聲，兩校同學在北科大正門前拉起交流布條，為這趟旅程留下最後一張合影。
