@@ -85,9 +85,9 @@ The poster session also drew representatives of an international company, who sh
 
 ### 🤝 與 Texas A&M 博士生同場發表｜Presenting Alongside Texas A&M Ph.D. Students
 
-本屆大會也有六位來自美國德州農工大學航太工程學系的博士生參加並發表研究，他們這次訪台的完整行程，我們將另文介紹。<!-- TODO: link to 2026-12-06-aggies-in-taiwan-tamu-student-visit once it is published -->
+本屆大會也有六位來自美國德州農工大學航太工程學系的博士生參加並發表研究，他們這次訪台的完整行程，請見〈[Aggies in Taiwan：德州農工大學航太博士生訪台交流]({% post_url 2026-11-17-aggies-in-taiwan-tamu-student-visit %})〉。
 
-Six Ph.D. students from the Department of Aerospace Engineering at Texas A&M University also attended and presented at this year's conference. We will cover their full visit to Taiwan in a separate post.
+Six Ph.D. students from the Department of Aerospace Engineering at Texas A&M University also attended and presented at this year's conference. Read about their full visit in [Aggies in Taiwan: Texas A&M Aerospace Ph.D. Students Visit Taiwan]({% post_url 2026-11-17-aggies-in-taiwan-tamu-student-visit %}).
 
 <p align="center">
   <img src="/images/blogs/2026-11-12-tasti-2026-group.jpg" alt="實驗室同學與 Texas A&M 博士生於 TASTI 2026 期間在台南國際會議中心前合影 / Our students and the Texas A&M Ph.D. students outside ICC Tainan during TASTI 2026" style="max-width:100%; height:auto;">
