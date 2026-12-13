@@ -210,6 +210,14 @@ On the morning of November 12, students and faculty from both universities visit
 
 <p align="center"><em>兩校師生與國家太空中心接待人員在 TASA 標誌前合影。<br>Students from both universities with our host at the Taiwan Space Agency.</em></p>
 
+參訪國家太空中心後，大家一起吃了頓午餐，再前往中央大學。
+
+After the TASA visit, everyone had lunch together before heading on to NCU.
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-tasa-lunch.jpg" alt="參訪國家太空中心後的午餐 / Lunch after the TASA visit" style="display:block; margin:0 auto; max-width:min(100%, 480px); height:auto;">
+
+<p align="center"><em>參訪國家太空中心後的午餐。<br>Lunch after the TASA visit.</em></p>
+
 ### 🌏 參訪國立中央大學｜National Central University
 
 同一天下午，我們來到 **國立中央大學太空科學與工程學系**，由 **張起維特聘教授（Prof. Loren C. Chang）** 接待。同學們參觀了系上的實驗室與設施，也一起聆聽了來自英國的 **Prof. Adam Amara** 介紹歐洲太空總署 Euclid 太空望遠鏡與宇宙學研究的演講，會後與中央大學師生及英國訪客熱烈交流。
@@ -240,14 +248,6 @@ At NCU, the group also visited the department's labs. **Dr. Cissi Y. Lin (林映
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-sat-ops.jpg" alt="中央大學衛星操作室的衛星追蹤示範 / A satellite tracking demonstration in a satellite operations room at NCU" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
 
 <p align="center"><em>在中央大學的衛星操作室聽取衛星追蹤示範。<br>A satellite tracking demonstration in a satellite operations room at NCU.</em></p>
-
-結束中央大學的參訪後，大家一起吃了頓晚餐，為充實的一天畫下句點。
-
-After the NCU visit, everyone sat down to dinner together to round off a full day.
-
-<img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-dinner.jpg" alt="參訪中央大學後的晚餐 / Dinner after the NCU visit" style="display:block; margin:0 auto; max-width:min(100%, 480px); height:auto;">
-
-<p align="center"><em>參訪中央大學後的晚餐。<br>Dinner after the NCU visit.</em></p>
 
 ### 🏫 北科大校園與實驗室巡禮｜Campus and Lab Tour at Taipei Tech
 
