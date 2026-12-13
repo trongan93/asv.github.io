@@ -145,9 +145,9 @@ That afternoon we went on to the **Department of Space Science and Engineering a
 
 ### 🏫 北科大校園與實驗室巡禮｜Campus and Lab Tour at Taipei Tech
 
-11 月 16 日，Aggies 在北科大校園度過一整天。同學們先帶他們走訪校園，在校內的歷史建築 **紅樓** 前合影，接著依序參觀多間研究實驗室與頂樓的衛星地面站。每到一間實驗室，該實驗室的同學都會介紹自己的研究與設備，兩校同學也就近交流、互相提問。
+11 月 16 日，Aggies 在北科大校園度過一整天。同學們先帶他們走訪校園，在校內的歷史建築 **紅樓** 前合影，接著依序參觀多間研究實驗室、衛星地面站控制室與頂樓的天線區。每到一間實驗室，該實驗室的同學都會介紹自己的研究與設備，兩校同學也就近交流、互相提問。
 
-On November 16, the Aggies spent the day on the Taipei Tech campus. Students first showed them around campus, stopping for a photo in front of the historic **Red House (紅樓)**, and then took them through several research labs and up to the satellite ground station on the rooftop. At each lab, its students introduced their research and equipment, and the visitors and hosts traded questions and ideas on the spot.
+On November 16, the Aggies spent the day on the Taipei Tech campus. Students first showed them around campus, stopping for a photo in front of the historic **Red House (紅樓)**, and then took them through several research labs, the satellite ground station control room and the antennas on the rooftop. At each lab, its students introduced their research and equipment, and the visitors and hosts traded questions and ideas on the spot.
 
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-campus.jpg" alt="Texas A&M 博士生在北科大紅樓前合影 / The Aggies in front of the Red House on the Taipei Tech campus" style="max-width:100%; height:auto;">
 
@@ -164,16 +164,31 @@ Inside the labs, the Aggies stepped into the test areas for a close look at sate
 
 <p align="center"><em>左：在實驗室測試空間聽取衛星硬體與設備的說明；右：與實驗室同學交流研究。<br>Left: hearing about satellite hardware and test equipment in a lab test area. Right: talking research with lab students.</em></p>
 
-最後一站是頂樓的 **衛星地面站**。大家站在天線罩旁，遠眺台北市景與億光大樓，一起留下合影。
+接著，大家來到北科大 **航太工程研究中心** 的 **衛星地面站控制室**。北科大的博士生與師長在大型顯示牆前，示範地面站如何追蹤低軌衛星：從即時天線畫面、天線方位與仰角、衛星過境預報，到排定中的 PARUS-6U1 自動追蹤任務，以及世界地圖上各顆衛星的軌跡。Aggies 一邊看操作、一邊提問，和北科大博士生交流地面站系統與任務規劃的想法。
 
-The last stop was the **satellite ground station** on the rooftop, where everyone gathered beside the antenna radomes, with the Taipei skyline and the Everlight Building behind them, for a group photo.
+Next came the **satellite ground station control room** at Taipei Tech's **Aerospace Research Center**. In front of the large display wall, a Taipei Tech Ph.D. student and faculty showed how the station tracks low Earth orbit satellites: the live antenna camera feed, antenna azimuth and elevation, upcoming satellite passes, the queue of automated PARUS-6U1 tracking passes, and satellite ground tracks on a world map. The Aggies asked questions as they watched, and traded ideas with the Taipei Tech Ph.D. student on ground station systems and mission planning.
 
 <div style="display:flex; gap:8px; align-items:flex-start;">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ground-station.jpg" alt="兩校師生在北科大頂樓衛星地面站合影 / Students and faculty from both universities at the rooftop ground station at Taipei Tech" style="flex:1 1 0; min-width:0; height:auto;">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ground-station-2.jpg" alt="Aggies 在北科大頂樓衛星地面站合影 / The Aggies at the rooftop ground station at Taipei Tech" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-gs-control-map.jpg" alt="在地面站控制室講解衛星軌跡 / Explaining satellite ground tracks in the ground station control room" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-gs-control-console.jpg" alt="北科大博士生介紹地面站任務控制系統 / A Taipei Tech Ph.D. student presenting the ground station mission control console" style="flex:1 1 0; min-width:0; height:auto;">
 </div>
 
-<p align="center"><em>兩校師生在北科大頂樓的衛星地面站合影。<br>Students and faculty from both universities at the satellite ground station on the Taipei Tech rooftop.</em></p>
+<p align="center"><em>左：在世界地圖上講解衛星軌跡；右：北科大博士生介紹地面站的任務控制系統與即時天線畫面。<br>Left: walking through satellite ground tracks on the world map. Right: a Taipei Tech Ph.D. student presenting the mission control console and live antenna feed.</em></p>
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-gs-control-group.jpg" alt="Aggies 與北科大師生在衛星地面站控制室合影 / The Aggies with Taipei Tech hosts in the ground station control room" style="max-width:100%; height:auto;">
+
+<p align="center"><em>Aggies 與北科大師生在衛星地面站控制室合影。<br>The Aggies with their Taipei Tech hosts in the ground station control room.</em></p>
+
+大家也登上頂樓的 **天線區**，站在天線罩旁，遠眺台北市景與億光大樓，一起留下合影。
+
+Up on the **rooftop antenna area**, everyone gathered beside the antenna radomes, with the Taipei skyline and the Everlight Building behind them, for a group photo.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ground-station.jpg" alt="兩校師生在北科大頂樓天線區合影 / Students and faculty from both universities by the rooftop antennas at Taipei Tech" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ground-station-2.jpg" alt="Aggies 在北科大頂樓天線區合影 / The Aggies by the rooftop antennas at Taipei Tech" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>兩校師生在北科大頂樓的天線區合影。<br>Students and faculty from both universities by the antennas on the Taipei Tech rooftop.</em></p>
 
 ### 👋 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
 
