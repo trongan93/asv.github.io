@@ -92,13 +92,31 @@ The biggest and most important event of the 11-day visit was the **Aggies in Tai
 
 #### 🧑‍🏫 Aggies 授課：太空系統設計軟體與分組實作｜A Class Taught by the Aggies: Space System Design Software and Teamwork
 
-活動一開始是一堂由 Texas A&M 博士生親自授課的課程。他們向大家講解自己開發的 **衛星與探測車系統設計軟體**，從軟體的操作方式到太空系統設計的流程一一說明。更難得的是，Aggies 將這套軟體 **分享給北科大，作為教學教材與課堂活動使用**，讓之後的同學也能用它來學習太空系統設計。
+活動一開始是一堂由 Texas A&M 博士生親自授課的課程。他們帶來的 **太空系統設計軟體**，正是 **Texas A&M 航太工程學系在太空系統課程中使用的教學軟體**，可用來設計衛星與探測車等太空系統。Aggies 從軟體的操作方式、LLM 輔助設計探索（LLM-Assisted Design Exploration），到太空系統設計的完整流程，一一講解給北科大的同學，把 Texas A&M 的太空系統課堂直接帶到台北。更難得的是，Aggies 將這套軟體 **分享給北科大，作為教學教材與課堂活動使用**，讓之後的同學也能用它來學習太空系統設計。
 
-課堂上的實作活動是一場 **Camp SOAR 協同設計練習（Concurrent Design Exercise）**，題目是一項火星任務。超過 30 位北科大同學分成多個小組，每位同學都要和組員分工合作，在軟體中一步步打造出一套完整的太空系統，例如在軌道與星系設計中，同時兼顧全球覆蓋率與平均重訪時間等需求，再把設計結果提交給團隊。這就像一場小型競賽：各組比拼誰能做出最好的系統設計，Aggies 則在各組之間來回走動，解答問題、給予建議。
+The session opened with a class taught by the Texas A&M students themselves. The **space system design software** they brought is **used to teach space systems in the Department of Aerospace Engineering at Texas A&M**, for designing systems such as satellites and rovers. The Aggies walked the Taipei Tech students through how to use it, LLM-assisted design exploration, and how a complete space system design comes together, bringing a Texas A&M space systems classroom straight to Taipei. Better still, the Aggies **shared the software with Taipei Tech as teaching material for our classes and classroom activities**, so future students can use it to learn space system design too.
 
-The session opened with a class taught by the Texas A&M students themselves. They walked everyone through **software they developed for the system design of satellites and rovers**, from how to use it to how a space system design comes together. Better still, the Aggies **shared the software with Taipei Tech as teaching material for our classes and classroom activities**, so future students can use it to learn space system design too.
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-class-lecture.jpg" alt="Texas A&M 博士生為北科大同學講解 LLM 輔助設計探索 / A Texas A&M student teaching LLM-assisted design exploration to Taipei Tech students" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-class-lecture-2.jpg" alt="北科大同學聆聽 Aggies 授課 / Taipei Tech students following the class taught by the Aggies" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
 
-The hands-on part of the class was a **Camp SOAR Concurrent Design Exercise** built around a Mars mission. More than 30 Taipei Tech students split into teams, and every student had to work with their teammates to build a complete space system step by step in the software. In orbit and constellation design, for example, teams had to balance requirements such as global coverage and average revisit time before committing their design to the team. It worked like a small competition, with teams racing to produce the best system design while the Aggies moved between tables answering questions and offering advice.
+<p align="center"><em>左：Aggies 為北科大同學講解 LLM 輔助設計探索；右：介紹未來的發展方向，同學們專心聆聽。<br>Left: an Aggie teaching LLM-assisted design exploration to Taipei Tech students. Right: the class following along as he presents future directions.</em></p>
+
+課堂上的實作活動是一場 **Camp SOAR 協同設計練習（Concurrent Design Exercise）**，題目是一項火星任務。超過 30 位北科大同學分成多個小組，每位同學都要和組員分工合作，在軟體中一步步打造出一套完整的太空系統，例如在軌道與星系設計中，同時兼顧全球覆蓋率與平均重訪時間等需求，再把設計結果提交給團隊。這就像一場小型競賽：各組比拼誰能做出最好的系統設計，大螢幕上的 **Mission Control 即時排行榜** 隨時更新各組分數；Aggies 則在各組之間來回走動，解答問題、給予建議。
+
+The hands-on part of the class was a **Camp SOAR Concurrent Design Exercise** built around a Mars mission. More than 30 Taipei Tech students split into teams, and every student had to work with their teammates to build a complete space system step by step in the software. In orbit and constellation design, for example, teams had to balance requirements such as global coverage and average revisit time before committing their design to the team. It worked like a small competition, with teams racing to produce the best system design and a live **Mission Control leaderboard** on the big screen updating each team's score, while the Aggies moved between tables answering questions and offering advice.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-class-team.jpg" alt="北科大同學分組在軟體中進行火星任務設計 / Taipei Tech students working on the Mars mission design in the software" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-class-guide.jpg" alt="Texas A&M 博士生指導小組操作軟體 / A Texas A&M student guiding a team through the software" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：各組在軟體中合作完成火星任務設計；右：Aggies 在旁指導、解答問題。<br>Left: a team working together on the Mars mission design in the software. Right: an Aggie guiding a team and answering questions.</em></p>
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-class-room.jpg" alt="分組實作時兩校同學圍著電腦討論，大螢幕顯示 Mission Control 即時排行榜 / Teams working at their computers with the live Mission Control leaderboard on the big screen" style="max-width:100%; height:auto;">
+
+<p align="center"><em>分組實作時，整間教室的同學圍著電腦熱烈討論，大螢幕上的 Mission Control 即時排行榜隨時更新各組成績。<br>During the hands-on exercise the whole room was busy at the computers, with the live Mission Control leaderboard on the big screen tracking every team's score.</em></p>
 
 #### 🔬 兩校研究分享｜Research Talks from Both Sides
 
@@ -151,16 +169,16 @@ That afternoon we went on to the **Department of Space Science and Engineering a
 </div>
 <p align="center"><em>左：兩校同學與中央大學師生在頂樓合影；右：Prof. Adam Amara 的演講。（照片：中央大學張起維教授提供）<br>Left: students from both universities with NCU hosts on the rooftop; right: Prof. Adam Amara's talk. (Photos courtesy of Prof. Loren C. Chang, NCU)</em></p>
 
-在中央大學，大家也走進系上的實驗室。**Cissi Lin 教授** 親自介紹自己的經歷，以及實驗室在 **太空天氣** 方面的研究，說明太陽活動如何影響衛星、導航訊號與地面設施；之後兩校同學與實驗室成員自由交流、互相認識。接著，大家又來到另一間衛星操作室，聽研究人員示範衛星追蹤軟體，桌上還擺著立方衛星的模型。
+在中央大學，大家也走進系上的實驗室。**林映岑博士（Cissi Y. Lin, Ph.D.）** 親自介紹自己的經歷，以及實驗室在 **太空天氣** 方面的研究，說明太陽活動如何影響衛星、導航訊號與地面設施；之後兩校同學與實驗室成員自由交流、互相認識。接著，大家又來到另一間衛星操作室，聽研究人員示範衛星追蹤軟體，桌上還擺著立方衛星的模型。
 
-At NCU, the group also visited the department's labs. **Prof. Cissi Lin** introduced her background and her lab's research on **space weather**, explaining how solar activity affects satellites, navigation signals and infrastructure on the ground, and the students from both universities then mingled and got to know her lab members. The group then moved on to a satellite operations room, where a researcher demonstrated satellite tracking software next to a CubeSat model on the desk.
+At NCU, the group also visited the department's labs. **Dr. Cissi Y. Lin (林映岑博士)** introduced her background and her lab's research on **space weather**, explaining how solar activity affects satellites, navigation signals and infrastructure on the ground, and the students from both universities then mingled and got to know her lab members. The group then moved on to a satellite operations room, where a researcher demonstrated satellite tracking software next to a CubeSat model on the desk.
 
 <div style="display:flex; gap:8px; align-items:flex-start;">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-intro.jpg" alt="Cissi Lin 教授向兩校同學介紹自己的經歷 / Prof. Cissi Lin introducing her background to students from both universities" style="flex:1 1 0; min-width:0; height:auto;">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-spaceweather.jpg" alt="Cissi Lin 教授介紹太空天氣研究 / Prof. Cissi Lin presenting her space weather research" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-intro.jpg" alt="林映岑博士向兩校同學介紹自己的經歷 / Dr. Cissi Y. Lin introducing her background to students from both universities" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-spaceweather.jpg" alt="林映岑博士介紹太空天氣研究 / Dr. Cissi Y. Lin presenting her space weather research" style="flex:1 1 0; min-width:0; height:auto;">
 </div>
 
-<p align="center"><em>左：Cissi Lin 教授向兩校同學自我介紹；右：介紹太空天氣如何影響我們的生活。<br>Left: Prof. Cissi Lin introducing herself to students from both universities. Right: explaining how space weather affects us.</em></p>
+<p align="center"><em>左：林映岑博士向兩校同學自我介紹；右：介紹太空天氣如何影響我們的生活。<br>Left: Dr. Cissi Y. Lin introducing herself to students from both universities. Right: explaining how space weather affects us.</em></p>
 
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-sat-ops.jpg" alt="中央大學衛星操作室的衛星追蹤示範 / A satellite tracking demonstration in a satellite operations room at NCU" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
 
@@ -265,7 +283,7 @@ The exchange also runs both ways. The Aggies brought us an American perspective 
 
 特別感謝太空系統工程研究所所長 **林信標教授**，為這次在北科大的許多交流活動付出心力，並親自參與研究生交流座談、地面站控制室參訪與歡送餐會，一路陪伴兩校同學。
 
-感謝國家太空中心的熱情接待，以及中央大學 **張起維教授** 與 **Cissi Lin 教授** 的接待與分享，讓 Aggies 認識中央大學的太空研究與實驗室。
+感謝國家太空中心的熱情接待，以及中央大學 **張起維教授** 與 **林映岑博士** 的接待與分享，讓 Aggies 認識中央大學的太空研究與實驗室。
 
 最後，感謝實驗室的每一位同學全程參與、熱情陪伴，尤其是 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
 
@@ -273,7 +291,7 @@ Thank you to the six Aggies for making the trip and for generously sharing their
 
 Special thanks go to **Prof. Hsin-Piao Lin**, Director of the Institute of Aerospace and System Engineering, who put a great deal of effort into the many activities at Taipei Tech and joined the students in person at the Graduate Student Exchange, the ground station control room visit and the farewell party.
 
-Thank you to TASA for hosting us, and to **Prof. Loren C. Chang** and **Prof. Cissi Lin** at NCU for welcoming us and sharing their space research and labs with the Aggies.
+Thank you to TASA for hosting us, and to **Prof. Loren C. Chang** and **Dr. Cissi Y. Lin** at NCU for welcoming us and sharing their space research and labs with the Aggies.
 
 Finally, thank you to every student in our lab for taking part and looking after our guests throughout the visit, and especially to **Solomon Chang** and **Shu-Hung Chou**, who handled the logistics for the whole trip. We look forward to continuing the collaboration through co-taught courses and joint research.
 
