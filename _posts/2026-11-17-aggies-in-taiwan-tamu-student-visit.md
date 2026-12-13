@@ -34,10 +34,11 @@ The six visitors came from three labs:
 
 Early on the morning of November 7, the six Aggies landed at Terminal 2 of Taoyuan International Airport, where students from our lab were already waiting in the arrival hall with a welcome banner.
 
-<p align="center">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-airport.jpg" alt="實驗室同學在桃園國際機場迎接 Texas A&M 博士生 / Our lab students welcoming the Texas A&M Ph.D. students at Taoyuan International Airport" style="max-width:100%; height:auto;">
-</p>
-<p align="center"><em>實驗室同學在桃園國際機場迎接六位 Aggies。<br>Our students welcoming the six Aggies at Taoyuan International Airport.</em></p>
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-airport-waiting.jpg" alt="實驗室同學在桃園國際機場入境大廳等候 / Our lab students waiting in the arrival hall at Taoyuan International Airport" style="flex:1.333 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-airport.jpg" alt="實驗室同學在桃園國際機場迎接 Texas A&M 博士生 / Our lab students welcoming the Texas A&M Ph.D. students at Taoyuan International Airport" style="flex:1.333 1 0; min-width:0; height:auto;">
+</div>
+<p align="center"><em>左：實驗室同學一早在入境大廳等候；右：與六位 Aggies 在機場合影。<br>Left: our students waiting in the arrival hall early in the morning; right: welcoming the six Aggies at the airport.</em></p>
 
 ### 🚀 TASTI 2026
 
