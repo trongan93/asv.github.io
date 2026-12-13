@@ -32,6 +32,12 @@ We welcome inquiries from prospective students, academic collaborators, and indu
 
 {% include section.html %}
 
+## Join Us / 加入我們
+
+{% include join-us-note.html %}
+
+{% include section.html %}
+
 ## Find Us / 實驗室位置
 
 **AeroSat Vision Lab**
