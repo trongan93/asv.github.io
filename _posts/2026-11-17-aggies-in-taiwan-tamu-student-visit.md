@@ -84,15 +84,46 @@ While in Tainan, students from both universities also visited **Sicao Dazhong Te
 </p>
 <p align="center"><em>Texas A&M 博士生與北科大同學在四草大眾廟前合影。<br>The visiting Aggies and Taipei Tech students in front of Sicao Dazhong Temple.</em></p>
 
-### 🎤 北科大研究生交流座談｜Graduate Student Exchange at Taipei Tech
+### 🎤 重頭戲：北科大研究生交流座談｜Highlight: Graduate Student Exchange at Taipei Tech
 
-回到台北的 11 月 11 日下午，太空系統工程研究所在北科大億光大樓 405 室舉辦 **研究生交流座談**。兩校同學分別以短講介紹自己實驗室的研究，主題涵蓋太空載具設計、衛星星系、導航、衛星通訊、自主系統與星載 AI，接著是問答與自由交流，聊研究，也聊在美國與台灣讀研究所的經驗。
+這趟 11 天的行程中，最熱鬧、也最重要的一場活動，是 11 月 11 日下午的 **Aggies in Taipei 研究生交流座談**。博士生們當天從台南回到台北，太空系統工程研究所在北科大億光大樓為他們舉辦了這場交流會，時間從下午 3 點到 6 點，共有 **超過 30 位北科大同學** 參加。整個下午分成三個部分：分組進行的任務設計挑戰、兩校的研究分享，最後是披薩時間。
 
-Back in Taipei on the afternoon of November 11, the Institute of Aerospace and System Engineering hosted a **Graduate Student Exchange** in Room 405 of the Everlight Building at Taipei Tech. Students from both universities gave short talks on work from their labs, covering spacecraft design, constellations, navigation, satellite communications, autonomy and onboard AI, followed by Q&A and an open discussion about research and about graduate study in the US and in Taiwan.
+The biggest and most important event of the 11-day visit was the **Aggies in Taipei Graduate Student Exchange** on the afternoon of November 11. Back in Taipei from Tainan that day, the Aggies were hosted by the Institute of Aerospace and System Engineering in the Everlight Building at Taipei Tech from 3 to 6 p.m., with **more than 30 Taipei Tech students** taking part. The afternoon had three parts: a team mission design challenge, research talks from both universities, and pizza to finish.
 
-<p align="center">
-  <img src="/images/blogs/2026-11-17-aggies-in-taipei-poster.png" alt="Aggies in Taipei 研究生交流座談海報 / Poster for the Aggies in Taipei Graduate Student Exchange" style="max-width:100%; height:auto;">
-</p>
+#### 🧩 分組任務設計挑戰｜Team Mission Design Challenge
+
+活動一開始，Texas A&M 博士生向大家介紹他們開發的 **衛星與探測車系統設計軟體**，並以此帶領一場 **Camp SOAR 協同設計練習（Concurrent Design Exercise）**，題目是一項火星任務設計。超過 30 位北科大同學分成多個小組，各組必須分工合作，在軟體中一步步完成任務的系統設計，例如在軌道與星系設計中，同時兼顧全球覆蓋率與平均重訪時間等需求，再把設計結果提交給團隊。這就像一場小型競賽：各組比拼誰能做出最好的系統設計，Aggies 則在各組之間來回走動，解答問題、給予建議。
+
+To open the session, the Texas A&M students introduced **software they use for the system design of satellites and rovers**, and used it to run a **Camp SOAR Concurrent Design Exercise** built around a Mars mission. More than 30 Taipei Tech students split into teams, and each team had to divide the work and complete the mission's system design step by step in the software. In orbit and constellation design, for example, teams had to balance requirements such as global coverage and average revisit time before committing their design to the team. It worked like a small competition, with teams racing to produce the best system design while the Aggies moved between tables answering questions and offering advice.
+
+#### 🔬 兩校研究分享｜Research Talks from Both Sides
+
+接著，兩校同學輪流上台分享自己實驗室的研究。Texas A&M 博士生介紹了多衛星系統在不確定環境下的多代理人協同與自主運作、結合地面與星上作業的封閉感測與追蹤迴路，以及針對關鍵系統的自主故障偵測、診斷與復原（A-FDDR）；北科大同學則分享 **PARUS-6U1** 6U 立方衛星的 GNSS 模擬地面測試，以及衛星通訊的調變技術。每場短講後都有熱烈的問答，大家深入討論研究細節，也聊到在美國與台灣讀研究所的經驗。
+
+Next, students from both universities took turns presenting work from their labs. The Texas A&M talks covered multi-agent coordination under uncertainty for the autonomous operation of multi-satellite systems, a closed sensing and tracking loop that links ground and onboard operations, and autonomous fault detection, diagnosis and recovery (A-FDDR) for critical systems. Taipei Tech students presented the GNSS simulation ground test for the **PARUS-6U1** 6U CubeSat and modulation techniques for satellite communications. Every talk was followed by lively Q&A, with discussion going deep into research details and on to what graduate study is like in the US and in Taiwan.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-tamu-talk.jpg" alt="David Fornos Fernandez 分享多衛星系統自主協同研究 / David Fornos Fernandez presenting multi-agent coordination for multi-satellite systems" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-ntut-talk.jpg" alt="北科大同學介紹 PARUS-6U1 立方衛星 / A Taipei Tech student presenting the PARUS-6U1 CubeSat" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：David Fornos Fernandez 分享多衛星系統的自主協同研究；右：北科大同學介紹 PARUS-6U1 立方衛星。<br>Left: David Fornos Fernandez on autonomous coordination of multi-satellite systems. Right: a Taipei Tech student presenting the PARUS-6U1 CubeSat.</em></p>
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-group.jpg" alt="Texas A&M 博士生與北科大師長於交流座談合影 / The Aggies with Taipei Tech faculty at the Graduate Student Exchange" style="max-width:100%; height:auto;">
+
+<p align="center"><em>研究分享結束後，Texas A&M 博士生與北科大師長合影。<br>The Aggies with Taipei Tech faculty after the research talks.</em></p>
+
+#### 🍕 披薩時間，交流不停｜Pizza, Networking and Conversation
+
+正式活動結束後，大家移步享用披薩。同學們拿著披薩繼續聊天、交換聯絡方式，延續剛才的設計挑戰與研究討論，為這場交流畫下輕鬆熱絡的句點。
+
+When the program ended, everyone moved on to pizza. Slices in hand, students kept chatting, exchanged contacts and carried on the conversations from the design challenge and the talks, ending the event on a relaxed and friendly note.
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-pizza.jpg" alt="交流座談後的披薩派對 / The pizza party after the Graduate Student Exchange" style="max-width:100%; height:auto;">
+
+<p align="center"><em>會後的披薩時間，兩校同學聊得欲罷不能。<br>Pizza time after the session, with conversations still going strong.</em></p>
+
+<img src="/images/blogs/2026-11-17-aggies-in-taipei-poster.png" alt="Aggies in Taipei 研究生交流座談海報 / Poster for the Aggies in Taipei Graduate Student Exchange" style="display:block; margin:0 auto; max-width:min(100%, 480px); height:auto;">
 
 ### 🛰️ 參訪國家太空中心｜Taiwan Space Agency (TASA)
 
