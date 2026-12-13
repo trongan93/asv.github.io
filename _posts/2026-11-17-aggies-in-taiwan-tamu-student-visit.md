@@ -177,14 +177,25 @@ The last stop was the **satellite ground station** on the rooftop, where everyon
 
 ### 👋 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
 
-訪問尾聲，兩校同學在北科大正門前拉起交流布條，為這趟旅程留下最後一張合影。
+11 月 17 日是訪問的最後一天。在 Aggies 搭機返回德州之前，兩校同學來到北科大正門為他們送行，拉起交流布條，為這趟旅程留下最後一張合影。
 
-As the visit drew to a close, students from both universities gathered at the Taipei Tech main gate with the exchange banner for one last group photo together.
+November 17 was the last day of the visit. Before the Aggies flew home to Texas, students from both universities gathered at the Taipei Tech main gate to see them off, holding up the exchange banner for one last group photo together.
 
 <p align="center">
   <img src="/images/blogs/2026-11-17-aggies-in-taiwan-farewell.jpg" alt="兩校同學在北科大正門前拉起交流布條合影道別 / Students from both universities with the exchange banner at the Taipei Tech main gate" style="display:block; margin:0 auto; max-width:min(100%, 600px); height:auto;">
 </p>
 <p align="center"><em>兩校同學在北科大正門前合影道別。<br>Saying goodbye at the Taipei Tech main gate.</em></p>
+
+合影之後，大家在校門前一一擁抱、握手、揮手道別，再一起把行李搬上車，目送六位 Aggies 啟程返美。十一天的相處讓兩校同學成了朋友，也為之後的合作打下基礎。
+
+After the photo, there were hugs, handshakes and waves in front of the gate, and everyone helped load the luggage into the van before seeing the six Aggies off on their way home. Eleven days together had turned the two groups into friends, and laid the groundwork for working together in the future.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-farewell-hugs.jpg" alt="兩校同學在北科大正門前擁抱道別 / Hugs and goodbyes at the Taipei Tech main gate" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-farewell-van.jpg" alt="同學們幫忙把行李搬上車 / Loading the luggage into the van" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：在北科大正門前擁抱、揮手道別；右：幫忙把行李搬上車，送 Aggies 啟程。<br>Left: hugs and waves at the Taipei Tech main gate. Right: loading the luggage as the Aggies set off.</em></p>
 
 ### 🙏 感謝｜Thank You
 
