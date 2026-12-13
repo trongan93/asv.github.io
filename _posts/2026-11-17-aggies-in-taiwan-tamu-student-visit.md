@@ -113,15 +113,15 @@ Next, students from both universities took turns presenting work from their labs
 
 <p align="center"><em>左：David Fornos Fernandez 分享多衛星系統的自主協同研究；右：北科大同學介紹 PARUS-6U1 立方衛星。<br>Left: David Fornos Fernandez on autonomous coordination of multi-satellite systems. Right: a Taipei Tech student presenting the PARUS-6U1 CubeSat.</em></p>
 
-<img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-group.jpg" alt="Texas A&M 博士生與北科大師長於交流座談合影 / The Aggies with Taipei Tech faculty at the Graduate Student Exchange" style="max-width:100%; height:auto;">
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-group.jpg" alt="林信標所長與 Texas A&M 博士生於交流座談合影 / Prof. Hsin-Piao Lin with the Aggies at the Graduate Student Exchange" style="max-width:100%; height:auto;">
 
-<p align="center"><em>研究分享結束後，Texas A&M 博士生與北科大師長合影。<br>The Aggies with Taipei Tech faculty after the research talks.</em></p>
+<p align="center"><em>研究分享結束後，太空系統工程研究所所長林信標教授（左）與六位 Texas A&M 博士生合影。<br>Prof. Hsin-Piao Lin (left), Director of the Institute of Aerospace and System Engineering, with the six Aggies after the research talks.</em></p>
 
 #### 🍕 披薩時間，交流不停｜Pizza, Networking and Conversation
 
-正式活動結束後，大家移步享用披薩。同學們拿著披薩繼續聊天、交換聯絡方式，延續剛才的設計挑戰與研究討論，為這場交流畫下輕鬆熱絡的句點。
+正式活動結束後，大家移步享用披薩。同學們拿著披薩繼續聊天、交換聯絡方式，延續剛才的課程實作與研究討論，為這場交流畫下輕鬆熱絡的句點。
 
-When the program ended, everyone moved on to pizza. Slices in hand, students kept chatting, exchanged contacts and carried on the conversations from the design challenge and the talks, ending the event on a relaxed and friendly note.
+When the program ended, everyone moved on to pizza. Slices in hand, students kept chatting, exchanged contacts and carried on the conversations from the class and the talks, ending the event on a relaxed and friendly note.
 
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-pizza.jpg" alt="交流座談後的披薩派對 / The pizza party after the Graduate Student Exchange" style="max-width:100%; height:auto;">
 
@@ -200,7 +200,7 @@ Next came the **satellite ground station control room** at Taipei Tech's **Aeros
 
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-gs-control-group.jpg" alt="Aggies 與北科大師生在衛星地面站控制室合影 / The Aggies with Taipei Tech hosts in the ground station control room" style="max-width:100%; height:auto;">
 
-<p align="center"><em>Aggies 與北科大師生在衛星地面站控制室合影。<br>The Aggies with their Taipei Tech hosts in the ground station control room.</em></p>
+<p align="center"><em>Aggies 與林信標所長（中）及北科大同學在衛星地面站控制室合影。<br>The Aggies with Prof. Hsin-Piao Lin (center) and a Taipei Tech student in the ground station control room.</em></p>
 
 大家也登上頂樓的 **天線區**，站在天線罩旁，遠眺台北市景與億光大樓，一起留下合影。
 
@@ -211,7 +211,7 @@ Up on the **rooftop antenna area**, everyone gathered beside the antenna radomes
   <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ground-station-2.jpg" alt="Aggies 在北科大頂樓天線區合影 / The Aggies by the rooftop antennas at Taipei Tech" style="flex:1 1 0; min-width:0; height:auto;">
 </div>
 
-<p align="center"><em>兩校師生在北科大頂樓的天線區合影。<br>Students and faculty from both universities by the antennas on the Taipei Tech rooftop.</em></p>
+<p align="center"><em>兩校師生在北科大頂樓的天線區合影，右三為林信標所長。<br>Students from both universities with Prof. Hsin-Piao Lin (third from right) by the antennas on the Taipei Tech rooftop.</em></p>
 
 ### 🍽️ 歡送餐會｜Farewell Party
 
@@ -221,7 +221,7 @@ As the visit drew to a close, students and faculty from both universities came t
 
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-farewell-party.jpg" alt="兩校師生在歡送餐會比讚合影 / Students and faculty from both universities giving a thumbs-up at the farewell party" style="max-width:100%; height:auto;">
 
-<p align="center"><em>兩校師生在歡送餐會上比讚合影。<br>Thumbs up from everyone at the farewell party.</em></p>
+<p align="center"><em>兩校師生在歡送餐會上比讚合影，前排中央為林信標所長。<br>Thumbs up from everyone at the farewell party, with Prof. Hsin-Piao Lin seated at the center of the front row.</em></p>
 
 ### 👋 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
 
@@ -261,9 +261,21 @@ The exchange also runs both ways. The Aggies brought us an American perspective 
 
 ### 🙏 感謝｜Thank You
 
-感謝六位 Aggies 遠道而來，並慷慨分享系統設計軟體作為北科大的教學教材；也感謝 **Prof. Daniel Selva**、**Prof. Raktim Bhattacharya** 與 **Prof. John Valasek** 的支持，國家太空中心與中央大學 **張起維教授** 的熱情接待，以及實驗室 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
+感謝六位 Aggies 遠道而來，並慷慨分享系統設計軟體作為北科大的教學教材；也感謝 **Prof. Daniel Selva**、**Prof. Raktim Bhattacharya** 與 **Prof. John Valasek** 的支持。
 
-Thank you to the six Aggies for making the trip and for generously sharing their system design software as teaching material for Taipei Tech; to **Prof. Daniel Selva**, **Prof. Raktim Bhattacharya** and **Prof. John Valasek** for their support; to TASA and to **Prof. Loren C. Chang** at NCU for hosting us; and to our own **Solomon Chang** and **Shu-Hung Chou**, who handled the logistics for the whole trip. We look forward to continuing the collaboration through co-taught courses and joint research.
+特別感謝太空系統工程研究所所長 **林信標教授**，為這次在北科大的許多交流活動付出心力，並親自參與研究生交流座談、地面站控制室參訪與歡送餐會，一路陪伴兩校同學。
+
+感謝國家太空中心的熱情接待，以及中央大學 **張起維教授** 與 **Cissi Lin 教授** 的接待與分享，讓 Aggies 認識中央大學的太空研究與實驗室。
+
+最後，感謝實驗室的每一位同學全程參與、熱情陪伴，尤其是 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
+
+Thank you to the six Aggies for making the trip and for generously sharing their system design software as teaching material for Taipei Tech, and to **Prof. Daniel Selva**, **Prof. Raktim Bhattacharya** and **Prof. John Valasek** for their support.
+
+Special thanks go to **Prof. Hsin-Piao Lin**, Director of the Institute of Aerospace and System Engineering, who put a great deal of effort into the many activities at Taipei Tech and joined the students in person at the Graduate Student Exchange, the ground station control room visit and the farewell party.
+
+Thank you to TASA for hosting us, and to **Prof. Loren C. Chang** and **Prof. Cissi Lin** at NCU for welcoming us and sharing their space research and labs with the Aggies.
+
+Finally, thank you to every student in our lab for taking part and looking after our guests throughout the visit, and especially to **Solomon Chang** and **Shu-Hung Chou**, who handled the logistics for the whole trip. We look forward to continuing the collaboration through co-taught courses and joint research.
 
 ---
 
