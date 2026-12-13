@@ -230,6 +230,13 @@ That afternoon we went on to the **Department of Space Science and Engineering a
 </div>
 <p align="center"><em>左：兩校同學與中央大學師生在頂樓合影；右：Prof. Adam Amara 的演講。（照片：中央大學張起維教授提供）<br>Left: students from both universities with NCU hosts on the rooftop; right: Prof. Adam Amara's talk. (Photos courtesy of Prof. Loren C. Chang, NCU)</em></p>
 
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-pizza.jpg" alt="中央大學的披薩時間 / Pizza time at NCU" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-pizza-2.jpg" alt="兩校同學與中央大學師生邊吃披薩邊交流 / Students from both universities and NCU chatting over pizza" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>演講結束後的披薩時間，兩校同學與中央大學師生邊吃邊聊。<br>Pizza after the talk, with students from both universities and NCU chatting over slices.</em></p>
+
 在中央大學，大家也走進系上的實驗室。**林映岑博士（Cissi Y. Lin, Ph.D.）** 親自介紹自己的經歷，以及實驗室在 **太空天氣** 方面的研究，說明太陽活動如何影響衛星、導航訊號與地面設施；之後兩校同學與實驗室成員自由交流、互相認識。接著，大家又來到另一間衛星操作室，聽研究人員示範衛星追蹤軟體，桌上還擺著立方衛星的模型。
 
 At NCU, the group also visited the department's labs. **Dr. Cissi Y. Lin (林映岑博士)** introduced her background and her lab's research on **space weather**, explaining how solar activity affects satellites, navigation signals and infrastructure on the ground, and the students from both universities then mingled and got to know her lab members. The group then moved on to a satellite operations room, where a researcher demonstrated satellite tracking software next to a CubeSat model on the desk.
