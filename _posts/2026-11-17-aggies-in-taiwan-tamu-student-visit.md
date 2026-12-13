@@ -127,9 +127,13 @@ When the program ended, everyone moved on to pizza. Slices in hand, students kep
 
 ### 🛰️ 參訪國家太空中心｜Taiwan Space Agency (TASA)
 
-11 月 12 日上午，兩校師生一同前往新竹科學園區的 **國家太空中心（Taiwan Space Agency, TASA）**，了解台灣的衛星計畫與太空發展。
+11 月 12 日上午，兩校師生一同前往新竹科學園區的 **國家太空中心（Taiwan Space Agency, TASA）**，了解台灣的衛星計畫與太空發展。參訪最後，大家拉起兩校的交流布條，與國家太空中心的接待人員在 TASA 標誌前合影。感謝國家太空中心的熱情接待。
 
-On the morning of November 12, students and faculty from both universities visited the **Taiwan Space Agency (TASA)** in Hsinchu Science Park to learn about Taiwan's satellite programmes and the direction of its space sector.
+On the morning of November 12, students and faculty from both universities visited the **Taiwan Space Agency (TASA)** in Hsinchu Science Park to learn about Taiwan's satellite programmes and the direction of its space sector. To close the visit, everyone held up the exchange banner for a group photo with our TASA host in front of the TASA logo. Many thanks to TASA for hosting us.
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-tasa.jpg" alt="兩校師生與國家太空中心接待人員在 TASA 標誌前合影 / Students from both universities with our host at the Taiwan Space Agency" style="max-width:100%; height:auto;">
+
+<p align="center"><em>兩校師生與國家太空中心接待人員在 TASA 標誌前合影。<br>Students from both universities with our host at the Taiwan Space Agency.</em></p>
 
 ### 🌏 參訪國立中央大學｜National Central University
 
