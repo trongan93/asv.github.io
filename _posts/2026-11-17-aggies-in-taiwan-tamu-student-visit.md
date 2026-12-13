@@ -51,15 +51,15 @@ Our own students brought one oral talk and four posters to the same conference; 
 
 ### 🏭 走訪 TASTI 太空產業展｜Meeting Taiwan's Space Industry at the TASTI Expo
 
-除了發表研究，同學們也走訪了大會同期舉辦的 **TASTI 太空產業博覽會**，逐一參觀多家台灣太空產業廠商的攤位，與業界人員交流，包括專注於太空邊緣運算的 **捷揚光電（Liscotech）**。從衛星酬載、地面設備到星上運算，同學們近距離認識了台灣太空產業鏈的樣貌，也和廠商聊起研究與產業合作的可能。
+除了發表研究，同學們也走訪了大會同期舉辦的 **TASTI 太空產業博覽會**，逐一參觀多家台灣太空產業廠商的攤位，與業界人員交流。從衛星酬載、地面設備到星上運算，同學們近距離認識了台灣太空產業鏈的樣貌，也和廠商聊起研究與產業合作的可能。
 
-Alongside their talks, the students toured the **TASTI space industry expo** held with the conference, stopping at the booths of several Taiwanese space companies to talk with their engineers. One of them was **Liscotech**, which works on space edge computing. From payloads and ground equipment to onboard computing, the visit gave the Aggies a close look at Taiwan's space supply chain and a chance to discuss where research and industry could work together.
+Alongside their talks, the students toured the **TASTI space industry expo** held with the conference, stopping at the booths of several Taiwanese space companies to talk with their engineers. From payloads and ground equipment to onboard computing, the visit gave the Aggies a close look at Taiwan's space supply chain and a chance to discuss where research and industry could work together.
 
 <div style="display:flex; gap:8px; align-items:flex-start;">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-expo-liscotech.jpg" alt="Texas A&M 博士生在 TASTI 太空產業展與捷揚光電（Liscotech）交流 / The Texas A&M Ph.D. students talking with Liscotech at the TASTI expo" style="flex:1.333 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-expo-floor.jpg" alt="Texas A&M 博士生在 TASTI 太空產業展與參展廠商交流 / The Texas A&M Ph.D. students talking with an exhibitor at the TASTI expo" style="flex:1.333 1 0; min-width:0; height:auto;">
   <img src="/images/blogs/2026-11-17-aggies-in-taiwan-expo-booths.jpg" alt="兩校同學在 TASTI 太空產業展聆聽參展廠商介紹 / Students from both universities hearing from an exhibitor at the TASTI expo" style="flex:1.333 1 0; min-width:0; height:auto;">
 </div>
-<p align="center"><em>左：在捷揚光電（Liscotech）攤位與廠商交流；右：兩校同學在展區聆聽參展廠商介紹。<br>Left: talking with Liscotech at their booth; right: students from both universities hearing from an exhibitor on the expo floor.</em></p>
+<p align="center"><em>TASTI 太空產業展期間，兩校同學走訪各廠商攤位，與業界交流。<br>Students from both universities visiting company booths on the TASTI expo floor.</em></p>
 
 ### 🏮 走訪台南廟宇｜Exploring Tainan's Temples
 
