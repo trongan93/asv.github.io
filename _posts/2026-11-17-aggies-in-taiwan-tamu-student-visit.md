@@ -112,6 +112,17 @@ That afternoon we went on to the **Department of Space Science and Engineering a
 </div>
 <p align="center"><em>左：兩校同學與中央大學師生在頂樓合影；右：Prof. Adam Amara 的演講。（照片：中央大學張起維教授提供）<br>Left: students from both universities with NCU hosts on the rooftop; right: Prof. Adam Amara's talk. (Photos courtesy of Prof. Loren C. Chang, NCU)</em></p>
 
+### 👋 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
+
+訪問尾聲，兩校同學在北科大正門前拉起交流布條，為這趟旅程留下最後一張合影。
+
+As the visit drew to a close, students from both universities gathered at the Taipei Tech main gate with the exchange banner for one last group photo together.
+
+<p align="center">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-farewell.jpg" alt="兩校同學在北科大正門前拉起交流布條合影道別 / Students from both universities with the exchange banner at the Taipei Tech main gate" style="display:block; margin:0 auto; max-width:min(100%, 600px); height:auto;">
+</p>
+<p align="center"><em>兩校同學在北科大正門前合影道別。<br>Saying goodbye at the Taipei Tech main gate.</em></p>
+
 ### 🙏 感謝｜Thank You
 
 感謝六位 Aggies 遠道而來，也感謝 **Prof. Daniel Selva**、**Prof. Raktim Bhattacharya** 與 **Prof. John Valasek** 的支持，國家太空中心與中央大學 **張起維教授** 的熱情接待，以及實驗室 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
