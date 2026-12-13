@@ -245,6 +245,20 @@ After the photo, there were hugs, handshakes and waves in front of the gate, and
 
 <p align="center"><em>左：在北科大正門前擁抱、揮手道別；右：幫忙把行李搬上車，送 Aggies 啟程。<br>Left: hugs and waves at the Taipei Tech main gate. Right: loading the luggage as the Aggies set off.</em></p>
 
+### 🌟 結語：交流的意義｜Closing Thoughts: Why This Exchange Matters
+
+這樣的國際交流，讓我們的同學能直接認識世界各地的航太產業，尤其是美國與德州的航太發展與研究環境。透過一起上課、一起參訪、一起討論，兩校同學有機會互相學習、交換想法，這是在課堂上很難得到的經驗。
+
+這次最開心的，是實驗室的同學們全程參與了每一項活動。在將近兩週的時間裡，他們始終陪伴在 Aggies 身邊，從研討會、參訪到日常生活，一路互動、交流。也正是在這樣的相處中，大家學會了彼此理解，建立起珍貴的人脈與友誼。
+
+交流也是雙向的：我們從 Aggies 身上看見了美國的航太視野，同時也透過這次接待，把台灣的觀點與熱情好客帶給世界。歡迎更多來自世界各地的朋友來台灣看看！
+
+Exchanges like this one let our students see the aerospace industry around the world up close, especially in the United States and in Texas. By attending classes, visiting sites and talking research together, students from both universities had the chance to learn from each other and trade ideas in a way that is hard to get in a classroom.
+
+What made this visit especially exciting was that our lab students took part in every activity. For nearly two weeks they were with the Aggies all the time, from the conference and the site visits to everyday life, interacting and exchanging ideas throughout. Spending that time together is how everyone came to understand each other and build a real network of colleagues and friends.
+
+The exchange also runs both ways. The Aggies brought us an American perspective on aerospace, and in hosting them we were able to share Taiwan's own perspective and its warm welcome with the world. We hope to welcome many more friends from around the world to Taiwan!
+
 ### 🙏 感謝｜Thank You
 
 感謝六位 Aggies 遠道而來，並慷慨分享系統設計軟體作為北科大的教學教材；也感謝 **Prof. Daniel Selva**、**Prof. Raktim Bhattacharya** 與 **Prof. John Valasek** 的支持，國家太空中心與中央大學 **張起維教授** 的熱情接待，以及實驗室 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
