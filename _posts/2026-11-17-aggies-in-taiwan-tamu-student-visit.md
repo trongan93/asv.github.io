@@ -190,6 +190,16 @@ Up on the **rooftop antenna area**, everyone gathered beside the antenna radomes
 
 <p align="center"><em>兩校師生在北科大頂樓的天線區合影。<br>Students and faculty from both universities by the antennas on the Taipei Tech rooftop.</em></p>
 
+### 🍽️ 歡送餐會｜Farewell Party
+
+行程尾聲，兩校師生齊聚一堂，為六位 Aggies 舉辦 **歡送餐會**。大家一邊用餐、一邊聊天，最後在餐廳裡留下一張比讚的大合照。
+
+As the visit drew to a close, students and faculty from both universities came together for a **farewell party** for the six Aggies. Everyone shared a meal and chatted, and the evening ended with a big thumbs-up group photo.
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-farewell-party.jpg" alt="兩校師生在歡送餐會比讚合影 / Students and faculty from both universities giving a thumbs-up at the farewell party" style="max-width:100%; height:auto;">
+
+<p align="center"><em>兩校師生在歡送餐會上比讚合影。<br>Thumbs up from everyone at the farewell party.</em></p>
+
 ### 👋 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
 
 11 月 17 日是訪問的最後一天。在 Aggies 搭機返回德州之前，兩校同學來到北科大正門為他們送行，拉起交流布條，為這趟旅程留下最後一張合影。
