@@ -28,6 +28,17 @@ The six visitors came from three labs:
 | Tanay Kumar | Intelligent Systems Research Laboratory (ISRL) | Prof. Raktim Bhattacharya |
 | Aidan Wesley Timofte | Vehicle Systems & Control Laboratory (VSCL) | Prof. John Valasek |
 
+### ✈️ 歡迎來到台灣｜Welcome to Taiwan
+
+11 月 7 日清晨，六位 Aggies 搭機抵達桃園國際機場第二航廈，實驗室同學一早就拿著交流布條在入境大廳等候，迎接他們來到台灣。
+
+Early on the morning of November 7, the six Aggies landed at Terminal 2 of Taoyuan International Airport, where students from our lab were already waiting in the arrival hall with a welcome banner.
+
+<p align="center">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-airport.jpg" alt="實驗室同學在桃園國際機場迎接 Texas A&M 博士生 / Our lab students welcoming the Texas A&M Ph.D. students at Taoyuan International Airport" style="max-width:100%; height:auto;">
+</p>
+<p align="center"><em>實驗室同學在桃園國際機場迎接六位 Aggies。<br>Our students welcoming the six Aggies at Taoyuan International Airport.</em></p>
+
 ### 🚀 TASTI 2026
 
 抵台隔天，同學們便南下台南，參加在台南國際會議中心舉行的 **TASTI 2026（Taiwan International Assembly of Space Science, Technology, and Industry）**（11 月 8–11 日，由國家太空中心與台南市政府共同主辦），五位同學在大會上發表研究：
