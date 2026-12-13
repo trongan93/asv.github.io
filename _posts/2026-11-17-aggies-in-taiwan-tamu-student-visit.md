@@ -143,6 +143,21 @@ That afternoon we went on to the **Department of Space Science and Engineering a
 </div>
 <p align="center"><em>左：兩校同學與中央大學師生在頂樓合影；右：Prof. Adam Amara 的演講。（照片：中央大學張起維教授提供）<br>Left: students from both universities with NCU hosts on the rooftop; right: Prof. Adam Amara's talk. (Photos courtesy of Prof. Loren C. Chang, NCU)</em></p>
 
+在中央大學，大家也走進系上的實驗室。**Cissi Lin 教授** 親自介紹自己的經歷，以及實驗室在 **太空天氣** 方面的研究，說明太陽活動如何影響衛星、導航訊號與地面設施；之後兩校同學與實驗室成員自由交流、互相認識。接著，大家又來到另一間衛星操作室，聽研究人員示範衛星追蹤軟體，桌上還擺著立方衛星的模型。
+
+At NCU, the group also visited the department's labs. **Prof. Cissi Lin** introduced her background and her lab's research on **space weather**, explaining how solar activity affects satellites, navigation signals and infrastructure on the ground, and the students from both universities then mingled and got to know her lab members. The group then moved on to a satellite operations room, where a researcher demonstrated satellite tracking software next to a CubeSat model on the desk.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-intro.jpg" alt="Cissi Lin 教授向兩校同學介紹自己的經歷 / Prof. Cissi Lin introducing her background to students from both universities" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-spaceweather.jpg" alt="Cissi Lin 教授介紹太空天氣研究 / Prof. Cissi Lin presenting her space weather research" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：Cissi Lin 教授向兩校同學自我介紹；右：介紹太空天氣如何影響我們的生活。<br>Left: Prof. Cissi Lin introducing herself to students from both universities. Right: explaining how space weather affects us.</em></p>
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-sat-ops.jpg" alt="中央大學衛星操作室的衛星追蹤示範 / A satellite tracking demonstration in a satellite operations room at NCU" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
+
+<p align="center"><em>在中央大學的衛星操作室聽取衛星追蹤示範。<br>A satellite tracking demonstration in a satellite operations room at NCU.</em></p>
+
 ### 🏫 北科大校園與實驗室巡禮｜Campus and Lab Tour at Taipei Tech
 
 11 月 16 日，Aggies 在北科大校園度過一整天。同學們先帶他們走訪校園，在校內的歷史建築 **紅樓** 前合影，接著依序參觀多間研究實驗室、衛星地面站控制室與頂樓的天線區。每到一間實驗室，該實驗室的同學都會介紹自己的研究與設備，兩校同學也就近交流、互相提問。
