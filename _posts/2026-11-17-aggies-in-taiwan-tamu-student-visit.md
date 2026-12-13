@@ -348,7 +348,7 @@ The exchange also runs both ways. The Aggies brought us an American perspective 
 
 特別感謝太空系統工程研究所所長 **林信標教授**，為這次在北科大的許多交流活動付出心力，並親自參與研究生交流座談、地面站控制室參訪與歡送餐會，一路陪伴兩校同學。
 
-感謝國家太空中心的熱情接待，以及中央大學 **張起維教授** 與 **林映岑博士** 的接待與分享，讓 Aggies 認識中央大學的太空研究與實驗室。
+感謝國家太空中心的熱情接待，以及中央大學 **張起維教授** 與 **林映岑博士** 的接待與分享，讓 Aggies 與當天一同參訪的北科大同學認識中央大學的太空研究與實驗室。
 
 最後，感謝實驗室的每一位同學全程參與、熱情陪伴，尤其是 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
 
@@ -356,7 +356,7 @@ Thank you to the six Aggies for making the trip and for generously sharing their
 
 Special thanks go to **Prof. Hsin-Piao Lin**, Director of the Institute of Aerospace and System Engineering, who put a great deal of effort into the many activities at Taipei Tech and joined the students in person at the Graduate Student Exchange, the ground station control room visit and the farewell party.
 
-Thank you to TASA for hosting us, and to **Prof. Loren C. Chang** and **Dr. Cissi Y. Lin** at NCU for welcoming us and sharing their space research and labs with the Aggies.
+Thank you to TASA for hosting us, and to **Prof. Loren C. Chang** and **Dr. Cissi Y. Lin** at NCU for welcoming us and sharing their space research and labs with the Aggies and with our Taipei Tech students, who joined the visit that day.
 
 Finally, thank you to every student in our lab for taking part and looking after our guests throughout the visit, and especially to **Solomon Chang** and **Shu-Hung Chou**, who handled the logistics for the whole trip. We look forward to continuing the collaboration through co-taught courses and joint research.
 
