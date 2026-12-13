@@ -40,21 +40,40 @@ Early on the morning of November 7, the six Aggies landed at Terminal 2 of Taoyu
 </div>
 <p align="center"><em>左：實驗室同學一早在入境大廳等候；右：與六位 Aggies 在機場合影。<br>Left: our students waiting in the arrival hall early in the morning; right: welcoming the six Aggies at the airport.</em></p>
 
+抵台當天，大家先一起去吃了在台灣的第一餐，邊吃麵邊聊，旅程就這樣輕鬆地展開。
+
+On arrival day, everyone headed out together for the Aggies' first meal in Taiwan, chatting over bowls of noodles as the trip got off to an easy start.
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-first-meal.jpg" alt="兩校同學在台灣的第一餐 / The first meal in Taiwan together" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
+
+<p align="center"><em>抵台當天的第一餐。<br>The first meal together on arrival day.</em></p>
+
 ### 🚀 TASTI 2026
 
-抵台隔天，同學們便南下台南，參加在台南國際會議中心舉行的 **TASTI 2026（Taiwan International Assembly of Space Science, Technology, and Industry）**（11 月 8–11 日，由國家太空中心與台南市政府共同主辦），五位同學在大會上發表研究：
+抵台隔天，同學們便搭乘高鐵南下台南，參加在台南國際會議中心舉行的 **TASTI 2026（Taiwan International Assembly of Space Science, Technology, and Industry）**（11 月 8–11 日，由國家太空中心與台南市政府共同主辦），五位同學在大會上發表研究：
 
-The day after landing, the group headed south to Tainan for **TASTI 2026, the Taiwan International Assembly of Space Science, Technology, and Industry**, held on November 8–11 at the Tainan International Convention Center and co-hosted by the Taiwan Space Agency and the Tainan City Government. Five of the students presented their research:
+The day after landing, the group took the high-speed rail south to Tainan for **TASTI 2026, the Taiwan International Assembly of Space Science, Technology, and Industry**, held on November 8–11 at the Tainan International Convention Center and co-hosted by the Taiwan Space Agency and the Tainan City Government. Five of the students presented their research:
 
 - **Alexander Demagall**: *Leveraging Reinforcement-Learned Design Policies for Spacecraft Component and Configuration Design* (oral, Satellite Design, Payloads, and Subsystems)
 - **Priyank Dubey**: *A Hybrid Quantum-Classical Framework for Coverage Optimization of Satellite Constellations* (oral, Earth Observation and Remote Sensing)
-- **David Fornos Fernandez**: a poster at the TASTI/NSAT+ Joint Poster Session and an oral talk in AI, Autonomy, and Robotics in Space
+- **David Fornos Fernandez**: a poster, *Market-Based Decentralized Task Allocation with Sequence Constraints for Heterogeneous Earth-Observing Satellite Constellations*, at the TASTI/NSAT+ Joint Poster Session, and an oral talk in AI, Autonomy, and Robotics in Space
 - **Tanay Kumar**: *H∞ Optimal Navigation in the Cislunar Space with LFT Models* (oral, AI, Autonomy, and Robotics in Space)
 - **Kazuki Toma**: *Agent-Based Simulation of Autonomous Fault Recovery with Reasoning, Planning, and Robotic Execution Agents* (oral, AI, Autonomy, and Robotics in Space)
 
 實驗室同學也在同一場大會帶來一場口頭報告與四篇海報，詳見〈[實驗室於 TASTI 2026 發表一場口頭報告與四篇海報]({% post_url 2026-11-12-tasti-2026-lab-presentations %})〉。
 
 Our own students brought one oral talk and four posters to the same conference; see [Onboard Intelligence for Earth Observation: Our Lab at TASTI 2026]({% post_url 2026-11-12-tasti-2026-lab-presentations %}).
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-hsr.jpg" alt="兩校同學在高鐵月台合影，準備南下台南 / Students from both universities on the high-speed rail platform before heading to Tainan" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
+
+<p align="center"><em>搭高鐵南下台南前，在月台上合影。<br>A platform photo before the high-speed rail ride south to Tainan.</em></p>
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-tasti-david-oral.jpg" alt="David Fornos Fernandez 在 TASTI 2026 口頭報告 / David Fornos Fernandez giving his oral talk at TASTI 2026" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-tasti-david-poster.jpg" alt="David Fornos Fernandez 在 TASTI 2026 的海報 / David Fornos Fernandez's poster at TASTI 2026" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：David Fornos Fernandez 在「AI, Autonomy, and Robotics in Space」場次口頭報告；右：他在 TASTI/NSAT+ 聯合海報展的海報。<br>Left: David Fornos Fernandez speaking in the AI, Autonomy, and Robotics in Space oral session. Right: his poster at the TASTI/NSAT+ Joint Poster Session.</em></p>
 
 <p align="center">
   <img src="/images/blogs/2026-11-12-tasti-2026-group.jpg" alt="Texas A&M 博士生與北科大同學於 TASTI 2026 期間在台南國際會議中心前合影 / The Texas A&M Ph.D. students with Taipei Tech students outside ICC Tainan during TASTI 2026" style="max-width:100%; height:auto;">
@@ -83,6 +102,30 @@ While in Tainan, students from both universities also visited **Sicao Dazhong Te
   <img src="/images/blogs/2026-11-17-aggies-in-taiwan-temple.jpg" alt="Texas A&M 博士生與北科大同學於四草大眾廟前合影 / The Texas A&M Ph.D. students and Taipei Tech students in front of Sicao Dazhong Temple" style="max-width:100%; height:auto;">
 </p>
 <p align="center"><em>Texas A&M 博士生與北科大同學在四草大眾廟前合影。<br>The visiting Aggies and Taipei Tech students in front of Sicao Dazhong Temple.</em></p>
+
+### 🛶 課餘時光：兩校同學的台南日常｜Off the Clock: Student Time in Tainan
+
+正式行程之外，兩校同學也利用空檔一起出遊。大家在四草穿上救生衣、戴上斗笠，搭船穿梭紅樹林綠色隧道；也到安平古堡前留下大合照；晚上則一起逛夜市、吃台菜，邊吃邊聊。這些輕鬆的時光，讓兩校同學很快就熟了起來。
+
+Between the official events, students from both universities also found time to explore together. They put on life jackets and straw hats for a boat ride through the mangrove green tunnel at Sicao, posed for a group photo at Anping Old Fort, and in the evenings wandered a night market and shared Taiwanese dinners. These relaxed moments helped the two groups get to know each other quickly.
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-sicao-boat.jpg" alt="兩校同學戴著斗笠搭船遊四草綠色隧道 / Students from both universities in straw hats on the Sicao green tunnel boat ride" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-sicao-mangrove.jpg" alt="穿梭紅樹林的船上自拍 / A selfie on the boat through the mangroves" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：戴上斗笠、穿上救生衣，準備出發遊四草綠色隧道；右：船在紅樹林間穿梭。<br>Left: straw hats and life jackets on, ready for the Sicao green tunnel boat ride. Right: gliding through the mangroves.</em></p>
+
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-anping.jpg" alt="兩校同學在安平古堡前合影 / Students from both universities at Anping Old Fort" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-night-market.jpg" alt="兩校同學一起逛台南夜市 / Students from both universities at a night market in Tainan" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：在安平古堡前擺姿勢合影；右：一起逛夜市。<br>Left: striking a pose at Anping Old Fort. Right: a night out at the night market.</em></p>
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-tainan-dinner.jpg" alt="兩校同學在台南一起吃晚餐 / Students from both universities sharing dinner in Tainan" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
+
+<p align="center"><em>在台南一起吃晚餐，邊吃邊聊。<br>Dinner together in Tainan.</em></p>
 
 ### 🎤 重頭戲：北科大研究生交流座談｜Highlight: Graduate Student Exchange at Taipei Tech
 
@@ -131,6 +174,13 @@ Next, students from both universities took turns presenting work from their labs
 
 <p align="center"><em>左：David Fornos Fernandez 分享多衛星系統的自主協同研究；右：北科大同學介紹 PARUS-6U1 立方衛星。<br>Left: David Fornos Fernandez on autonomous coordination of multi-satellite systems. Right: a Taipei Tech student presenting the PARUS-6U1 CubeSat.</em></p>
 
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-priyank-talk.jpg" alt="Priyank Dubey 分享研究 / Priyank Dubey presenting his research" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-tanay-talk.jpg" alt="Tanay Kumar 分享航太系統的韌性自主研究 / Tanay Kumar presenting Resilient Autonomy for Aerospace Systems" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
+
+<p align="center"><em>左：Priyank Dubey 分享研究，並以「找出結構、精簡冗餘、選對工具」總結；右：Tanay Kumar 介紹航太系統的韌性自主（Resilient Autonomy for Aerospace Systems）。<br>Left: Priyank Dubey presenting his research, summed up as "find the structure, shrink what doesn't matter, solve with the best tool". Right: Tanay Kumar on Resilient Autonomy for Aerospace Systems.</em></p>
+
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-group.jpg" alt="林信標所長與 Texas A&M 博士生於交流座談合影 / Prof. Hsin-Piao Lin with the Aggies at the Graduate Student Exchange" style="max-width:100%; height:auto;">
 
 <p align="center"><em>研究分享結束後，太空系統工程研究所所長林信標教授（左）與六位 Texas A&M 博士生合影。<br>Prof. Hsin-Piao Lin (left), Director of the Institute of Aerospace and System Engineering, with the six Aggies after the research talks.</em></p>
@@ -141,9 +191,12 @@ Next, students from both universities took turns presenting work from their labs
 
 When the program ended, everyone moved on to pizza. Slices in hand, students kept chatting, exchanged contacts and carried on the conversations from the class and the talks, ending the event on a relaxed and friendly note.
 
-<img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-pizza.jpg" alt="交流座談後的披薩派對 / The pizza party after the Graduate Student Exchange" style="max-width:100%; height:auto;">
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-exchange-pizza.jpg" alt="交流座談後的披薩派對 / The pizza party after the Graduate Student Exchange" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-pizza-chat.jpg" alt="林信標所長與 Aggies 邊吃披薩邊聊天 / Prof. Hsin-Piao Lin chatting with the Aggies over pizza" style="flex:1 1 0; min-width:0; height:auto;">
+</div>
 
-<p align="center"><em>會後的披薩時間，兩校同學聊得欲罷不能。<br>Pizza time after the session, with conversations still going strong.</em></p>
+<p align="center"><em>左：會後的披薩時間，兩校同學聊得欲罷不能；右：林信標所長（右）也和 Aggies 邊吃邊聊。<br>Left: pizza time after the session, with conversations still going strong. Right: Prof. Hsin-Piao Lin (right) chatting with the Aggies over pizza.</em></p>
 
 <img src="/images/blogs/2026-11-17-aggies-in-taipei-poster.png" alt="Aggies in Taipei 研究生交流座談海報 / Poster for the Aggies in Taipei Graduate Student Exchange" style="display:block; margin:0 auto; max-width:min(100%, 480px); height:auto;">
 
@@ -180,9 +233,21 @@ At NCU, the group also visited the department's labs. **Dr. Cissi Y. Lin (林映
 
 <p align="center"><em>左：林映岑博士向兩校同學自我介紹；右：介紹太空天氣如何影響我們的生活。<br>Left: Dr. Cissi Y. Lin introducing herself to students from both universities. Right: explaining how space weather affects us.</em></p>
 
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-group.jpg" alt="林映岑博士與 Aggies 在實驗室合影 / Dr. Cissi Y. Lin with the Aggies in her lab" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
+
+<p align="center"><em>林映岑博士（前排左）與 Aggies 在實驗室合影。<br>Dr. Cissi Y. Lin (front left) with the Aggies in her lab.</em></p>
+
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-sat-ops.jpg" alt="中央大學衛星操作室的衛星追蹤示範 / A satellite tracking demonstration in a satellite operations room at NCU" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
 
 <p align="center"><em>在中央大學的衛星操作室聽取衛星追蹤示範。<br>A satellite tracking demonstration in a satellite operations room at NCU.</em></p>
+
+結束中央大學的參訪後，大家一起吃了頓晚餐，為充實的一天畫下句點。
+
+After the NCU visit, everyone sat down to dinner together to round off a full day.
+
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-dinner.jpg" alt="參訪中央大學後的晚餐 / Dinner after the NCU visit" style="display:block; margin:0 auto; max-width:min(100%, 480px); height:auto;">
+
+<p align="center"><em>參訪中央大學後的晚餐。<br>Dinner after the NCU visit.</em></p>
 
 ### 🏫 北科大校園與實驗室巡禮｜Campus and Lab Tour at Taipei Tech
 
