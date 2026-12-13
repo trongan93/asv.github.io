@@ -86,15 +86,19 @@ While in Tainan, students from both universities also visited **Sicao Dazhong Te
 
 ### 🎤 重頭戲：北科大研究生交流座談｜Highlight: Graduate Student Exchange at Taipei Tech
 
-這趟 11 天的行程中，最熱鬧、也最重要的一場活動，是 11 月 11 日下午的 **Aggies in Taipei 研究生交流座談**。博士生們當天從台南回到台北，太空系統工程研究所在北科大億光大樓為他們舉辦了這場交流會，時間從下午 3 點到 6 點，共有 **超過 30 位北科大同學** 參加。整個下午分成三個部分：分組進行的任務設計挑戰、兩校的研究分享，最後是披薩時間。
+這趟 11 天的行程中，最熱鬧、也最重要的一場活動，是 11 月 11 日下午的 **Aggies in Taipei 研究生交流座談**。博士生們當天從台南回到台北，太空系統工程研究所在北科大億光大樓為他們舉辦了這場交流會，時間從下午 3 點到 6 點，共有 **超過 30 位北科大同學** 參加。整個下午分成三個部分：由 Aggies 授課的太空系統設計課程與分組實作、兩校的研究分享，最後是披薩時間。
 
-The biggest and most important event of the 11-day visit was the **Aggies in Taipei Graduate Student Exchange** on the afternoon of November 11. Back in Taipei from Tainan that day, the Aggies were hosted by the Institute of Aerospace and System Engineering in the Everlight Building at Taipei Tech from 3 to 6 p.m., with **more than 30 Taipei Tech students** taking part. The afternoon had three parts: a team mission design challenge, research talks from both universities, and pizza to finish.
+The biggest and most important event of the 11-day visit was the **Aggies in Taipei Graduate Student Exchange** on the afternoon of November 11. Back in Taipei from Tainan that day, the Aggies were hosted by the Institute of Aerospace and System Engineering in the Everlight Building at Taipei Tech from 3 to 6 p.m., with **more than 30 Taipei Tech students** taking part. The afternoon had three parts: a space system design class taught by the Aggies, with hands-on teamwork, then research talks from both universities, and pizza to finish.
 
-#### 🧩 分組任務設計挑戰｜Team Mission Design Challenge
+#### 🧑‍🏫 Aggies 授課：太空系統設計軟體與分組實作｜A Class Taught by the Aggies: Space System Design Software and Teamwork
 
-活動一開始，Texas A&M 博士生向大家介紹他們開發的 **衛星與探測車系統設計軟體**，並以此帶領一場 **Camp SOAR 協同設計練習（Concurrent Design Exercise）**，題目是一項火星任務設計。超過 30 位北科大同學分成多個小組，各組必須分工合作，在軟體中一步步完成任務的系統設計，例如在軌道與星系設計中，同時兼顧全球覆蓋率與平均重訪時間等需求，再把設計結果提交給團隊。這就像一場小型競賽：各組比拼誰能做出最好的系統設計，Aggies 則在各組之間來回走動，解答問題、給予建議。
+活動一開始是一堂由 Texas A&M 博士生親自授課的課程。他們向大家講解自己開發的 **衛星與探測車系統設計軟體**，從軟體的操作方式到太空系統設計的流程一一說明。更難得的是，Aggies 將這套軟體 **分享給北科大，作為教學教材與課堂活動使用**，讓之後的同學也能用它來學習太空系統設計。
 
-To open the session, the Texas A&M students introduced **software they use for the system design of satellites and rovers**, and used it to run a **Camp SOAR Concurrent Design Exercise** built around a Mars mission. More than 30 Taipei Tech students split into teams, and each team had to divide the work and complete the mission's system design step by step in the software. In orbit and constellation design, for example, teams had to balance requirements such as global coverage and average revisit time before committing their design to the team. It worked like a small competition, with teams racing to produce the best system design while the Aggies moved between tables answering questions and offering advice.
+課堂上的實作活動是一場 **Camp SOAR 協同設計練習（Concurrent Design Exercise）**，題目是一項火星任務。超過 30 位北科大同學分成多個小組，每位同學都要和組員分工合作，在軟體中一步步打造出一套完整的太空系統，例如在軌道與星系設計中，同時兼顧全球覆蓋率與平均重訪時間等需求，再把設計結果提交給團隊。這就像一場小型競賽：各組比拼誰能做出最好的系統設計，Aggies 則在各組之間來回走動，解答問題、給予建議。
+
+The session opened with a class taught by the Texas A&M students themselves. They walked everyone through **software they developed for the system design of satellites and rovers**, from how to use it to how a space system design comes together. Better still, the Aggies **shared the software with Taipei Tech as teaching material for our classes and classroom activities**, so future students can use it to learn space system design too.
+
+The hands-on part of the class was a **Camp SOAR Concurrent Design Exercise** built around a Mars mission. More than 30 Taipei Tech students split into teams, and every student had to work with their teammates to build a complete space system step by step in the software. In orbit and constellation design, for example, teams had to balance requirements such as global coverage and average revisit time before committing their design to the team. It worked like a small competition, with teams racing to produce the best system design while the Aggies moved between tables answering questions and offering advice.
 
 #### 🔬 兩校研究分享｜Research Talks from Both Sides
 
@@ -243,9 +247,9 @@ After the photo, there were hugs, handshakes and waves in front of the gate, and
 
 ### 🙏 感謝｜Thank You
 
-感謝六位 Aggies 遠道而來，也感謝 **Prof. Daniel Selva**、**Prof. Raktim Bhattacharya** 與 **Prof. John Valasek** 的支持，國家太空中心與中央大學 **張起維教授** 的熱情接待，以及實驗室 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
+感謝六位 Aggies 遠道而來，並慷慨分享系統設計軟體作為北科大的教學教材；也感謝 **Prof. Daniel Selva**、**Prof. Raktim Bhattacharya** 與 **Prof. John Valasek** 的支持，國家太空中心與中央大學 **張起維教授** 的熱情接待，以及實驗室 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
 
-Thank you to the six Aggies for making the trip; to **Prof. Daniel Selva**, **Prof. Raktim Bhattacharya** and **Prof. John Valasek** for their support; to TASA and to **Prof. Loren C. Chang** at NCU for hosting us; and to our own **Solomon Chang** and **Shu-Hung Chou**, who handled the logistics for the whole trip. We look forward to continuing the collaboration through co-taught courses and joint research.
+Thank you to the six Aggies for making the trip and for generously sharing their system design software as teaching material for Taipei Tech; to **Prof. Daniel Selva**, **Prof. Raktim Bhattacharya** and **Prof. John Valasek** for their support; to TASA and to **Prof. Loren C. Chang** at NCU for hosting us; and to our own **Solomon Chang** and **Shu-Hung Chou**, who handled the logistics for the whole trip. We look forward to continuing the collaboration through co-taught courses and joint research.
 
 ---
 
