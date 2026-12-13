@@ -90,3 +90,9 @@ Our lab is composed of graduate students from the Graduate Institute of Space Sy
   title="Our Team"
   text=text
 %}
+
+{% include section.html %}
+
+## Join Us / 加入我們
+
+{% include join-us-note.html %}
