@@ -237,20 +237,20 @@ That afternoon we went on to the **Department of Space Science and Engineering a
 
 <p align="center"><em>演講結束後的披薩時間，兩校同學與中央大學師生邊吃邊聊。<br>Pizza after the talk, with students from both universities and NCU chatting over slices.</em></p>
 
-在中央大學，大家也走進系上的實驗室。**林映岑博士（Cissi Y. Lin, Ph.D.）** 親自介紹自己的經歷，以及實驗室在 **太空天氣** 方面的研究，說明太陽活動如何影響衛星、導航訊號與地面設施；之後兩校同學與實驗室成員自由交流、互相認識。接著，大家又來到另一間衛星操作室，聽研究人員示範衛星追蹤軟體，桌上還擺著立方衛星的模型。
+在中央大學，大家也走進系上的實驗室。**林映岑教授（Prof. Cissi Y. Lin）** 親自介紹自己的經歷，以及實驗室在 **太空天氣** 方面的研究，說明太陽活動如何影響衛星、導航訊號與地面設施；之後兩校同學與實驗室成員自由交流、互相認識。接著，大家又來到另一間衛星操作室，聽研究人員示範衛星追蹤軟體，桌上還擺著立方衛星的模型。
 
-At NCU, the group also visited the department's labs. **Dr. Cissi Y. Lin (林映岑博士)** introduced her background and her lab's research on **space weather**, explaining how solar activity affects satellites, navigation signals and infrastructure on the ground, and the students from both universities then mingled and got to know her lab members. The group then moved on to a satellite operations room, where a researcher demonstrated satellite tracking software next to a CubeSat model on the desk.
+At NCU, the group also visited the department's labs. **Prof. Cissi Y. Lin (林映岑教授)** introduced her background and her lab's research on **space weather**, explaining how solar activity affects satellites, navigation signals and infrastructure on the ground, and the students from both universities then mingled and got to know her lab members. The group then moved on to a satellite operations room, where a researcher demonstrated satellite tracking software next to a CubeSat model on the desk.
 
 <div style="display:flex; gap:8px; align-items:flex-start;">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-intro.jpg" alt="林映岑博士向兩校同學介紹自己的經歷 / Dr. Cissi Y. Lin introducing her background to students from both universities" style="flex:1 1 0; min-width:0; height:auto;">
-  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-spaceweather.jpg" alt="林映岑博士介紹太空天氣研究 / Dr. Cissi Y. Lin presenting her space weather research" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-intro.jpg" alt="林映岑教授向兩校同學介紹自己的經歷 / Prof. Cissi Y. Lin introducing her background to students from both universities" style="flex:1 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-spaceweather.jpg" alt="林映岑教授介紹太空天氣研究 / Prof. Cissi Y. Lin presenting her space weather research" style="flex:1 1 0; min-width:0; height:auto;">
 </div>
 
-<p align="center"><em>左：林映岑博士向兩校同學自我介紹；右：介紹太空天氣如何影響我們的生活。<br>Left: Dr. Cissi Y. Lin introducing herself to students from both universities. Right: explaining how space weather affects us.</em></p>
+<p align="center"><em>左：林映岑教授向兩校同學自我介紹；右：介紹太空天氣如何影響我們的生活。<br>Left: Prof. Cissi Y. Lin introducing herself to students from both universities. Right: explaining how space weather affects us.</em></p>
 
-<img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-group.jpg" alt="林映岑博士與 Aggies 在實驗室合影 / Dr. Cissi Y. Lin with the Aggies in her lab" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-group.jpg" alt="林映岑教授與 Aggies 在實驗室合影 / Prof. Cissi Y. Lin with the Aggies in her lab" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
 
-<p align="center"><em>林映岑博士（前排左）與 Aggies 在實驗室合影。<br>Dr. Cissi Y. Lin (front left) with the Aggies in her lab.</em></p>
+<p align="center"><em>林映岑教授（前排左）與 Aggies 在實驗室合影。<br>Prof. Cissi Y. Lin (front left) with the Aggies in her lab.</em></p>
 
 <img src="/images/blogs/2026-11-17-aggies-in-taiwan-ncu-sat-ops.jpg" alt="中央大學衛星操作室的衛星追蹤示範 / A satellite tracking demonstration in a satellite operations room at NCU" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
 
@@ -355,7 +355,7 @@ The exchange also runs both ways. The Aggies brought us an American perspective 
 
 特別感謝太空系統工程研究所所長 **林信標教授**，為這次在北科大的許多交流活動付出心力，並親自參與研究生交流座談、地面站控制室參訪與歡送餐會，一路陪伴兩校同學。
 
-感謝國家太空中心的熱情接待，以及中央大學 **張起維教授** 與 **林映岑博士** 的接待與分享，讓 Aggies 與當天一同參訪的北科大同學認識中央大學的太空研究與實驗室。
+感謝國家太空中心的熱情接待，以及中央大學 **張起維教授** 與 **林映岑教授** 的接待與分享，讓 Aggies 與當天一同參訪的北科大同學認識中央大學的太空研究與實驗室。
 
 最後，感謝實驗室的每一位同學全程參與、熱情陪伴，尤其是 **張天佑** 與 **周書弘** 兩位同學負責整趟行程的聯繫與安排。我們期待在共授課程與聯合研究上繼續合作。
 
@@ -363,7 +363,7 @@ Thank you to the six Aggies for making the trip and for generously sharing their
 
 Special thanks go to **Prof. Hsin-Piao Lin**, Director of the Institute of Aerospace and System Engineering, who put a great deal of effort into the many activities at Taipei Tech and joined the students in person at the Graduate Student Exchange, the ground station control room visit and the farewell party.
 
-Thank you to TASA for hosting us, and to **Prof. Loren C. Chang** and **Dr. Cissi Y. Lin** at NCU for welcoming us and sharing their space research and labs with the Aggies and with our Taipei Tech students, who joined the visit that day.
+Thank you to TASA for hosting us, and to **Prof. Loren C. Chang** and **Prof. Cissi Y. Lin** at NCU for welcoming us and sharing their space research and labs with the Aggies and with our Taipei Tech students, who joined the visit that day.
 
 Finally, thank you to every student in our lab for taking part and looking after our guests throughout the visit, and especially to **Solomon Chang** and **Shu-Hung Chou**, who handled the logistics for the whole trip. We look forward to continuing the collaboration through co-taught courses and joint research.
 
