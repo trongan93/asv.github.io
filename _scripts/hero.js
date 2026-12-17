@@ -180,6 +180,11 @@
     let introY = 0; // where the satellite sits under the lab name
     let introLow = 0; // …and in auto mode, lower, to let the sun and moon by
     let copyEnd = 0; // the bottom of the lab name and its buttons
+    // for each view: how big the satellite is drawn, where it comes to rest
+    // during the story, and where that chapter's copy ends (phones only)
+    let crafts = views.map((view) => view.craft);
+    let rests = views.map(() => 0);
+    let ends = views.map(() => 0);
     let swath = 0; // half-width of the scanned strip, in radians
     let ground = 0; // radians per second the ground slides by
     let stars = [];
@@ -302,6 +307,33 @@
       const moon = narrow ? 19 : clamp(W * 0.021, 26, 38);
       introLow = clamp(copyBottom + 20 + moon * 2 + 18, introY, Math.max(introY, H * 0.83 - alt0));
       copyEnd = copyBottom;
+
+      // during the story the satellite sits to the right of the chapter on a
+      // wide screen. on a phone the chapter is above it instead, and runs to
+      // a different length on every screen: the satellite goes below
+      // wherever the copy ends, with room for what is drawn over it — and is
+      // drawn smaller if that is the only way to keep the horizon in view
+      crafts = views.map((view) => view.craft * (narrow ? 0.72 : 1));
+      rests = views.map(() => (narrow ? H * 0.64 : H * 0.48));
+      ends = views.map(() => 0);
+      if (narrow && live) {
+        chapters.forEach((chapter, at) => {
+          const index = at + 1;
+          // the compute cards stand well clear of the spacecraft; in the
+          // other chapters only its dish and its name tag do
+          const above = (size) =>
+            chapter.dataset.chapter === "onboard-ai"
+              ? Math.max(34 * size, 13 * size + 25) + 30
+              : Math.max(13 * size, 7 * size + 26) + 14;
+          const top = chapter.offsetTop + chapter.offsetHeight + 14;
+          const floor = H - alt0 * views[index].zoom - 48;
+          let size = crafts[index];
+          while (size > 1.15 && top + above(size) > floor) size -= 0.05;
+          crafts[index] = size;
+          ends[index] = top;
+          rests[index] = clamp(top + above(size), H * 0.64, Math.max(H * 0.64, floor));
+        });
+      }
 
       buildStars();
       seedTiles();
@@ -541,19 +573,26 @@
       zoom = 0;
       craft = 0;
       let across = 0;
+      let rest = 0;
+      let copy = 0;
       weights.forEach((weight, index) => {
         zoom += weight * views[index].zoom;
-        craft += weight * views[index].craft;
+        craft += weight * crafts[index];
         across += weight * views[index].x;
+        if (index > 0) {
+          rest += weight * rests[index];
+          copy += weight * ends[index];
+        }
       });
-      if (narrow) craft *= 0.72;
 
       // during the story the satellite moves aside to leave room for the
       // chapter: to the right on a wide screen, lower down on a phone
       const story = 1 - weights[0];
       satX = narrow ? W / 2 : W * across;
       const under = lerp(introY, introLow, real);
-      satY = lerp(under, narrow ? H * 0.64 : H * 0.48, story);
+      // (the chapters' own share of the weights is `story`)
+      satY = lerp(under, story > 0.001 ? rest / story : rests[1] ?? under, story);
+      const copyNow = story > 0.001 ? copy / story : 0;
 
       R = R0 * zoom;
       orbit = R + alt0 * zoom;
@@ -605,11 +644,15 @@
           if (up <= 0) return [Math.asin(clamp((x - cx) / R, -0.95, 0.95)), peak * 4 * up];
           // (and under the lab name, never up into the copy)
           const ceiling = Math.max(gap, alt0 + (under - copyEnd) - size - 8);
-          let height = Math.min(peak * up ** 0.7, lerp(ceiling, peak, story));
+          // on a phone the chapter's copy is overhead in the same way
+          const room = narrow
+            ? Math.max(alt0 * zoom * 0.45, satY + alt0 * zoom - copyNow - size - 8)
+            : peak;
+          let height = Math.min(peak * up ** 0.7, lerp(ceiling, room, story));
           // it goes over the satellite, never behind it
           const span = 34 * craft + size;
           const near = 1 - smooth(span, span + 170, Math.abs(x - satX));
-          const clear = Math.max(height, alt0 * zoom + top + size + 10);
+          const clear = Math.min(Math.max(height, alt0 * zoom + top + size + 10), Math.max(room, height));
           height = lerp(height, lerp(gap, clear, story), near);
           return [Math.asin(clamp((x - cx) / R, -0.95, 0.95)), height];
         };
@@ -1558,10 +1601,14 @@
         ctx.stroke();
       }
 
+      // fanned out over the spacecraft; when it is drawn small they close
+      // up into a row instead, clear of it and of one another
+      const out = Math.max(spread, halfW * 2 + 12);
+      const low = Math.max(spread * 0.66, 13 * craft + halfH + 12);
       const targets = [
-        ["FPGA", -spread, -spread * 0.66],
-        ["MCU", 0, -spread * 1.0],
-        ["DPU", spread, -spread * 0.66],
+        ["FPGA", -out, -low],
+        ["MCU", 0, -Math.max(spread, low)],
+        ["DPU", out, -low],
       ];
       targets.forEach(([name, dx, dy], index) => {
         const tx = satX + dx;
