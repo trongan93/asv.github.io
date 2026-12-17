@@ -1,7 +1,10 @@
 ---
 ---
 
-.anchor {
+// `a.anchor`, not `.anchor`: the link also carries the `icon` class, and
+// heading.scss gives every icon inside a heading an opacity of its own, which
+// otherwise wins and leaves the link permanently visible
+a.anchor {
   display: inline-block;
   position: relative;
   width: 0;
@@ -14,11 +17,11 @@
   transition: opacity var(--transition), color var(--transition);
 }
 
-:hover > .anchor,
-.anchor:focus {
+:hover > a.anchor,
+a.anchor:focus {
   opacity: 1;
 }
 
-.anchor:hover {
+a.anchor:hover {
   color: var(--text) !important;
 }

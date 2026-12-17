@@ -1,57 +1,68 @@
 ---
 ---
 
-$logo-big: 96px;
-$logo: 38px;
-$collapse: 800px;
+$logo: 36px;
+$collapse: 1060px;
 
-header {
+// One slim bar on every page, light or dark with the page beneath it.
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 14px var(--gutter);
-  position: sticky !important;
-  top: 0;
-  z-index: 10 !important;
-}
-
-header a {
+  // one row, always: the brand gives way before the nav is pushed down
+  flex-wrap: nowrap;
+  gap: 0 20px;
+  min-height: var(--header-height);
+  padding: 10px var(--gutter);
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+  border-bottom: solid 1px color-mix(in srgb, var(--border) 70%, transparent);
   color: var(--text);
-  text-decoration: none;
-}
-
-// ---------------------------------------------------------------- compact bar
-
-// on inner pages the header is a slim translucent bar; the background photo
-// would just be noise at this size, so it is dropped in favour of blur
-header:not([data-big]) {
-  background: color-mix(in srgb, var(--background) 78%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  border-bottom: solid 1px color-mix(in srgb, var(--border) 60%, transparent);
-}
-
-header:not([data-big])::before {
-  display: none;
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 // browsers without backdrop-filter get a solid bar instead of a see-through one
 @supports not (backdrop-filter: blur(1px)) {
-  header:not([data-big]) {
+  .site-header {
     background: var(--background);
   }
 }
+
+.site-header a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+// ------------------------------------------------------------- over the hero
+
+// on the home page the bar floats over the hero and stays clear until the
+// reader scrolls; an open phone menu needs the solid backing straight away
+.site-header[data-home] {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.site-header[data-home]:not([data-scrolled]):not(:has(.nav-toggle:checked)) {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+// ---------------------------------------------------------------------- brand
 
 .home {
   display: flex;
   justify-content: flex-start;
   align-items: center;
   gap: 12px;
-  flex-basis: 0;
-  flex-grow: 1;
-  max-width: 100%;
+  min-width: 0;
+  margin-right: auto;
 }
 
 .logo {
@@ -65,88 +76,120 @@ header:not([data-big])::before {
 }
 
 .home:hover .logo {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .title-text {
   display: flex;
   justify-content: flex-start;
   align-items: baseline;
+  // the tagline shows only when the whole of it fits beside the name: with
+  // less room it wraps onto a second line, which is clipped away
   flex-wrap: wrap;
-  gap: 4px 10px;
+  gap: 0 12px;
+  height: 1.6rem;
   min-width: 0;
-  font-family: var(--title);
+  overflow: hidden;
+  font-family: var(--display);
+  line-height: 1.6rem;
   text-align: left;
 }
 
 .title {
-  font-size: var(--large);
+  font-size: 1.05rem;
   font-weight: var(--bold);
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .subtitle {
-  opacity: 0.7;
-  font-weight: var(--regular);
-  font-size: var(--small);
+  color: var(--text-muted);
+  font-family: var(--code);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// with the nav folded away there is room again, but a phone has none to spare
+@media (max-width: $collapse) {
+  .subtitle {
+    display: none;
+  }
 }
 
 // ------------------------------------------------------------------------ nav
 
-nav {
+.site-header nav {
   display: flex;
+  flex-shrink: 0;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  font-family: var(--heading);
-  font-size: var(--small);
-  letter-spacing: 0.04em;
+  gap: 2px;
+  font-family: var(--display);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-nav > a {
+.site-header nav > a {
   position: relative;
-  padding: 8px 12px;
-  border-radius: var(--rounded-sm);
+  padding: 9px 13px;
+  border-radius: var(--round);
+  color: color-mix(in srgb, var(--text) 82%, transparent) !important;
   font-weight: var(--semi-bold);
+  white-space: nowrap;
   transition: background var(--transition), color var(--transition);
 }
 
-nav > a:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
+.site-header nav > a:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text) !important;
 }
 
-// marks the page you are currently on — the template gave no indication
-nav > a[aria-current="page"] {
-  color: var(--primary);
+// marks the section the reader is in: a small signal light under the label
+.site-header nav > a[aria-current="page"] {
+  color: var(--primary) !important;
 }
 
-nav > a[aria-current="page"]::after {
+.site-header nav > a[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 2px;
-  height: 2px;
+  left: 50%;
+  bottom: 1px;
+  width: 4px;
+  height: 4px;
   border-radius: var(--round);
   background: currentColor;
+  box-shadow: 0 0 8px 1px currentColor;
+  transform: translateX(-50%);
+}
+
+// the light/dark switch closes the row, after the nav
+.site-header nav {
+  order: 1;
+}
+
+.site-header > .dark-toggle {
+  order: 2;
+  margin-left: -8px;
 }
 
 .nav-toggle {
   display: none;
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   margin: 0;
-  border-radius: var(--rounded-sm);
+  border-radius: var(--round);
   color: var(--text);
   appearance: none;
+  cursor: pointer;
   transition: background var(--transition);
 }
 
 .nav-toggle:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 .nav-toggle:after {
@@ -165,127 +208,74 @@ nav > a[aria-current="page"]::after {
   content: "\f00d";
 }
 
-header:not([data-big]) {
-  @media (max-width: $collapse) {
-    justify-content: space-between;
-
-    .nav-toggle {
-      display: flex;
-    }
-
-    .nav-toggle:not(:checked) + nav {
-      display: none;
-    }
-
-    nav {
-      align-items: stretch;
-      flex-direction: column;
-      width: 100%;
-      padding-bottom: 8px;
-    }
-
-    nav > a {
-      padding: 12px;
-      text-align: left;
-    }
-
-    nav > a[aria-current="page"]::after {
-      display: none;
-    }
-
-    nav > a[aria-current="page"] {
-      background: color-mix(in srgb, currentColor 14%, transparent);
-    }
-  }
-}
-
-// ----------------------------------------------------------------- home hero
-
-header[data-big] {
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 28px;
-  padding: clamp(72px, 13vw, 148px) var(--gutter) clamp(60px, 10vw, 120px);
-  top: unset;
-  text-align: center;
-  overflow: hidden;
-}
-
-// stronger photo than the stock 0.25, plus a scrim so the title stays legible
-// no matter which part of the image sits behind it
-header[data-big]::before {
-  opacity: 0.5;
-}
-
-header[data-big]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-  z-index: -1;
-}
-
-header[data-big] .home {
-  flex-direction: column;
-  flex-grow: 0;
-  gap: 20px;
-}
-
-header[data-big] .logo {
-  height: $logo-big;
-  filter: drop-shadow(0 6px 18px #0000006b);
-}
-
-header[data-big] .title-text {
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-}
-
-header[data-big] .title {
-  max-width: 16ch;
-  font-size: var(--xxxl);
-  font-weight: var(--bold);
-  line-height: var(--tight);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-header[data-big] .subtitle {
-  max-width: 46ch;
-  font-size: var(--xl);
-  font-weight: var(--regular);
-  line-height: var(--compact);
-  opacity: 0.92;
-  text-wrap: balance;
-}
-
-header[data-big] nav {
-  gap: 6px;
-  padding: 6px;
-  border-radius: var(--round);
-  background: #ffffff1a;
-  border: solid 1px #ffffff2e;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-header[data-big] nav > a {
-  border-radius: var(--round);
-  padding: 8px 16px;
-}
-
 @media (max-width: $collapse) {
-  header[data-big] nav {
-    border-radius: var(--rounded);
+  // the open menu drops onto rows of its own under the bar
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-toggle:not(:checked) + nav {
+    display: none;
+  }
+
+  .site-header nav {
+    align-items: stretch;
+    flex-direction: column;
+    flex-shrink: 1;
+    width: 100%;
+    padding: 8px 0 14px;
+  }
+
+  .site-header nav > a {
+    padding: 13px 14px;
+    border-radius: var(--rounded-sm);
+    font-size: 0.9rem;
+    text-align: left;
+  }
+
+  .site-header nav > a[aria-current="page"] {
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+  }
+
+  .site-header nav > a[aria-current="page"]::after {
+    display: none;
+  }
+
+  // folded: name, light/dark switch, menu button — and the open menu below.
+  // the name takes whatever the two buttons leave, so they never drop a row
+  .site-header {
+    gap: 0 6px;
+  }
+
+  .home {
+    flex: 1 1 0;
+  }
+
+  .site-header > .dark-toggle {
+    order: 0;
+    margin: 0;
+  }
+
+  .site-header nav {
+    order: 3;
   }
 }
 
-// the tagline doubles the height of the slim bar on phones
-@media (max-width: 600px) {
-  header:not([data-big]) .subtitle {
-    display: none;
+// a phone has no width to spare: tighten the brand so the name still fits
+@media (max-width: 480px) {
+  .home {
+    gap: 8px;
+  }
+
+  .logo {
+    height: 30px;
+  }
+
+  .title {
+    font-size: 0.98rem;
   }
 }

@@ -7,25 +7,27 @@ $wrap: 800px;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(28px, 5vw, 56px);
-  margin: 56px 0;
+  gap: clamp(28px, 6vw, 72px);
+  margin: clamp(48px, 7vw, 88px) 0;
 }
 
 .feature-image {
   position: relative;
   flex-shrink: 0;
-  width: 42%;
+  width: 46%;
   aspect-ratio: 3 / 2;
-  border-radius: var(--rounded);
+  border-radius: var(--rounded-lg);
   border: solid 1px var(--border);
   overflow: hidden;
   box-shadow: var(--shadow);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
 }
 
 .feature-image:hover {
   transform: translateY(var(--lift));
-  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  box-shadow: var(--glow);
 }
 
 .feature-image img {
@@ -51,7 +53,8 @@ $wrap: 800px;
 
 .feature-title {
   margin-bottom: 0.6em;
-  font-size: var(--xl);
+  font-size: var(--xxl);
+  letter-spacing: -0.015em;
   font-family: var(--heading);
   font-weight: var(--bold);
   line-height: var(--tight);

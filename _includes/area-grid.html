@@ -1,0 +1,23 @@
+{%- comment -%}
+  Research themes as a grid of cards. Themes come from
+  _data/project-kinds.yaml, the same file that groups the funded programs on
+  the projects page, so every page that shows them stays consistent.
+
+  The program count is of distinct `program` ids, not entries: a multi-year
+  program holds one entry per annual phase. Teaching grants are excluded.
+  See the rules at the top of _data/grants.yaml.
+
+  Usage: {% include area-grid.html %}
+{%- endcomment -%}
+{%- assign ag_grants = site.data.grants | where_exp: "g", "g.category != 'teaching'" -%}
+<div class="area-grid">
+{% for kind in site.data.project-kinds %}
+{%- assign ag_programs = ag_grants | where: "kind", kind.id | map: "program" | uniq -%}
+<div class="area">
+ {% include icon.html icon=kind.icon %}
+ <h3>{{ kind.label-en }}<span class="area-zh">{{ kind.label }}</span></h3>
+ <p>{{ kind.blurb }}</p>
+ {% if ag_programs.size > 0 %}<a class="area-link" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}">{{ ag_programs.size }} funded program{% if ag_programs.size != 1 %}s{% endif %}{% include icon.html icon="fa-solid fa-arrow-right" %}</a>{% endif %}
+</div>
+{% endfor %}
+</div>

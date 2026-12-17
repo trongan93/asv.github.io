@@ -41,3 +41,67 @@ main > section:nth-of-type(even) {
 main > section.background[style*="--image"] {
   background: var(--background);
 }
+
+// ---------------------------------------------------------------- page banner
+
+// On inner pages the first section holds the page title. It picks up where
+// the dark site bar leaves off: a soft glow spilling down from the bar, and
+// a faint grid, so the page does not open on a flat block of colour.
+// (sections that bring their own photo, such as a post's cover, keep it)
+main:not([data-home]) > section:first-of-type:not([style*="--image"]) {
+  padding-top: clamp(56px, 8vw, 104px);
+  background-image:
+    radial-gradient(
+      70% 320px at 50% 0%,
+      color-mix(in srgb, var(--primary) 22%, transparent) 0%,
+      transparent 100%
+    ),
+    linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+  background-position: center top, center top, center top;
+}
+
+// the grid dissolves before the content below the title begins
+
+main:not([data-home]) > section:first-of-type:not([style*="--image"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 0, var(--background) min(420px, 100%));
+  pointer-events: none;
+}
+
+// ------------------------------------------------------------------ home page
+
+// The home page is paced like a product page: fewer things per screen, more
+// air around them, and headings large enough to carry a section alone.
+main[data-home] > section {
+  padding-top: clamp(64px, 9vw, 136px);
+  padding-bottom: clamp(64px, 9vw, 136px);
+}
+
+main[data-home] h2 {
+  justify-content: center;
+  margin-bottom: 1.1em;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+// the rule that trails every h2 elsewhere would unbalance a centred heading
+main[data-home] h2::after {
+  display: none;
+}
+
+// a small label above a block that is itself the headline
+main[data-home] h2.eyebrow {
+  margin-bottom: 2.2em;
+  color: var(--primary);
+  font-family: var(--code);
+  font-size: 0.78rem;
+  font-weight: var(--semi-bold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

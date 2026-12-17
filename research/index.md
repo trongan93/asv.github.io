@@ -85,25 +85,7 @@ AeroSat Vision Lab advances neural networks, computer vision, and remote sensing
 
 ## 研究方向 Research Areas
 
-{% comment %}
-  themes come from _data/project-kinds.yaml, the same file that groups the
-  funded programs on the projects page, so the two stay consistent
-{% endcomment %}
-<div class="area-grid">
-{% for kind in site.data.project-kinds %}
-{% comment %}
-  count distinct `program` ids, not entries — a multi-year program holds one
-  entry per annual phase. See the rules at the top of _data/grants.yaml.
-{% endcomment %}
-{% assign programs = research_grants | where: "kind", kind.id | map: "program" | uniq %}
-<div class="area">
- {% include icon.html icon=kind.icon %}
- <h3>{{ kind.label-en }}<span class="area-zh">{{ kind.label }}</span></h3>
- <p>{{ kind.blurb }}</p>
- {% if programs.size > 0 %}<a class="area-link" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}">{{ programs.size }} funded program{% if programs.size != 1 %}s{% endif %}{% include icon.html icon="fa-solid fa-arrow-right" %}</a>{% endif %}
-</div>
-{% endfor %}
-</div>
+{% include area-grid.html %}
 
 {% include section.html %}
 

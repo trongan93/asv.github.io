@@ -1,0 +1,44 @@
+---
+---
+
+// Home-page introduction, set as a statement: large type that lights up
+// word by word as it is scrolled through (see scrollText in chrome.js).
+// Without scripts it is simply large type.
+.statement {
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.statement p {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 0.85rem + 2.1vw, 2.5rem);
+  font-weight: var(--semi-bold);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  text-align: left;
+  hyphens: none;
+}
+
+// the English follows a size down, so the pair reads as one thought in two
+// languages rather than two competing headlines
+.statement p[lang="en"],
+.statement p + p {
+  margin-top: 1.3em;
+  font-size: clamp(1.1rem, 0.85rem + 1.05vw, 1.7rem);
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+
+// each word (or Chinese character) is its own span once chrome.js has run
+.statement[data-scroll-text="on"] span {
+  opacity: 0.14;
+  transition: opacity 0.3s linear;
+}
+
+@media print {
+  .statement[data-scroll-text="on"] span {
+    opacity: 1 !important;
+  }
+}

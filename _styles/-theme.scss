@@ -49,6 +49,8 @@
   --shadow: 0 1px 2px #0f1b2d0d, 0 4px 12px #0f1b2d14;
   --shadow-lg: 0 2px 4px #0f1b2d0d, 0 12px 28px #0f1b2d1f;
   --scrim: linear-gradient(180deg, #041324e6 0%, #04132499 45%, #041324e6 100%);
+  // soft coloured halo behind hovered cards and focal images
+  --glow: 0 0 0 1px #0a5f9e24, 0 18px 44px -18px #0a5f9e59;
 }
 
 [data-dark="true"] {
@@ -61,15 +63,16 @@
   --success: #4ade80;
   --success-soft: #14331f;
 
-  // surfaces
-  --background: #0b1220;
-  --background-alt: #111c2f;
-  --surface: #131f34;
-  --border: #22314b;
+  // surfaces — near-black navy, so the hero's star field and the page
+  // below it read as one continuous sky
+  --background: #060a13;
+  --background-alt: #0a111e;
+  --surface: #0f1829;
+  --border: #1f2d46;
 
   // text
-  --text: #e5edf8;
-  --text-muted: #96a8c0;
+  --text: #e8eef8;
+  --text-muted: #98a9c1;
 
   // legacy aliases
   --secondary: #1c3350;
@@ -85,17 +88,24 @@
   --shadow: 0 1px 2px #00000059, 0 4px 14px #0000006b;
   --shadow-lg: 0 2px 6px #0006, 0 16px 36px #00000080;
   --scrim: linear-gradient(180deg, #030b16f2 0%, #030b16b3 45%, #030b16f2 100%);
+  --glow: 0 0 0 1px #56c2f233, 0 18px 50px -16px #56c2f266;
 }
 
 :root {
   // font families
   --font-latin: "Barlow";
   --font-mono: "Roboto Mono";
+  // Display face for headings, the hero and figures. Deliberately written
+  // without quotes: it ships no italics, so it must stay invisible to the
+  // google_fonts filter (see the note above) and is linked by hand in
+  // _includes/fonts.html.
+  --font-display: Space Grotesk;
 
   // CJK faces are appended to every stack so mixed zh/en copy renders with
   // matching metrics instead of falling back to an arbitrary system font.
   --title: var(--font-latin), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --heading: var(--title);
+  --display: var(--font-display), var(--font-latin), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --heading: var(--display);
   --body: var(--title);
   --code: var(--font-mono), ui-monospace, monospace;
 
@@ -111,6 +121,7 @@
   --regular: 400;
   --semi-bold: 500;
   --bold: 600;
+  --extra-bold: 700;
 
   // text line spacing
   --spacing: 1.85;
@@ -118,9 +129,9 @@
   --tight: 1.25;
 
   // shape
-  --rounded: 10px;
+  --rounded: 12px;
   --rounded-sm: 6px;
-  --rounded-lg: 16px;
+  --rounded-lg: 20px;
   --round: 999px;
 
   // motion
@@ -128,7 +139,9 @@
   --lift: -2px;
 
   // layout
-  --page-width: 1080px;
+  --page-width: 1120px;
+  // height of the slim site bar; the home hero slides underneath it
+  --header-height: 64px;
   --gutter: clamp(20px, 5vw, 48px);
 }
 

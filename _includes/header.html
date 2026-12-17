@@ -1,6 +1,3 @@
-{% assign image = page.header | default: site.header | relative_url %}
-{% assign dark = page.header-dark | is_nil: site.header-dark | is_nil: true %}
-
 {% comment %}
   capture the current url before the loop below, which shadows `page`
 {% endcomment %}
@@ -11,14 +8,16 @@
 {% assign jpg = "images/logo.jpg" | file_exists %}
 {% assign logo = svg | default: png | default: jpg | default: nil %}
 
+{% comment %}
+  One slim bar on every page, light or dark with the rest of the page. On the
+  home page it starts out transparent and lies over the hero (data-home);
+  _scripts/chrome.js sets data-scrolled once the reader moves down, which
+  gives it the frosted background back.
+{% endcomment %}
 <header
-  class="background"
-  style="--image: url('{{ image }}')"
-  {% if dark == true or dark == false %}
-    data-dark="{{ dark }}"
-  {% endif %}
+  class="site-header"
   {% if page.url == "/" %}
-    data-big
+    data-home
   {% endif %}
 >
   <a href="{{ "/" | relative_url }}" class="home">
@@ -42,6 +41,19 @@
       </span>
     {% endif %}
   </a>
+
+  {% comment %}
+    The light/dark switch sits in the bar itself, not in the nav, so it stays
+    in reach when the nav is folded away on a narrow screen. It comes before
+    the nav in the markup and is placed after it by `order` in header.scss.
+  {% endcomment %}
+  <input
+    type="checkbox"
+    class="dark-toggle"
+    data-tooltip="Light / dark"
+    aria-label="toggle dark mode"
+    oninput="onDarkToggleChange(event)"
+  >
 
   <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
 
