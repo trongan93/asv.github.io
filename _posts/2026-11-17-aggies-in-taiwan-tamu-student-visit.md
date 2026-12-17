@@ -64,9 +64,9 @@ The day after landing, the group took the high-speed rail south to Tainan for **
 
 Our own students brought one oral talk and four posters to the same conference; see [Onboard Intelligence for Earth Observation: Our Lab at TASTI 2026]({% post_url 2026-11-12-tasti-2026-lab-presentations %}).
 
-<img src="/images/blogs/2026-11-17-aggies-in-taiwan-hsr.jpg" alt="兩校同學在高鐵月台合影，準備南下台南 / Students from both universities on the high-speed rail platform before heading to Tainan" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
+<img src="/images/blogs/2026-11-17-aggies-in-taiwan-hsr.jpg" alt="兩校同學在高鐵台南站月台合影 / Students from both universities on the platform at Tainan HSR Station" style="display:block; margin:0 auto; max-width:min(100%, 720px); height:auto;">
 
-<p align="center"><em>搭高鐵南下台南前，在月台上合影。<br>A platform photo before the high-speed rail ride south to Tainan.</em></p>
+<p align="center"><em>在高鐵台南站月台合影。<br>A group photo on the platform at Tainan HSR Station.</em></p>
 
 <div style="display:flex; gap:8px; align-items:flex-start;">
   <img src="/images/blogs/2026-11-17-aggies-in-taiwan-tasti-david-oral.jpg" alt="David Fornos Fernandez 在 TASTI 2026 口頭報告 / David Fornos Fernandez giving his oral talk at TASTI 2026" style="flex:1 1 0; min-width:0; height:auto;">
