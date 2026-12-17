@@ -26,9 +26,24 @@ On December 5, the **[2026 Taiwan Space Union (TSU) Students' Day](https://twspa
 
 Master's students **Solomon Chang (張天佑)** and **Chih-Hung Chuang (莊智宏)** represented our lab, one of 17 student teams and labs from universities across Taiwan in the exhibition. At our booth they introduced visitors to our research on **onboard AI for Earth observation**: letting satellites screen, detect, enhance and compress imagery in orbit, so that the data sent to the ground is more useful.
 
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-12-05-tsu-2026-booth-poster.jpg" alt="張天佑與莊智宏在攤位上向來訪者介紹實驗室海報 / Solomon Chang and Chih-Hung Chuang introducing our poster to a visitor at the booth" style="flex:1.5 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-12-05-tsu-2026-booth-visitors.jpg" alt="張天佑與莊智宏在攤位上與來訪者交流 / Solomon Chang and Chih-Hung Chuang talking with visitors at the booth" style="flex:1.5 1 0; min-width:0; height:auto;">
+</div>
+<p align="center"><em>張天佑與莊智宏同學在攤位上向來訪者介紹實驗室的研究海報。<br>Solomon Chang and Chih-Hung Chuang walking visitors through our research poster at the booth.</em></p>
+
 張天佑同學也在大會的團隊短講中，以三分鐘介紹實驗室的研究與成果。簡報可於 [TSU 展覽團隊頁面](https://twspaceunion.org/tsu-2026-sd-exhibition/) 下載。
 
 Solomon also gave our lab's three-minute talk in the team short-talk session. The slides can be downloaded from the [TSU exhibition page](https://twspaceunion.org/tsu-2026-sd-exhibition/).
+
+<p align="center">
+  <img src="/images/blogs/2026-12-05-tsu-2026-short-talk.jpg" alt="張天佑於 2026 TSU 學生日團隊短講介紹實驗室研究 / Solomon Chang giving our lab's short talk at the 2026 TSU Students' Day" style="max-width:100%; height:auto;">
+</p>
+<div style="display:flex; gap:8px; align-items:flex-start;">
+  <img src="/images/blogs/2026-12-05-tsu-2026-short-talk-2.jpg" alt="張天佑於短講中說明投影片內容 / Solomon Chang pointing to a slide during the short talk" style="flex:1.5 1 0; min-width:0; height:auto;">
+  <img src="/images/blogs/2026-12-05-tsu-2026-short-talk-3.jpg" alt="張天佑於短講中向聽眾說明 / Solomon Chang speaking to the audience during the short talk" style="flex:1.5 1 0; min-width:0; height:auto;">
+</div>
+<p align="center"><em>張天佑同學在團隊短講中介紹實驗室的星上 AI 研究。<br>Solomon Chang presenting our lab's onboard-AI research in the team short-talk session.</em></p>
 
 <div style="display:flex; gap:8px; align-items:flex-start;">
   <img src="/images/blogs/2026-12-05-tsu-2026-booth.jpg" alt="張天佑與莊智宏於 2026 TSU 學生日的實驗室攤位 / Solomon Chang and Chih-Hung Chuang at our booth at the 2026 TSU Students' Day" style="flex:0.75 1 0; min-width:0; height:auto;">
