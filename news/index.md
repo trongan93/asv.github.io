@@ -37,17 +37,29 @@ Research results, talks and events, collaborations, teaching and life in the lab
 
 {% include search-info.html %}
 
+{% comment %}
+  The posts as a timeline, newest first: a line down the page with a marker
+  for every post, the posts alternating to either side of it, and the years
+  as stations along it. See _styles/timeline.scss and _scripts/timeline.js.
+  Each year's list is a search group, so a year with no match folds away
+  together with its heading.
+{% endcomment %}
 {% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse %}
 
+<div class="timeline" data-timeline>
+<div class="timeline-spine" aria-hidden="true"><span></span></div>
+<nav class="timeline-jump" aria-label="Jump to year">
+<span>前往 Jump to</span>
+{%- for year in by_year %}
+<a href="#news-{{ year.name }}">{{ year.name }}</a>
+{%- endfor %}
+</nav>
 {% for year in by_year %}
-  <h3 class="pub-year" id="news-{{ year.name }}">
-    {{ year.name }}
-    <span class="pub-year-count">{{ year.items.size }} {% if year.items.size == 1 %}post{% else %}posts{% endif %}</span>
-  </h3>
-
-  <div data-search-group>
-    {% for p in year.items %}
-      {% include post-excerpt.html lookup=p.slug %}
-    {% endfor %}
-  </div>
+<h3 class="timeline-year" id="news-{{ year.name }}"><span class="timeline-year-number">{{ year.name }}</span><span class="timeline-year-count">{{ year.items.size }} {% if year.items.size == 1 %}post{% else %}posts{% endif %}</span></h3>
+<ol class="timeline-list" data-search-group>
+{%- for p in year.items %}
+{% include timeline-entry.html post=p %}
+{%- endfor %}
+</ol>
 {% endfor %}
+</div>

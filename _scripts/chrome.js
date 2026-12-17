@@ -50,6 +50,8 @@
 
     const targets = [];
     for (const block of document.querySelectorAll("main section > *")) {
+      // the news timeline brings its own entries in (see timeline.js)
+      if (block.matches("[data-timeline]")) continue;
       if (block.matches(GROUPS) && block.children.length > 1) {
         [...block.children].forEach((child, index) => {
           // stagger within a row, but never keep the reader waiting long
