@@ -1,18 +1,21 @@
 ---
 ---
 
-// Light/dark switch, shown as a round icon button at the end of the nav.
-// Still a checkbox underneath, so it keeps its keyboard and screen-reader
-// behaviour: checked means dark.
+// Light/dark switch, shown as a round icon button at the end of the bar.
+// It steps through three modes: auto (the page follows the real day), light
+// and dark. _scripts/dark-mode.js keeps the mode on <html> as data-mode, and
+// what the page is showing as data-dark.
 .dark-toggle {
   position: relative;
   flex-shrink: 0;
   width: 36px;
   height: 36px;
   margin: 0;
+  padding: 0;
   border: solid 1px color-mix(in srgb, var(--text) 20%, transparent);
   border-radius: var(--round);
   background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
   appearance: none;
   cursor: pointer;
   transition: background var(--transition), border-color var(--transition);
@@ -26,16 +29,13 @@
 // The icon names the mode you are in: a sun for light, a crescent moon for
 // dark. Both are drawn here as masks, so they take the text colour of
 // whatever they sit on, and swap with a turn when the mode changes.
-// Which one shows follows the page's own mode, which is set before the first
-// paint, rather than the checkbox, which a script only ticks once the page
-// has loaded: otherwise every page opened in dark mode would start on the
-// sun and turn to the moon.
+// Which one shows follows data-dark, which is set before the first paint, so
+// a page opened in dark mode starts on the moon rather than turning to it.
 $sun: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4.4'/%3E%3Cpath d='M12 1.9v2.7M12 19.4v2.7M1.9 12h2.7M19.4 12h2.7M4.86 4.86l1.9 1.9M17.24 17.24l1.9 1.9M4.86 19.14l1.9-1.9M17.24 6.76l1.9-1.9' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E";
 $moon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 13.6A8.6 8.6 0 1 1 10.4 3.5a6.9 6.9 0 0 0 10.1 10.1z'/%3E%3Cpath d='M17.6 2.4l.75 1.85 1.85.75-1.85.75-.75 1.85-.75-1.85L15 5l1.85-.75z'/%3E%3C/svg%3E";
 
-.dark-toggle::before,
-.dark-toggle::after {
-  content: "";
+.dark-toggle-sun,
+.dark-toggle-moon {
   position: absolute;
   inset: 0;
   width: 18px;
@@ -47,24 +47,53 @@ $moon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 
   transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 
-.dark-toggle::before {
+.dark-toggle-sun {
   -webkit-mask-image: url($sun);
   mask-image: url($sun);
 }
 
-.dark-toggle::after {
+.dark-toggle-moon {
   -webkit-mask-image: url($moon);
   mask-image: url($moon);
   opacity: 0;
   transform: rotate(70deg) scale(0.4);
 }
 
-[data-dark="true"] .dark-toggle::before {
+[data-dark="true"] .dark-toggle-sun {
   opacity: 0;
   transform: rotate(-70deg) scale(0.4);
 }
 
-[data-dark="true"] .dark-toggle::after {
+[data-dark="true"] .dark-toggle-moon {
+  opacity: 1;
+  transform: none;
+}
+
+// In auto mode the icon still says what the page is showing, and a small
+// badge on the rim says that the clock is choosing it.
+.dark-toggle::after {
+  content: "A";
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: solid 1.5px var(--background);
+  border-radius: var(--round);
+  background: var(--primary);
+  color: var(--background);
+  font-family: var(--display);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+[data-mode="auto"] .dark-toggle::after {
   opacity: 1;
   transform: none;
 }

@@ -46,14 +46,19 @@
     The light/dark switch sits in the bar itself, not in the nav, so it stays
     in reach when the nav is folded away on a narrow screen. It comes before
     the nav in the markup and is placed after it by `order` in header.scss.
+    It steps through three modes — auto, light, dark — kept by
+    _scripts/dark-mode.js, which also writes its label.
   {% endcomment %}
-  <input
-    type="checkbox"
+  <button
+    type="button"
     class="dark-toggle"
     data-tooltip="Light / dark"
-    aria-label="toggle dark mode"
-    oninput="onDarkToggleChange(event)"
+    aria-label="change light/dark mode"
+    onclick="onDarkToggleChange()"
   >
+    <span class="dark-toggle-sun"></span>
+    <span class="dark-toggle-moon"></span>
+  </button>
 
   <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
 
