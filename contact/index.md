@@ -27,7 +27,7 @@ We welcome inquiries from prospective students, academic collaborators, and indu
   include button.html
   type="address"
   tooltip="Our location on Google Maps for easy navigation"
-  link="https://maps.app.goo.gl/VU1KMEi5CmMK1K9d9"
+  link="https://maps.app.goo.gl/54ckh9XMWYX8CK1J8"
 %}
 
 {% include section.html %}
