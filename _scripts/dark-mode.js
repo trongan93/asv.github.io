@@ -29,7 +29,8 @@
       onLoad();
     });
 
-  // after page loads
+  // as soon as the toggle exists, and again after page loads
+  window.addEventListener("DOMContentLoaded", onLoad);
   window.addEventListener("load", onLoad);
 
   // when user toggles mode button

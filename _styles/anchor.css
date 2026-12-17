@@ -1,4 +1,4 @@
-.anchor {
+a.anchor {
   display: inline-block;
   position: relative;
   width: 0;
@@ -11,12 +11,12 @@
   transition: opacity var(--transition), color var(--transition);
 }
 
-:hover > .anchor,
-.anchor:focus {
+:hover > a.anchor,
+a.anchor:focus {
   opacity: 1;
 }
 
-.anchor:hover {
+a.anchor:hover {
   color: var(--text) !important;
 }
 
