@@ -1,11 +1,11 @@
 ---
 ---
 
-// Home-page introduction, set as a statement: large type that lights up
-// word by word as it is scrolled through (see scrollText in chrome.js).
-// Without scripts it is simply large type.
+// Home-page introduction, set as a statement: type a step up from body
+// text that lights up word by word as it is scrolled through (see
+// scrollText in chrome.js). Without scripts it is simply that type.
 .statement {
-  max-width: 1040px;
+  max-width: 820px;
   margin: 0 auto;
   text-align: left;
 }
@@ -13,9 +13,9 @@
 .statement p {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(1.35rem, 0.85rem + 2.1vw, 2.5rem);
+  font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.5rem);
   font-weight: var(--semi-bold);
-  line-height: 1.5;
+  line-height: 1.65;
   letter-spacing: -0.005em;
   text-align: left;
   hyphens: none;
@@ -26,8 +26,8 @@
 .statement p[lang="en"],
 .statement p + p {
   margin-top: 1.3em;
-  font-size: clamp(1.1rem, 0.85rem + 1.05vw, 1.7rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 0.92rem + 0.3vw, 1.12rem);
+  line-height: 1.7;
   letter-spacing: -0.012em;
 }
 
