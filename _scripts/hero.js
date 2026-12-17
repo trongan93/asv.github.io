@@ -25,7 +25,10 @@
 
   everything is drawn on one 2d canvas, each frame, with no libraries and no
   image assets: even the ground is made here, from noise, when the page
-  opens. the loop stops whenever the hero is off screen or the tab is hidden.
+  opens. the scene is light or dark with the page; in auto mode it follows
+  the real sky, with the sun and moon where they are at this hour (see
+  _scripts/dark-mode.js). the loop stops whenever the hero is off screen or
+  the tab is hidden.
   visitors who ask for reduced motion get a single still frame and an
   unpinned page.
 */
@@ -175,6 +178,8 @@
     let R0 = 0; // planet radius at zoom 1
     let alt0 = 0; // orbit height at zoom 1
     let introY = 0; // where the satellite sits under the lab name
+    let introLow = 0; // …and in auto mode, lower, to let the sun and moon by
+    let copyEnd = 0; // the bottom of the lab name and its buttons
     let swath = 0; // half-width of the scanned strip, in radians
     let ground = 0; // radians per second the ground slides by
     let stars = [];
@@ -201,6 +206,26 @@
     let dusk = sunWanted();
     let sun = dusk;
 
+    // in auto mode the scene follows the real sky, as _scripts/dark-mode.js
+    // works it out: the sun and moon cross from one side to the other at
+    // their true pace, the moon shows its true phase, and the light warms
+    // and fails as the sun goes down. `real` eases between that and the
+    // fixed sun and moon of the light and dark modes.
+    const realWanted = () =>
+      document.documentElement.dataset.mode === "auto" && typeof window.skyNow === "function" ? 1 : 0;
+    let follow = realWanted();
+    let real = follow;
+    let sunBearing = 0; // where each is: angle round the planet…
+    let sunHeight = 0; // …and height above the horizon, in pixels
+    let moonBearing = 0;
+    let moonHeight = 0;
+    let moonLit = 1; // share of the moon's face in sunlight
+    let moonShown = 1;
+    let ember = 0; // how red the sun is, low in the sky
+    let gold = 0; // warmth in the sky and on the limb around sunrise and sunset
+    let depth = 1; // how far the night has fallen: the stars follow it
+    let power = 1; // strength of the light on the ground
+
     // the palette at the current light, as "r, g, b" ready for rgba()
     const tone = {};
     let shared = null; // the light last handed to the stylesheet
@@ -209,6 +234,19 @@
     const setLight = () => {
       for (const [name, [night, day]] of Object.entries(PALETTE))
         tone[name] = night.map((part, i) => Math.round(lerp(part, day[i], sun))).join(", ");
+      // around sunrise and sunset the whole sky takes some of the colour
+      if (gold > 0.005) {
+        const tint = (name, night, day, share) => {
+          const [from, to] = PALETTE[name];
+          tone[name] = from
+            .map((part, i) =>
+              Math.round(lerp(lerp(part, to[i], sun), lerp(night[i], day[i], sun), gold * share))
+            )
+            .join(", ");
+        };
+        tint("skyTop", [20, 18, 44], [232, 236, 252], 0.55);
+        tint("skyLow", [64, 38, 62], [255, 212, 170], 0.62);
+      }
       // the copy over the scene, and the site bar while it lies over the
       // hero, take their colours from the same value
       const value = sun.toFixed(3);
@@ -259,6 +297,11 @@
       // the copy, wherever that falls on this screen
       const copyBottom = intro ? intro.offsetTop + intro.offsetHeight : H * 0.5;
       introY = clamp(copyBottom + (narrow ? 58 : 76), H * 0.56, H * 0.8 - alt0);
+      // room for the moon to pass between the two: the satellite's dish
+      // stands some 20px proud, and the moon wants a little air round it
+      const moon = narrow ? 19 : clamp(W * 0.021, 26, 38);
+      introLow = clamp(copyBottom + 20 + moon * 2 + 18, introY, Math.max(introY, H * 0.83 - alt0));
+      copyEnd = copyBottom;
 
       buildStars();
       seedTiles();
@@ -509,7 +552,8 @@
       // chapter: to the right on a wide screen, lower down on a phone
       const story = 1 - weights[0];
       satX = narrow ? W / 2 : W * across;
-      satY = lerp(introY, narrow ? H * 0.64 : H * 0.48, story);
+      const under = lerp(introY, introLow, real);
+      satY = lerp(under, narrow ? H * 0.64 : H * 0.48, story);
 
       R = R0 * zoom;
       orbit = R + alt0 * zoom;
@@ -519,10 +563,78 @@
       satY += Math.sin(time * 0.7) * 1.5;
       reach = Math.asin(clamp((Math.max(cx, W - cx) + 20) / R, 0, 1));
 
-      // the sun and moon keep their bearing on the horizon as the camera
-      // moves, but are never left behind off the edge of the screen
+      // --- the sun and moon
+
+      // in light and dark mode they keep one bearing on the horizon as the
+      // camera moves, but are never left behind off the edge of the screen
       const aside = Math.min(W * (narrow ? 0.36 : 0.3) * zoom, W * (narrow ? 0.88 : 0.92) - cx);
-      bearing = Math.asin(clamp(aside / R, 0, 0.9));
+      const fixed = Math.asin(clamp(aside / R, 0, 0.9));
+      const night = 1 - sun;
+      const sunSize = narrow ? 15 : clamp(W * 0.016, 19, 28);
+      const moonSize = narrow ? 19 : clamp(W * 0.021, 26, 38);
+      // the sun stands clear of the horizon by day and sinks behind it as it
+      // sets; the moon rises to hang well above the satellite's orbit
+      sunBearing = fixed;
+      sunHeight = (sunSize + 16) * sun - 90 * night;
+      moonBearing = fixed;
+      moonHeight = lerp(-moonSize * 1.6, alt0 * zoom * 1.9, smooth(0.15, 1, night));
+      moonLit = 1;
+      moonShown = Math.min(1, night * 1.6);
+      ember = 0;
+      gold = 0;
+      depth = 1;
+      power = 1;
+
+      const sky = real > 0 ? window.skyNow() : null;
+      if (sky) {
+        // each crosses the clear part of the screen from left to right
+        // between rising and setting, as high as its true height allows
+        // (under the lab name the ends are drawn in, so that rising and
+        // setting happen on the horizon rather than down in the corners)
+        const left = W * (narrow ? 0.08 : lerp(0.16, 0.44, story));
+        const right = W * (narrow ? 0.92 : lerp(0.84, 0.94, story));
+        const peak = alt0 * zoom * 1.9;
+        // under the lab name there is only a gap between the copy and the
+        // satellite to pass through; later, all the sky above the satellite
+        const top = 13 * craft; // how far the dish stands above the centre
+        const gap = alt0 + (top + (under - copyEnd)) / 2;
+        const put = (body, size) => {
+          const x = lerp(left, right, clamp(body.path, -0.3, 1.3));
+          const up = Math.sin(body.altitude);
+          // once down, well down: nothing peeps over the horizon
+          if (up <= 0) return [Math.asin(clamp((x - cx) / R, -0.95, 0.95)), peak * 4 * up];
+          // (and under the lab name, never up into the copy)
+          const ceiling = Math.max(gap, alt0 + (under - copyEnd) - size - 8);
+          let height = Math.min(peak * up ** 0.7, lerp(ceiling, peak, story));
+          // it goes over the satellite, never behind it
+          const span = 34 * craft + size;
+          const near = 1 - smooth(span, span + 170, Math.abs(x - satX));
+          const clear = Math.max(height, alt0 * zoom + top + size + 10);
+          height = lerp(height, lerp(gap, clear, story), near);
+          return [Math.asin(clamp((x - cx) / R, -0.95, 0.95)), height];
+        };
+        const [sunAt, sunUp] = put(sky.sun, sunSize);
+        const [moonAt, moonUp] = put(sky.moon, moonSize);
+        sunBearing = lerp(sunBearing, sunAt, real);
+        sunHeight = lerp(sunHeight, sunUp, real);
+        moonBearing = lerp(moonBearing, moonAt, real);
+        moonHeight = lerp(moonHeight, moonUp, real);
+        moonLit = lerp(1, sky.moon.lit, real);
+        // by day the moon is still there, pale against the sky
+        moonShown = lerp(moonShown, lerp(0.42, 1, night), real);
+
+        const high = (sky.sun.altitude * 180) / Math.PI; // degrees
+        ember = real * (1 - smooth(2, 20, high));
+        gold = real * (1 - smooth(3, 24, high)) * smooth(-16, -3, high);
+        depth = lerp(1, smooth(-1, -14, high), real);
+        // a low sun lights the ground less; so does a thin or absent moon
+        const moonlight =
+          0.3 + 0.7 * sky.moon.lit * smooth(-2, 8, (sky.moon.altitude * 180) / Math.PI);
+        power = lerp(1, lerp(moonlight, lerp(0.6, 1, smooth(0, 18, high)), sun), real);
+      }
+
+      // the light on the planet comes from whichever of them is in charge
+      bearing = clamp(lerp(moonBearing, sunBearing, sun), -reach * 0.95, reach * 0.95);
       [sunX, sunY] = polar(R, bearing);
     };
 
@@ -536,8 +648,20 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
 
+      // before sunrise and after sunset the sky glows over where the sun is
+      if (gold > 0.01) {
+        const [gx, gy] = polar(R, clamp(sunBearing, -reach, reach));
+        const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, W * 0.6);
+        glow.addColorStop(0, `rgba(255, 168, 92, ${0.62 * gold})`);
+        glow.addColorStop(0.3, `rgba(255, 128, 96, ${0.3 * gold})`);
+        glow.addColorStop(0.65, `rgba(214, 110, 150, ${0.1 * gold})`);
+        glow.addColorStop(1, "rgba(200, 110, 160, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+      }
+
       // the stars come out as the sky darkens
-      const dark = 1 - sun;
+      const dark = (1 - sun) * lerp(0.22, 1, depth);
       if (dark < 0.01) return;
       ctx.fillStyle = "#ffffff";
       for (const star of stars) {
@@ -554,25 +678,26 @@
     const drawSun = () => {
       if (sun < 0.01) return;
       const size = narrow ? 15 : clamp(W * 0.016, 19, 28);
-      // stands clear of the horizon by day, and sinks behind it as it sets
-      const [x, y] = polar(R + (size + 16) * sun - 90 * (1 - sun), bearing);
+      const [x, y] = polar(R + sunHeight, sunBearing);
+      // white overhead, reddening toward the horizon
+      const hue = (high, low) => high.map((part, i) => Math.round(lerp(part, low[i], ember))).join(", ");
       ctx.save();
       ctx.globalAlpha = sun;
 
       const warmth = ctx.createRadialGradient(x, y, 0, x, y, W * 0.36);
-      warmth.addColorStop(0, "rgba(255, 240, 200, 0.95)");
-      warmth.addColorStop(0.1, "rgba(255, 226, 160, 0.72)");
-      warmth.addColorStop(0.38, "rgba(255, 222, 160, 0.26)");
-      warmth.addColorStop(1, "rgba(255, 228, 180, 0)");
+      warmth.addColorStop(0, `rgba(${hue([255, 240, 200], [255, 206, 150])}, 0.95)`);
+      warmth.addColorStop(0.1, `rgba(${hue([255, 226, 160], [255, 170, 104])}, 0.72)`);
+      warmth.addColorStop(0.38, `rgba(${hue([255, 222, 160], [255, 150, 100])}, 0.26)`);
+      warmth.addColorStop(1, `rgba(${hue([255, 228, 180], [255, 150, 110])}, 0)`);
       ctx.fillStyle = warmth;
       ctx.fillRect(0, 0, W, H);
 
       const face = ctx.createRadialGradient(x, y, 0, x, y, size);
-      face.addColorStop(0, "#ffffff");
-      face.addColorStop(0.7, "#fff6d8");
-      face.addColorStop(1, "#ffd98a");
+      face.addColorStop(0, `rgb(${hue([255, 255, 255], [255, 244, 214])})`);
+      face.addColorStop(0.7, `rgb(${hue([255, 246, 216], [255, 196, 112])})`);
+      face.addColorStop(1, `rgb(${hue([255, 217, 138], [255, 128, 58])})`);
       ctx.fillStyle = face;
-      ctx.shadowColor = "rgba(255, 196, 96, 0.95)";
+      ctx.shadowColor = `rgba(${hue([255, 196, 96], [255, 120, 50])}, 0.95)`;
       ctx.shadowBlur = size * 1.6;
       ctx.beginPath();
       ctx.arc(x, y, size, 0, TAU);
@@ -583,8 +708,8 @@
       ctx.translate(x, y);
       ctx.scale(1, 0.016);
       const streak = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.3);
-      streak.addColorStop(0, "rgba(255, 255, 255, 0.9)");
-      streak.addColorStop(1, "rgba(255, 244, 220, 0)");
+      streak.addColorStop(0, `rgba(${hue([255, 255, 255], [255, 226, 190])}, 0.9)`);
+      streak.addColorStop(1, `rgba(${hue([255, 244, 220], [255, 190, 150])}, 0)`);
       ctx.fillStyle = streak;
       ctx.beginPath();
       ctx.arc(0, 0, W * 0.3, 0, TAU);
@@ -593,25 +718,50 @@
     };
 
     const drawMoon = () => {
+      if (moonShown < 0.01) return;
       const night = 1 - sun;
-      if (night < 0.01) return;
       const size = narrow ? 19 : clamp(W * 0.021, 26, 38);
-      // rises from behind the limb to hang well above the satellite's orbit
-      const height = lerp(-size * 1.6, alt0 * zoom * 1.9, smooth(0.15, 1, night));
-      const [x, y] = polar(R + height, bearing);
+      const [x, y] = polar(R + moonHeight, moonBearing);
 
-      const halo = ctx.createRadialGradient(x, y, size * 0.8, x, y, size * 7);
-      halo.addColorStop(0, `rgba(190, 210, 245, ${0.3 * night})`);
-      halo.addColorStop(0.3, `rgba(120, 150, 215, ${0.1 * night})`);
-      halo.addColorStop(1, "rgba(80, 110, 190, 0)");
-      ctx.fillStyle = halo;
-      ctx.fillRect(x - size * 7, y - size * 7, size * 14, size * 14);
+      const shine = night * moonLit;
+      if (shine > 0.01) {
+        const halo = ctx.createRadialGradient(x, y, size * 0.8, x, y, size * 7);
+        halo.addColorStop(0, `rgba(190, 210, 245, ${0.3 * shine})`);
+        halo.addColorStop(0.3, `rgba(120, 150, 215, ${0.1 * shine})`);
+        halo.addColorStop(1, "rgba(80, 110, 190, 0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(x - size * 7, y - size * 7, size * 14, size * 14);
+      }
 
       ctx.save();
-      ctx.globalAlpha = Math.min(1, night * 1.6);
       ctx.translate(x, y);
+
+      // the part in shadow, faintly, by the light the earth throws back
+      if (moonLit < 0.985 && night > 0.01) {
+        ctx.fillStyle = `rgba(126, 142, 180, ${0.13 * night * moonShown})`;
+        ctx.beginPath();
+        ctx.arc(0, 0, size, 0, TAU);
+        ctx.fill();
+      }
+      if (moonLit < 0.02) {
+        ctx.restore();
+        return;
+      }
+
+      // the part in sunlight: the limb on the sun's side, closed by the
+      // edge of the shadow, which is half an ellipse seen from here
+      ctx.globalAlpha = moonShown;
       ctx.beginPath();
-      ctx.arc(0, 0, size, 0, TAU);
+      if (moonLit >= 0.985) ctx.arc(0, 0, size, 0, TAU);
+      else {
+        const [sx, sy] = polar(R + sunHeight, sunBearing);
+        const toward = Math.atan2(sy - y, sx - x);
+        const bulge = size * (1 - 2 * moonLit); // + a crescent, − gibbous
+        ctx.rotate(toward);
+        ctx.arc(0, 0, size, -Math.PI / 2, Math.PI / 2);
+        ctx.ellipse(0, 0, Math.abs(bulge), size, 0, Math.PI / 2, -Math.PI / 2, bulge > 0);
+        ctx.rotate(-toward);
+      }
       ctx.clip();
 
       // a sphere lit from the upper left
@@ -694,6 +844,18 @@
         ctx.arc(cx, cy, inner, 0, TAU, true);
       };
       const night = 1 - sun;
+      // light in the air above the limb, laid on in thin bands so that it
+      // thins out upward instead of stopping at an edge
+      const feather = (style, depth, strength, falloff) => {
+        const bands = 26;
+        ctx.fillStyle = style;
+        for (let k = 0; k < bands; k++) {
+          ctx.globalAlpha = strength * (1 - k / bands) ** falloff;
+          ring(R - 1 + (k * depth) / bands, R + ((k + 1) * depth) / bands);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      };
 
       // the body: shown until the ground is ready, and below where it ends.
       // every colour here is given twice: by moonlight, then by daylight
@@ -739,16 +901,20 @@
       const glint = ctx.createRadialGradient(0, 0, 0, 0, 0, glintSize);
       glint.addColorStop(0, blend([176, 200, 244, 0.3], [255, 250, 232, 0.55], sun));
       glint.addColorStop(1, blend([176, 200, 244, 0], [255, 250, 232, 0], sun));
+      ctx.globalAlpha = power;
       ctx.fillStyle = glint;
       ctx.fillRect(-glintSize, -glintSize, glintSize * 2, glintSize * 2);
       ctx.restore();
 
-      // by night the ground falls away into the dark, away from the moon
-      if (night > 0.01) {
-        const dark = ctx.createLinearGradient(sunX - W * 0.95, 0, sunX, 0);
-        dark.addColorStop(0, `rgba(2, 4, 9, ${0.5 * night})`);
-        dark.addColorStop(0.6, `rgba(2, 4, 9, ${0.18 * night})`);
-        dark.addColorStop(1, "rgba(2, 4, 9, 0)");
+      // by night the ground falls away into the dark, away from the moon;
+      // a low sun leaves the far ground in shadow in the same way, and a
+      // weak light leaves more of it so
+      const shade = clamp(lerp(gold * 0.75, 1, night) + (1 - power) * 0.5, 0, 1.3);
+      if (shade > 0.01) {
+        const dark = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * 0.95);
+        dark.addColorStop(0, "rgba(2, 4, 9, 0)");
+        dark.addColorStop(0.4, `rgba(2, 4, 9, ${0.18 * shade})`);
+        dark.addColorStop(1, `rgba(2, 4, 9, ${0.5 * shade})`);
         ctx.fillStyle = dark;
         disc();
         ctx.fill();
@@ -778,9 +944,18 @@
       const lit = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * 0.5);
       lit.addColorStop(0, blend([206, 224, 255, 0.5], [255, 248, 228, 0.7], sun));
       lit.addColorStop(1, blend([206, 224, 255, 0], [255, 248, 228, 0], sun));
-      ctx.fillStyle = lit;
-      ring(R - 1, R + thick * 0.7);
-      ctx.fill();
+      feather(lit, thick * 0.9, power, 1.1);
+
+      // at sunrise and sunset the air over that stretch of horizon burns
+      if (gold > 0.01) {
+        const [gx, gy] = polar(R, clamp(sunBearing, -reach, reach));
+        const fire = ctx.createRadialGradient(gx, gy, 0, gx, gy, W * 0.42);
+        fire.addColorStop(0, `rgba(255, 196, 120, ${0.9 * gold})`);
+        fire.addColorStop(0.25, `rgba(255, 132, 70, ${0.55 * gold})`);
+        fire.addColorStop(0.6, `rgba(232, 96, 110, ${0.2 * gold})`);
+        fire.addColorStop(1, "rgba(200, 90, 140, 0)");
+        feather(fire, thick, 1, 1.7);
+      }
 
       // airglow: the faint green line that rides above the night horizon
       if (night > 0.02) {
@@ -1642,6 +1817,12 @@
       const wanted = sunWanted();
       dusk = wanted > dusk ? Math.min(wanted, dusk + dt / 2.2) : Math.max(wanted, dusk - dt / 2.2);
       sun = smooth(0, 1, dusk);
+      // and the sun and moon take a moment to find their real places, or
+      // to go back to their fixed ones
+      const following = realWanted();
+      follow =
+        following > follow ? Math.min(following, follow + dt / 1.6) : Math.max(following, follow - dt / 1.6);
+      real = smooth(0, 1, follow);
       if (land && landFade < 1) landFade = Math.min(1, landFade + dt / 1.4);
       updateTiles();
       draw();
@@ -1683,15 +1864,24 @@
         else stop();
       }).observe(hero);
     }
-    // the light/dark switch (or the system, when the visitor has not chosen).
+    // the light/dark switch, or sunrise and sunset in auto mode.
     // the running loop picks the change up by itself; when it is stopped —
     // off screen, or for reduced motion — jump straight to the new light.
     new MutationObserver(() => {
       if (frame !== null) return;
       dusk = sunWanted();
       sun = dusk;
+      follow = realWanted();
+      real = follow;
       draw();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-dark"] });
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-dark", "data-mode"],
+    });
+    // a still frame goes out of date as the real sun moves on
+    window.setInterval(() => {
+      if (frame === null && real > 0 && !document.hidden) draw();
+    }, 30000);
 
     // labels are drawn with a web font; repaint once it has arrived, and
     // re-measure, since the copy above the satellite may have reflowed
