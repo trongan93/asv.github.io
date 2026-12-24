@@ -29,4 +29,24 @@ section.background[style*="--image"]:before {
   opacity: 0.45;
 }
 
+main[data-post] > section.background[style*="--image"]:first-of-type {
+  overflow: hidden;
+}
+
+main[data-post] > section.background[style*="--image"]:first-of-type:before {
+  inset: -40px;
+  filter: blur(18px) saturate(1.15);
+  opacity: 0.6;
+}
+
+[data-dark=false] main[data-post] > section.background[style*="--image"]:first-of-type {
+  --scrim: linear-gradient(180deg, #f5f8fc8c 0%, #f5f8fc80 55%, #ffffffe6 100%);
+  --text-muted: #2a3a52;
+}
+
+[data-dark=false] main[data-post] > section.background[style*="--image"]:first-of-type:before {
+  filter: blur(18px) saturate(1.35);
+  opacity: 0.9;
+}
+
 /*# sourceMappingURL=background.css.map */
