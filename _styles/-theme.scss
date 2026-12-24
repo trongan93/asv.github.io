@@ -48,7 +48,9 @@
   --shadow-sm: 0 1px 2px #0f1b2d0f, 0 1px 3px #0f1b2d0a;
   --shadow: 0 1px 2px #0f1b2d0d, 0 4px 12px #0f1b2d14;
   --shadow-lg: 0 2px 4px #0f1b2d0d, 0 12px 28px #0f1b2d1f;
-  --scrim: linear-gradient(180deg, #041324e6 0%, #04132499 45%, #041324e6 100%);
+  // over a section's background photo: light here, as the text on it is
+  // dark (a section marked dark=true takes the dark theme's scrim instead)
+  --scrim: linear-gradient(180deg, #f5f8fcd9 0%, #f5f8fcad 45%, #ffffffeb 100%);
   // soft coloured halo behind hovered cards and focal images
   --glow: 0 0 0 1px #0a5f9e24, 0 18px 44px -18px #0a5f9e59;
 }

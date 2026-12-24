@@ -7,7 +7,7 @@
     {% if page.url == "/" %}
       {% include hero.html %}
     {% endif %}
-    <main id="main"{% if page.url == "/" %} data-home{% endif %}>
+    <main id="main"{% if page.url == "/" %} data-home{% endif %}{% if page.layout == "post" %} data-post{% endif %}>
       {% include content.html content=content %}
     </main>
     {% include footer.html %}
