@@ -27,7 +27,7 @@ function tell(id) {
 
 // ---------------------------------------------------------------- choosing a theme
 let now = "", there = false, asked = 0;
-async function choose(id, { ms = 1300, push = true } = {}) {
+async function choose(id, { ms = 1300, push = true, tour = false } = {}) {
   if (!names.includes(id)) id = "";
   const mine = ++asked;
   opening.dataset.scene = id || "home";                      // site.js asks for this one when it starts the stage, before or after us
@@ -35,7 +35,7 @@ async function choose(id, { ms = 1300, push = true } = {}) {
   for (const c of cells) { const on = c.dataset.theme === id; $("button", c).setAttribute("aria-pressed", on); c.toggleAttribute("data-now", on); }
   if (id) open(id);
   for (const t of sets) t.hidden = t.dataset.for !== id;
-  tell(id);
+  tell(tour ? "" : id);
   explore.search = `?explore=${id ? OBJECT[id] ?? "earth" : "optical"}`;
   if (push) { const u = new URL(location); id ? u.searchParams.set("theme", id) : u.searchParams.delete("theme"); u.hash = ""; history.pushState(null, "", u); }
   for (const k in tools) if (k !== id) tools[k].leave?.();
@@ -46,7 +46,8 @@ async function choose(id, { ms = 1300, push = true } = {}) {
 }
 // on a phone one text at a time
 const open = (id) => { for (const c of cells) c.toggleAttribute("data-open", c.dataset.theme === id); };
-for (const c of cells) $("button", c).addEventListener("click", () => choose(now === c.dataset.theme ? "" : c.dataset.theme));
+for (const c of cells) $("button", c).addEventListener("click", () => { const id = c.dataset.theme, mine = kept === id; kept = ""; choose(now === id && !mine ? "" : id); });
+let kept = "";                                                 // the theme in the picture when a touch ended the round: a press on its name keeps it
 const wanted = () => new URLSearchParams(location.search).get("theme") ?? "";
 addEventListener("popstate", () => { if (wanted() !== now && !new URLSearchParams(location.search).has("explore")) choose(wanted(), { push: false }); });
 
@@ -166,6 +167,9 @@ function seen({ lat, lon }, alt) {                        // Taipei from the sat
   return { bearing: Math.atan2(Math.sin(l) * Math.cos(q), Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(l)) / D, below: Math.atan2(k * Math.sin(c), 1 - k * Math.cos(c)) / D, el: Math.atan2(Math.cos(c) - k, Math.sin(c)) / D, range: Math.sqrt(R * R + (R + alt) ** 2 - 2 * R * (R + alt) * Math.cos(c)) };
 }
 let aim = null;
+// the size of the read-out is asked for only when its words change: to ask costs the layout of the whole page, and this runs in every picture
+const out = { up: $("[data-up]", read), down: $("[data-down]", read), range: $("[data-out=range]", read), el: $("[data-out=el]", read) };
+let says = "", readW = 0, readH = 0;
 tools["comms-security"] = {
   line: "",
   start() { aim = null; orbit.value = Math.round(((15.5 - FROM) / (TO - FROM)) * 1000); },
@@ -174,10 +178,10 @@ tools["comms-security"] = {
   draw() {
     const c = s.state.cam, v = seen(c, c.alt), up = v.el > 0, from = s.anchor("optical.antenna"), to = s.project(TPE.lat, TPE.lon), ok = up && to.visible;
     show(taipei, to.visible && to.y < H - 20); at(taipei, to.x + 10, to.y - 13);
-    $("[data-up]", read).hidden = !up; $("[data-down]", read).hidden = up;
-    $("[data-out=range]", read).textContent = `${(Math.round(v.range / 10) * 10).toLocaleString("en-US")} km`; $("[data-out=el]", read).textContent = `${Math.round(v.el)}°`;
+    const far = Math.round(v.range / 10) * 10, high = Math.round(v.el), line = [up, far, high, W].join();
+    if (line !== says) { says = line; out.up.hidden = !up; out.down.hidden = up; out.range.textContent = `${far.toLocaleString("en-US")} km`; out.el.textContent = `${high}°`; readW = read.offsetWidth; readH = read.offsetHeight; }
     // the read-out stands beside the line: at its right, or at its left where the right has no room; and above the name of Taipei
-    const w = read.offsetWidth, h = read.offsetHeight, my = ok ? from.y + (to.y - from.y) * 0.55 : from.y + 92, on = (y) => (ok ? from.x + (to.x - from.x) * clamp((y - from.y) / (to.y - from.y || 1), 0, 1) : from.x);
+    const w = readW, h = readH, my = ok ? from.y + (to.y - from.y) * 0.55 : from.y + 92, on = (y) => (ok ? from.x + (to.x - from.x) * clamp((y - from.y) / (to.y - from.y || 1), 0, 1) : from.x);
     let y = clamp(my - 24, 70, H - 170); if (to.visible && to.y > from.y) y = Math.max(Math.min(y, to.y - 23 - h), Math.min(from.y + 14, y));
     const a = on(y), b = on(y + h), right = Math.max(a, b) + 14, left = Math.min(a, b) - 14 - w; show(read, from.visible || from.x > 0);
     at(read, right + w <= W - 12 || left < 12 ? Math.min(right, W - w - 12) : left, y);
@@ -234,6 +238,35 @@ replay?.addEventListener("click", async () => {
   if (scrollY > 2) { scrollTo({ top: 0, behavior: "smooth" }); for (let i = 0; i < 40 && scrollY > 1; i++) await new Promise((r) => setTimeout(r, 25)); if (scrollY > 1) scrollTo({ top: 0, behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); }
   await (await import("../scene/intro.js")).play({ replay: true }); if (key) explore.focus({ preventScroll: true });
 });
+
+// ---------------------------------------------------------------- the round: left alone, the sky shows the four themes by itself, one after the other, and comes home again
+// It begins when the page has rested at its top for REST; each picture stands for STAY, and the line over its name fills meanwhile. A touch, a key, the wheel or scrolling ends it for this visit of the page: what is in
+// the picture stays, now with its tool. Not with reduced motion, with the motion switch off, on data saver, without the live scene, or when the address has already chosen a theme.
+const REST = 7000, STAY = 9000, FLY = 2600, LAPS = 3, ROUND = [...names, ""];
+const ACT = { "sar-fusion": (k) => setBorder(0.5 - 0.27 * Math.sin(2 * Math.PI * k)), "comms-security": (k) => { orbit.value = 350 + 50 * (0.5 - 0.5 * Math.cos(Math.PI * k)); orbit.dispatchEvent(new Event("input")); } };      // what the hand could do there, done slowly
+// on a phone only the first two names are on the screen: the picture says itself which theme it is. A press on it leads to the text
+const tag = Object.assign(document.createElement("a"), { className: "round-name", href: "#themes" }); explore.parentNode.prepend(tag);
+tag.addEventListener("click", (e) => { e.preventDefault(); const id = kept || now; kept = ""; if (id) choose(id); $("#themes").scrollIntoView({ block: "start", behavior: "smooth" }); });
+const title = (id) => (id ? $$("button [lang]", cells[names.indexOf(id)]).map((e) => e.outerHTML).join(" ") : "");
+let round = false, over = quiet.matches || navigator.connection?.saveData || wanted() !== "" || new URLSearchParams(location.search).has("explore"), since = performance.now(), n = -1;
+const OPEN = CSS.supports("selector(:popover-open)") ? "dialog[open], :popover-open" : "dialog[open]";
+const calm = () => s.live && there && !document.hidden && root.dataset.intro === undefined && root.dataset.exploring === undefined && root.dataset.motion !== "off" && scrollY < innerHeight * 0.2 && !document.querySelector(OPEN);
+async function next() {
+  if (++n >= LAPS * ROUND.length) return stop();
+  const id = ROUND[n % ROUND.length]; tag.innerHTML = title(id); round = true; since = Infinity; opening.dataset.round = ""; await choose(id, { ms: FLY, push: false, tour: true });
+  if (!round) return; const t0 = (since = performance.now());
+  const act = (t) => { if (!round || now !== id || t - t0 > STAY) return; if (!document.hidden) ACT[id]((t - t0) / STAY); requestAnimationFrame(act); }; if (ACT[id]) requestAnimationFrame(act);
+  setTimeout(() => round && now === id && s.soon(ROUND[(n + 1) % ROUND.length]), STAY / 3);
+}
+// the tool comes when the finger is gone again: else it would appear under it, and the tap would press it
+function stop() { over = true; if (!round) return; round = false; setTimeout(() => delete opening.dataset.round, 400); kept = now; setTimeout(() => (kept = ""), 1200); if (now) tell(now); }
+if (!over) {
+  const beat = setInterval(() => { if (over) return clearInterval(beat); if (!calm()) { if (round && root.dataset.motion === "off") stop(); since = Math.max(since, performance.now() - (round ? STAY / 2 : 0)); return; } if (performance.now() - since > (round ? STAY : REST)) next(); }, 250);
+  // before the round a hand only makes it wait; in the round it ends it. What happens during the opening flight belongs to the flight
+  const hand = () => { if (root.dataset.intro !== undefined) return; round ? stop() : (since = performance.now()); };
+  for (const type of ["pointerdown", "wheel", "touchmove", "keydown"]) addEventListener(type, hand, { passive: true, capture: true });
+  addEventListener("scroll", () => scrollY > 40 && hand(), { passive: true });
+}
 
 // ---------------------------------------------------------------- start
 measure();

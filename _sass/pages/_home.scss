@@ -77,6 +77,16 @@ html[data-js] & .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
   &::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--k, var(--ac)); transform: scaleX(0); transform-origin: 0; transition: transform var(--scene) var(--ease); }
   &[data-now]::before { transform: none; }
 }
+// the round (home.js): the line over the name fills while its picture stands, and no tool is there until a hand comes
+.opening[data-round] .tool-set { display: none; }
+.round-name { display: none; }
+@media (max-width: 600px) {
+  .opening[data-round] .round-name:not(:empty) {
+    display: block; margin-right: auto; padding: 2px 0; border-radius: 9px; background: color-mix(in srgb, var(--bg) 50%, transparent); box-shadow: 0 0 9px 8px color-mix(in srgb, var(--bg) 50%, transparent); font-size: 14px; line-height: 1.4; text-decoration: none;
+    [lang] { display: block; } [lang|="zh"] { color: color-mix(in srgb, var(--ink) 62%, var(--mid)); }
+  }
+}
+.opening[data-round] ~ .themes .theme[data-now] { &::before, .theme-name::before { transition: transform 11.4s linear; } }
 .theme-name { font-size: clamp(18px, 1.41vw, 20.3px); font-weight: 400; line-height: 1.3; letter-spacing: -.01em; }
 .theme-name button {
   position: relative; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 5px 12px; width: 100%; height: 100%; padding: 17px 0 12px; font-weight: inherit;
