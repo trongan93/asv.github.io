@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-dark="false">
+<html lang="en" data-dark="false" data-mode="auto">
   <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <!--
   put your analytics (e.g. Google Analytics) tracking code here
 -->
@@ -41,7 +42,9 @@
 
 
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
 
 <title>Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform | AeroSat Vision Lab</title>
 
@@ -51,24 +54,25 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://asvlab.com/projects/cansat-disaster-reconstruction/">
 
-<!-- tints browser chrome on mobile to match the site header -->
-<meta name="theme-color" content="#0b1220">
+<!-- colour of the browser bar on phones; head-script.html keeps it in step with the theme -->
+<meta name="theme-color" content="#eef0f2">
 
 <meta name="title" content="Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform">
-<meta name="description" content="Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。&lt;br/&gt;方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。&lt;br/&gt; 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。&lt;br/&gt; Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. &lt;br/&gt; The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. &lt;br/&gt; To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets.&lt;br/&gt; Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.
-">
+<meta name="description" content="Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。 方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。 Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets. Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.">
 
 <meta property="og:title" content="Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform">
 <meta property="og:site_title" content="AeroSat Vision Lab">
-<meta property="og:description" content="Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。&lt;br/&gt;方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。&lt;br/&gt; 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。&lt;br/&gt; Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. &lt;br/&gt; The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. &lt;br/&gt; To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets.&lt;br/&gt; Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.
-">
+<meta property="og:description" content="Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。 方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。 Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets. Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.">
 <meta property="og:url" content="https://asvlab.com/projects/cansat-disaster-reconstruction/">
 <meta property="og:image" content="https://asvlab.com/images/share.jpg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
 <meta property="og:locale" content="en_US">
 
 <meta property="twitter:title" content="Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform">
-<meta property="twitter:description" content="Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。&lt;br/&gt;方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。&lt;br/&gt; 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。&lt;br/&gt; Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. &lt;br/&gt; The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. &lt;br/&gt; To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets.&lt;br/&gt; Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.
-">
+<meta property="twitter:description" content="Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。 方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。 Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets. Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.">
 <meta property="twitter:url" content="https://asvlab.com/projects/cansat-disaster-reconstruction/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:image" content="https://asvlab.com/images/share.jpg">
@@ -84,8 +88,7 @@
       "@type": "WebSite",
     
     "name": "Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform",
-    "description": "Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。<br/>方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。<br/> 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。<br/> Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. <br/> The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. <br/> To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets.<br/> Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.
-",
+    "description": "Pioneering AI and Satellite Innovation. 本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。 方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。 Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets. Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.",
     "headline": "Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform",
     "publisher": {
       "@type": "Organization",
@@ -96,493 +99,236 @@
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="https://asvlab.com/feed.xml">
-  <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
+  
+  
+  
+  
+  <script>
+(() => {
+  const root = document.documentElement, KEY = "dark-mode", DAY = 864e5, RAD = Math.PI / 180, LAT = 25.04 * RAD, LON = 121.54;
+  const { sin, cos, asin, acos, atan2, round } = Math;
+  root.dataset.js = "";
+  const visit = () => { try { for (const [name, value] of [["motion", "off"], ["turned", ""]]) sessionStorage.getItem(name) === null ? delete root.dataset[name] : (root.dataset[name] = value); } catch {} };
+  visit();
+  addEventListener("pageshow", (e) => { if (e.persisted) { visit(); document.dispatchEvent(new Event("motion")); } });      // Back shows a page as it was left
+
+  // the clock
+  const start = Date.now(), ask = new URLSearchParams(location.search).get("sky");
+  let base = start, rate = 1, shown = null;
+  if (ask === "demo") rate = DAY / 9e4;
+  else if (ask) {
+    const today = new Date(start + 8 * 36e5).toISOString().slice(0, 11);
+    const t = Date.parse((/^\d{1,2}:\d\d$/.test(ask) ? today + ask.padStart(5, "0") : ask).replace(/(T\d\d:\d\d(:\d\d)?)$/, "$1+08:00"));
+    if (t) base = t;
+  }
+  const real = () => base + (Date.now() - start) * rate;
+
+  // the Sun: low-precision formulas of the Astronomical Almanac, good to a minute or so.
+  // dec = declination, hour = hour angle at Taipei; both in radians
+  const place = (ms) => {
+    const d = (ms - 946728e6) / DAY, g = (357.529 + .98560028 * d) * RAD, q = 280.459 + .98564736 * d;
+    const l = (q + 1.915 * sin(g) + .02 * sin(2 * g)) * RAD, e = (23.439 - 36e-8 * d) * RAD;
+    const h = (280.46062 + 360.98564737 * d + LON) * RAD - atan2(cos(e) * sin(l), cos(l));
+    return { dec: asin(sin(e) * sin(l)), hour: h - 2 * Math.PI * round(h / 2 / Math.PI) };
+  };
+  const sun = (date) => {
+    const { dec, hour } = place(+date);
+    return {
+      altitude: asin(sin(LAT) * sin(dec) + cos(LAT) * cos(dec) * cos(hour)) / RAD,
+      azimuth: (atan2(-cos(dec) * sin(hour), sin(dec) * cos(LAT) - cos(dec) * cos(hour) * sin(LAT)) / RAD + 360) % 360,
+    };
+  };
+  const EDGE = -.833;                                   // the upper rim of the Sun touches the horizon
+  const day = (date) => {
+    const midday = Math.floor((+date + 8 * 36e5) / DAY) * DAY + 4 * 36e5;      // 12:00 in Taipei
+    const at = (side) => {
+      let t = midday;
+      for (let i = 0; i < 4; i++) {
+        const { dec, hour } = place(t), half = acos((sin(EDGE * RAD) - sin(LAT) * sin(dec)) / (cos(LAT) * cos(dec)));
+        t -= (hour - side * half) / (2 * Math.PI) * DAY;
+      }
+      return t;
+    };
+    return { rise: at(-1), noon: at(0), set: at(1) };
+  };
+
+  // the version of the site
+  let mode = "auto";
+  try { mode = { light: "light", dark: "dark" }[sessionStorage.getItem(KEY)] || mode; } catch {}
+  const now = () => new Date(shown ?? real());
+  const apply = (force) => {
+    const dark = shown === null && mode !== "auto" ? mode === "dark" : sun(now()).altitude < EDGE;
+    const changed = root.dataset.dark !== String(dark) || root.dataset.mode !== mode;
+    if (changed) {
+      if (document.body) root.dataset.fade = "";           // a change while the page is open: the pictures fade too
+      root.dataset.dark = dark; root.dataset.mode = mode;
+      document.querySelector("meta[name=theme-color]")?.setAttribute("content", dark ? "#050608" : "#eef0f2");
+    }
+    if (changed || force) document.dispatchEvent(new CustomEvent("sky", { detail: { dark, mode, date: now(), preview: shown !== null } }));
+  };
+  window.sky = {
+    now, sun, day, fast: rate > 1,
+    get dark() { return root.dataset.dark === "true"; },
+    get previewing() { return shown !== null; },
+    get mode() { return mode; },
+    set mode(m) {
+      mode = m; shown = null;
+      try { m === "auto" ? sessionStorage.removeItem(KEY) : sessionStorage.setItem(KEY, m); } catch {}
+      apply(true);
+    },
+    preview(ms) { shown = ms; apply(true); },
+  };
+  apply();
+  setInterval(() => shown === null && mode === "auto" && apply(rate > 1), rate > 1 ? 100 : 2e4);
+  document.addEventListener("visibilitychange", () => document.hidden || apply());
+
+
+  // the travelling picture
+  const mark = (path) => {
+    const el = [...document.querySelectorAll("[data-hero]")].find((x) => new URL(x.dataset.hero, location).pathname === path);
+    if (el) el.style.viewTransitionName = "hero-picture";
+    return el;
+  };
+  const swap = async (e, other) => {
+    if (!e.viewTransition) return;
+    e.viewTransition.ready.catch(() => {});                 // a skipped transition is no error
+    const el = mark(location.pathname) || (other && mark(new URL(other).pathname));
+    try { await e.viewTransition.finished; } catch {} finally { if (el) el.style.viewTransitionName = ""; }
+  };
+  addEventListener("pageswap", (e) => swap(e, e.activation?.entry?.url));
+  addEventListener("pagereveal", (e) => swap(e, window.navigation?.activation?.from?.url));
+})();
+</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  {
+    let seen = false;
+    try { seen = sessionStorage.fonts === "1"; } catch {}
+    document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap" ${seen ? "" : `media="print" onload="this.media='all';try{sessionStorage.fonts=1}catch{}"`}>`);
+  }
+</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap"></noscript>
 
-<!-- latin fonts: url is generated automatically from the theme file -->
+  <link rel="stylesheet" href="/_styles/site.css?v=1798213002">
 
-<link href="https://fonts.googleapis.com/css2?display=swap&&family=Barlow:ital,wght@0,200;0,400;0,500;0,600;0,700;1,200;1,400;1,500;1,600;1,700&amp;family=Roboto+Mono:ital,wght@0,200;0,400;0,500;0,600;0,700;1,200;1,400;1,500;1,600;1,700" rel="stylesheet">
+  <script type="importmap">{"imports":{"/assets/js/figures/course-attitude.js":"/assets/js/figures/course-attitude.js?v=1798213002","/assets/js/figures/course-kernel.js":"/assets/js/figures/course-kernel.js?v=1798213002","/assets/js/figures/course-network.js":"/assets/js/figures/course-network.js?v=1798213002","/assets/js/figures/course-parts.js":"/assets/js/figures/course-parts.js?v=1798213002","/assets/js/figures/course-schedule.js":"/assets/js/figures/course-schedule.js?v=1798213002","/assets/js/figures/course-vee.js":"/assets/js/figures/course-vee.js?v=1798213002","/assets/js/figures/find-ships.js":"/assets/js/figures/find-ships.js?v=1798213002","/assets/js/figures/map.js":"/assets/js/figures/map.js?v=1798213002","/assets/js/figures/one-pass.js":"/assets/js/figures/one-pass.js?v=1798213002","/assets/js/figures/quantise.js":"/assets/js/figures/quantise.js?v=1798213002","/assets/js/figures/through-cloud.js":"/assets/js/figures/through-cloud.js?v=1798213002","/assets/js/pages/contact.js":"/assets/js/pages/contact.js?v=1798213002","/assets/js/pages/courses.js":"/assets/js/pages/courses.js?v=1798213002","/assets/js/pages/home.js":"/assets/js/pages/home.js?v=1798213002","/assets/js/pages/news.js":"/assets/js/pages/news.js?v=1798213002","/assets/js/pages/projects.js":"/assets/js/pages/projects.js?v=1798213002","/assets/js/pages/research.js":"/assets/js/pages/research.js?v=1798213002","/assets/js/pages/team.js":"/assets/js/pages/team.js?v=1798213002","/assets/js/parts/article.js":"/assets/js/parts/article.js?v=1798213002","/assets/js/parts/clock.js":"/assets/js/parts/clock.js?v=1798213002","/assets/js/parts/compare.js":"/assets/js/parts/compare.js?v=1798213002","/assets/js/parts/copy.js":"/assets/js/parts/copy.js?v=1798213002","/assets/js/parts/figure.js":"/assets/js/parts/figure.js?v=1798213002","/assets/js/parts/filters.js":"/assets/js/parts/filters.js?v=1798213002","/assets/js/parts/finder.js":"/assets/js/parts/finder.js?v=1798213002","/assets/js/parts/lightbox.js":"/assets/js/parts/lightbox.js?v=1798213002","/assets/js/parts/rows.js":"/assets/js/parts/rows.js?v=1798213002","/assets/js/parts/scale.js":"/assets/js/parts/scale.js?v=1798213002","/assets/js/parts/strip.js":"/assets/js/parts/strip.js?v=1798213002","/assets/js/parts/words.js":"/assets/js/parts/words.js?v=1798213002","/assets/js/scene/city-glsl.js":"/assets/js/scene/city-glsl.js?v=1798213002","/assets/js/scene/city-mesh.js":"/assets/js/scene/city-mesh.js?v=1798213002","/assets/js/scene/city.js":"/assets/js/scene/city.js?v=1798213002","/assets/js/scene/controls.js":"/assets/js/scene/controls.js?v=1798213002","/assets/js/scene/explore.js":"/assets/js/scene/explore.js?v=1798213002","/assets/js/scene/glsl.js":"/assets/js/scene/glsl.js?v=1798213002","/assets/js/scene/intro.js":"/assets/js/scene/intro.js?v=1798213002","/assets/js/scene/space.js":"/assets/js/scene/space.js?v=1798213002","/assets/js/scene/stage.js":"/assets/js/scene/stage.js?v=1798213002","/assets/js/site.js":"/assets/js/site.js?v=1798213002"}}</script>
 
-<!--
-  CJK face for the site's Chinese copy. Linked by hand rather than via the
-  theme file, because the auto-generated url always asks for italics and
-  Noto Sans TC has no italic (which would 400 the whole request).
-  Google serves this split by unicode-range, so browsers only fetch the
-  subsets a page actually uses.
--->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script type="module" src="/assets/js/site.js?v=1798213002"></script>
 
-<!--
-  Display face for headings and the hero. Linked by hand for the same reason
-  as the CJK face: it has no italic, so it cannot go through the theme file.
--->
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
-<!-- Font Awesome icons (load asynchronously due to size) -->
-
-<link href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
-<noscript>
-  <link href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" rel="stylesheet">
-</noscript>
-
-  <!-- third party styles -->
-<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
-<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
-
-<!-- include all sass in styles folder (?v= busts browser caches on each build) -->
-
-
-  
-    <link href="/_styles/-theme.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/alert.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/all.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/anchor.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/area.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/background.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/badge.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/bilingual-title.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/body.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/bold.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/button.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/card.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/checkbox.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/citation.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/code.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/cols.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/dark-toggle.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/feature.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/figure.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/float.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/font.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/footer.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/form.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/grant.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/grid.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/header.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/heading.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/hero.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/highlight.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/icon.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/image.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/link.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/list.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/main.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/metrics.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/news.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/paragraph.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/partner-grid.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/portrait.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-excerpt.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-info.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-nav.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/profile-link.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/quote.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/reveal.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/rule.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/search-box.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/search-info.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/section.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/stat.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/statement.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/table.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/tags.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/team.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/textbox.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/timeline.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/tooltip.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/util.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/year-jump.css?v=1798089777" rel="stylesheet">
-  
-
-
-<!-- include all css in styles folder -->
-
-
-
-  <!-- third party scripts -->
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
-<script src="https://unpkg.com/mark.js@8" defer></script>
-
-<!-- MathJax for LaTeX equations added by Andrew Bui 2026/3/1-->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/images/*","/*.pdf","/feed.xml"]}}]},"eagerness":"moderate"}]}</script>
 <script>
   window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true
-    },
-    options: {
-      skipHtmlTags: ['script','noscript','style','textarea','pre','code'],
-      // Currency is written as "NT$1,234", so two amounts in one block look
-      // exactly like $...$ inline math and MathJax eats the text between them.
-      // Elements carrying money opt out with class="tex2jax_ignore". Single-$
-      // delimiters stay enabled because project write-ups use real inline math.
-      ignoreHtmlClass: 'tex2jax_ignore',
-      processHtmlClass: 'tex2jax_process'
-    }
+    tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true },
+    options: { ignoreHtmlClass: "tex2jax_ignore", processHtmlClass: "tex2jax_process" },
+    // a formula with an & but no environment around it is an aligned one
+    startup: { ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.document.inputJax[0].preFilters.add(({ math }) => { if (math.math.includes("&") && !math.math.includes("\\begin")) math.math = `\\begin{aligned}${math.math}\\end{aligned}`; });
+    } }
   };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<!-- include all js in scripts folder -->
 
-
-
-
-  <script src="/_scripts/anchors.js?v=1798089777"></script>
-
-  <script src="/_scripts/chrome.js?v=1798089777"></script>
-
-  <script src="/_scripts/dark-mode.js?v=1798089777"></script>
-
-  <script src="/_scripts/fetch-tags.js?v=1798089777"></script>
-
-  <script src="/_scripts/hero.js?v=1798089777"></script>
-
-  <script src="/_scripts/search.js?v=1798089777"></script>
-
-  <script src="/_scripts/site-search.js?v=1798089777"></script>
-
-  <script src="/_scripts/table-wrap.js?v=1798089777"></script>
-
-  <script src="/_scripts/timeline.js?v=1798089777"></script>
-
-  <script src="/_scripts/tooltip.js?v=1798089777"></script>
-
-
-<script>MathJax={"tex":{"inlineMath":[["$","$"],["\\(","\\)"]],"displayMath":[["$$","$$"],["\\[","\\]"]]},"svg":{"fontCache":"global"}}</script><script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
-  <body>
+  <body data-page="project">
     <a class="skip-link" href="#main">Skip to content</a>
-    
-
-
-
-
-
-
-
-
-<header class="site-header">
-  <a href="/" class="home">
-    
-      <span class="logo">
-        
-          <img src="/images/logo.png" alt="logo">
-        
-      </span>
-    
-    
-      <span class="title-text" data-tooltip="Home">
-        
-          <span class="title">AeroSat Vision Lab</span>
-        
-        
-          <span class="subtitle">Pioneering AI and Satellite Innovation</span>
-        
-      </span>
-    
-  </a>
-
-  
-  <button type="button" class="dark-toggle" data-tooltip="Light / dark" aria-label="change light/dark mode" onclick="onDarkToggleChange()">
-    <span class="dark-toggle-sun"></span>
-    <span class="dark-toggle-moon"></span>
-  </button>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav aria-label="Main">
-    
-    
-      
-        
-        
-        
-        <a href="/research/" data-tooltip="Publications and research areas">
-          Research
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/projects/" data-tooltip="Funded programs, software, and datasets" aria-current="page">
-          Projects
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/team/" data-tooltip="">
-          Team
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/news/" data-tooltip="Research results, events, and lab updates">
-          Lab News
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/courses/" data-tooltip="Teaching and training">
-          Courses
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/contact/" data-tooltip="Email, address, and location">
-          Contact
-        </a>
-      
-    
-  </nav>
+    <header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-logo"><img src="/images/logo.png" alt="logo" width="500" height="200"></span>
+      <span class="brand-name">AeroSat <b>Vision Lab</b><small>Pioneering AI and Satellite Innovation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span></a><a href="/projects/" aria-current="true"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span></a><a href="/courses/"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span></a><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span></a></nav>
+    <div class="head-tools js-only">
+      <button type="button" class="tool" data-finder aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜尋全站 Search the site" data-tooltip="搜尋 Search　/"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg></button>
+      <button type="button" class="tool theme-icon" popovertarget="theme-pop" aria-label="外觀 Appearance" data-tooltip="外觀 Appearance"><svg class="icon icon-circle-half-stroke" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.25v2M10 15.75v2M2.25 10h2M15.75 10h2M4.5 4.5l1.45 1.45M14.05 14.05l1.45 1.45M4.5 15.5l1.45-1.45M14.05 5.95 15.5 4.5"/></svg><svg class="icon icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.1A7 7 0 1 1 7.9 3.5a5.6 5.6 0 0 0 8.6 8.6z"/></svg></button>
+      <button type="button" class="tool tool--menu" data-menu aria-haspopup="dialog" aria-controls="menu" aria-label="選單 Menu"><svg class="icon icon-bars" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.25h14M3 12.75h14"/></svg></button>
+    </div>
+  </div>
 </header>
 
-    
-    <main id="main">
-      <!--
-  modify main content of page:
-  - add section breaks
-  - attach section properties
-  - filter out blank sections
--->
+<div class="theme-pop panel" id="theme-pop" popover lang="zh-Hant" data-ui>
+  <fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-head" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-head" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-head" value="dark"><span>深色 Dark</span></label>
+</fieldset>
 
+  <p data-sun-times></p>
+  <label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>
 
+</div>
 
+<dialog class="menu" id="menu" aria-label="選單 Menu">
+  <div class="menu-top">
+    <a href="/" class="brand-logo"><img src="/images/logo.png" alt="logo" width="500" height="200" loading="lazy"></a>
+    <button type="button" class="tool" data-close aria-label="關閉 Close"><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Main"><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span><small>Publications and research areas</small></a><a href="/projects/" aria-current="true"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span><small>Funded programs, software, and datasets</small></a><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span><small>Research results, events, and lab updates</small></a><a href="/courses/"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span><small>Teaching and training</small></a><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span><small>Email, address, and location</small></a></nav>
+  <div class="menu-foot" lang="zh-Hant" data-ui>
+    <button type="button" class="btn" data-finder aria-haspopup="dialog"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span>搜尋 Search</span></button>
+    <fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-menu" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-menu" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-menu" value="dark"><span>深色 Dark</span></label>
+</fieldset>
 
+  </div>
+</dialog>
 
+    <main id="main" tabindex="-1">
+      <article class="article article--project article--mat">
+  <header class="article-head">
+    <div class="wrap article-top">
+      <div class="article-title">
+        <a class="more" href="/projects/"><svg class="icon icon-arrow-left" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3.5M8.5 5l-5 5 5 5"/></svg><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a>
+        <h1 lang="en">Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform</h1>
+        <p class="article-sub" lang="zh-Hant" data-ui>基於罐頭衛星 (CanSAT) 平台以邊緣運算的半監督學習模型</p>
+      </div>
+      <span class="cover cover--plate" style="--r:1.546"><img src="/images/projects/Result-water.png" width="1600" height="1035" srcset="/assets/img/w/projects/Result-water-640.webp 640w, /assets/img/w/projects/Result-water-1320.webp 1320w, /assets/img/w/projects/Result-water-1600.webp 1600w" sizes="(min-width: 900px) 60vw, 100vw" data-hero="/projects/cansat-disaster-reconstruction/" alt="Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform" fetchpriority="high" decoding="async">
+</span>
+    </div>
+    <div class="wrap article-bar">
+      <div class="post-info">
+        <p><span class="low"><span lang="zh-Hant">日期</span> <span lang="en">Date</span></span> <time class="ink" datetime="2026-02-28">February 28, 2026</time></p>
+        <p><span class="low"><span lang="zh-Hant">標籤</span> <span lang="en">Tags</span></span> <span class="ink">NSTC, 國科會計畫</span></p>
+      </div>
+    </div>
+  </header>
+  <div class="wrap article-body">
+    <div class="rail">
+      
+      <dl class="facts tex2jax_ignore" lang="zh-Hant" data-ui>
+        <div><dt><span lang="zh-Hant">角色</span> <span lang="en">Role</span></dt><dd>計畫主持人 · PI</dd></div>
+        <div><dt><span lang="zh-Hant">期間</span> <span lang="en">Period</span></dt><dd>2024-12 – 2025-11</dd></div>
+        <div><dt><span lang="zh-Hant">類別</span> <span lang="en">Scheme</span></dt><dd>新進人員研究計畫<br><span lang="en">Early-Career Researcher Project</span></dd></div>
+        <div><dt><span lang="zh-Hant">計畫編號</span> <span lang="en">No.</span></dt><dd>NSTC 113-2222-E-027-011</dd></div>
+      </dl>
+      
+      <div class="rail-stick"><nav class="toc" aria-label="本文內容 Contents">
+  <button class="toc-now js-only" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-word"><span lang="zh-Hant">本文內容</span> <span lang="en">Contents</span></span><span class="toc-here"></span><svg class="icon icon-angle-down" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7.5 10 13l5.5-5.5"/></svg></button>
+  <ol id="toc-list"><li class="toc-1"><a href="#前言--introduction"><span lang="zh-Hant">前言</span><span class="sr"> / </span><span lang="en">Introduction</span></a></li><li class="toc-1"><a href="#研究目的--research-objectives"><span lang="zh-Hant">研究目的</span><span class="sr"> / </span><span lang="en">Research Objectives</span></a></li><li class="toc-1"><a href="#文獻探討--literature-review"><span lang="zh-Hant">文獻探討</span><span class="sr"> / </span><span lang="en">Literature Review</span></a></li><li class="toc-1"><a href="#研究方法--research-methods"><span lang="zh-Hant">研究方法</span><span class="sr"> / </span><span lang="en">Research Methods</span></a></li><li class="toc-2"><a href="#overview-of-the-cloud-attentive-reconstruction-framework">Overview of the Cloud-Attentive Reconstruction Framework</a></li><li class="toc-2"><a href="#cross-modality-co-registration-for-saroptical-fusion">Cross-Modality Co-registration for SAR–Optical Fusion</a></li><li class="toc-2"><a href="#feature-extraction-fusion-and-cloud-free-reconstruction">Feature Extraction, Fusion, and Cloud-Free Reconstruction</a></li><li class="toc-2"><a href="#cloud-aware-model-update-strategy">Cloud-Aware Model Update Strategy</a></li><li class="toc-2"><a href="#algorithm-summary">Algorithm Summary</a></li><li class="toc-1"><a href="#邊緣運算平台與上板部署--edge-computing-platform--onboard-deployment"><span lang="zh-Hant">邊緣運算平台與上板部署</span><span class="sr"> / </span><span lang="en">Edge Computing Platform &amp; Onboard Deployment</span></a></li><li class="toc-2"><a href="#deployment-workflow-and-edge-performance">Deployment Workflow and Edge Performance</a></li><li class="toc-1"><a href="#結果與討論--results-and-discussion"><span lang="zh-Hant">結果與討論</span><span class="sr"> / </span><span lang="en">Results and Discussion</span></a></li><li class="toc-2"><a href="#reconstruction-quality">Reconstruction Quality</a></li><li class="toc-2"><a href="#edgeonboard-feasibility">Edge/Onboard Feasibility</a></li><li class="toc-2"><a href="#discussion">Discussion</a></li><li class="toc-1"><a href="#研究產出--outputs"><span lang="zh-Hant">研究產出</span><span class="sr"> / </span><span lang="en">Outputs</span></a></li><li class="toc-2"><a href="#core-technical-outputs">Core Technical Outputs</a></li><li class="toc-2"><a href="#experimental-and-validation-outputs">Experimental and Validation Outputs</a></li><li class="toc-2"><a href="#impact-on-taiwan-space-and-industrial-ecosystem">Impact on Taiwan Space and Industrial Ecosystem</a></li><li class="toc-2"><a href="#dissemination-outputs">Dissemination Outputs</a></li></ol>
+</nav>
+<button class="all-pictures js-only" type="button" data-long>
+  <span><img src="/assets/img/w/projects/SAR_Optical_reg-640.webp" alt="" width="64" height="64" loading="lazy"><img src="/assets/img/w/projects/1-main-flowchart-640.webp" alt="" width="64" height="64" loading="lazy"><img src="/assets/img/w/projects/s12-footprints-640.webp" alt="" width="64" height="64" loading="lazy"><img src="/assets/img/w/projects/2-AFFM-flowchart-640.webp" alt="" width="64" height="64" loading="lazy"></span>
+  <span><span lang="zh-Hant">所有圖片</span> <span lang="en">All pictures</span> <span class="num">11</span></span>
+</button></div>
+    </div>
+    <div class="prose text">
+      <div class="abstract" id="description" data-closed><div class="twin"><div lang="zh-Hant"><p>本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。</p></div><div lang="en"><p> Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. </p></div></div><div class="twin"><div lang="zh-Hant"><p>方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。</p></div><div lang="en"><p> The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. </p></div></div><div class="twin"><div lang="zh-Hant"><p> 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。</p></div><div lang="en"><p> To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets.</p></div></div><p lang="en"> Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.
+</p></div>
+      <button class="btn s fold-button js-only" type="button" aria-controls="description" aria-expanded="false"><span class="fold-more"><span lang="zh-Hant">展開全部說明</span> <span lang="en">Show all</span></span><span class="fold-less"><span lang="zh-Hant">收合</span> <span lang="en">Show less</span></span><svg class="icon icon-angle-down" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7.5 10 13l5.5-5.5"/></svg></button>
+      <h2 id="前言--introduction" class="rank-1 duo"><span lang="zh-Hant">前言</span><span class="sr"> / </span><span lang="en">Introduction</span></h2><p lang="en">Cloud contamination remains one of the most persistent limitations of optical Earth observation (EO). In many regions—especially tropical and monsoon climates—cloud cover frequently obscures the surface, reducing the availability of timely imagery for disaster response, environmental monitoring, and land-use assessment. When observations are heavily occluded, downstream analysis (e.g., change detection, damage mapping, and situational awareness) becomes unreliable or delayed.</p><p lang="en">Synthetic Aperture Radar (SAR) complements optical EO because SAR measurements are largely insensitive to illumination and weather. As a result, SAR can preserve scene structure even when optical imagery is severely degraded by clouds. This cross-modality complementarity (Fig. <a href="#fig:motivation" data-reference-type="ref" data-reference="fig:motivation">1</a>) motivates SAR-guided restoration: SAR provides geometric and textural cues, while optical imagery provides rich spectral information for interpretable surface characterization.</p><p lang="en">Despite progress in SAR–optical fusion for cloud removal, practical gaps remain. First, many learning-based methods do not explicitly prioritize cloud-occluded pixels during optimization, which can limit reconstruction quality under heavy cloud coverage. Second, while cloud masks can improve training, requiring masks at inference increases operational complexity and reduces robustness in real deployments. Third, rapid-response and spaceborne scenarios impose strict constraints on latency, memory footprint, and power consumption; therefore, methods must be developed with deployability in mind.</p><figure id="fig:motivation" data-latex-placement="H" class="shot shot--plate shot--side"><div class="shot-row"><img src="/images/projects/SAR_Optical_reg.png" width="1600" height="1250" style="--r:1.28" loading="lazy" decoding="async" alt="SAR–optical complementarity: SAR provides weather-independent structural cues that complement the spectral information available from optical imagery." srcset="/assets/img/w/projects/SAR_Optical_reg-640.webp 640w, /assets/img/w/projects/SAR_Optical_reg-1320.webp 1320w, /assets/img/w/projects/SAR_Optical_reg-1600.webp 1600w" sizes="(min-width: 900px) 540px, 92vw"></div>
 
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <article>
-  <h1>Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform</h1>
-
-  <p><strong>Date:</strong> February 28, 2026</p>
-
-  
-    <img src="/images/projects/Result-water.png" alt="Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform" style="max-width: 100%; height: auto;">
-  
-
-  <p><strong>Tags:</strong> NSTC, 國科會計劃</p>
-
-  <p>本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。<br>方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。<br> 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。<br> Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. <br> The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. <br> To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets.<br> Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense occlusion, and verified edge execution to reduce latency and downlink dependence for time-sensitive EO applications.
-</p>
-
-  <div>
-    <h1 id="前言--introduction">前言 / Introduction</h1>
-
-<p>Cloud contamination remains one of the most persistent limitations of optical Earth observation (EO). In many regions—especially tropical and monsoon climates—cloud cover frequently obscures the surface, reducing the availability of timely imagery for disaster response, environmental monitoring, and land-use assessment. When observations are heavily occluded, downstream analysis (e.g., change detection, damage mapping, and situational awareness) becomes unreliable or delayed.</p>
-
-<p>Synthetic Aperture Radar (SAR) complements optical EO because SAR measurements are largely insensitive to illumination and weather. As a result, SAR can preserve scene structure even when optical imagery is severely degraded by clouds. This cross-modality complementarity (Fig. <a href="#fig:motivation" data-reference-type="ref" data-reference="fig:motivation">1</a>) motivates SAR-guided restoration: SAR provides geometric and textural cues, while optical imagery provides rich spectral information for interpretable surface characterization.</p>
-
-<p>Despite progress in SAR–optical fusion for cloud removal, practical gaps remain. First, many learning-based methods do not explicitly prioritize cloud-occluded pixels during optimization, which can limit reconstruction quality under heavy cloud coverage. Second, while cloud masks can improve training, requiring masks at inference increases operational complexity and reduces robustness in real deployments. Third, rapid-response and spaceborne scenarios impose strict constraints on latency, memory footprint, and power consumption; therefore, methods must be developed with deployability in mind.</p>
-
-<figure id="fig:motivation" data-latex-placement="H">
-<img src="/images/projects/SAR_Optical_reg.png" style="width:60.0%">
 <figcaption>SAR–optical complementarity: SAR provides weather-independent structural cues that complement the spectral information available from optical imagery.</figcaption>
-</figure>
-
-<p>To address these needs, this project develops a SAR-guided optical restoration workflow that emphasizes reconstruction quality in cloud-occluded regions while maintaining a deployable processing chain. The proposed approach combines reliable SAR–optical alignment, effective cross-modality fusion, and cloud-aware training strategies, and is validated under deployment-oriented settings.</p>
-
-<h1 id="研究目的--research-objectives">研究目的 / Research Objectives</h1>
-
-<p>The overall goal is to develop a practical and deployable SAR-guided capability for restoring cloud-refined optical EO imagery under diverse cloud conditions, with particular emphasis on heavy occlusion and resource-constrained execution. The specific objectives are:</p>
-
-<ol>
+</figure><p lang="en">To address these needs, this project develops a SAR-guided optical restoration workflow that emphasizes reconstruction quality in cloud-occluded regions while maintaining a deployable processing chain. The proposed approach combines reliable SAR–optical alignment, effective cross-modality fusion, and cloud-aware training strategies, and is validated under deployment-oriented settings.</p><h2 id="研究目的--research-objectives" class="rank-1 duo"><span lang="zh-Hant">研究目的</span><span class="sr"> / </span><span lang="en">Research Objectives</span></h2><p lang="en">The overall goal is to develop a practical and deployable SAR-guided capability for restoring cloud-refined optical EO imagery under diverse cloud conditions, with particular emphasis on heavy occlusion and resource-constrained execution. The specific objectives are:</p><ol lang="en">
   <li>
     <p><strong>Enhance reconstruction in cloud-occluded regions.</strong> Develop cloud-aware training and reconstruction strategies that increase optimization emphasis on occluded pixels, improving fidelity under severe cloud coverage.</p>
   </li>
@@ -598,288 +344,160 @@
   <li>
     <p><strong>Validate deployability under edge/onboard constraints.</strong> Evaluate latency, throughput, and quality retention under deployment-oriented settings (e.g., quantization and FPGA/edge execution) to demonstrate feasibility for time-sensitive applications.</p>
   </li>
-</ol>
+</ol><h2 id="文獻探討--literature-review" class="rank-1 duo"><span lang="zh-Hant">文獻探討</span><span class="sr"> / </span><span lang="en">Literature Review</span></h2><p lang="en">Prior work on cloud-contaminated optical remote sensing can be grouped into (i) SAR–optical fusion for cloud removal, (ii) cloud masking and guided learning, (iii) cross-modality co-registration, and (iv) deployment-oriented processing under resource constraints. SAR–optical fusion is widely adopted because SAR provides weather-insensitive structural cues that complement the spectral information of optical imagery.</p><p lang="en"><strong>SAR–optical fusion:</strong> Early fusion relied on rule-based/statistical operations (e.g., histogram matching and filtering) to replace cloud-covered pixels using SAR cues. Deep learning improved end-to-end fusion, including CNN-based designs, graph aggregation, GAN-based restoration, and attention-based models that better capture long-range interactions. However, many high-performing architectures incur substantial compute and memory cost, limiting suitability for real-time or onboard execution.</p><p lang="en"><strong>Cloud masking and learning strategy:</strong> Mask-aware training can improve convergence and accuracy under dense occlusion, but inference-time dependence on masks increases operational complexity and can require additional detection pipelines that are error-prone in heterogeneous scenes. Mask-free approaches reduce dependencies but may degrade under severe occlusion.</p><p lang="en"><strong>Deployment considerations and gap:</strong> Reliable SAR–optical co-registration is essential for pixel-level fusion and must be computationally efficient for edge/onboard workflows. In addition, diffusion-based methods can yield strong perceptual quality but are typically too slow for low-latency missions. Overall, the key gap is an end-to-end solution that jointly addresses <em>robust co-registration</em>, <em>cloud-focused learning without inference-time mask dependence</em>, and <em>bounded compute/memory suitable for edge/onboard deployment</em>.</p><h2 id="研究方法--research-methods" class="rank-1 duo"><span lang="zh-Hant">研究方法</span><span class="sr"> / </span><span lang="en">Research Methods</span></h2><p lang="en">This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired SAR observations and cloud-contaminated optical acquisitions. The workflow includes: (i) overlap-aware tile-wise processing, (ii) deterministic SAR–optical co-registration to establish pixel-level correspondence, (iii) two-stream feature extraction and attention-guided fusion, and (iv) cloud-aware training with loss reweighting to increase optimization emphasis in cloud-occluded regions. The implementation targets practical operation under bounded compute and memory constraints and supports edge/onboard deployment.</p><h3 id="overview-of-the-cloud-attentive-reconstruction-framework" class="rank-2" lang="en">Overview of the Cloud-Attentive Reconstruction Framework</h3><p lang="en">Given a cloudy optical observation $I_{\text{opt}}^{\text{cloud}}$ and a paired SAR observation $I_{\text{sar}}$, the objective is to estimate a cloud-refined optical product $\hat{I}_{\text{opt}}$:</p>
 
-<h1 id="文獻探討--literature-review">文獻探討 / Literature Review</h1>
+\[\hat{I}_{\text{opt}} = f\!\left(I_{\text{opt}}^{\text{cloud}}, I_{\text{sar}}\right),\]
 
-<p>Prior work on cloud-contaminated optical remote sensing can be grouped into (i) SAR–optical fusion for cloud removal, (ii) cloud masking and guided learning, (iii) cross-modality co-registration, and (iv) deployment-oriented processing under resource constraints. SAR–optical fusion is widely adopted because SAR provides weather-insensitive structural cues that complement the spectral information of optical imagery.</p>
+<p lang="en">where $f(\cdot)$ denotes the implemented restoration pipeline. As summarized in Fig. <a href="#fig:method-workflow" data-reference-type="ref" data-reference="fig:method-workflow">2</a>, the pipeline extracts features from each modality, fuses complementary information, and reconstructs a multispectral output while maintaining radiometric consistency in clear-sky regions.</p><figure id="fig:method-workflow" data-latex-placement="H" class="shot shot--plate"><div class="shot-row"><img src="/images/projects/1-main-flowchart.png" width="1392" height="1038" style="--r:1.341" loading="lazy" decoding="async" alt="Workflow of the proposed Cloud-Attentive Reconstruction Framework for cloud-free optical imaging via SAR fusion." srcset="/assets/img/w/projects/1-main-flowchart-640.webp 640w, /images/projects/1-main-flowchart.png 1392w" sizes="(min-width: 900px) 920px, 92vw"></div>
 
-<p><strong>SAR–optical fusion:</strong> Early fusion relied on rule-based/statistical operations (e.g., histogram matching and filtering) to replace cloud-covered pixels using SAR cues . Deep learning improved end-to-end fusion, including CNN-based designs , graph aggregation , GAN-based restoration , and attention-based models that better capture long-range interactions . However, many high-performing architectures incur substantial compute and memory cost, limiting suitability for real-time or onboard execution.</p>
-
-<p><strong>Cloud masking and learning strategy:</strong> Mask-aware training can improve convergence and accuracy under dense occlusion , but inference-time dependence on masks increases operational complexity and can require additional detection pipelines that are error-prone in heterogeneous scenes . Mask-free approaches reduce dependencies but may degrade under severe occlusion .</p>
-
-<p><strong>Deployment considerations and gap:</strong> Reliable SAR–optical co-registration is essential for pixel-level fusion and must be computationally efficient for edge/onboard workflows. In addition, diffusion-based methods can yield strong perceptual quality but are typically too slow for low-latency missions . Overall, the key gap is an end-to-end solution that jointly addresses <em>robust co-registration</em>, <em>cloud-focused learning without inference-time mask dependence</em>, and <em>bounded compute/memory suitable for edge/onboard deployment</em>.</p>
-
-<h1 id="研究方法--research-methods">研究方法 / Research Methods</h1>
-
-<p>This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired SAR observations and cloud-contaminated optical acquisitions. The workflow includes: (i) overlap-aware tile-wise processing, (ii) deterministic SAR–optical co-registration to establish pixel-level correspondence, (iii) two-stream feature extraction and attention-guided fusion, and (iv) cloud-aware training with loss reweighting to increase optimization emphasis in cloud-occluded regions. The implementation targets practical operation under bounded compute and memory constraints and supports edge/onboard deployment.</p>
-
-<h2 id="overview-of-the-cloud-attentive-reconstruction-framework">Overview of the Cloud-Attentive Reconstruction Framework</h2>
-
-<p>Given a cloudy optical observation $I_{\text{opt}}^{\text{cloud}}$ and a paired SAR observation $I_{\text{sar}}$, the objective is to estimate a cloud-refined optical product $\hat{I}_{\text{opt}}$:</p>
-
-<p>$$
-\hat{I}<em>{\text{opt}} = f!\left(I</em>{\text{opt}}^{\text{cloud}}, I_{\text{sar}}\right),
-$$</p>
-
-<p>where $f(\cdot)$ denotes the implemented restoration pipeline. As summarized in Fig. <a href="#fig:method-workflow" data-reference-type="ref" data-reference="fig:method-workflow">2</a>, the pipeline extracts features from each modality, fuses complementary information, and reconstructs a multispectral output while maintaining radiometric consistency in clear-sky regions.</p>
-
-<figure id="fig:method-workflow" data-latex-placement="H">
-<img src="/images/projects/1-main-flowchart.png" style="width:80.0%">
 <figcaption>Workflow of the proposed <strong>Cloud-Attentive Reconstruction Framework</strong> for cloud-free optical imaging via SAR fusion.</figcaption>
-</figure>
+</figure><h4 id="saroptical-overlap-and-tile-wise-processing" class="rank-3" lang="en">SAR–optical overlap and tile-wise processing.</h4><p lang="en">Because SAR and optical acquisitions may differ in footprint and viewing geometry, fusion is restricted to their spatial overlap. The overlap region bounds the area where pixel-level correspondence can be established after co-registration. Fig. <a href="#fig:s12_footprints_full" data-reference-type="ref" data-reference="fig:s12_footprints_full">3</a> illustrates the overlap geometry used to determine valid fusion regions. When full-overlap processing is unnecessary or exceeds resource budgets, the workflow operates tile-wise by selecting bounded tiles (or AOI crops) within the overlap, while retaining the same co-registration and restoration steps.</p><figure id="fig:s12_footprints_full" data-latex-placement="H" class="shot shot--plate shot--side"><div class="shot-row"><img src="/images/projects/s12-footprints.png" width="1189" height="952" style="--r:1.249" loading="lazy" decoding="async" alt="Illustration of SAR–optical overlap geometry for fusion." srcset="/assets/img/w/projects/s12-footprints-640.webp 640w, /images/projects/s12-footprints.png 1189w" sizes="(min-width: 900px) 540px, 92vw"></div>
 
-<h4 id="saroptical-overlap-and-tile-wise-processing">SAR–optical overlap and tile-wise processing.</h4>
-
-<p>Because SAR and optical acquisitions may differ in footprint and viewing geometry, fusion is restricted to their spatial overlap. The overlap region bounds the area where pixel-level correspondence can be established after co-registration. Fig. <a href="#fig:s12_footprints_full" data-reference-type="ref" data-reference="fig:s12_footprints_full">3</a> illustrates the overlap geometry used to determine valid fusion regions. When full-overlap processing is unnecessary or exceeds resource budgets, the workflow operates tile-wise by selecting bounded tiles (or AOI crops) within the overlap, while retaining the same co-registration and restoration steps.</p>
-
-<figure id="fig:s12_footprints_full" data-latex-placement="H">
-<img src="/images/projects/s12-footprints.png" style="width:50.0%">
 <figcaption>Illustration of SAR–optical overlap geometry for fusion. The overlap region defines the maximum spatial extent that can be jointly processed after co-registration.</figcaption>
-</figure>
+</figure><h3 id="cross-modality-co-registration-for-saroptical-fusion" class="rank-2" lang="en">Cross-Modality Co-registration for SAR–Optical Fusion</h3><p lang="en">Accurate SAR–optical co-registration is required for pixel-level fusion; residual mismatch can introduce structured artifacts, particularly near sharp boundaries and high-frequency textures. Co-registration is challenging due to differences in sensing geometry and radiometry (including SAR speckle). To ensure reliability with predictable runtime, a deterministic coarse-to-fine procedure is adopted: mapping to a common grid using metadata-driven inverse geocoding, refinement of residual translation using phase correlation on edge representations, and a lightweight acceptance gate to screen unreliable pairs (Fig. <a href="#fig:coreg_flowchart" data-reference-type="ref" data-reference="fig:coreg_flowchart">4</a>).</p><h4 id="coarse-stage-common-grid-mapping" class="rank-3" lang="en">Coarse stage (common-grid mapping):</h4><p lang="en">A projected reference grid is defined over the overlap region. SAR geolocation metadata provides correspondences between slant-geometry sampling coordinates $(p,\ell)$ and map coordinates, forming $\mathcal{G}=\{(p_i,\ell_i)\leftrightarrow(x_i,y_i)\}_{i=1}^{N}$. An inverse map is constructed by scattered interpolation,</p>
 
-<h2 id="cross-modality-co-registration-for-saroptical-fusion">Cross-Modality Co-registration for SAR–Optical Fusion</h2>
+\[(p(\mathbf{u}),\ell(\mathbf{u})) = G^{-1}(\mathbf{u};\mathcal{G})\]
 
-<p>Accurate SAR–optical co-registration is required for pixel-level fusion; residual mismatch can introduce structured artifacts, particularly near sharp boundaries and high-frequency textures. Co-registration is challenging due to differences in sensing geometry and radiometry (including SAR speckle). To ensure reliability with predictable runtime, a deterministic coarse-to-fine procedure is adopted: mapping to a common grid using metadata-driven inverse geocoding, refinement of residual translation using phase correlation on edge representations, and a lightweight acceptance gate to screen unreliable pairs (Fig. <a href="#fig:coreg_flowchart" data-reference-type="ref" data-reference="fig:coreg_flowchart">4</a>).</p>
+<p lang="en">and the SAR tile is resampled on the common grid using bilinear interpolation in the <em>linear</em> domain,</p>
 
-<h4 id="coarse-stage-common-grid-mapping">Coarse stage (common-grid mapping):</h4>
+\[\tilde{I}_{S}(\mathbf{u}) = \mathrm{Bilinear}\big(I_S^{\mathrm{lin}},\, p(\mathbf{u}),\, \ell(\mathbf{u})\big)\]
 
-<p>A projected reference grid is defined over the overlap region. SAR geolocation metadata provides correspondences between slant-geometry sampling coordinates $(p,\ell)$ and map coordinates, forming $\mathcal{G}={(p_i,\ell_i)\leftrightarrow(x_i,y_i)}_{i=1}^{N}$. An inverse map is constructed by scattered interpolation,</p>
+<p lang="en">forming the coarse-aligned pair $\{\tilde{I}_S,\,\tilde{I}_O\}$.</p><figure id="fig:coreg_flowchart" data-latex-placement="H" class="shot shot--plate"><div class="shot-row"><div class="shot-missing"><span lang="zh-Hant">圖檔尚未提供</span> <span lang="en">Picture not yet available</span></div></div>
 
-<p>$$
-(p(\mathbf{u}),\ell(\mathbf{u})) = G^{-1}(\mathbf{u};\mathcal{G})
-$$</p>
-
-<p>and the SAR tile is resampled on the common grid using bilinear interpolation in the <em>linear</em> domain,</p>
-
-<p>$$
-\tilde{I}_{S}(\mathbf{u}) = \mathrm{Bilinear}\big(I_S^{\mathrm{lin}},\, p(\mathbf{u}),\, \ell(\mathbf{u})\big)
-$$</p>
-
-<p>forming the coarse-aligned pair ${\tilde{I}_S,\,\tilde{I}_O}$.</p>
-
-<figure id="fig:coreg_flowchart" data-latex-placement="H">
-<img src="/images/projects/coreg_flowchart.png" style="width:50.0%">
 <figcaption>Coarse-to-fine SAR–optical co-registration pipeline. Metadata-driven mapping establishes a common grid, phase correlation refines residual translation using edge representations, and an acceptance gate screens unreliable pairs prior to fusion.</figcaption>
-</figure>
+</figure><h4 id="fine-stage-translation-refinement" class="rank-3" lang="en">Fine stage (translation refinement):</h4><p lang="en">After metadata-driven alignment, residual misregistration may remain due to ephemeris/attitude uncertainty, timing offsets, and interpolation residuals. Under tile-wise processing, this residual is approximated as a small in-plane translation on the common grid. Fine refinement therefore estimates a sub-pixel translation via phase correlation computed on edge maps:</p>
 
-<h4 id="fine-stage-translation-refinement">Fine stage (translation refinement):</h4>
+\[E_S &amp;= \mathrm{Canny}\!\left(G_{\sigma_s} * \tilde{I}_S,\ \tau_l^s,\, \tau_h^s \right)\]
 
-<p>After metadata-driven alignment, residual misregistration may remain due to ephemeris/attitude uncertainty, timing offsets, and interpolation residuals. Under tile-wise processing, this residual is approximated as a small in-plane translation on the common grid. Fine refinement therefore estimates a sub-pixel translation via phase correlation computed on edge maps:</p>
+\[E_O &amp;= \mathrm{Canny}\!\left(G_{\sigma_o} * \tilde{I}_O,\ \tau_l^o,\, \tau_h^o \right)\]
 
-<p>$$
-E_S &amp;= \mathrm{Canny}!\left(G_{\sigma_s} * \tilde{I}_S,\ \tau_l^s,\, \tau_h^s \right)
-$$</p>
+\[R(u,v)&amp;=\frac{\mathcal{F}\{E_O\}\cdot\mathcal{F}\{E_S\}^{*}}{\left|\mathcal{F}\{E_O\}\cdot\mathcal{F}\{E_S\}^{*}\right|}\]
 
-<p>$$
-E_O &amp;= \mathrm{Canny}!\left(G_{\sigma_o} * \tilde{I}_O,\ \tau_l^o,\, \tau_h^o \right)
-$$</p>
+\[r(x,y)&amp;=\mathcal{F}^{-1}\{R(u,v)\},\]
 
-<p>$$
-R(u,v)&amp;=\frac{\mathcal{F}{E_O}\cdot\mathcal{F}{E_S}^{*}}{\left|\mathcal{F}{E_O}\cdot\mathcal{F}{E_S}^{*}\right|}
-$$</p>
+\[(\Delta x,\Delta y) = \arg\max_{x,y} |r(x,y)|.\]
 
-<p>$$
-r(x,y)&amp;=\mathcal{F}^{-1}{R(u,v)},
-$$</p>
+<p lang="en">The alignment transform is updated as</p>
 
-<p>$$
-(\Delta x,\Delta y) = \arg\max_{x,y} |r(x,y)|.
-$$</p>
+\[T_\theta \leftarrow T_\theta \circ \mathcal{T}_{\Delta}, \qquad
+\mathcal{T}_{\Delta}(\mathbf{u}) = \mathbf{u} + (\Delta x,\Delta y),\]
 
-<p>The alignment transform is updated as</p>
+<p lang="en">yielding the refined pair $\{I_S^{\mathrm{fine}},\, I_O^{\mathrm{fine}}\}$.</p><h4 id="acceptance-gate" class="rank-3" lang="en">Acceptance gate:</h4><p lang="en">To handle failure cases (e.g., weak optical structure under dense cloud, low-texture regions, or strong temporal change), edge consistency is measured by the IoU of dilated edge maps:</p>
 
-<p>$$
-T_\theta \leftarrow T_\theta \circ \mathcal{T}<em>{\Delta}, \qquad
-\mathcal{T}</em>{\Delta}(\mathbf{u}) = \mathbf{u} + (\Delta x,\Delta y),
-$$</p>
+\[\mathrm{IoU}_{\mathrm{edge}}=\frac{|D_k(E_S)\cap D_k(E_O)|}{|D_k(E_S)\cup D_k(E_O)|}.\]
 
-<p>yielding the refined pair ${I_S^{\mathrm{fine}},\, I_O^{\mathrm{fine}}}$.</p>
+<p lang="en">A candidate is accepted if $\mathrm{IoU}_{\mathrm{edge}}\ge \tau_{\mathrm{IoU}}$ and $\delta_{\mathrm{res}}\le \tau_{\delta}$; otherwise it is rejected or deferred.</p><h3 id="feature-extraction-fusion-and-cloud-free-reconstruction" class="rank-2" lang="en">Feature Extraction, Fusion, and Cloud-Free Reconstruction</h3><p lang="en">A two-stream network combines SAR structural cues with optical spectral information. SAR and optical inputs are first encoded independently to preserve modality characteristics. SAR provides stable structure under cloud cover but is affected by speckle noise, while optical imagery provides rich spectra but is degraded by cloud-induced occlusion. The optical stream is encoded into a multi-scale feature pyramid using strided convolutional embedding, and the SAR stream is encoded into matched-scale features using lightweight residual blocks and pooling.</p><p lang="en">Attention-guided fusion integrates SAR structure into optical features by combining dense residual feature propagation with attention-based refinement. Window-based self-attention is used to model spatial context with manageable complexity. The fusion mechanism is summarized in Fig. <a href="#fig:affm_flowchart" data-reference-type="ref" data-reference="fig:affm_flowchart">5</a>.</p><figure id="fig:affm_flowchart" data-latex-placement="H" class="shot shot--plate shot--side"><div class="shot-row"><img src="/images/projects/2-AFFM-flowchart.png" width="1600" height="911" style="--r:1.756" loading="lazy" decoding="async" alt="Attention-driven SAR–optical feature fusion mechanism used in the restoration network." srcset="/assets/img/w/projects/2-AFFM-flowchart-640.webp 640w, /assets/img/w/projects/2-AFFM-flowchart-1320.webp 1320w, /images/projects/2-AFFM-flowchart.png 1600w" sizes="(min-width: 900px) 540px, 92vw"></div>
 
-<h4 id="acceptance-gate">Acceptance gate:</h4>
-
-<p>To handle failure cases (e.g., weak optical structure under dense cloud, low-texture regions, or strong temporal change), edge consistency is measured by the IoU of dilated edge maps:</p>
-
-<p>$$
-\mathrm{IoU}_{\mathrm{edge}}=\frac{|D_k(E_S)\cap D_k(E_O)|}{|D_k(E_S)\cup D_k(E_O)|}.
-$$</p>
-
-<p>A candidate is accepted if $\mathrm{IoU}<em>{\mathrm{edge}}\ge \tau</em>{\mathrm{IoU}}$ and $\delta_{\mathrm{res}}\le \tau_{\delta}$; otherwise it is rejected or deferred.</p>
-
-<h2 id="feature-extraction-fusion-and-cloud-free-reconstruction">Feature Extraction, Fusion, and Cloud-Free Reconstruction</h2>
-
-<p>A two-stream network combines SAR structural cues with optical spectral information. SAR and optical inputs are first encoded independently to preserve modality characteristics. SAR provides stable structure under cloud cover but is affected by speckle noise , while optical imagery provides rich spectra but is degraded by cloud-induced occlusion . The optical stream is encoded into a multi-scale feature pyramid using strided convolutional embedding, and the SAR stream is encoded into matched-scale features using lightweight residual blocks and pooling.</p>
-
-<p>Attention-guided fusion integrates SAR structure into optical features by combining dense residual feature propagation with attention-based refinement. Window-based self-attention is used to model spatial context with manageable complexity . The fusion mechanism is summarized in Fig. <a href="#fig:affm_flowchart" data-reference-type="ref" data-reference="fig:affm_flowchart">5</a>.</p>
-
-<figure id="fig:affm_flowchart" data-latex-placement="H">
-<img src="/images/projects/2-AFFM-flowchart.png" style="width:70.0%">
 <figcaption>Attention-driven SAR–optical feature fusion mechanism used in the restoration network.</figcaption>
-</figure>
+</figure><p lang="en">Reconstruction aggregates multi-stage refined optical representations using a Global Feature Fusion (GFF) module and restores full-resolution multispectral output using an Image Reconstruction Network (IRN). Residual learning is used to preserve clear-sky radiometry by predicting a correction relative to the cloudy input:</p>
 
-<p>Reconstruction aggregates multi-stage refined optical representations using a Global Feature Fusion (GFF) module and restores full-resolution multispectral output using an Image Reconstruction Network (IRN). Residual learning is used to preserve clear-sky radiometry by predicting a correction relative to the cloudy input:</p>
+\[\hat{I}_{\text{opt}} \;=\; \mathrm{IRN}\!\left(F_{\text{GFF}}^{\text{final}}\right) \;+\; I_{\text{opt}}^{\text{cloud}}.\]
 
-<p>$$
-\hat{I}<em>{\text{opt}} \;=\; \mathrm{IRN}!\left(F</em>{\text{GFF}}^{\text{final}}\right) \;+\; I_{\text{opt}}^{\text{cloud}}.
-$$</p>
+<p lang="en">The reconstruction stage is illustrated in Fig. <a href="#fig:recon_flowchart" data-reference-type="ref" data-reference="fig:recon_flowchart">6</a>.</p><figure id="fig:recon_flowchart" data-latex-placement="H" class="shot shot--plate"><div class="shot-row"><img src="/images/projects/6-reconstruction-flowchart.png" width="1600" height="421" style="--r:3.8" loading="lazy" decoding="async" alt="Cloud-free reconstruction using multi-stage feature aggregation (GFF) and the image reconstruction network (IRN)." srcset="/assets/img/w/projects/6-reconstruction-flowchart-640.webp 640w, /assets/img/w/projects/6-reconstruction-flowchart-1320.webp 1320w, /images/projects/6-reconstruction-flowchart.png 1600w" sizes="(min-width: 900px) 920px, 92vw"></div>
 
-<p>The reconstruction stage is illustrated in Fig. <a href="#fig:recon_flowchart" data-reference-type="ref" data-reference="fig:recon_flowchart">6</a>.</p>
-
-<figure id="fig:recon_flowchart" data-latex-placement="H">
-<img src="/images/projects/6-reconstruction-flowchart.png" style="width:80.0%">
 <figcaption>Cloud-free reconstruction using multi-stage feature aggregation (GFF) and the image reconstruction network (IRN).</figcaption>
-</figure>
+</figure><h3 id="cloud-aware-model-update-strategy" class="rank-2" lang="en">Cloud-Aware Model Update Strategy</h3><p lang="en">Cloud occlusion introduces strong spatial imbalance: only a subset of pixels is corrupted, while clear-sky regions should remain radiometrically consistent. A cloud-aware training strategy is therefore applied during optimization to increase emphasis on cloud-occluded regions, while keeping inference independent of cloud-mask preprocessing. The strategy consists of refined cloud mask generation (training-only) and adaptive loss weighting.</p><figure id="fig:cloud-mask" data-latex-placement="H" class="shot shot--plate shot--side"><div class="shot-row"><img src="/images/projects/data-cloud-mask.png" width="1508" height="1600" style="--r:0.943" loading="lazy" decoding="async" alt="Example of a refined cloud mask M′(x, y) used to guide training-time loss reweighting." srcset="/assets/img/w/projects/data-cloud-mask-640.webp 640w, /assets/img/w/projects/data-cloud-mask-1320.webp 1320w, /assets/img/w/projects/data-cloud-mask-1508.webp 1508w" sizes="(min-width: 900px) 540px, 92vw"></div>
 
-<h2 id="cloud-aware-model-update-strategy">Cloud-Aware Model Update Strategy</h2>
-
-<p>Cloud occlusion introduces strong spatial imbalance: only a subset of pixels is corrupted, while clear-sky regions should remain radiometrically consistent. A cloud-aware training strategy is therefore applied during optimization to increase emphasis on cloud-occluded regions, while keeping inference independent of cloud-mask preprocessing. The strategy consists of refined cloud mask generation (training-only) and adaptive loss weighting.</p>
-
-<figure id="fig:cloud-mask" data-latex-placement="H">
-<img src="/images/projects/data-cloud-mask.png" style="width:45.0%">
 <figcaption>Example of a refined cloud mask <span class="math inline"><em>M</em><sup>′</sup>(<em>x</em>, <em>y</em>)</span> used to guide training-time loss reweighting. The refinement reduces false positives (e.g., snow-like regions) and improves spatial coherence of cloud delineation.</figcaption>
-</figure>
+</figure><h4 id="refined-cloud-mask-generation-training-only" class="rank-3" lang="en">Refined cloud mask generation (training-only):</h4><p lang="en">A cloud probability score is computed from multispectral cues using an enhanced Sen2Cor-style procedure. A binary cloud mask is formed with a threshold $T_{\text{cloud}}$ and refined using the Normalized Difference Snow Index (NDSI) to reduce snow/ice false positives. The refined mask is denoted by $M’(x,y)\in\{0,1\}$. An example is shown in Fig. <a href="#fig:cloud-mask" data-reference-type="ref" data-reference="fig:cloud-mask">7</a>.</p><h4 id="adaptive-loss-weighting" class="rank-3" lang="en">Adaptive loss weighting:</h4><p lang="en">A pixel-wise weight map emphasizes cloud-occluded regions:</p>
 
-<h4 id="refined-cloud-mask-generation-training-only">Refined cloud mask generation (training-only):</h4>
+\[W_{\text{cloud}}(x,y) \;=\; \alpha \, M'(x,y) \;+\; (1-\alpha)\,[1-M'(x,y)],\]
 
-<p>A cloud probability score is computed from multispectral cues using an enhanced Sen2Cor-style procedure . A binary cloud mask is formed with a threshold $T_{\text{cloud}}$ and refined using the Normalized Difference Snow Index (NDSI) to reduce snow/ice false positives. The refined mask is denoted by $M’(x,y)\in{0,1}$. An example is shown in Fig. <a href="#fig:cloud-mask" data-reference-type="ref" data-reference="fig:cloud-mask">7</a>.</p>
+<p lang="en">with $\alpha=0.8$. The cloud-aware objective combines reconstruction fidelity and structural similarity:</p>
 
-<h4 id="adaptive-loss-weighting">Adaptive loss weighting:</h4>
+\[\mathcal{L}_{\text{final}} \;=\; \frac{1}{|\Omega|}\sum_{(x,y)\in\Omega}
+W_{\text{cloud}}(x,y)\Big(\lambda_1\,\mathcal{L}_{\text{MSE}}(x,y)+\lambda_2\,\mathcal{L}_{\text{SSIM}}(x,y)\Big),\]
 
-<p>A pixel-wise weight map emphasizes cloud-occluded regions:</p>
-
-<p>$$
-W_{\text{cloud}}(x,y) \;=\; \alpha \, M’(x,y) \;+\; (1-\alpha)\,[1-M’(x,y)],
-$$</p>
-
-<p>with $\alpha=0.8$. The cloud-aware objective combines reconstruction fidelity and structural similarity:</p>
-
-<p>$$
-\mathcal{L}_{\text{final}} \;=\; \frac{1}{|\Omega|}\sum_{(x,y)\in\Omega}
-W_{\text{cloud}}(x,y)\Big(\lambda_1\,\mathcal{L}<em>{\text{MSE}}(x,y)+\lambda_2\,\mathcal{L}</em>{\text{SSIM}}(x,y)\Big),
-$$</p>
-
-<p>with $\lambda_1=\lambda_2=0.5$.</p>
-
-<h4 id="mask-aware-supervision-with-mask-free-inference">Mask-aware supervision with mask-free inference:</h4>
-
-<p>The refined mask is used only to reweight the training objective and is not required during inference. This avoids additional operational dependencies while maintaining the intended emphasis on occluded regions during learning. Fig. <a href="#fig:mask_aware_training_flow" data-reference-type="ref" data-reference="fig:mask_aware_training_flow">8</a> summarizes the separation between mask-aware training and mask-free deployment.</p>
-
-<figure id="fig:mask_aware_training_flow" data-latex-placement="H">
+<p lang="en">with $\lambda_1=\lambda_2=0.5$.</p><h4 id="mask-aware-supervision-with-mask-free-inference" class="rank-3" lang="en">Mask-aware supervision with mask-free inference:</h4><p lang="en">The refined mask is used only to reweight the training objective and is not required during inference. This avoids additional operational dependencies while maintaining the intended emphasis on occluded regions during learning. Fig. <a href="#fig:mask_aware_training_flow" data-reference-type="ref" data-reference="fig:mask_aware_training_flow">8</a> summarizes the separation between mask-aware training and mask-free deployment.</p><figure id="fig:mask_aware_training_flow" data-latex-placement="H" class="shot">
 <figcaption><strong>Mask-aware supervision is confined to training.</strong> A refined cloud mask is computed offline and used only to reweight the training objective. In deployment, inference executes without cloud masks to avoid additional latency or preprocessing dependencies.</figcaption>
-</figure>
-
-<h2 id="algorithm-summary">Algorithm Summary</h2>
-
-<p><strong>Inputs:</strong> Cloud-contaminated multispectral optical image $I_{\mathrm{opt}}^{\mathrm{cloud}}$, paired SAR image $I_{\mathrm{sar}}$; <em>training only:</em> refined cloud mask $M’(x,y)$.<br>
-<strong>Output:</strong> Cloud-refined multispectral optical estimate $\hat{I}_{\mathrm{opt}}$.</p>
-
-<ol>
+</figure><h3 id="algorithm-summary" class="rank-2" lang="en">Algorithm Summary</h3><p lang="en"><strong>Inputs:</strong> Cloud-contaminated multispectral optical image $I_{\mathrm{opt}}^{\mathrm{cloud}}$, paired SAR image $I_{\mathrm{sar}}$; <em>training only:</em> refined cloud mask $M’(x,y)$.<br>
+<strong>Output:</strong> Cloud-refined multispectral optical estimate $\hat{I}_{\mathrm{opt}}$.</p><ol lang="en">
   <li>
     <p><strong>Tiling and overlap selection.</strong> Determine the SAR–optical overlap region and form tiles (or AOI crops).</p>
   </li>
   <li>
-    <p><strong>Co-registration.</strong> Map both modalities to a common grid, refine residual translation via phase correlation on edge maps, and apply an acceptance gate to obtain ${I_S^{\mathrm{fine}}, I_O^{\mathrm{fine}}}$.</p>
+    <p><strong>Co-registration.</strong> Map both modalities to a common grid, refine residual translation via phase correlation on edge maps, and apply an acceptance gate to obtain $\{I_S^{\mathrm{fine}}, I_O^{\mathrm{fine}}\}$.</p>
   </li>
   <li>
     <p><strong>Encoding and fusion.</strong> Extract modality-specific multi-scale features and integrate SAR and optical cues using attention-guided fusion.</p>
   </li>
   <li>
-    <p><strong>Reconstruction.</strong> Aggregate multi-stage features (GFF) and reconstruct the optical output (IRN) with residual prediction: $\hat{I}<em>{\mathrm{opt}}=\mathrm{IRN}(F</em>{\mathrm{GFF}}^{\mathrm{final}})+I_{\mathrm{opt}}^{\mathrm{cloud}}$.</p>
+    <p><strong>Reconstruction.</strong> Aggregate multi-stage features (GFF) and reconstruct the optical output (IRN) with residual prediction: $\hat{I}_{\mathrm{opt}}=\mathrm{IRN}(F_{\mathrm{GFF}}^{\mathrm{final}})+I_{\mathrm{opt}}^{\mathrm{cloud}}$.</p>
   </li>
   <li>
     <p><strong>Cloud-aware optimization (training only).</strong> Reweight the objective using $W_{\mathrm{cloud}}$ derived from $M’$ and minimize $\mathcal{L}_{\mathrm{final}}$; inference runs without cloud masks.</p>
   </li>
-</ol>
+</ol><h2 id="邊緣運算平台與上板部署--edge-computing-platform--onboard-deployment" class="rank-1 duo"><span lang="zh-Hant">邊緣運算平台與上板部署</span><span class="sr"> / </span><span lang="en">Edge Computing Platform &amp; Onboard Deployment</span></h2><p lang="en">Rapid-response Earth observation (EO) is often constrained by limited downlink capacity and end-to-end latency, especially when cloud cover reduces the usability of optical imagery. To improve timeliness and reduce dependence on ground-side processing, the proposed SAR–optical cloud removal pipeline is designed for edge/onboard execution. An edge-computing prototype is used to validate the deployment path by combining <strong>FPGA-accelerated inference</strong> with a host-side control and monitoring stack. This setup enables end-to-end evaluation under practical constraints, including bounded memory, deterministic execution, and reduced power consumption. The hardware configuration and the deployment workflow are summarized in Fig. <a href="#fig:edge-platform" data-reference-type="ref" data-reference="fig:edge-platform">9</a> and Fig. <a href="#fig:edge-perform" data-reference-type="ref" data-reference="fig:edge-perform">10</a>, respectively.</p><figure id="fig:edge-platform" data-latex-placement="!htbp" class="shot"><div class="shot-row"><img src="/images/projects/edge-computing-platform.jpg" width="1600" height="576" style="--r:2.778" loading="lazy" decoding="async" alt="Edge-computing validation platform integrating a Xilinx FPGA inference accelerator and a host computer for real-time SAR–optical fusion and …" srcset="/assets/img/w/projects/edge-computing-platform-640.webp 640w, /assets/img/w/projects/edge-computing-platform-1320.webp 1320w, /images/projects/edge-computing-platform.jpg 1600w" sizes="(min-width: 900px) 920px, 92vw"></div>
 
-<h1 id="邊緣運算平台與上板部署--edge-computing-platform--onboard-deployment">邊緣運算平台與上板部署 / Edge Computing Platform &amp; Onboard Deployment</h1>
-
-<p>Rapid-response Earth observation (EO) is often constrained by limited downlink capacity and end-to-end latency, especially when cloud cover reduces the usability of optical imagery. To improve timeliness and reduce dependence on ground-side processing, the proposed SAR–optical cloud removal pipeline is designed for edge/onboard execution. An edge-computing prototype is used to validate the deployment path by combining <strong>FPGA-accelerated inference</strong> with a host-side control and monitoring stack. This setup enables end-to-end evaluation under practical constraints, including bounded memory, deterministic execution, and reduced power consumption. The hardware configuration and the deployment workflow are summarized in Fig. <a href="#fig:edge-platform" data-reference-type="ref" data-reference="fig:edge-platform">9</a> and Fig. <a href="#fig:edge-perform" data-reference-type="ref" data-reference="fig:edge-perform">10</a>, respectively.</p>
-
-<figure id="fig:edge-platform" data-latex-placement="!htbp">
-<img src="/images/projects/edge-computing-platform.jpg" style="width:80.0%">
 <figcaption>Edge-computing validation platform integrating a Xilinx FPGA inference accelerator and a host computer for real-time SAR–optical fusion and reconstruction.</figcaption>
-</figure>
+</figure><h3 id="deployment-workflow-and-edge-performance" class="rank-2" lang="en">Deployment Workflow and Edge Performance</h3><p lang="en">Deployment follows a quantization-oriented workflow to satisfy hardware resource limits while preserving reconstruction quality. A trained floating-point checkpoint is exported and calibrated using data processed with the same normalization and tiling policy intended for deployment. Calibration statistics are used to determine stable low-precision scales, and the model is compiled into an accelerator-ready artifact for board-side execution. During inference, processing is performed <strong>tile-wise</strong> to bound the working set within on-chip memory and maintain predictable runtime. Platform I/O requirements are handled through interface-aligned formatting (e.g., channel padding to hardware-friendly dimensions) without altering the semantic content of the original spectral bands. The output is bounded to $[0,1]$ using a hardware-friendly piecewise-linear function (PWS) implemented as a clipped affine transform, which avoids expensive nonlinear operators and improves numerical stability under embedded execution.</p><figure id="fig:edge-perform" data-latex-placement="H" class="shot shot--plate"><div class="shot-row"><img src="/images/projects/edge-perform.png" width="844" height="273" style="--r:3.092" loading="lazy" decoding="async" alt="Quantization-oriented deployment workflow for FPGA execution and the corresponding on-board inference performance metrics reported in the poster." srcset="/assets/img/w/projects/edge-perform-640.webp 640w, /images/projects/edge-perform.png 844w" sizes="(min-width: 900px) 920px, 92vw"></div>
 
-<h2 id="deployment-workflow-and-edge-performance">Deployment Workflow and Edge Performance</h2>
-
-<p>Deployment follows a quantization-oriented workflow to satisfy hardware resource limits while preserving reconstruction quality. A trained floating-point checkpoint is exported and calibrated using data processed with the same normalization and tiling policy intended for deployment. Calibration statistics are used to determine stable low-precision scales, and the model is compiled into an accelerator-ready artifact for board-side execution . During inference, processing is performed <strong>tile-wise</strong> to bound the working set within on-chip memory and maintain predictable runtime. Platform I/O requirements are handled through interface-aligned formatting (e.g., channel padding to hardware-friendly dimensions) without altering the semantic content of the original spectral bands . The output is bounded to $[0,1]$ using a hardware-friendly piecewise-linear function (PWS) implemented as a clipped affine transform, which avoids expensive nonlinear operators and improves numerical stability under embedded execution .</p>
-
-<figure id="fig:edge-perform" data-latex-placement="H">
-<img src="/images/projects/edge-perform.png" style="width:82.0%">
 <figcaption>Quantization-oriented deployment workflow for FPGA execution and the corresponding on-board inference performance metrics reported in the poster.</figcaption>
-</figure>
+</figure><p lang="en">The measurements indicate real-time edge inference with an average latency of <strong>84.5 ms per image</strong> (approximately <strong>11.8 FPS</strong>) while maintaining high reconstruction quality (<strong>PSNR 34.15 dB</strong>, <strong>SSIM 0.94</strong>). These results support the feasibility of executing cloud removal locally on edge hardware and delivering cloud-refined optical products with low latency for time-sensitive downstream tasks such as rapid mapping and water-body delineation.</p><h2 id="結果與討論--results-and-discussion" class="rank-1 duo"><span lang="zh-Hant">結果與討論</span><span class="sr"> / </span><span lang="en">Results and Discussion</span></h2><p lang="en">This section summarizes reconstruction performance and deployment feasibility evidenced in the project, and discusses practical implications for rapid-response Earth observation. The evaluation emphasizes (i) reconstruction quality under varying cloud coverage and (ii) runtime characteristics on an edge-computing prototype.</p><h3 id="reconstruction-quality" class="rank-2" lang="en">Reconstruction Quality</h3><h4 id="qualitative-results-and-downstream-usefulness" class="rank-3" lang="en">Qualitative results and downstream usefulness:</h4><p lang="en">Figure <a href="#fig:water-result" data-reference-type="ref" data-reference="fig:water-result">11</a> shows an end-to-end example from the poster. A cloud-obscured optical image paired with SAR structural cues is reconstructed into a cloud-refined optical product. The restored output preserves shoreline continuity and local boundary details while maintaining spectral consistency in non-occluded areas. As illustrated by the water recognition overlay (red contour), the reconstructed product enables reliable water-body delineation, supporting rapid mapping workflows where timely products are required. Visual comparisons under approximately 50% (Fig. <a href="#fig:compare-50" data-reference-type="ref" data-reference="fig:compare-50">12</a>) and 100% cloud coverage (Fig. <a href="#fig:compare-100" data-reference-type="ref" data-reference="fig:compare-100">13</a>) further indicate improved structural completeness under severe occlusion, where optical-only restoration is typically underconstrained.</p><figure id="fig:water-result" data-latex-placement="H" class="shot shot--plate"><div class="shot-row"><img src="/images/projects/Result-water.png" width="1600" height="1035" style="--r:1.546" loading="lazy" decoding="async" alt="End-to-end outcome: cloudy optical + SAR ⇒ cloud-free reconstruction ⇒ water recognition (red contour)." srcset="/assets/img/w/projects/Result-water-640.webp 640w, /assets/img/w/projects/Result-water-1320.webp 1320w, /assets/img/w/projects/Result-water-1600.webp 1600w" sizes="(min-width: 900px) 920px, 92vw"></div>
 
-<p>The measurements indicate real-time edge inference with an average latency of <strong>84.5 ms per image</strong> (approximately <strong>11.8 FPS</strong>) while maintaining high reconstruction quality (<strong>PSNR 34.15 dB</strong>, <strong>SSIM 0.94</strong>). These results support the feasibility of executing cloud removal locally on edge hardware and delivering cloud-refined optical products with low latency for time-sensitive downstream tasks such as rapid mapping and water-body delineation.</p>
-
-<h1 id="結果與討論--results-and-discussion">結果與討論 / Results and Discussion</h1>
-
-<p>This section summarizes reconstruction performance and deployment feasibility evidenced in the project, and discusses practical implications for rapid-response Earth observation. The evaluation emphasizes (i) reconstruction quality under varying cloud coverage and (ii) runtime characteristics on an edge-computing prototype.</p>
-
-<h2 id="reconstruction-quality">Reconstruction Quality</h2>
-
-<h4 id="qualitative-results-and-downstream-usefulness">Qualitative results and downstream usefulness:</h4>
-
-<p>Figure <a href="#fig:water-result" data-reference-type="ref" data-reference="fig:water-result">11</a> shows an end-to-end example from the poster. A cloud-obscured optical image paired with SAR structural cues is reconstructed into a cloud-refined optical product. The restored output preserves shoreline continuity and local boundary details while maintaining spectral consistency in non-occluded areas. As illustrated by the water recognition overlay (red contour), the reconstructed product enables reliable water-body delineation, supporting rapid mapping workflows where timely products are required. Visual comparisons under approximately 50% (Fig. <a href="#fig:compare-50" data-reference-type="ref" data-reference="fig:compare-50">12</a>) and 100% cloud coverage (Fig. <a href="#fig:compare-100" data-reference-type="ref" data-reference="fig:compare-100">13</a>) further indicate improved structural completeness under severe occlusion, where optical-only restoration is typically underconstrained.</p>
-
-<figure id="fig:water-result" data-latex-placement="H">
-<img src="/images/projects/Result-water.png" style="width:90.0%">
 <figcaption>End-to-end outcome: <strong>cloudy optical</strong> + <strong>SAR</strong> <span class="math inline">⇒</span> <strong>cloud-free reconstruction</strong> <span class="math inline">⇒</span> <strong>water recognition</strong> (red contour).</figcaption>
-</figure>
+</figure><figure class="compare" data-part="" data-path="/assets/img/compare/" data-start="a,c">
+<div class="compare-view"><img src="/assets/img/compare/water-1-a.webp" data-key="a" data-zh="光學影像" data-en="Optical image" alt="光學影像 Optical image" loading="lazy" width="422" height="422" style="--r:1.0" decoding="async"><img src="/assets/img/compare/water-1-b.webp" data-key="b" data-zh="SAR 影像" data-en="SAR image" alt="SAR 影像 SAR image" loading="lazy" width="422" height="422" style="--r:1.0" decoding="async"><img src="/assets/img/compare/water-1-c.webp" data-key="c" data-zh="重建結果" data-en="Reconstructed" alt="重建結果 Reconstructed" loading="lazy" width="422" height="422" style="--r:1.0" decoding="async"><img src="/assets/img/compare/water-1-d.webp" data-key="d" data-zh="水體辨識" data-en="Water recognition" alt="水體辨識 Water recognition" loading="lazy" width="422" height="422" style="--r:1.0" decoding="async"></div><figcaption><span lang="zh-Hant">取自上圖的四個畫面，同一地點，可拖曳比較。</span><span lang="en">The four panels of the figure above, same place. Drag to compare.</span></figcaption></figure><figure id="fig:compare-50" data-latex-placement="H" class="shot shot--plate"><div class="shot-row"><img src="/images/projects/Results-50.png" width="1600" height="1023" style="--r:1.564" loading="lazy" decoding="async" alt="Visual comparison under approximately ~50% cloud coverage." srcset="/assets/img/w/projects/Results-50-640.webp 640w, /assets/img/w/projects/Results-50-1320.webp 1320w, /assets/img/w/projects/Results-50-1600.webp 1600w" sizes="(min-width: 900px) 920px, 92vw"></div>
 
-<figure id="fig:compare-50" data-latex-placement="H">
-<img src="/images/projects/Results-50.png">
 <figcaption>Visual comparison under approximately ~50% cloud coverage. Labels (a)–(e) correspond to: Cloudy input, SAR, GLF-CR, Proposed method, and Ground truth.</figcaption>
-</figure>
+</figure><figure id="fig:compare-100" data-latex-placement="H" class="shot shot--plate"><div class="shot-row"><img src="/images/projects/Results-100.png" width="1600" height="1021" style="--r:1.567" loading="lazy" decoding="async" alt="Visual comparison under approximately ~100% cloud coverage." srcset="/assets/img/w/projects/Results-100-640.webp 640w, /assets/img/w/projects/Results-100-1320.webp 1320w, /assets/img/w/projects/Results-100-1600.webp 1600w" sizes="(min-width: 900px) 920px, 92vw"></div>
 
-<figure id="fig:compare-100" data-latex-placement="H">
-<img src="/images/projects/Results-100.png">
 <figcaption>Visual comparison under approximately ~100% cloud coverage. Labels (a)–(e) correspond to: Cloudy input, SAR, GLF-CR, Proposed method, and Ground truth.</figcaption>
-</figure>
+</figure><figure class="compare" data-part="" data-path="/assets/img/compare/" data-start="c,d" data-scenes="clouds-50-1:約 50% 雲:~50% cloud;clouds-50-2:約 50% 雲:~50% cloud;clouds-50-3:約 50% 雲:~50% cloud;clouds-100-1:約 100% 雲:~100% cloud;clouds-100-2:約 100% 雲:~100% cloud;clouds-100-3:約 100% 雲:~100% cloud">
+<div class="compare-view"><img src="/assets/img/compare/clouds-50-1-a.webp" data-key="a" data-zh="有雲輸入" data-en="Cloudy input" alt="有雲輸入 Cloudy input" loading="lazy" width="420" height="420" style="--r:1.0" decoding="async"><img src="/assets/img/compare/clouds-50-1-b.webp" data-key="b" data-zh="SAR" data-en="SAR" alt="SAR SAR" loading="lazy" width="420" height="420" style="--r:1.0" decoding="async"><img src="/assets/img/compare/clouds-50-1-c.webp" data-key="c" data-zh="GLF-CR" data-en="GLF-CR" alt="GLF-CR GLF-CR" loading="lazy" width="420" height="420" style="--r:1.0" decoding="async"><img src="/assets/img/compare/clouds-50-1-d.webp" data-key="d" data-zh="本研究方法" data-en="Proposed method" alt="本研究方法 Proposed method" loading="lazy" width="420" height="420" style="--r:1.0" decoding="async"><img src="/assets/img/compare/clouds-50-1-e.webp" data-key="e" data-zh="真實影像" data-en="Ground truth" alt="真實影像 Ground truth" loading="lazy" width="420" height="420" style="--r:1.0" decoding="async"></div><figcaption><span lang="zh-Hant">取自上面兩張圖的六個地點，每一列是同一地點，可拖曳比較。</span><span lang="en">Six places from the two figures above; each row shows one place. Drag to compare.</span></figcaption></figure><h4 id="quantitative-comparison-with-baseline-methods" class="rank-3" lang="en">Quantitative comparison with baseline methods:</h4><p lang="en">Table <a href="#tab:comparison" data-reference-type="ref" data-reference="tab:comparison">1</a> reports poster-provided metrics comparing the proposed method with representative baseline approaches. The proposed method achieves the best scores among the listed baselines (PSNR 31.01 dB, SSIM 0.918, MAE 0.017). Improvements over GLF-CR (PSNR 29.73 dB, SSIM 0.885, MAE 0.025) are consistent with the expected benefit of SAR-guided fusion together with cloud-aware training emphasis, which reduces reconstruction error in regions where optical spectral information is missing or corrupted. The qualitative panels in Fig. <a href="#fig:compare-50" data-reference-type="ref" data-reference="fig:compare-50">12</a> and Fig. <a href="#fig:compare-100" data-reference-type="ref" data-reference="fig:compare-100">13</a> are consistent with these numerical trends, showing improved structural continuity under heavy cloud coverage.</p><div id="tab:comparison">
 
-<h4 id="quantitative-comparison-with-baseline-methods">Quantitative comparison with baseline methods:</h4>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="表格 Table"><table>
+    <thead>
+      <tr>
+        <th style="text-align: left"><strong>Method</strong></th>
+        <th style="text-align: center"><strong>PSNR (dB)</strong>$\uparrow$</th>
+        <th style="text-align: center"><strong>SSIM</strong>$\uparrow$</th>
+        <th style="text-align: center"><strong>MAE</strong>$\downarrow$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left">SAR-Opt-cGAN</td>
+        <td style="text-align: center">25.29</td>
+        <td style="text-align: center">0.764</td>
+        <td style="text-align: center">0.043</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">Simulation-FusionGAN</td>
+        <td style="text-align: center">24.55</td>
+        <td style="text-align: center">0.701</td>
+        <td style="text-align: center">0.046</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">DSen2-CR</td>
+        <td style="text-align: center">27.38</td>
+        <td style="text-align: center">0.874</td>
+        <td style="text-align: center">0.032</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">GLF-CR</td>
+        <td style="text-align: center">29.73</td>
+        <td style="text-align: center">0.885</td>
+        <td style="text-align: center">0.025</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">UnCRtainTS</td>
+        <td style="text-align: center">30.15</td>
+        <td style="text-align: center">0.880</td>
+        <td style="text-align: center">0.023</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Proposed Method</strong></td>
+        <td style="text-align: center"><strong>31.01</strong></td>
+        <td style="text-align: center"><strong>0.918</strong></td>
+        <td style="text-align: center"><strong>0.017</strong></td>
+      </tr>
+    </tbody>
+  </table></div>
 
-<p>Table <a href="#tab:comparison" data-reference-type="ref" data-reference="tab:comparison">1</a> reports poster-provided metrics comparing the proposed method with representative baseline approaches. The proposed method achieves the best scores among the listed baselines (PSNR 31.01 dB, SSIM 0.918, MAE 0.017). Improvements over GLF-CR (PSNR 29.73 dB, SSIM 0.885, MAE 0.025) are consistent with the expected benefit of SAR-guided fusion together with cloud-aware training emphasis, which reduces reconstruction error in regions where optical spectral information is missing or corrupted. The qualitative panels in Fig. <a href="#fig:compare-50" data-reference-type="ref" data-reference="fig:compare-50">12</a> and Fig. <a href="#fig:compare-100" data-reference-type="ref" data-reference="fig:compare-100">13</a> are consistent with these numerical trends, showing improved structural continuity under heavy cloud coverage.</p>
+  <p>Comparison of cloud removal methods using PSNR, SSIM, and MAE.</p>
 
-<div id="tab:comparison">
-
-| \*\*Method\*\* | \*\*PSNR \(dB)\*\*\$\uparrow\$ | \*\*SSIM\*\*\$\uparrow\$ | \*\*MAE\*\*\$\downarrow\$ |
-|:---|:--:|:--:|:--:|
-| SAR-Opt-cGAN | 25.29 | 0.764 | 0.043 |
-| Simulation-FusionGAN | 24.55 | 0.701 | 0.046 |
-| DSen2-CR | 27.38 | 0.874 | 0.032 |
-| GLF-CR | 29.73 | 0.885 | 0.025 |
-| UnCRtainTS | 30.15 | 0.880 | 0.023 |
-| \*\*Proposed Method\*\* | \*\*31.01\*\* | \*\*0.918\*\* | \*\*0.017\*\* |
-
-Comparison of cloud removal methods using PSNR, SSIM, and MAE .
-
-</div>
-
-<h2 id="edgeonboard-feasibility">Edge/Onboard Feasibility</h2>
-
-<p>The edge-computing prototype integrates a Xilinx FPGA inference accelerator with a host-side control stack (Fig. <a href="#fig:edge-platform" data-reference-type="ref" data-reference="fig:edge-platform">9</a>) and is used to validate the deployment pathway, including model packaging, board-side inference, and performance measurement under bounded compute and memory resources. Poster measurements show an average latency of <strong>84.5 ms per image</strong> (approximately <strong>11.8 FPS</strong>) while maintaining high reconstruction quality (<strong>PSNR 34.15 dB</strong>, <strong>SSIM 0.94</strong>) (Fig. <a href="#fig:edge-perform" data-reference-type="ref" data-reference="fig:edge-perform">10</a>). These results support the feasibility of executing cloud removal locally on edge hardware and providing cloud-refined optical products with low latency for time-sensitive analytics.</p>
-
-<h2 id="discussion">Discussion</h2>
-
-<h4 id="robustness-under-dense-cloud-cover">Robustness under dense cloud cover:</h4>
-
-<p>Optical observations provide rich spectral information but become unreliable under dense cloud cover, whereas SAR is largely weather independent and provides stable structural cues. The qualitative examples and baseline comparison suggest that SAR-guided fusion improves structural recovery in heavily occluded regions, reducing ambiguity relative to optical-only restoration.</p>
-
-<h4 id="effect-of-cloud-aware-training-emphasis">Effect of cloud-aware training emphasis.</h4>
-
-<p>Cloud-aware loss reweighting increases optimization emphasis on occluded pixels while avoiding unnecessary changes in clear-sky areas. The reported gains in PSNR/MAE and SSIM are consistent with this objective, indicating improved fidelity and structural consistency.</p>
-
-<h4 id="operational-implications-and-remaining-considerations">Operational implications and remaining considerations.</h4>
-
-<p>Combining reconstruction quality with demonstrated edge runtime supports rapid-response scenarios (e.g., flood extent mapping and shoreline monitoring), where both cloud cover and latency constraints can limit optical usability. Operational deployment would benefit from further stress testing across diverse geographies (e.g., low-texture water, deserts), stronger temporal change, and varying acquisition geometries. Reliable co-registration remains a prerequisite for artifact-free fusion, and autonomous failure detection (e.g., acceptance gating) remains important for robust operation.</p>
-
-<h1 id="研究產出--outputs">研究產出 / Outputs</h1>
-
-<p>This project delivers algorithmic, system, and validation outputs that strengthen Taiwan’s capability for <em>cloud-resilient</em> Earth observation (EO). The outputs align with the needs of optical remote-sensing missions (e.g., the FORMOSAT-8 constellation, where frequent imaging can still be constrained by persistent cloud cover) and support the development direction of future all-weather sensing missions (e.g., SAR-enabled FORMOSAT-9 concepts) by establishing a practical SAR–optical fusion pathway and demonstrating deployability on edge hardware.</p>
-
-<h2 id="core-technical-outputs">Core Technical Outputs</h2>
-
-<ul>
+</div><h3 id="edgeonboard-feasibility" class="rank-2" lang="en">Edge/Onboard Feasibility</h3><p lang="en">The edge-computing prototype integrates a Xilinx FPGA inference accelerator with a host-side control stack (Fig. <a href="#fig:edge-platform" data-reference-type="ref" data-reference="fig:edge-platform">9</a>) and is used to validate the deployment pathway, including model packaging, board-side inference, and performance measurement under bounded compute and memory resources. Poster measurements show an average latency of <strong>84.5 ms per image</strong> (approximately <strong>11.8 FPS</strong>) while maintaining high reconstruction quality (<strong>PSNR 34.15 dB</strong>, <strong>SSIM 0.94</strong>) (Fig. <a href="#fig:edge-perform" data-reference-type="ref" data-reference="fig:edge-perform">10</a>). These results support the feasibility of executing cloud removal locally on edge hardware and providing cloud-refined optical products with low latency for time-sensitive analytics.</p><h3 id="discussion" class="rank-2" lang="en">Discussion</h3><h4 id="robustness-under-dense-cloud-cover" class="rank-3" lang="en">Robustness under dense cloud cover:</h4><p lang="en">Optical observations provide rich spectral information but become unreliable under dense cloud cover, whereas SAR is largely weather independent and provides stable structural cues. The qualitative examples and baseline comparison suggest that SAR-guided fusion improves structural recovery in heavily occluded regions, reducing ambiguity relative to optical-only restoration.</p><h4 id="effect-of-cloud-aware-training-emphasis" class="rank-3" lang="en">Effect of cloud-aware training emphasis.</h4><p lang="en">Cloud-aware loss reweighting increases optimization emphasis on occluded pixels while avoiding unnecessary changes in clear-sky areas. The reported gains in PSNR/MAE and SSIM are consistent with this objective, indicating improved fidelity and structural consistency.</p><h4 id="operational-implications-and-remaining-considerations" class="rank-3" lang="en">Operational implications and remaining considerations.</h4><p lang="en">Combining reconstruction quality with demonstrated edge runtime supports rapid-response scenarios (e.g., flood extent mapping and shoreline monitoring), where both cloud cover and latency constraints can limit optical usability. Operational deployment would benefit from further stress testing across diverse geographies (e.g., low-texture water, deserts), stronger temporal change, and varying acquisition geometries. Reliable co-registration remains a prerequisite for artifact-free fusion, and autonomous failure detection (e.g., acceptance gating) remains important for robust operation.</p><h2 id="研究產出--outputs" class="rank-1 duo"><span lang="zh-Hant">研究產出</span><span class="sr"> / </span><span lang="en">Outputs</span></h2><p lang="en">This project delivers algorithmic, system, and validation outputs that strengthen Taiwan’s capability for <em>cloud-resilient</em> Earth observation (EO). The outputs align with the needs of optical remote-sensing missions (e.g., the FORMOSAT-8 constellation, where frequent imaging can still be constrained by persistent cloud cover) and support the development direction of future all-weather sensing missions (e.g., SAR-enabled FORMOSAT-9 concepts) by establishing a practical SAR–optical fusion pathway and demonstrating deployability on edge hardware.</p><h3 id="core-technical-outputs" class="rank-2" lang="en">Core Technical Outputs</h3><ul lang="en">
   <li>
     <p><strong>SAR–optical cloud removal pipeline.</strong> An end-to-end workflow to reconstruct cloud-refined multispectral optical imagery from paired SAR and cloudy optical inputs, implemented in a tile-wise form suitable for constrained execution.</p>
   </li>
@@ -892,11 +510,7 @@ Comparison of cloud removal methods using PSNR, SSIM, and MAE .
   <li>
     <p><strong>Edge/onboard deployment workflow.</strong> A deployment pathway including model export, calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification on an FPGA-based platform.</p>
   </li>
-</ul>
-
-<h2 id="experimental-and-validation-outputs">Experimental and Validation Outputs</h2>
-
-<ul>
+</ul><h3 id="experimental-and-validation-outputs" class="rank-2" lang="en">Experimental and Validation Outputs</h3><ul lang="en">
   <li>
     <p><strong>Reconstruction performance evidence.</strong> Poster-reported qualitative panels and quantitative metrics (PSNR/SSIM/MAE) under moderate and extreme cloud conditions, supporting the effectiveness of SAR-guided restoration.</p>
   </li>
@@ -906,11 +520,7 @@ Comparison of cloud removal methods using PSNR, SSIM, and MAE .
   <li>
     <p><strong>Edge-computing feasibility evidence.</strong> FPGA-based validation results demonstrating real-time inference throughput while maintaining reconstruction quality, supporting feasibility under bounded compute/memory/energy constraints.</p>
   </li>
-</ul>
-
-<h2 id="impact-on-taiwan-space-and-industrial-ecosystem">Impact on Taiwan Space and Industrial Ecosystem</h2>
-
-<ul>
+</ul><h3 id="impact-on-taiwan-space-and-industrial-ecosystem" class="rank-2" lang="en">Impact on Taiwan Space and Industrial Ecosystem</h3><ul lang="en">
   <li>
     <p><strong>Improved usability of optical EO products under cloud-prone conditions.</strong> For optical constellations designed to increase revisit and responsiveness (e.g., FORMOSAT-8), cloud cover can still reduce the fraction of actionable imagery during typhoon/monsoon seasons and rapid disasters. SAR-guided restoration improves the <em>cloud resilience</em> of optical products by recovering usable scene content in occluded regions, enabling faster generation of analysis-ready imagery for time-sensitive mapping.</p>
   </li>
@@ -920,13 +530,9 @@ Comparison of cloud removal methods using PSNR, SSIM, and MAE .
   <li>
     <p><strong>Acceleration of onboard/edge AI engineering practices.</strong> The demonstrated deployment workflow (quantization, compilation, board execution, and verification) reduces the gap between research prototypes and operational implementations. This provides a practical reference pathway for teams working on payload processing, FPGA acceleration, embedded software, and rapid EO product generation under deterministic runtime constraints.</p>
   </li>
-</ul>
-
-<h2 id="dissemination-outputs">Dissemination Outputs</h2>
-
-<ul>
+</ul><h3 id="dissemination-outputs" class="rank-2" lang="en">Dissemination Outputs</h3><ul lang="en">
   <li>
-    <p><strong>Conference publications (2 papers).</strong> Two conference papers were produced, covering SAR–optical cloud removal and transformer-based fusion for cloud removal .</p>
+    <p><strong>Conference publications (2 papers).</strong> Two conference papers were produced, covering SAR–optical cloud removal and transformer-based fusion for cloud removal.</p>
   </li>
   <li>
     <p><strong>Journal manuscript (in preparation).</strong> An extended manuscript draft that consolidates the system workflow, co-registration approach, and deployment-oriented design considerations.</p>
@@ -935,142 +541,83 @@ Comparison of cloud removal methods using PSNR, SSIM, and MAE .
     <p><strong>Project poster.</strong> A poster summarizing motivation, method overview, representative results, baseline comparisons, and edge-computing validation outcomes.</p>
   </li>
 </ul>
-
+    </div>
   </div>
 </article>
-  </section>
-
+<nav class="band after" aria-label="其他專案 Other projects"><div class="wrap">
+  <div class="after-head">
+    <h2 class="duo duo--zh"><span lang="zh-Hant">其他專案</span> <span lang="en">Other projects</span></h2>
+    <a class="more" href="/projects/"><span lang="zh-Hant">全部</span> <span lang="en">All</span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5"/></svg></a>
+  </div>
+  <div class="after-more"><a class="post-card post-card--1" href="/projects/enhancing-maritime-tracking/">
+  <span class="cover cover--plate" style="--r:1.773"><img src="/images/projects/uaat-tamus.png" width="1193" height="673" srcset="/assets/img/w/projects/uaat-tamus-640.webp 640w, /images/projects/uaat-tamus.png 1193w" sizes="(min-width: 900px) 580px, 92vw" data-hero="/projects/enhancing-maritime-tracking/" alt="" loading="lazy" decoding="async">
+</span>
+  <span class="post-card-text"><time class="post-card-label" datetime="2025-03-21">2025.03.21</time><span class="post-card-title">Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning</span>
+  </span>
+</a>
+</div>
+</div></nav>
 
     </main>
-    
+    <footer class="site-footer">
+  <section class="wrap clock js-only" lang="zh-Hant" data-ui aria-label="臺北的時間與太陽 Time and Sun in Taipei">
+  <div class="clock-hand">
+    <div class="clock-time"><b data-t="time">--:--</b><span>臺北 Taipei</span></div>
+    <div class="clock-line"><span data-t="date"></span><span data-t="day"></span><span data-t="utc"></span></div>
+  </div>
+  <div class="clock-words">
+    <p class="clock-why"><span lang="zh-Hant" data-t="zh"></span><span lang="en" data-t="en"></span></p>
+    <div class="clock-tools"><fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-foot" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-foot" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-foot" value="dark"><span>深色 Dark</span></label>
+</fieldset>
+<label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>
+</div>
+  </div>
+  <div class="clock-plot"><svg role="presentation"></svg><button type="button" class="clock-sun" role="slider" aria-label="拖曳太陽，看另一個時刻的網站 Drag the Sun to see the site at another hour" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"></button></div>
+  <button type="button" class="btn s clock-now">現在 Now</button>
+</section>
 
-
-
-
-
-
-<footer class="site-footer" data-dark="true">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="/" class="footer-home">
-        
-          <img src="/images/logo.png" alt="" loading="lazy">
-        
-        <span>AeroSat Vision Lab</span>
-      </a>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="foot-name" href="/"><span class="foot-logo"><img src="/images/logo.png" alt="" width="500" height="200" loading="lazy"></span>AeroSat Vision Lab</a>
       <p>AeroSat Vision Lab at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui, advances neural networks, computer vision, and remote sensing for smarter, more autonomous satellite systems.</p>
     </div>
-
-    <nav class="footer-nav" aria-label="Footer">
-      <p class="footer-heading">Explore</p>
-      
-      
-        <a href="/research/">Research</a>
-      
-        <a href="/projects/">Projects</a>
-      
-        <a href="/team/">Team</a>
-      
-        <a href="/news/">Lab News</a>
-      
-        <a href="/courses/">Courses</a>
-      
-        <a href="/contact/">Contact</a>
-      
+    <nav aria-label="Footer">
+      <h2><span lang="zh-Hant">網站</span> <span lang="en">Explore</span></h2>
+      <ul><li><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span></a></li><li><a href="/projects/"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a></li><li><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a></li><li><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span></a></li><li><a href="/courses/"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span></a></li><li><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span></a></li></ul>
     </nav>
-
-    <div class="footer-connect">
-      <p class="footer-heading">Connect</p>
-      <div class="footer-social">
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="mailto:trongan93@ntut.edu.tw" data-tooltip="Email" data-style="bare" aria-label="Email">
-      <i class="icon fa-solid fa-envelope"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://orcid.org/0000-0001-7660-4060" data-tooltip="ORCID" data-style="bare" aria-label="ORCID">
-      <i class="icon fa-brands fa-orcid"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://scholar.google.com/citations?user=eIJKsPYAAAAJ" data-tooltip="Google Scholar" data-style="bare" aria-label="Google Scholar">
-      <i class="icon fa-brands fa-google"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://github.com/trongan93" data-tooltip="GitHub" data-style="bare" aria-label="GitHub">
-      <i class="icon fa-brands fa-github"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://www.linkedin.com/in/trongan93" data-tooltip="LinkedIn" data-style="bare" aria-label="LinkedIn">
-      <i class="icon fa-brands fa-linkedin"></i>
-      
-    </a>
-  </div>
-
-
-        
-      </div>
+    <div>
+      <h2><span lang="zh-Hant">聯絡</span> <span lang="en">Connect</span></h2>
+      <ul><li><a href="mailto:trongan93@ntut.edu.tw"><svg class="icon icon-envelope" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.75 4.75h14.5v10.5H2.75zM3 5.25 10 11l7-5.75"/></svg>Email</a></li><li><a href="https://orcid.org/0000-0001-7660-4060"><svg class="icon icon-orcid" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M7 8.25V13.5M9.5 13.5V8.25h1.6a2.62 2.62 0 0 1 0 5.25z"/><path d="M7 6v.01" stroke-width="1.7"/></svg>ORCID</a></li><li><a href="https://scholar.google.com/citations?user=eIJKsPYAAAAJ"><svg class="icon icon-google" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7.75 10 3.25l7.5 4.5L10 12.25zM6 10v2.25a4 4 0 0 0 8 0V10M17.5 7.75v4"/></svg>Google Scholar</a></li><li><a href="https://github.com/trongan93"><svg class="icon icon-github" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.75 17v-2.3c-2.3.5-2.9-1.1-3.6-1.8M12.25 17v-2.8c0-.8-.2-1.3-.6-1.6 2.3-.3 4.1-1.2 4.1-4.4 0-1-.3-1.8-.9-2.4.2-.7.2-1.5-.1-2.3-1 0-1.9.5-2.6 1a8.6 8.6 0 0 0-4.3 0c-.7-.5-1.6-1-2.6-1-.3.8-.3 1.6-.1 2.3-.6.6-.9 1.4-.9 2.4 0 3.2 1.8 4.1 4.1 4.4-.4.3-.6.8-.6 1.6"/></svg>GitHub</a></li><li><a href="https://www.linkedin.com/in/trongan93"><svg class="icon icon-linkedin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6.5 9v4.75M9.75 13.75V9M9.75 10.9a2 2 0 0 1 4 0v2.85"/><path d="M6.5 6.4v.01" stroke-width="1.7"/></svg>LinkedIn</a></li></ul>
     </div>
   </div>
-
-  <div class="footer-bottom">
-    <span class="footer-copyright">
-      © 2026 AeroSat Vision Lab
-    </span>
-    <a href="#top" class="footer-top" aria-label="Back to top">
-      Back to top <i class="icon fa-solid fa-arrow-up"></i>
-    </a>
+  <div class="wrap foot-end">
+    <span>&copy; 2026 AeroSat Vision Lab</span>
+    <a class="foot-top" href="#top"><span lang="zh-Hant">回到頂端</span> <span lang="en">Back to top</span> <svg class="icon icon-arrow-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.5M5 8.5l5-5 5 5"/></svg></a><p class="foot-data"><span lang="zh-Hant">圖資</span> <span lang="en">Image data: NASA Blue Marble / Black Marble / GIBS, NASA SVS CGI Moon Kit; contains modified Copernicus Sentinel data 2024&ndash;2026; <a href="https://www.openstreetmap.org/copyright">&copy;&nbsp;OpenStreetMap contributors</a></span></p>
   </div>
 </footer>
+
+    <dialog class="finder" aria-label="搜尋全站 Search the site" id="finder" lang="zh-Hant" data-ui data-index="/finder.json?v=1798213002">
+  <form class="finder-box" role="search" action="https://www.google.com/search" method="get">
+    <label for="finder-q" class="finder-icon"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span class="sr">搜尋全站 Search the site</span></label>
+    <input type="hidden" name="sitesearch" value="asvlab.com">
+    <input type="text" name="q" id="finder-q" class="finder-q" placeholder="搜尋全站 Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
+    <button type="button" class="tool js-only" data-clear aria-label="清除 Clear" hidden><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    <button type="button" class="finder-close" data-close>關閉 <span lang="en">Close</span></button>
+  </form>
+  <div class="finder-rule js-only" aria-hidden="true"><i></i></div>
+  <div class="finder-kinds js-only" role="group" aria-label="種類 Kind"></div>
+  <div class="finder-body js-only"><div class="finder-hits" id="finder-hits" role="listbox" aria-label="結果 Results"></div><div class="finder-view" aria-hidden="true"></div></div>
+  <div class="finder-foot js-only">
+    <span role="status"></span>
+    <span class="finder-keys" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> 選擇 Select <kbd>Enter</kbd> 開啟 Open <kbd>Esc</kbd> 關閉 Close</span>
+    <a class="finder-google" href="https://www.google.com/" rel="noopener">用 Google 搜尋 <span lang="en">Search site with Google</span> <svg class="icon icon-arrow-up-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7.25 5H15v7.75"/></svg></a>
+  </div>
+  <template><span data-for="page"><svg class="icon icon-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c2 1.9 3 4.4 3 7.25s-1 5.35-3 7.25c-2-1.9-3-4.4-3-7.25s1-5.35 3-7.25z"/></svg></span><span data-for="paper"><svg class="icon icon-scroll" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2.75H5v14.5h10v-11zM11.5 2.75v3.5H15M7.75 9.75h4.5M7.75 12.75h4.5"/></svg></span><span data-for="project"><svg class="icon icon-satellite" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><path d="M8 7.5h4v5H8zM1.5 8h4.75v4H1.5zM13.75 8h4.75v4h-4.75zM6.25 10H8M12 10h1.75M3.9 8v4M16.1 8v4M10 12.5v1.75M8.1 15.4a2.7 2.7 0 0 1 3.8 0"/></g></svg></span><span data-for="person"><svg class="icon icon-user" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.75" r="3.25"/><path d="M3.75 17c.3-3.4 2.7-5 6.25-5s5.95 1.6 6.25 5"/></svg></span><span data-for="news"><svg class="icon icon-newspaper" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM5.75 7h4.25v3.25H5.75zM12.5 7h2M12.5 10.25h2M5.75 13.25h8.75"/></svg></span><span data-for="course"><svg class="icon icon-graduation-cap" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.25 8 10 4.5 17.75 8 10 11.5zM5.5 9.5v4c1 1.2 2.6 1.75 4.5 1.75s3.5-.55 4.5-1.75v-4M17.75 8v4.75"/></svg></span></template>
+</dialog>
 
   </body>
 </html>

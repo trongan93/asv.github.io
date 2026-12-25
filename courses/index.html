@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-dark="false">
+<html lang="en" data-dark="false" data-mode="auto">
   <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <!--
   put your analytics (e.g. Google Analytics) tracking code here
 -->
@@ -41,7 +42,9 @@
 
 
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
 
 <title>Courses | AeroSat Vision Lab</title>
 
@@ -51,8 +54,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://asvlab.com/courses/">
 
-<!-- tints browser chrome on mobile to match the site header -->
-<meta name="theme-color" content="#0b1220">
+<!-- colour of the browser bar on phones; head-script.html keeps it in step with the theme -->
+<meta name="theme-color" content="#eef0f2">
 
 <meta name="title" content="Courses">
 <meta name="description" content="Pioneering AI and Satellite Innovation. AeroSat Vision Lab at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui, advances neural networks, computer vision, and remote sensing for smarter, more autonomous satellite systems.">
@@ -62,6 +65,10 @@
 <meta property="og:description" content="Pioneering AI and Satellite Innovation. AeroSat Vision Lab at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui, advances neural networks, computer vision, and remote sensing for smarter, more autonomous satellite systems.">
 <meta property="og:url" content="https://asvlab.com/courses/">
 <meta property="og:image" content="https://asvlab.com/images/share.jpg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
 <meta property="og:locale" content="en_US">
 
 <meta property="twitter:title" content="Courses">
@@ -92,793 +99,359 @@
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="https://asvlab.com/feed.xml">
-  <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<!-- latin fonts: url is generated automatically from the theme file -->
-
-<link href="https://fonts.googleapis.com/css2?display=swap&&family=Barlow:ital,wght@0,200;0,400;0,500;0,600;0,700;1,200;1,400;1,500;1,600;1,700&amp;family=Roboto+Mono:ital,wght@0,200;0,400;0,500;0,600;0,700;1,200;1,400;1,500;1,600;1,700" rel="stylesheet">
-
-<!--
-  CJK face for the site's Chinese copy. Linked by hand rather than via the
-  theme file, because the auto-generated url always asks for italics and
-  Noto Sans TC has no italic (which would 400 the whole request).
-  Google serves this split by unicode-range, so browsers only fetch the
-  subsets a page actually uses.
--->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&amp;display=swap" rel="stylesheet">
-
-<!--
-  Display face for headings and the hero. Linked by hand for the same reason
-  as the CJK face: it has no italic, so it cannot go through the theme file.
--->
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-
-<!-- Font Awesome icons (load asynchronously due to size) -->
-
-<link href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
-<noscript>
-  <link href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" rel="stylesheet">
-</noscript>
-
-  <!-- third party styles -->
-<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
-<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
-
-<!-- include all sass in styles folder (?v= busts browser caches on each build) -->
-
-
-  
-    <link href="/_styles/-theme.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/alert.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/all.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/anchor.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/area.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/background.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/badge.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/bilingual-title.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/body.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/bold.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/button.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/card.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/checkbox.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/citation.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/code.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/cols.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/dark-toggle.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/feature.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/figure.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/float.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/font.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/footer.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/form.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/grant.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/grid.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/header.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/heading.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/hero.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/highlight.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/icon.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/image.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/link.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/list.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/main.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/metrics.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/news.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/paragraph.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/partner-grid.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/portrait.css?v=1798089777" rel="stylesheet">
   
-
-  
-    <link href="/_styles/post-excerpt.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-info.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-nav.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/profile-link.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/quote.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/reveal.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/rule.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/search-box.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/search-info.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/section.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/stat.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/statement.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/table.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/tags.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/team.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/textbox.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/timeline.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/tooltip.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/util.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/year-jump.css?v=1798089777" rel="stylesheet">
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
   
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
   
-
   
-
-
-<!-- include all css in styles folder -->
-
-
-
-  <!-- third party scripts -->
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
-<script src="https://unpkg.com/mark.js@8" defer></script>
-
-<!-- MathJax for LaTeX equations added by Andrew Bui 2026/3/1-->
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true
-    },
-    options: {
-      skipHtmlTags: ['script','noscript','style','textarea','pre','code'],
-      // Currency is written as "NT$1,234", so two amounts in one block look
-      // exactly like $...$ inline math and MathJax eats the text between them.
-      // Elements carrying money opt out with class="tex2jax_ignore". Single-$
-      // delimiters stay enabled because project write-ups use real inline math.
-      ignoreHtmlClass: 'tex2jax_ignore',
-      processHtmlClass: 'tex2jax_process'
-    }
+  <script>
+(() => {
+  const root = document.documentElement, KEY = "dark-mode", DAY = 864e5, RAD = Math.PI / 180, LAT = 25.04 * RAD, LON = 121.54;
+  const { sin, cos, asin, acos, atan2, round } = Math;
+  root.dataset.js = "";
+  const visit = () => { try { for (const [name, value] of [["motion", "off"], ["turned", ""]]) sessionStorage.getItem(name) === null ? delete root.dataset[name] : (root.dataset[name] = value); } catch {} };
+  visit();
+  addEventListener("pageshow", (e) => { if (e.persisted) { visit(); document.dispatchEvent(new Event("motion")); } });      // Back shows a page as it was left
+
+  // the clock
+  const start = Date.now(), ask = new URLSearchParams(location.search).get("sky");
+  let base = start, rate = 1, shown = null;
+  if (ask === "demo") rate = DAY / 9e4;
+  else if (ask) {
+    const today = new Date(start + 8 * 36e5).toISOString().slice(0, 11);
+    const t = Date.parse((/^\d{1,2}:\d\d$/.test(ask) ? today + ask.padStart(5, "0") : ask).replace(/(T\d\d:\d\d(:\d\d)?)$/, "$1+08:00"));
+    if (t) base = t;
+  }
+  const real = () => base + (Date.now() - start) * rate;
+
+  // the Sun: low-precision formulas of the Astronomical Almanac, good to a minute or so.
+  // dec = declination, hour = hour angle at Taipei; both in radians
+  const place = (ms) => {
+    const d = (ms - 946728e6) / DAY, g = (357.529 + .98560028 * d) * RAD, q = 280.459 + .98564736 * d;
+    const l = (q + 1.915 * sin(g) + .02 * sin(2 * g)) * RAD, e = (23.439 - 36e-8 * d) * RAD;
+    const h = (280.46062 + 360.98564737 * d + LON) * RAD - atan2(cos(e) * sin(l), cos(l));
+    return { dec: asin(sin(e) * sin(l)), hour: h - 2 * Math.PI * round(h / 2 / Math.PI) };
   };
+  const sun = (date) => {
+    const { dec, hour } = place(+date);
+    return {
+      altitude: asin(sin(LAT) * sin(dec) + cos(LAT) * cos(dec) * cos(hour)) / RAD,
+      azimuth: (atan2(-cos(dec) * sin(hour), sin(dec) * cos(LAT) - cos(dec) * cos(hour) * sin(LAT)) / RAD + 360) % 360,
+    };
+  };
+  const EDGE = -.833;                                   // the upper rim of the Sun touches the horizon
+  const day = (date) => {
+    const midday = Math.floor((+date + 8 * 36e5) / DAY) * DAY + 4 * 36e5;      // 12:00 in Taipei
+    const at = (side) => {
+      let t = midday;
+      for (let i = 0; i < 4; i++) {
+        const { dec, hour } = place(t), half = acos((sin(EDGE * RAD) - sin(LAT) * sin(dec)) / (cos(LAT) * cos(dec)));
+        t -= (hour - side * half) / (2 * Math.PI) * DAY;
+      }
+      return t;
+    };
+    return { rise: at(-1), noon: at(0), set: at(1) };
+  };
+
+  // the version of the site
+  let mode = "auto";
+  try { mode = { light: "light", dark: "dark" }[sessionStorage.getItem(KEY)] || mode; } catch {}
+  const now = () => new Date(shown ?? real());
+  const apply = (force) => {
+    const dark = shown === null && mode !== "auto" ? mode === "dark" : sun(now()).altitude < EDGE;
+    const changed = root.dataset.dark !== String(dark) || root.dataset.mode !== mode;
+    if (changed) {
+      if (document.body) root.dataset.fade = "";           // a change while the page is open: the pictures fade too
+      root.dataset.dark = dark; root.dataset.mode = mode;
+      document.querySelector("meta[name=theme-color]")?.setAttribute("content", dark ? "#050608" : "#eef0f2");
+    }
+    if (changed || force) document.dispatchEvent(new CustomEvent("sky", { detail: { dark, mode, date: now(), preview: shown !== null } }));
+  };
+  window.sky = {
+    now, sun, day, fast: rate > 1,
+    get dark() { return root.dataset.dark === "true"; },
+    get previewing() { return shown !== null; },
+    get mode() { return mode; },
+    set mode(m) {
+      mode = m; shown = null;
+      try { m === "auto" ? sessionStorage.removeItem(KEY) : sessionStorage.setItem(KEY, m); } catch {}
+      apply(true);
+    },
+    preview(ms) { shown = ms; apply(true); },
+  };
+  apply();
+  setInterval(() => shown === null && mode === "auto" && apply(rate > 1), rate > 1 ? 100 : 2e4);
+  document.addEventListener("visibilitychange", () => document.hidden || apply());
+
+
+  // the right one of the two opening pictures starts loading at once
+  const still = Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: `/assets/img/still/courses-${root.dataset.dark === "true" ? "dark" : "light"}${matchMedia("(max-width: 900px)").matches ? "-p" : ""}.webp`, fetchPriority: "high" });
+  document.head.append(still);
+
+  // the travelling picture
+  const mark = (path) => {
+    const el = [...document.querySelectorAll("[data-hero]")].find((x) => new URL(x.dataset.hero, location).pathname === path);
+    if (el) el.style.viewTransitionName = "hero-picture";
+    return el;
+  };
+  const swap = async (e, other) => {
+    if (!e.viewTransition) return;
+    e.viewTransition.ready.catch(() => {});                 // a skipped transition is no error
+    const el = mark(location.pathname) || (other && mark(new URL(other).pathname));
+    try { await e.viewTransition.finished; } catch {} finally { if (el) el.style.viewTransitionName = ""; }
+  };
+  addEventListener("pageswap", (e) => swap(e, e.activation?.entry?.url));
+  addEventListener("pagereveal", (e) => swap(e, window.navigation?.activation?.from?.url));
+})();
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<!-- include all js in scripts folder -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  {
+    let seen = false;
+    try { seen = sessionStorage.fonts === "1"; } catch {}
+    document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap" ${seen ? "" : `media="print" onload="this.media='all';try{sessionStorage.fonts=1}catch{}"`}>`);
+  }
+</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap"></noscript>
 
+  <link rel="stylesheet" href="/_styles/site.css?v=1798213002">
 
+  <script type="importmap">{"imports":{"/assets/js/figures/course-attitude.js":"/assets/js/figures/course-attitude.js?v=1798213002","/assets/js/figures/course-kernel.js":"/assets/js/figures/course-kernel.js?v=1798213002","/assets/js/figures/course-network.js":"/assets/js/figures/course-network.js?v=1798213002","/assets/js/figures/course-parts.js":"/assets/js/figures/course-parts.js?v=1798213002","/assets/js/figures/course-schedule.js":"/assets/js/figures/course-schedule.js?v=1798213002","/assets/js/figures/course-vee.js":"/assets/js/figures/course-vee.js?v=1798213002","/assets/js/figures/find-ships.js":"/assets/js/figures/find-ships.js?v=1798213002","/assets/js/figures/map.js":"/assets/js/figures/map.js?v=1798213002","/assets/js/figures/one-pass.js":"/assets/js/figures/one-pass.js?v=1798213002","/assets/js/figures/quantise.js":"/assets/js/figures/quantise.js?v=1798213002","/assets/js/figures/through-cloud.js":"/assets/js/figures/through-cloud.js?v=1798213002","/assets/js/pages/contact.js":"/assets/js/pages/contact.js?v=1798213002","/assets/js/pages/courses.js":"/assets/js/pages/courses.js?v=1798213002","/assets/js/pages/home.js":"/assets/js/pages/home.js?v=1798213002","/assets/js/pages/news.js":"/assets/js/pages/news.js?v=1798213002","/assets/js/pages/projects.js":"/assets/js/pages/projects.js?v=1798213002","/assets/js/pages/research.js":"/assets/js/pages/research.js?v=1798213002","/assets/js/pages/team.js":"/assets/js/pages/team.js?v=1798213002","/assets/js/parts/article.js":"/assets/js/parts/article.js?v=1798213002","/assets/js/parts/clock.js":"/assets/js/parts/clock.js?v=1798213002","/assets/js/parts/compare.js":"/assets/js/parts/compare.js?v=1798213002","/assets/js/parts/copy.js":"/assets/js/parts/copy.js?v=1798213002","/assets/js/parts/figure.js":"/assets/js/parts/figure.js?v=1798213002","/assets/js/parts/filters.js":"/assets/js/parts/filters.js?v=1798213002","/assets/js/parts/finder.js":"/assets/js/parts/finder.js?v=1798213002","/assets/js/parts/lightbox.js":"/assets/js/parts/lightbox.js?v=1798213002","/assets/js/parts/rows.js":"/assets/js/parts/rows.js?v=1798213002","/assets/js/parts/scale.js":"/assets/js/parts/scale.js?v=1798213002","/assets/js/parts/strip.js":"/assets/js/parts/strip.js?v=1798213002","/assets/js/parts/words.js":"/assets/js/parts/words.js?v=1798213002","/assets/js/scene/city-glsl.js":"/assets/js/scene/city-glsl.js?v=1798213002","/assets/js/scene/city-mesh.js":"/assets/js/scene/city-mesh.js?v=1798213002","/assets/js/scene/city.js":"/assets/js/scene/city.js?v=1798213002","/assets/js/scene/controls.js":"/assets/js/scene/controls.js?v=1798213002","/assets/js/scene/explore.js":"/assets/js/scene/explore.js?v=1798213002","/assets/js/scene/glsl.js":"/assets/js/scene/glsl.js?v=1798213002","/assets/js/scene/intro.js":"/assets/js/scene/intro.js?v=1798213002","/assets/js/scene/space.js":"/assets/js/scene/space.js?v=1798213002","/assets/js/scene/stage.js":"/assets/js/scene/stage.js?v=1798213002","/assets/js/site.js":"/assets/js/site.js?v=1798213002"}}</script>
 
+<script type="module" src="/assets/js/site.js?v=1798213002"></script>
 
-  <script src="/_scripts/anchors.js?v=1798089777"></script>
-
-  <script src="/_scripts/chrome.js?v=1798089777"></script>
-
-  <script src="/_scripts/dark-mode.js?v=1798089777"></script>
-
-  <script src="/_scripts/fetch-tags.js?v=1798089777"></script>
-
-  <script src="/_scripts/hero.js?v=1798089777"></script>
-
-  <script src="/_scripts/search.js?v=1798089777"></script>
-
-  <script src="/_scripts/site-search.js?v=1798089777"></script>
-
-  <script src="/_scripts/table-wrap.js?v=1798089777"></script>
-
-  <script src="/_scripts/timeline.js?v=1798089777"></script>
-
-  <script src="/_scripts/tooltip.js?v=1798089777"></script>
-
+<script type="module" src="/assets/js/pages/courses.js?v=1798213002"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/images/*","/*.pdf","/feed.xml"]}}]},"eagerness":"moderate"}]}</script>
 
 </head>
 
-  <body>
+  <body data-page="courses">
     <a class="skip-link" href="#main">Skip to content</a>
-    
-
-
-
-
-
-
-
-
-<header class="site-header">
-  <a href="/" class="home">
-    
-      <span class="logo">
-        
-          <img src="/images/logo.png" alt="logo">
-        
-      </span>
-    
-    
-      <span class="title-text" data-tooltip="Home">
-        
-          <span class="title">AeroSat Vision Lab</span>
-        
-        
-          <span class="subtitle">Pioneering AI and Satellite Innovation</span>
-        
-      </span>
-    
-  </a>
-
-  
-  <button type="button" class="dark-toggle" data-tooltip="Light / dark" aria-label="change light/dark mode" onclick="onDarkToggleChange()">
-    <span class="dark-toggle-sun"></span>
-    <span class="dark-toggle-moon"></span>
-  </button>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav aria-label="Main">
-    
-    
-      
-        
-        
-        
-        <a href="/research/" data-tooltip="Publications and research areas">
-          Research
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/projects/" data-tooltip="Funded programs, software, and datasets">
-          Projects
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/team/" data-tooltip="">
-          Team
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/news/" data-tooltip="Research results, events, and lab updates">
-          Lab News
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/courses/" data-tooltip="Teaching and training" aria-current="page">
-          Courses
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/contact/" data-tooltip="Email, address, and location">
-          Contact
-        </a>
-      
-    
-  </nav>
+    <header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-logo"><img src="/images/logo.png" alt="logo" width="500" height="200"></span>
+      <span class="brand-name">AeroSat <b>Vision Lab</b><small>Pioneering AI and Satellite Innovation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span></a><a href="/projects/"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span></a><a href="/courses/" aria-current="page"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span></a><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span></a></nav>
+    <div class="head-tools js-only">
+      <button type="button" class="tool" data-finder aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜尋全站 Search the site" data-tooltip="搜尋 Search　/"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg></button>
+      <button type="button" class="tool theme-icon" popovertarget="theme-pop" aria-label="外觀 Appearance" data-tooltip="外觀 Appearance"><svg class="icon icon-circle-half-stroke" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.25v2M10 15.75v2M2.25 10h2M15.75 10h2M4.5 4.5l1.45 1.45M14.05 14.05l1.45 1.45M4.5 15.5l1.45-1.45M14.05 5.95 15.5 4.5"/></svg><svg class="icon icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.1A7 7 0 1 1 7.9 3.5a5.6 5.6 0 0 0 8.6 8.6z"/></svg></button>
+      <button type="button" class="tool tool--menu" data-menu aria-haspopup="dialog" aria-controls="menu" aria-label="選單 Menu"><svg class="icon icon-bars" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.25h14M3 12.75h14"/></svg></button>
+    </div>
+  </div>
 </header>
 
-    
-    <main id="main">
-      <!--
-  modify main content of page:
-  - add section breaks
-  - attach section properties
-  - filter out blank sections
--->
+<div class="theme-pop panel" id="theme-pop" popover lang="zh-Hant" data-ui>
+  <fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-head" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-head" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-head" value="dark"><span>深色 Dark</span></label>
+</fieldset>
 
+  <p data-sun-times></p>
+  <label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>
 
-
-
-
-
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <h1 id="-courses">
-<i class="icon fa-solid fa-graduation-cap"></i> Courses</h1>
-
-<p>Here are some of the courses we teach and offer in our lab.</p>
-
-<div class="course-video">
-  <div class="course-video-player">
-    <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLf1Yqt-zimfg" title="深度學習與太空科技應用 Deep Learning in Space Technology Applications" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-  </div>
-  <div class="course-video-text">
-    <p class="course-video-kicker"><i class="icon fa-brands fa-youtube"></i> 課程錄影 Lecture series · NTUT ON AIR</p>
-    <p class="course-video-title"><a href="/courses/deep-learning-in-space-tech/">深度學習與太空科技應用 Deep Learning in Space Technology Applications</a></p>
-    <p>深度學習技術在太空資料分析與自主系統中的實際應用與實作。</p>
-    <p>6 講完整錄影，由國立臺北科技大學 NTUT ON AIR 製作。<br>6 full lectures, produced by NTUT ON AIR, National Taipei University of Technology.</p>
-    
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="/courses/deep-learning-in-space-tech/" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>Course page &amp; all lectures</span>
-      
-    </a>
-  </div>
-
-
-  </div>
 </div>
 
-<div class="search-box">
-  <input type="text" class="search-input" oninput="onSearchInput(this)" placeholder="Search items on this page">
-  <button disabled data-tooltip="Clear search" aria-label="clear search" onclick="onSearchClear()">
-    <i class="icon fa-solid fa-magnifying-glass"></i>
-  </button>
+<dialog class="menu" id="menu" aria-label="選單 Menu">
+  <div class="menu-top">
+    <a href="/" class="brand-logo"><img src="/images/logo.png" alt="logo" width="500" height="200" loading="lazy"></a>
+    <button type="button" class="tool" data-close aria-label="關閉 Close"><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Main"><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span><small>Publications and research areas</small></a><a href="/projects/"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span><small>Funded programs, software, and datasets</small></a><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span><small>Research results, events, and lab updates</small></a><a href="/courses/" aria-current="page"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span><small>Teaching and training</small></a><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span><small>Email, address, and location</small></a></nav>
+  <div class="menu-foot" lang="zh-Hant" data-ui>
+    <button type="button" class="btn" data-finder aria-haspopup="dialog"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span>搜尋 Search</span></button>
+    <fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-menu" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-menu" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-menu" value="dark"><span>深色 Dark</span></label>
+</fieldset>
+
+  </div>
+</dialog>
+
+    <main id="main" tabindex="-1">
+      
+<section class="opening opening--low opening--5" data-scene="courses">
+  <div class="stage"><div class="still" data-scene="courses">
+  <picture><source media="(max-width: 900px)" srcset="/assets/img/still/courses-dark-p.webp" /><img class="still-dark" src="/assets/img/still/courses-dark.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+  <picture><source media="(max-width: 900px)" srcset="/assets/img/still/courses-light-p.webp" /><img class="still-light" src="/assets/img/still/courses-light.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+</div>
+<div class="stage-live"></div></div>
+  <div class="wrap opening-in">
+    
+    
+    <h1 class="display"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span></h1>
+    <div class="opening-lead"><p>Here are some of the courses we teach and offer in our lab.</p></div>
+    
+  </div>
+  <div class="stage-tools js-only">
+  <p class="stage-hint" aria-hidden="true"><svg class="icon icon-rotate" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 7.5A7 7 0 1 0 17 10M17 3.75V7.5h-3.75" /></svg><span lang="zh-Hant">拖曳轉動</span> <span lang="en">Drag to turn</span></p>
+  <button class="tool-btn stage-reset" type="button"><svg class="icon icon-rotate" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 7.5A7 7 0 1 0 17 10M17 3.75V7.5h-3.75" /></svg><span lang="zh-Hant">重設</span> <span lang="en">Reset</span></button>
+  
+  
+  
 </div>
 
-<div class="post-excerpt-container">
-    <div class="post-excerpt">
-      
-      
-      
+</section>
 
-      
-        <a href="/courses/deep-learning-in-space-tech/" class="post-excerpt-image">
-          <img src="/images/courses/deep-learning-in-space-tech.jpg" alt="深度學習與太空科技應用 Deep Learning in Space Technology Applications">
-        </a>
-      
+<section class="lectures" id="lectures"><div class="wrap lecture-set" data-playlist="PLf1Yqt-zimfg" data-title="深度學習與太空科技應用 Deep Learning in Space Technology Applications">
+<div class="player">
+<a class="player-start" href="https://www.youtube.com/playlist?list=PLf1Yqt-zimfg">
+<img src="/images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg" width="1280" height="720" srcset="/assets/img/w/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner-640.webp 640w, /images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg 1280w" sizes="(max-width: 900px) 100vw, 820px" alt="" fetchpriority="high" decoding="async" />
 
-      <div class="post-excerpt-text">
-        <a href="/courses/deep-learning-in-space-tech/">深度學習與太空科技應用 Deep Learning in Space Technology Applications</a>
-        <p>深度學習技術在太空資料分析與自主系統中的實際應用與實作。</p>
-        
-          <a href="https://www.youtube.com/playlist?list=PLf1Yqt-zimfg" class="course-watch" target="_blank" rel="noopener">
-            <i class="icon fa-brands fa-youtube"></i> Watch the 6-lecture series on YouTube
-          </a>
-        
-      </div>
-    </div>
-  </div>
+<span class="player-play"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35" /><path d="M29 23.5v25L50 36z" /></svg></span>
+<span class="sr" lang="zh-Hant">播放 Play</span>
+</a>
+</div>
+<div class="lecture-text">
+<h2 class="lecture-kicker"><span lang="zh-Hant">課程錄影</span> <span lang="en">Lecture series · NTUT ON AIR</span></h2>
+<h3 class="duo duo--zh lecture-title"><a href="/courses/deep-learning-in-space-tech/"><span lang="zh-Hant">深度學習與太空科技應用</span> <span lang="en">Deep Learning in Space Technology Applications</span></a></h3>
+<p lang="zh-Hant" data-ui="">深度學習技術在太空資料分析與自主系統中的實際應用與實作。</p>
+<p class="lecture-by"><span lang="zh-Hant">6 講完整錄影，由國立臺北科技大學 NTUT ON AIR 製作。</span><br /><span lang="en">6 full lectures, produced by NTUT ON AIR, National Taipei University of Technology.</span></p>
+<a class="more" href="/courses/deep-learning-in-space-tech/"><span>Course page &amp; all lectures</span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a>
+</div>
+<ol class="lecture-scale plain" style="--longest: 71" aria-label="各講 Lectures"><li style="--m: 60"><a href="https://www.youtube.com/watch?v=z1bbM3vMTHM&amp;list=PLf1Yqt-zimfg" data-video="z1bbM3vMTHM" data-minutes="60"><span class="lecture-name">Lecture 1</span> <span class="lecture-length">60 min</span></a></li><li style="--m: 60"><a href="https://www.youtube.com/watch?v=vRsYICet3dI&amp;list=PLf1Yqt-zimfg" data-video="vRsYICet3dI" data-minutes="60"><span class="lecture-name">Lecture 2</span> <span class="lecture-length">60 min</span></a></li><li style="--m: 71"><a href="https://www.youtube.com/watch?v=n6J49j26i00&amp;list=PLf1Yqt-zimfg" data-video="n6J49j26i00" data-minutes="71"><span class="lecture-name">Lecture 3</span> <span class="lecture-length">71 min</span></a></li><li style="--m: 49"><a href="https://www.youtube.com/watch?v=j7YUi9FjRqU&amp;list=PLf1Yqt-zimfg" data-video="j7YUi9FjRqU" data-minutes="49"><span class="lecture-name">Lecture 4</span> <span class="lecture-length">49 min</span></a></li><li style="--m: 61"><a href="https://www.youtube.com/watch?v=NmJz927nU9Q&amp;list=PLf1Yqt-zimfg" data-video="NmJz927nU9Q" data-minutes="61"><span class="lecture-name">Lecture 5</span> <span class="lecture-length">61 min</span></a></li><li style="--m: 46"><a href="https://www.youtube.com/watch?v=3yLpNKS3yBc&amp;list=PLf1Yqt-zimfg" data-video="3yLpNKS3yBc" data-minutes="46"><span class="lecture-name">Lecture 6</span> <span class="lecture-length">46 min</span></a></li></ol>
+</div></section>
+<section class="band" id="all"><div class="wrap">
+<div class="band-head">
+<h2 class="duo"><span lang="zh-Hant">全部課程</span> <span lang="en">All courses</span></h2>
+<div class="course-note"><p lang="zh-Hant">每張圖都能動手操作，在瀏覽器裡即時計算；內容為教學示意。</p><p lang="en">Every drawing works: take hold of it. Teaching illustrations, computed live in the browser.</p></div>
+</div>
+<div class="search-info js-only" lang="zh-Hant" data-ui=""><span role="status"></span><span data-tools=""></span></div>
 
-<div class="post-excerpt-container">
-    <div class="post-excerpt">
-      
-      
-      
+<div class="course-cards"><article class="course-card" id="deep-learning-in-space-tech">
+<figure class="fig machine machine--network" data-figure="course-network" lang="zh-Hant" data-ui="" data-hero="/courses/deep-learning-in-space-tech/">
+<div class="machine-area"><div class="machine-draw" style="--w: 788; --h: 304;"><svg viewBox="0 0 788 304" aria-hidden="true"><path d="M162 107L366 100M202.6 107L468 100M162 147.6L366 202M202.6 147.6L468 202" class="ray"></path><clipPath id="course-net-pic"><rect x="2" y="2" width="300" height="300" rx="2"></rect></clipPath><image href="/assets/img/courses/keelung.webp" x="2" y="2" width="300" height="300" clip-path="url(#course-net-pic)"></image><path d="M162 107L366 100M202.6 107L468 100M162 147.6L366 202M202.6 147.6L468 202" class="ray" clip-path="url(#course-net-pic)" data-dark="true"></path><path opacity="0.05" d="M375 109L530 166.5M417 109L530 50.5M438 109L530 21.5M438 109L530 50.5M438 109L530 79.5M438 109L530 108.5M438 109L530 137.5M438 109L530 166.5M438 109L530 195.5M438 109L530 224.5M438 109L530 253.5M438 109L530 282.5M375 130L530 21.5M375 130L530 50.5M375 130L530 79.5M375 130L530 108.5M375 130L530 137.5M375 130L530 166.5M375 130L530 224.5M375 130L530 253.5M375 130L530 282.5M396 130L530 253.5M417 130L530 253.5M438 130L530 137.5M459 130L530 137.5M375 151L530 21.5M375 151L530 50.5M375 151L530 79.5M375 151L530 108.5M375 151L530 137.5M375 151L530 166.5M375 151L530 253.5M375 151L530 282.5M396 151L530 253.5M417 151L530 137.5M459 151L530 21.5M459 151L530 50.5M459 151L530 79.5M459 151L530 108.5M459 151L530 137.5M459 151L530 166.5M459 151L530 195.5M459 151L530 224.5M459 151L530 253.5M459 151L530 282.5M375 172L530 50.5M417 172L530 282.5M438 172L530 21.5M438 172L530 50.5M438 172L530 79.5M438 172L530 108.5M438 172L530 166.5M438 172L530 195.5M438 172L530 224.5M438 172L530 253.5M438 172L530 282.5M459 172L530 21.5M459 172L530 50.5M459 172L530 79.5M459 172L530 108.5M459 172L530 137.5M459 172L530 166.5M459 172L530 195.5M459 172L530 224.5M459 172L530 253.5M459 172L530 282.5M417 193L530 137.5M417 193L530 195.5M417 193L530 282.5M438 193L530 21.5M438 193L530 50.5M438 193L530 79.5M438 193L530 108.5M438 193L530 137.5M438 193L530 166.5M438 193L530 195.5M438 193L530 224.5M438 193L530 253.5M438 193L530 282.5M459 193L530 195.5M530 21.5L602 42M530 21.5L602 130M530 21.5L602 174M530 21.5L602 218M530 21.5L602 262M530 50.5L602 42M530 50.5L602 86M530 50.5L602 218M530 79.5L602 42M530 79.5L602 86M530 79.5L602 130M530 79.5L602 174M530 79.5L602 218M530 79.5L602 262M530 108.5L602 42M530 108.5L602 86M530 108.5L602 130M530 108.5L602 174M530 108.5L602 218M530 108.5L602 262M530 137.5L602 42M530 137.5L602 86M530 137.5L602 130M530 137.5L602 174M530 137.5L602 218M530 137.5L602 262M530 166.5L602 42M530 166.5L602 86M530 166.5L602 262M530 195.5L602 218M530 224.5L602 42M530 224.5L602 86M530 224.5L602 130M530 224.5L602 174M530 224.5L602 218M530 224.5L602 262M530 253.5L602 86M530 253.5L602 218M530 282.5L602 86M602 42L664 188M602 130L664 116M602 174L664 44M602 174L664 116M602 174L664 188M602 174L664 260M602 218L664 44M602 218L664 116M602 218L664 188M602 218L664 260M602 262L664 260"></path><path opacity="0.09" d="M375 109L530 21.5M375 109L530 50.5M375 109L530 137.5M375 109L530 253.5M396 109L530 50.5M396 109L530 108.5M396 109L530 253.5M417 109L530 21.5M417 109L530 108.5M417 109L530 137.5M417 109L530 166.5M417 109L530 224.5M417 109L530 253.5M417 109L530 282.5M459 109L530 50.5M459 109L530 195.5M396 130L530 50.5M396 130L530 166.5M396 130L530 282.5M417 130L530 50.5M417 130L530 137.5M417 130L530 282.5M438 130L530 21.5M438 130L530 50.5M438 130L530 253.5M459 130L530 50.5M375 151L530 224.5M396 151L530 50.5M396 151L530 108.5M396 151L530 166.5M396 151L530 282.5M417 151L530 282.5M438 151L530 21.5M396 172L530 137.5M396 172L530 253.5M396 172L530 282.5M417 172L530 21.5M417 172L530 108.5M417 172L530 253.5M438 172L530 137.5M375 193L530 50.5M375 193L530 137.5M396 193L530 50.5M396 193L530 137.5M396 193L530 166.5M396 193L530 282.5M417 193L530 21.5M417 193L530 50.5M417 193L530 108.5M417 193L530 166.5M417 193L530 224.5M417 193L530 253.5M459 193L530 50.5M459 193L530 137.5M459 193L530 166.5M459 193L530 224.5M530 50.5L602 130M530 50.5L602 174M530 50.5L602 262M530 166.5L602 130M530 166.5L602 174M530 195.5L602 42M530 253.5L602 42M530 282.5L602 42M530 282.5L602 218M530 282.5L602 262M602 42L664 116M602 86L664 260M602 130L664 44"></path><path opacity="0.13999999999999999" d="M375 109L530 108.5M375 109L530 224.5M375 109L530 282.5M396 109L530 21.5M396 109L530 137.5M396 109L530 166.5M396 109L530 224.5M396 109L530 282.5M417 109L530 79.5M459 109L530 137.5M459 109L530 224.5M396 130L530 79.5M396 130L530 108.5M396 130L530 137.5M417 130L530 108.5M417 130L530 166.5M438 130L530 79.5M438 130L530 166.5M438 130L530 224.5M438 130L530 282.5M459 130L530 21.5M459 130L530 108.5M459 130L530 224.5M459 130L530 253.5M396 151L530 79.5M396 151L530 137.5M417 151L530 21.5M417 151L530 50.5M417 151L530 108.5M417 151L530 166.5M417 151L530 253.5M438 151L530 50.5M438 151L530 108.5M438 151L530 137.5M438 151L530 166.5M438 151L530 224.5M438 151L530 253.5M438 151L530 282.5M375 172L530 21.5M375 172L530 137.5M375 172L530 166.5M375 172L530 253.5M375 172L530 282.5M396 172L530 50.5M396 172L530 108.5M396 172L530 166.5M417 172L530 50.5M417 172L530 79.5M417 172L530 137.5M375 193L530 21.5M375 193L530 166.5M396 193L530 21.5M396 193L530 224.5M417 193L530 79.5M459 193L530 21.5M459 193L530 253.5M459 193L530 282.5M530 195.5L602 130M530 253.5L602 130M530 253.5L602 174M602 42L664 44M602 42L664 260"></path><path opacity="0.19" d="M375 109L530 79.5M396 109L530 79.5M459 109L530 108.5M396 130L530 21.5M396 130L530 224.5M417 130L530 21.5M417 130L530 79.5M438 130L530 108.5M459 130L530 79.5M459 130L530 166.5M459 130L530 282.5M396 151L530 21.5M396 151L530 224.5M417 151L530 79.5M417 151L530 224.5M438 151L530 79.5M375 172L530 108.5M375 172L530 224.5M396 172L530 21.5M396 172L530 224.5M417 172L530 166.5M375 193L530 224.5M375 193L530 253.5M375 193L530 282.5M396 193L530 108.5M396 193L530 253.5M459 193L530 79.5M459 193L530 108.5M530 166.5L602 218M530 282.5L602 174M602 86L664 116M602 130L664 260M602 262L664 116"></path><path opacity="0.25" d="M459 109L530 21.5M459 109L530 166.5M459 109L530 282.5M375 172L530 79.5M396 172L530 79.5M417 172L530 224.5M375 193L530 108.5M396 193L530 79.5M530 195.5L602 174M530 282.5L602 130M602 130L664 188M602 262L664 188"></path><path opacity="0.32" d="M459 109L530 79.5M417 130L530 224.5M375 193L530 79.5"></path><path opacity="0.38" d="M602 86L664 188"></path><path class="ac" opacity="0.3" d="M459 109L530 253.5M530 21.5L602 86"></path><path class="ac" opacity="0.42000000000000004" d="M417 109L530 195.5M375 130L530 195.5M396 130L530 195.5M417 130L530 195.5M438 130L530 195.5M459 130L530 195.5M375 151L530 195.5M530 253.5L602 262"></path><path class="ac" opacity="0.53" d="M396 151L530 195.5M417 151L530 195.5M438 151L530 195.5M396 172L530 195.5M417 172L530 195.5"></path><path class="ac" opacity="0.65" d="M396 109L530 195.5M396 193L530 195.5"></path><path class="ac" opacity="0.8800000000000001" d="M375 109L530 195.5M530 195.5L602 262"></path><path class="ac" opacity="1" d="M375 172L530 195.5M375 193L530 195.5M530 195.5L602 86M602 86L664 44M602 262L664 44"></path><rect x="366" y="100" width="18" height="18" class="cell" fill="rgb(75,101,104)"></rect><rect x="387" y="100" width="18" height="18" class="cell" fill="rgb(65,94,98)"></rect><rect x="408" y="100" width="18" height="18" class="cell" fill="rgb(91,104,104)"></rect><rect x="429" y="100" width="18" height="18" class="cell" fill="rgb(117,119,115)"></rect><rect x="450" y="100" width="18" height="18" class="cell" fill="rgb(53,82,86)"></rect><rect x="366" y="121" width="18" height="18" class="cell" fill="rgb(109,125,128)"></rect><rect x="387" y="121" width="18" height="18" class="cell" fill="rgb(66,94,99)"></rect><rect x="408" y="121" width="18" height="18" class="cell" fill="rgb(60,91,93)"></rect><rect x="429" y="121" width="18" height="18" class="cell" fill="rgb(83,100,100)"></rect><rect x="450" y="121" width="18" height="18" class="cell" fill="rgb(67,92,94)"></rect><rect x="366" y="142" width="18" height="18" class="cell" fill="rgb(107,122,127)"></rect><rect x="387" y="142" width="18" height="18" class="cell" fill="rgb(62,93,97)"></rect><rect x="408" y="142" width="18" height="18" class="cell" fill="rgb(54,88,92)"></rect><rect x="429" y="142" width="18" height="18" class="cell" fill="rgb(63,92,92)"></rect><rect x="450" y="142" width="18" height="18" class="cell" fill="rgb(132,131,131)"></rect><rect x="366" y="163" width="18" height="18" class="cell" fill="rgb(60,89,93)"></rect><rect x="387" y="163" width="18" height="18" class="cell" fill="rgb(56,87,92)"></rect><rect x="408" y="163" width="18" height="18" class="cell" fill="rgb(64,90,93)"></rect><rect x="429" y="163" width="18" height="18" class="cell" fill="rgb(114,118,113)"></rect><rect x="450" y="163" width="18" height="18" class="cell" fill="rgb(123,128,119)"></rect><rect x="366" y="184" width="18" height="18" class="cell" fill="rgb(62,91,94)"></rect><rect x="387" y="184" width="18" height="18" class="cell" fill="rgb(67,86,90)"></rect><rect x="408" y="184" width="18" height="18" class="cell" fill="rgb(94,102,104)"></rect><rect x="429" y="184" width="18" height="18" class="cell" fill="rgb(123,128,119)"></rect><rect x="450" y="184" width="18" height="18" class="cell" fill="rgb(91,105,94)"></rect><circle cx="530" cy="21.5" r="6.5" class="node"></circle><circle cx="530" cy="50.5" r="6.5" class="node"></circle><circle cx="530" cy="79.5" r="6.5" class="node"></circle><circle cx="530" cy="108.5" r="6.5" class="node"></circle><circle cx="530" cy="137.5" r="6.5" class="node"></circle><circle cx="530" cy="166.5" r="6.5" class="node"></circle><circle cx="530" cy="195.5" r="6.5" class="node"></circle><circle cx="530" cy="224.5" r="6.5" class="node"></circle><circle cx="530" cy="253.5" r="6.5" class="node"></circle><circle cx="530" cy="282.5" r="6.5" class="node"></circle><circle cx="530" cy="21.5" r="2.1" class="dot"></circle><circle cx="530" cy="50.5" r="3.3" class="dot"></circle><circle cx="530" cy="79.5" r="0" class="dot"></circle><circle cx="530" cy="108.5" r="0" class="dot"></circle><circle cx="530" cy="137.5" r="0.5" class="dot"></circle><circle cx="530" cy="166.5" r="3.4" class="dot"></circle><circle cx="530" cy="195.5" r="4.5" class="dot"></circle><circle cx="530" cy="224.5" r="0" class="dot"></circle><circle cx="530" cy="253.5" r="3.6" class="dot"></circle><circle cx="530" cy="282.5" r="3.9" class="dot"></circle><circle cx="602" cy="42" r="6.5" class="node"></circle><circle cx="602" cy="86" r="6.5" class="node"></circle><circle cx="602" cy="130" r="6.5" class="node"></circle><circle cx="602" cy="174" r="6.5" class="node"></circle><circle cx="602" cy="218" r="6.5" class="node"></circle><circle cx="602" cy="262" r="6.5" class="node"></circle><circle cx="602" cy="42" r="3" class="dot"></circle><circle cx="602" cy="86" r="4.5" class="dot"></circle><circle cx="602" cy="130" r="3.7" class="dot"></circle><circle cx="602" cy="174" r="0" class="dot"></circle><circle cx="602" cy="218" r="0" class="dot"></circle><circle cx="602" cy="262" r="3.6" class="dot"></circle><circle cx="664" cy="44" r="6.5" class="node"></circle><circle cx="664" cy="116" r="6.5" class="node"></circle><circle cx="664" cy="188" r="6.5" class="node"></circle><circle cx="664" cy="260" r="6.5" class="node"></circle><circle cx="664" cy="44" r="3.8" class="dot"></circle><circle cx="664" cy="116" r="0.8" class="dot"></circle><circle cx="664" cy="188" r="2" class="dot"></circle><circle cx="664" cy="260" r="1.1" class="dot"></circle><circle r="6.5" class="ac" cx="664" cy="44"></circle><path d="M679 49h66" class="thin"></path><path d="M679 49h47" class="bar ac"></path><path d="M679 121h66" class="thin"></path><path d="M679 121h1.9" class="bar"></path><path d="M679 193h66" class="thin"></path><path d="M679 193h13.1" class="bar"></path><path d="M679 265h66" class="thin"></path><path d="M679 265h4" class="bar"></path><g class="ac" data-dark="true" transform="translate(162 107)"><rect width="40.6" height="40.6" class="pane"></rect></g></svg><span class="word word--low answer" data-on="" style="left: 86.1%; top: 13.4%;">水面 <span lang="en">Water</span></span><span class="word word--mid num answer" data-on="" style="left: 95.3%; top: 16.4%;">71%</span><span class="word word--low answer" style="left: 86.1%; top: 37.1%;">植生 <span lang="en">Vegetation</span></span><span class="word word--mid num answer" style="left: 95.3%; top: 40.1%;">3%</span><span class="word word--low answer" style="left: 86.1%; top: 60.8%;">建物 <span lang="en">Built-up</span></span><span class="word word--mid num answer" style="left: 95.3%; top: 63.8%;">20%</span><span class="word word--low answer" style="left: 86.1%; top: 84.5%;">雲 <span lang="en">Cloud</span></span><span class="word word--mid num answer" style="left: 95.3%; top: 87.5%;">6%</span></div><div class="machine-draw machine-draw--narrow" style="--w: 340; --h: 424;"><svg viewBox="0 0 340 424" aria-hidden="true"><path d="M181.2 56.6L2 276M226.7 56.6L80 276M181.2 102.1L2 354M226.7 102.1L80 354" class="ray"></path><clipPath id="course-net-pic-narrow"><rect x="2" y="2" width="336" height="210" rx="2"></rect></clipPath><image href="/assets/img/courses/keelung.webp" x="2" y="-61" width="336" height="336" clip-path="url(#course-net-pic-narrow)"></image><path d="M181.2 56.6L2 276M226.7 56.6L80 276M181.2 102.1L2 354M226.7 102.1L80 354" class="ray" clip-path="url(#course-net-pic-narrow)" data-dark="true"></path><path opacity="0.05" d="M9 283L140 335.5M41 283L140 259.5M57 283L140 240.5M57 283L140 259.5M57 283L140 278.5M57 283L140 297.5M57 283L140 316.5M57 283L140 335.5M57 283L140 354.5M57 283L140 373.5M57 283L140 392.5M57 283L140 411.5M9 299L140 240.5M9 299L140 259.5M9 299L140 278.5M9 299L140 297.5M9 299L140 316.5M9 299L140 335.5M9 299L140 373.5M9 299L140 392.5M9 299L140 411.5M25 299L140 392.5M41 299L140 392.5M57 299L140 316.5M73 299L140 316.5M9 315L140 240.5M9 315L140 259.5M9 315L140 278.5M9 315L140 297.5M9 315L140 316.5M9 315L140 335.5M9 315L140 392.5M9 315L140 411.5M25 315L140 392.5M41 315L140 316.5M73 315L140 240.5M73 315L140 259.5M73 315L140 278.5M73 315L140 297.5M73 315L140 316.5M73 315L140 335.5M73 315L140 354.5M73 315L140 373.5M73 315L140 392.5M73 315L140 411.5M9 331L140 259.5M41 331L140 411.5M57 331L140 240.5M57 331L140 259.5M57 331L140 278.5M57 331L140 297.5M57 331L140 335.5M57 331L140 354.5M57 331L140 373.5M57 331L140 392.5M57 331L140 411.5M73 331L140 240.5M73 331L140 259.5M73 331L140 278.5M73 331L140 297.5M73 331L140 316.5M73 331L140 335.5M73 331L140 354.5M73 331L140 373.5M73 331L140 392.5M73 331L140 411.5M41 347L140 316.5M41 347L140 354.5M41 347L140 411.5M57 347L140 240.5M57 347L140 259.5M57 347L140 278.5M57 347L140 297.5M57 347L140 316.5M57 347L140 335.5M57 347L140 354.5M57 347L140 373.5M57 347L140 392.5M57 347L140 411.5M73 347L140 354.5M140 240.5L187 251M140 240.5L187 311M140 240.5L187 341M140 240.5L187 371M140 240.5L187 401M140 259.5L187 251M140 259.5L187 281M140 259.5L187 371M140 278.5L187 251M140 278.5L187 281M140 278.5L187 311M140 278.5L187 341M140 278.5L187 371M140 278.5L187 401M140 297.5L187 251M140 297.5L187 281M140 297.5L187 311M140 297.5L187 341M140 297.5L187 371M140 297.5L187 401M140 316.5L187 251M140 316.5L187 281M140 316.5L187 311M140 316.5L187 341M140 316.5L187 371M140 316.5L187 401M140 335.5L187 251M140 335.5L187 281M140 335.5L187 401M140 354.5L187 371M140 373.5L187 251M140 373.5L187 281M140 373.5L187 311M140 373.5L187 341M140 373.5L187 371M140 373.5L187 401M140 392.5L187 281M140 392.5L187 371M140 411.5L187 281M187 251L232 350M187 311L232 302M187 341L232 254M187 341L232 302M187 341L232 350M187 341L232 398M187 371L232 254M187 371L232 302M187 371L232 350M187 371L232 398M187 401L232 398"></path><path opacity="0.09" d="M9 283L140 240.5M9 283L140 259.5M9 283L140 316.5M9 283L140 392.5M25 283L140 259.5M25 283L140 297.5M25 283L140 392.5M41 283L140 240.5M41 283L140 297.5M41 283L140 316.5M41 283L140 335.5M41 283L140 373.5M41 283L140 392.5M41 283L140 411.5M73 283L140 259.5M73 283L140 354.5M25 299L140 259.5M25 299L140 335.5M25 299L140 411.5M41 299L140 259.5M41 299L140 316.5M41 299L140 411.5M57 299L140 240.5M57 299L140 259.5M57 299L140 392.5M73 299L140 259.5M9 315L140 373.5M25 315L140 259.5M25 315L140 297.5M25 315L140 335.5M25 315L140 411.5M41 315L140 411.5M57 315L140 240.5M25 331L140 316.5M25 331L140 392.5M25 331L140 411.5M41 331L140 240.5M41 331L140 297.5M41 331L140 392.5M57 331L140 316.5M9 347L140 259.5M9 347L140 316.5M25 347L140 259.5M25 347L140 316.5M25 347L140 335.5M25 347L140 411.5M41 347L140 240.5M41 347L140 259.5M41 347L140 297.5M41 347L140 335.5M41 347L140 373.5M41 347L140 392.5M73 347L140 259.5M73 347L140 316.5M73 347L140 335.5M73 347L140 373.5M140 259.5L187 311M140 259.5L187 341M140 259.5L187 401M140 335.5L187 311M140 335.5L187 341M140 354.5L187 251M140 392.5L187 251M140 411.5L187 251M140 411.5L187 371M140 411.5L187 401M187 251L232 302M187 281L232 398M187 311L232 254"></path><path opacity="0.13999999999999999" d="M9 283L140 297.5M9 283L140 373.5M9 283L140 411.5M25 283L140 240.5M25 283L140 316.5M25 283L140 335.5M25 283L140 373.5M25 283L140 411.5M41 283L140 278.5M73 283L140 316.5M73 283L140 373.5M25 299L140 278.5M25 299L140 297.5M25 299L140 316.5M41 299L140 297.5M41 299L140 335.5M57 299L140 278.5M57 299L140 335.5M57 299L140 373.5M57 299L140 411.5M73 299L140 240.5M73 299L140 297.5M73 299L140 373.5M73 299L140 392.5M25 315L140 278.5M25 315L140 316.5M41 315L140 240.5M41 315L140 259.5M41 315L140 297.5M41 315L140 335.5M41 315L140 392.5M57 315L140 259.5M57 315L140 297.5M57 315L140 316.5M57 315L140 335.5M57 315L140 373.5M57 315L140 392.5M57 315L140 411.5M9 331L140 240.5M9 331L140 316.5M9 331L140 335.5M9 331L140 392.5M9 331L140 411.5M25 331L140 259.5M25 331L140 297.5M25 331L140 335.5M41 331L140 259.5M41 331L140 278.5M41 331L140 316.5M9 347L140 240.5M9 347L140 335.5M25 347L140 240.5M25 347L140 373.5M41 347L140 278.5M73 347L140 240.5M73 347L140 392.5M73 347L140 411.5M140 354.5L187 311M140 392.5L187 311M140 392.5L187 341M187 251L232 254M187 251L232 398"></path><path opacity="0.19" d="M9 283L140 278.5M25 283L140 278.5M73 283L140 297.5M25 299L140 240.5M25 299L140 373.5M41 299L140 240.5M41 299L140 278.5M57 299L140 297.5M73 299L140 278.5M73 299L140 335.5M73 299L140 411.5M25 315L140 240.5M25 315L140 373.5M41 315L140 278.5M41 315L140 373.5M57 315L140 278.5M9 331L140 297.5M9 331L140 373.5M25 331L140 240.5M25 331L140 373.5M41 331L140 335.5M9 347L140 373.5M9 347L140 392.5M9 347L140 411.5M25 347L140 297.5M25 347L140 392.5M73 347L140 278.5M73 347L140 297.5M140 335.5L187 371M140 411.5L187 341M187 281L232 302M187 311L232 398M187 401L232 302"></path><path opacity="0.25" d="M73 283L140 240.5M73 283L140 335.5M73 283L140 411.5M9 331L140 278.5M25 331L140 278.5M41 331L140 373.5M9 347L140 297.5M25 347L140 278.5M140 354.5L187 341M140 411.5L187 311M187 311L232 350M187 401L232 350"></path><path opacity="0.32" d="M73 283L140 278.5M41 299L140 373.5M9 347L140 278.5"></path><path opacity="0.38" d="M187 281L232 350"></path><path class="ac" opacity="0.3" d="M73 283L140 392.5M140 240.5L187 281"></path><path class="ac" opacity="0.42000000000000004" d="M41 283L140 354.5M9 299L140 354.5M25 299L140 354.5M41 299L140 354.5M57 299L140 354.5M73 299L140 354.5M9 315L140 354.5M140 392.5L187 401"></path><path class="ac" opacity="0.53" d="M25 315L140 354.5M41 315L140 354.5M57 315L140 354.5M25 331L140 354.5M41 331L140 354.5"></path><path class="ac" opacity="0.65" d="M25 283L140 354.5M25 347L140 354.5"></path><path class="ac" opacity="0.8800000000000001" d="M9 283L140 354.5M140 354.5L187 401"></path><path class="ac" opacity="1" d="M9 331L140 354.5M9 347L140 354.5M140 354.5L187 281M187 281L232 254M187 401L232 254"></path><rect x="2" y="276" width="14" height="14" class="cell" fill="rgb(75,101,104)"></rect><rect x="18" y="276" width="14" height="14" class="cell" fill="rgb(65,94,98)"></rect><rect x="34" y="276" width="14" height="14" class="cell" fill="rgb(91,104,104)"></rect><rect x="50" y="276" width="14" height="14" class="cell" fill="rgb(117,119,115)"></rect><rect x="66" y="276" width="14" height="14" class="cell" fill="rgb(53,82,86)"></rect><rect x="2" y="292" width="14" height="14" class="cell" fill="rgb(109,125,128)"></rect><rect x="18" y="292" width="14" height="14" class="cell" fill="rgb(66,94,99)"></rect><rect x="34" y="292" width="14" height="14" class="cell" fill="rgb(60,91,93)"></rect><rect x="50" y="292" width="14" height="14" class="cell" fill="rgb(83,100,100)"></rect><rect x="66" y="292" width="14" height="14" class="cell" fill="rgb(67,92,94)"></rect><rect x="2" y="308" width="14" height="14" class="cell" fill="rgb(107,122,127)"></rect><rect x="18" y="308" width="14" height="14" class="cell" fill="rgb(62,93,97)"></rect><rect x="34" y="308" width="14" height="14" class="cell" fill="rgb(54,88,92)"></rect><rect x="50" y="308" width="14" height="14" class="cell" fill="rgb(63,92,92)"></rect><rect x="66" y="308" width="14" height="14" class="cell" fill="rgb(132,131,131)"></rect><rect x="2" y="324" width="14" height="14" class="cell" fill="rgb(60,89,93)"></rect><rect x="18" y="324" width="14" height="14" class="cell" fill="rgb(56,87,92)"></rect><rect x="34" y="324" width="14" height="14" class="cell" fill="rgb(64,90,93)"></rect><rect x="50" y="324" width="14" height="14" class="cell" fill="rgb(114,118,113)"></rect><rect x="66" y="324" width="14" height="14" class="cell" fill="rgb(123,128,119)"></rect><rect x="2" y="340" width="14" height="14" class="cell" fill="rgb(62,91,94)"></rect><rect x="18" y="340" width="14" height="14" class="cell" fill="rgb(67,86,90)"></rect><rect x="34" y="340" width="14" height="14" class="cell" fill="rgb(94,102,104)"></rect><rect x="50" y="340" width="14" height="14" class="cell" fill="rgb(123,128,119)"></rect><rect x="66" y="340" width="14" height="14" class="cell" fill="rgb(91,105,94)"></rect><circle cx="140" cy="240.5" r="5.5" class="node"></circle><circle cx="140" cy="259.5" r="5.5" class="node"></circle><circle cx="140" cy="278.5" r="5.5" class="node"></circle><circle cx="140" cy="297.5" r="5.5" class="node"></circle><circle cx="140" cy="316.5" r="5.5" class="node"></circle><circle cx="140" cy="335.5" r="5.5" class="node"></circle><circle cx="140" cy="354.5" r="5.5" class="node"></circle><circle cx="140" cy="373.5" r="5.5" class="node"></circle><circle cx="140" cy="392.5" r="5.5" class="node"></circle><circle cx="140" cy="411.5" r="5.5" class="node"></circle><circle cx="140" cy="240.5" r="1.7" class="dot"></circle><circle cx="140" cy="259.5" r="2.6" class="dot"></circle><circle cx="140" cy="278.5" r="0" class="dot"></circle><circle cx="140" cy="297.5" r="0" class="dot"></circle><circle cx="140" cy="316.5" r="0.4" class="dot"></circle><circle cx="140" cy="335.5" r="2.6" class="dot"></circle><circle cx="140" cy="354.5" r="3.5" class="dot"></circle><circle cx="140" cy="373.5" r="0" class="dot"></circle><circle cx="140" cy="392.5" r="2.8" class="dot"></circle><circle cx="140" cy="411.5" r="3" class="dot"></circle><circle cx="187" cy="251" r="5.5" class="node"></circle><circle cx="187" cy="281" r="5.5" class="node"></circle><circle cx="187" cy="311" r="5.5" class="node"></circle><circle cx="187" cy="341" r="5.5" class="node"></circle><circle cx="187" cy="371" r="5.5" class="node"></circle><circle cx="187" cy="401" r="5.5" class="node"></circle><circle cx="187" cy="251" r="2.3" class="dot"></circle><circle cx="187" cy="281" r="3.5" class="dot"></circle><circle cx="187" cy="311" r="2.9" class="dot"></circle><circle cx="187" cy="341" r="0" class="dot"></circle><circle cx="187" cy="371" r="0" class="dot"></circle><circle cx="187" cy="401" r="2.8" class="dot"></circle><circle cx="232" cy="254" r="5.5" class="node"></circle><circle cx="232" cy="302" r="5.5" class="node"></circle><circle cx="232" cy="350" r="5.5" class="node"></circle><circle cx="232" cy="398" r="5.5" class="node"></circle><circle cx="232" cy="254" r="3" class="dot"></circle><circle cx="232" cy="302" r="0.6" class="dot"></circle><circle cx="232" cy="350" r="1.6" class="dot"></circle><circle cx="232" cy="398" r="0.9" class="dot"></circle><circle r="5.5" class="ac" cx="232" cy="254"></circle><path d="M247 259h60" class="thin"></path><path d="M247 259h42.7" class="bar ac"></path><path d="M247 307h60" class="thin"></path><path d="M247 307h1.7" class="bar"></path><path d="M247 355h60" class="thin"></path><path d="M247 355h11.9" class="bar"></path><path d="M247 403h60" class="thin"></path><path d="M247 403h3.6" class="bar"></path><g class="ac" data-dark="true" transform="translate(181.2 56.6)"><rect width="45.5" height="45.5" class="pane"></rect></g></svg><span class="word word--low answer" data-on="" style="left: 72.6%; top: 59.2%;">水面 <span lang="en">Water</span></span><span class="word word--mid num answer" data-on="" style="left: 92.0%; top: 61.3%;">71%</span><span class="word word--low answer" style="left: 72.6%; top: 70.5%;">植生 <span lang="en">Vegetation</span></span><span class="word word--mid num answer" style="left: 92.0%; top: 72.6%;">3%</span><span class="word word--low answer" style="left: 72.6%; top: 81.8%;">建物 <span lang="en">Built-up</span></span><span class="word word--mid num answer" style="left: 92.0%; top: 83.9%;">20%</span><span class="word word--low answer" style="left: 72.6%; top: 93.1%;">雲 <span lang="en">Cloud</span></span><span class="word word--mid num answer" style="left: 92.0%; top: 95.2%;">6%</span></div></div>
+<div class="machine-foot"><div class="machine-hint">移動方框，或指著節點 <span lang="en">Move the window, or point at a node</span></div><output class="machine-out">854 個權重 <span lang="en">weights</span></output></div>
 
-      
-        <a href="/courses/digital-image-processing/" class="post-excerpt-image">
-          <img src="/images/courses/digital-image-processing.jpg" alt="數位影像處理 Digital Image Processing">
-        </a>
-      
+<figcaption class="machine-note"><p lang="zh-Hant">小型神經網路辨識方框裡的內容，在瀏覽器裡即時計算。影像：基隆港，Sentinel-2，2026 年 10 月 11 日。教學範例，不是本實驗室的方法。</p><p lang="en">A small neural network reads what the window holds, computed live in the browser. Picture: Keelung harbour, Sentinel-2, 11 October 2026. A teaching example, not the lab's method. Contains modified Copernicus Sentinel data [2026].</p></figcaption>
+</figure>
+<div class="course-card-text" data-item="">
+<h3 class="duo duo--zh"><a href="/courses/deep-learning-in-space-tech/"><span lang="zh-Hant"><span class="nb">深度學習</span>與<span class="nb">太空科技</span><span class="nb">應用</span></span> <span lang="en">Deep Learning in Space Technology Applications</span></a></h3>
+<p lang="zh-Hant" data-ui="">深度學習技術在太空資料分析與自主系統中的實際應用與實作。</p>
+<a class="more" href="https://www.youtube.com/playlist?list=PLf1Yqt-zimfg" target="_blank" rel="noopener"><svg class="icon icon-youtube" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.25" y="4.5" width="15.5" height="11" rx="2.75" /><path d="M8.4 7.5v5l4.2-2.5z" /></svg><span>Watch the 6-lecture series on YouTube</span></a>
+</div>
+</article><article class="course-card" id="digital-image-processing">
+<figure class="fig machine machine--kernel" data-figure="course-kernel" lang="zh-Hant" data-ui="" data-hero="/courses/digital-image-processing/">
+<div class="machine-area"><div class="machine-draw" style="--w: 500; --h: 188;"><img class="pixels" src="data:image/webp;base64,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" alt="" style="left: 62.6%; top: 0.5%; width: 37.2%; height: 98.9%;" /><img class="pixels" src="data:image/webp;base64,UklGRiQMAABXRUJQVlA4WAoAAAAgAAAAjwEAjwEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggNgoAAHCEAJ0BKpABkAE+MRiJQ6IhoRNtbQQgAwS0t0Yf7a+I58cVUAjyy+6X+a8J+2j5D5k/kq3P/mBfgHmAeZbQN083bv0+/yv9T/Yz5Q+yGp4sE2ie2r6AODo1yaQD+Ad9d9APTQ81f//6f4TKTckFkPYjmTD4H3wwc1r6mdxVngBShOjk/Ch0vgn1KxrDkwiCE9kPYjmTD4H3wwW2xLvash7Zdkc9hX4BIT7XIGygF18VkrsXw8qfWAdsJkI9meT8CevKeKx45uVkrsXxRYwPKFQC6kZS9C4E7pyO5PlM9qD9Dp/MIHQ7Z4DvAneVh4HFfe3znMUcj75qmsOc5P4m/oKe1NuBsOZS22I+UKgF18RGoi/hyUYovHmEvFZI28+h+bkNp9zB8VCJXqOEV4Bd78iJ4fXWtwLWphB8DEcF7quoQxO6wLsRFfGIUECraQPIlPBrZIP69gwM2RMdUZ+wmp5JesmB16rRY3Yqqik+Q1SzSF1zHTiQgZ47ETUGShIg2OBJ0BTG9g5xOPHv1Q25FC7tO+D4188Rvv937hQ5t9snmJ6P5yXrfbpjUDKMBidKKw/zckSvQe5aA2kYmeau3noyEKYJgEAEOcIhMsgvOAKV4EDLCEygPbCUI34bCTaGn4elgvpFYD+nb2CuJMIc9edzWUA6ES2JT7UowE57Y9E23XOjDVmPvDKbaFTjqgiC1MjxX/j0srKS3UxIImgvDFMB/b4kP4F37VxGjaCJpKkNBgufMSeKxkBXdT4TF7zKwW+1MmNCaV97FpCgVP1MktovHHFq1ww2oUT5iqqKyURe40muw+HUryIGdmQ/Y905/VtAOBvd5ev/zy6Y4/ZIRNsFTZJG5e6DA+ug4u+V5oeVCoHFAV362dCQkCCYKG2Ko0ltofZvNn1y+FYOfFpDr6fRVW0Hc7XCWAl/Sm4Ccp5+bP2m1CXqFP0ItY/u15XTj+zsXmphOL/aEB4nC+0/fyHHwDjBFLTta82JV7JQYavwVlVqAepKqKyyqE/ZuWrtdItsYSYycUKOoLRS/qShoPtPtZXTr0jCTr7PDjFnXVJvQ2Nn0dMVR7yRNSutDwPwiXCK42FeC5BdY9UVH/bD2jnbsXw5yXRgqemgePteJY69IIzG41PhdNAbP7igvIXAks/auEUuxsJ12CCL9cPoEFvihhzAwljrW8g9TyprWta1qpOoRm8EXIVh2mCjrdHiskBVk7f9BIwX4ARMsDA2lK66PoQFpbwuKchKySJNrGid5CUSe47C5FoBZB6uH80r0/KbgXaDbcGgt8UM45aMDuqzXnD/ZyD8yMnEZ7RXPYd8U9caH9AuXAgTcC9OMQNnwpQESbhg+mZ7ASQjtNA6HTjRXbFfDz1woyPv/jlAff+m/zIXWzEfLSZiJWs9F3UH7X/G1j4n6ZzSPfE8gAD+5KjCqhi6IheYhhjZVBL1CPdPBFm9DZewGjYh2DpOrnCsBvrTMsRPw3Z2vFm+tUwQzJ0RC3/V0AwMvqGLoa/4H/04khUq6NoHBiAF84dV2oToCfiUiMQI8A4GOdaTHJ6E9Rp/fYuS6b0x7b5kT1czd79IXjLvg8jeUHd9j2WEYCVAGJ3tFtOzR0RWVhKoTWoV3uUQuq6zDGiMVHgQqxVz1SF5cN/XI0h0PJ/A0XxFd9aR41y4e2XB25pf8IvrT7338VeXB0cz+VBYVq4ev5IZn+o9gSynlcATtLdoZXOr4haUCxk52xmvbEP5amor2pKDmtESql+fWHmJVXU3P4XzuT65eLPUhoCTNJiKXBfWGf6heF2pfH1/VldtAP0VtY1lwGOf0Zx0lSnXZsCzw4uhvpuFnw4hAjHFnRfxXLMqVh3Hn/0ItAKMyzyhQqhWXIjnIl3LXb5PZvu8/Z3pnpfV9zphFDuHd9TGrIsJ3OS6CyPVSpKXLEauEOZabkcs1jMDxC+qUgDpvW86oPZtzMDmmzoBVfTPP7iI0pM9S+S7lIMOGl3Uz3kXbx0+cQiXbH9wvB3bNzoCBN6djP/1V3pDKohbkqP6nhpDTwa7k8vrKI55BQ5xQg43+FUj1wLaU81xbCIHpXIYZVXzR1tUE/lGMCleo9cNMozZenFGhkjiZS8eDvFCcvX1VPXaJZ3GGfc3tAagMxMTOyfCppHx0lOwjKuNs9VwCIXcr58nhUvlQP9X1mzR0++KmTG+4AIcAQHw1VlgmUzPuKdFoWMhKz/CMMZKOCGOFQxtMRiovqKkn0SMz74g+ihLnghdqgsXWliiZAmbgblNGSc4fFrwHsHdBZE+96Cs9hJ78UySvO398t2gZ35J3uRXvAnqu4iSa35eO3Nq3cFBOphr7R/aP3uc9YXatPnlmDglabToqlYpDvEhuaB5W+BVEZqlEtBiDcnXSANmkdUrrloGkfgnpyPQniRDq4ciPHqjYIfAAcwXip0l4mFnH7v8ygeglnxYMjuo0iRwDqe5hITzjnlgZEpqER0gHyiOP0BO75S+HlZbiyITTcRq0DK6J3lqlPybtEh5kHMZefssgs8xVyCK7/TwgDeHX7cXrc7/6T35/bGlcH3+F5blehHjYJj0JpbpCDo64b94GaW4vla8WrQR2TANNnW2y5pA6hfzY6DgUuwUro5gVJW6X1AgKXAmdDIl0iB0JAmDeadju/uOZ8nTTrARMX7hHHc/0wdESN863/M9GLBJNJJ5r33FGe/V0pwRatURz/LIg5mlXygI0+9e9CVgZ/NIfzrM5/hp8Pq/6FgjY/lpW9oz8Lblmd5dMTmf3HMnTk0KSwpV5XRJvYQ3tYveCgNB3j4PNJi45JDAv7rGSgJtm8oxRlAamwDEHWXPk+QQ4UEGeyBUDCXN5jrbRJjpqlp5Z0COJ+QqSQZsI4TUvKjcYVw1SQhG9FpXGxHXYDVWdmoYx7E7ZWVFBkZxl9O467fQbGu7Hhi2du3/BP0fwAzH7d9ECGjxDripGJIAIRohxloG+pL9orPf2FabTkMwxuGf0dH48lOZJLY5Z7nbenkoQZZNx9U8PDvrmPrNcMgwdG64uknrkQZhe71cb/zhCZ2SLSK75h0b1L3BwdcPfH/Ur9OaVYyiqetmxSCfb9zOaf51jHhGha2a5ph2WmlolLZgC6q8NKrGp1ppB9nLU3mWCMRLeb00dmy0jLWHbqevBF0cKiPsRkosq2o8EmfLSaIdjj5UvbuhMlVuIlbrfKkaJ8UVyfnzAp/6n8xyKttmzdIVi6KvYQ5ebcUtjU6TGfqmTJpq+89vKXX2b8WrxabqfD52uDlO5AmL2iT5S8WxBpT7L7MTieZeh+Yq001o5/WP/5QGXOpSra+7fU5Fb5x42r/Ry4e1xLBvUbMI4jRWYfA6Y8FzRcogH6hSgDvR0wHA54iMk7q8HfrO3aGQ+a56JSNVTJUtkhRhsK1B9aan9WGkKV9MSAjJbEB98gXQfECW2eqkcBzRUreXBpPZ5a8YYMzNhKiQiKQUP1GwKMdhHNV+1ggAAAA=" alt="" style="left: 0.2%; top: 0.5%; width: 37.2%; height: 98.9%;" /><svg viewBox="0 0 500 188" aria-hidden="true"><path d="M121.9 56.8L208.0 52.0M149.8 56.8L292.0 52.0M121.9 84.7L208.0 136.0M149.8 84.7L292.0 136.0M208.0 52.0L443.2 66.1M292.0 52.0L452.5 66.1M208.0 136.0L443.2 75.4M292.0 136.0L452.5 75.4" class="ray"></path><clipPath id="course-kernel-pics"><rect x="1" y="1" width="186" height="186"></rect><rect x="313" y="1" width="186" height="186"></rect></clipPath><path d="M121.9 56.8L208.0 52.0M149.8 56.8L292.0 52.0M121.9 84.7L208.0 136.0M149.8 84.7L292.0 136.0M208.0 52.0L443.2 66.1M292.0 52.0L452.5 66.1M208.0 136.0L443.2 75.4M292.0 136.0L452.5 75.4" class="ray" clip-path="url(#course-kernel-pics)" data-dark="true"></path><rect x="208" y="52" width="28" height="28" class="cell" fill="rgb(106 106 106)"></rect><rect x="236" y="52" width="28" height="28" class="cell" fill="rgb(131 131 131)"></rect><rect x="264" y="52" width="28" height="28" class="cell" fill="rgb(93 93 93)"></rect><rect x="208" y="80" width="28" height="28" class="cell" fill="rgb(69 69 69)"></rect><rect x="236" y="80" width="28" height="28" class="cell" fill="rgb(121 121 121)"></rect><rect x="264" y="80" width="28" height="28" class="cell" fill="rgb(140 140 140)"></rect><rect x="208" y="108" width="28" height="28" class="cell" fill="rgb(69 69 69)"></rect><rect x="236" y="108" width="28" height="28" class="cell" fill="rgb(101 101 101)"></rect><rect x="264" y="108" width="28" height="28" class="cell" fill="rgb(150 150 150)"></rect><rect x="208" y="52" width="84" height="84" class="quiet"></rect><g class="ac" data-dark="true" transform="translate(121.9 56.8)"><rect width="27.9" height="27.9" class="pane"></rect></g><g class="ac" data-dark="true" transform="translate(443.2 66.1)"><rect width="9.3" height="9.3" class="pane"></rect></g></svg><span class="word word--mid word--centre num" style="left: 44.4%; top: 35.1%; color: rgb(255, 255, 255);">106</span><span class="word word--mid word--centre num" style="left: 50%; top: 35.1%; color: rgb(0, 0, 0);">131</span><span class="word word--mid word--centre num" style="left: 55.6%; top: 35.1%; color: rgb(255, 255, 255);">93</span><span class="word word--mid word--centre num" style="left: 44.4%; top: 50%; color: rgb(255, 255, 255);">69</span><span class="word word--mid word--centre num" style="left: 50%; top: 50%; color: rgb(0, 0, 0);">121</span><span class="word word--mid word--centre num" style="left: 55.6%; top: 50%; color: rgb(0, 0, 0);">140</span><span class="word word--mid word--centre num" style="left: 44.4%; top: 64.8%; color: rgb(255, 255, 255);">69</span><span class="word word--mid word--centre num" style="left: 50%; top: 64.8%; color: rgb(255, 255, 255);">101</span><span class="word word--mid word--centre num" style="left: 55.6%; top: 64.8%; color: rgb(0, 0, 0);">150</span></div><div class="kernels" role="group" aria-label="濾鏡 Filter"><div class="kernel"><span class="kernel-grid" aria-hidden="true"><i>1</i><i>1</i><i>1</i><i>1</i><i>1</i><i>1</i><i>1</i><i>1</i><i>1</i></span><span class="kernel-name">模糊<span lang="en">Blur ÷ 9</span></span></div><div class="kernel"><span class="kernel-grid" aria-hidden="true"><i>0</i><i>−1</i><i>0</i><i>−1</i><i>5</i><i>−1</i><i>0</i><i>−1</i><i>0</i></span><span class="kernel-name">銳化<span lang="en">Sharpen</span></span></div><div class="kernel" data-on=""><span class="kernel-grid" aria-hidden="true"><i>−1</i><i>−1</i><i>−1</i><i>−1</i><i>8</i><i>−1</i><i>−1</i><i>−1</i><i>−1</i></span><span class="kernel-name">邊緣<span lang="en">Edges</span></span></div></div></div>
+<div class="machine-foot"><div class="machine-hint">移動方框 <span lang="en">Move the window</span></div><output class="machine-out">新的像素 <span lang="en">New pixel</span> <b>109</b></output></div>
 
-      <div class="post-excerpt-text">
-        <a href="/courses/digital-image-processing/">數位影像處理 Digital Image Processing</a>
-        <p>從理論到實作，學習影像處理技術並應用於醫療、衛星與工業影像。</p>
-        
-      </div>
-    </div>
-  </div>
+<figcaption class="machine-note"><p lang="zh-Hant">九個像素分別乘上濾波器的一個係數，相加後得到一個新的像素。影像：龜山島，Sentinel-2，2026 年 10 月 11 日。</p><p lang="en">Nine pixels, each times one number of the filter, add up to one new pixel. Picture: Guishan Island, Sentinel-2, 11 October 2026. Contains modified Copernicus Sentinel data [2026].</p></figcaption>
+</figure>
+<div class="course-card-text" data-item="">
+<h3 class="duo duo--zh"><a href="/courses/digital-image-processing/"><span lang="zh-Hant"><span class="nb">數位</span><span class="nb">影像</span><span class="nb">處理</span></span> <span lang="en">Digital Image Processing</span></a></h3>
+<p lang="zh-Hant" data-ui="">從理論到實作，學習影像處理技術並應用於醫療、衛星與工業影像。</p>
 
-<div class="post-excerpt-container">
-    <div class="post-excerpt">
-      
-      
-      
+</div>
+</article><article class="course-card" id="mission-and-system-design">
+<figure class="fig machine machine--vee" data-figure="course-vee" lang="zh-Hant" data-ui="" data-hero="/courses/mission-and-system-design/">
+<div class="machine-area"><div class="machine-draw" style="--w: 400; --h: 256;"><svg viewBox="0 0 400 256" aria-hidden="true"><path d="M126.6 32H273.4" class="trace"></path><path d="M148.5 93H251.4" class="trace is-good"></path><path d="M170.5 154H229.4" class="trace is-good"></path><path d="M110.4 12L114.7 24M120.4 40L136.6 85M142.4 101L158.6 146M164.4 162L177.3 198" class=""></path><path d="M289.6 12L285.2 24M279.5 40L263.3 85M257.5 101L241.3 146M235.6 162L222.6 198" class=""></path><path d="M177.3 198L171.6 192.4M177.3 198L178.1 190.0" class=""></path><path d="M289.6 12L290.4 19.9M289.6 12L283.8 17.5" class=""></path><circle cx="117.6" cy="32" r="6.5" class="node"></circle><circle cx="282.4" cy="32" r="6.5" class="node is-bad"></circle><circle cx="139.5" cy="93" r="6.5" class="node"></circle><circle cx="260.4" cy="93" r="6.5" class="node is-good"></circle><circle cx="161.5" cy="154" r="6.5" class="node"></circle><circle cx="238.4" cy="154" r="6.5" class="node is-good"></circle><path d="M280 29.6l4.8 4.8m0 -4.8l-4.8 4.8" class="mark bad"></path><path d="M257.4 93.2l2.2 2.4l4 -4.8" class="mark"></path><path d="M235.4 154.2l2.2 2.4l4 -4.8" class="mark"></path><g transform="translate(200 222)"><circle class="node" r="18.4"></circle><circle class="quiet" r="5.538"></circle><path d="M-18.4 0H18.4M-18.4 -5V5M18.4 -5V5" class="ac"></path></g></svg><span class="word word--mid word--end step" style="left: 25.4%; top: 12.5%;">任務 <span lang="en">Mission</span><b>≤ 2.0 m</b></span><span class="word word--mid word--start step" data-bad="" style="left: 74.6%; top: 12.5%;">確認 <span lang="en">Validation</span><b>2.2 m</b></span><span class="word word--mid word--end step" style="left: 30.8%; top: 36.3%;">系統 <span lang="en">System</span><b>≤ 4.0 µrad</b></span><span class="word word--mid word--start step" style="left: 69.1%; top: 36.3%;">驗證 <span lang="en">Verification</span><b>3.8 µrad</b></span><span class="word word--mid word--end step" style="left: 36.3%; top: 60.1%;">零件 <span lang="en">Part</span><b>≥ 168 mm</b></span><span class="word word--mid word--start step" style="left: 63.6%; top: 60.1%;">測試 <span lang="en">Test</span><b>192 mm</b></span><span class="word word--mid word--end" style="left: 40%; top: 89.0%;">製造 <span lang="en">Build</span></span><span class="word word--mid word--start num ac-word" style="left: 60%; top: 89.0%;"><b>192 mm</b></span></div></div>
+<div class="machine-foot"><div class="machine-range"><span>鏡片口徑 <span lang="en">Mirror</span></span></div></div>
 
-      
-        <a href="/courses/mission-and-system-design/" class="post-excerpt-image">
-          <img src="/images/courses/spacecraft-dynamics-and-control.jpg" alt="任務和系統設計驗證確認 Mission and System Design, Verification and Validation">
-        </a>
-      
+<figcaption class="machine-note"><p lang="zh-Hant">左側往下，把需求分解成系統與零件；右側往上，逐級驗證。數字為示意：望遠鏡高度 500 公里，波長 550 奈米，抖動 1.5 微弧度，側視 20°。</p><p lang="en">Down the left side a need becomes a system and a part; up the right side each step is checked. The numbers are an illustration: a telescope at 500 km, 550 nm, 1.5 µrad of shaking, looking 20° to the side.</p></figcaption>
+</figure>
+<div class="course-card-text" data-item="">
+<h3 class="duo duo--zh"><a href="/courses/mission-and-system-design/"><span lang="zh-Hant"><span class="nb">任務</span>和<span class="nb">系統設計</span><span class="nb">驗證確認</span></span> <span lang="en">Mission and System Design, Verification and Validation</span></a></h3>
+<p lang="zh-Hant" data-ui="">航太系統的任務設計、驗證與確認理論與實務。</p>
 
-      <div class="post-excerpt-text">
-        <a href="/courses/mission-and-system-design/">任務和系統設計驗證確認 Mission and System Design, Verification and Validation</a>
-        <p>航太系統的任務設計、驗證與確認理論與實務。</p>
-        
-      </div>
-    </div>
-  </div>
+</div>
+</article><article class="course-card" id="space-software-system-design">
+<figure class="fig machine machine--schedule" data-figure="course-schedule" lang="zh-Hant" data-ui="" data-hero="/courses/space-software-system-design/">
+<div class="machine-area"><div class="machine-draw" style="--w: 400; --h: 256;"><svg viewBox="0 0 400 256" aria-hidden="true"><path d="M86 74H396M86 117H396M86 160H396M86 203H396" class="thin"></path><path d="M86 74v4M124.8 74v4M163.5 74v4M202.3 74v4M241 74v4M279.8 74v4M318.5 74v4M357.3 74v4M396 74v4M86 117v4M163.5 117v4M241 117v4M318.5 117v4M396 117v4M86 160v4M241 160v4M396 160v4M86 203v4M163.5 203v4M241 203v4M318.5 203v4M396 203v4" class="quiet"></path><path d="M86 224v8M93.8 224v3M101.5 224v3M109.3 224v3M117 224v3M124.8 224v5M132.5 224v3M140.3 224v3M148 224v3M155.8 224v3M163.5 224v8M171.3 224v3M179 224v3M186.8 224v3M194.5 224v3M202.3 224v5M210 224v3M217.8 224v3M225.5 224v3M233.3 224v3M241 224v8M248.8 224v3M256.5 224v3M264.3 224v3M272 224v3M279.8 224v5M287.5 224v3M295.3 224v3M303 224v3M310.8 224v3M318.5 224v8M326.3 224v3M334 224v3M341.8 224v3M349.5 224v3M357.3 224v5M365 224v3M372.8 224v3M380.5 224v3M388.3 224v3M396 224v8" class="quiet"></path><path d="M86 74V57H92.2V74zM124.8 74V57H131V74zM163.5 74V57H169.7V74zM241 74V57H247.2V74zM279.8 74V57H286V74zM318.5 74V57H324.7V74zM357.3 74V57H363.5V74zM92.2 117V100H100V117zM247.2 117V100H255V117zM324.7 117V100H332.5V117zM100 160V143H124.8V160zM131 160V143H137.2V160zM255 160V143H279.8V160zM286 160V143H292.2V160zM137.2 203V186H146.5V203zM177.5 203V186H186.8V203zM332.5 203V186H341.8V203z" class="job"></path><path d="M202.3 74V57H208.5V74zM169.7 117V100H177.5V117zM292.2 203V186H301.5V203z" class="job is-taken"></path><path d="M112.4 30V108.5H177.5V65.5H208.5V194.5H301.5V30" class="ac way"></path><path d="M112.4 21H301.5M301.5 16V26" class="ac"></path><path d="M-5 -7H5L0 1z" class="ac-fill" transform="translate(112.4 28)"></path><path d="M174.9 108.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM205.9 65.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM298.9 194.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z" class="ac-fill"></path><path d="M0 -22V0" class="ac" transform="translate(137.2 160)"></path><path d="M-5 -30H5L0 -22z" class="ac-fill" transform="translate(137.2 160)"></path></svg><span class="word word--mid word--pile" style="left: 0%; top: 25.5%;">姿態<span lang="en">Attitude</span></span><span class="word word--mid word--pile" style="left: 0%; top: 42.3%;">通訊<span lang="en">Radio</span></span><span class="word word--mid word--pile" style="left: 0%; top: 59.1%;">影像<span lang="en">Imaging</span></span><span class="word word--mid word--pile" style="left: 0%; top: 75.9%;">遙測<span lang="en">Telemetry</span></span><span class="word word--low num " style="left: 21.5%; top: 100%;"></span><span class="word word--low num word--centre" style="left: 40.8%; top: 100%;">100</span><span class="word word--low num word--centre" style="left: 60.2%; top: 100%;">200</span><span class="word word--low num word--centre" style="left: 79.6%; top: 100%;">300</span><span class="word word--low num word--end" style="left: 99%; top: 100%;">400 ms</span><span class="word word--mid word--centre num on-sheet" style="left: 51.7%; top: 3.5%;"><b>244 ms</b></span><span class="word word--mid num ac-word" style="left: 36.5%; top: 52.7%;">40 ms</span></div><div class="machine-draw machine-draw--narrow" style="--w: 400; --h: 308;"><svg viewBox="0 0 400 308" aria-hidden="true"><path d="M100 74H396M100 130H396M100 186H396M100 242H396" class="thin"></path><path d="M100 74v4M137 74v4M174 74v4M211 74v4M248 74v4M285 74v4M322 74v4M359 74v4M396 74v4M100 130v4M174 130v4M248 130v4M322 130v4M396 130v4M100 186v4M248 186v4M396 186v4M100 242v4M174 242v4M248 242v4M322 242v4M396 242v4" class="quiet"></path><path d="M100 276v8M107.4 276v3M114.8 276v3M122.2 276v3M129.6 276v3M137 276v5M144.4 276v3M151.8 276v3M159.2 276v3M166.6 276v3M174 276v8M181.4 276v3M188.8 276v3M196.2 276v3M203.6 276v3M211 276v5M218.4 276v3M225.8 276v3M233.2 276v3M240.6 276v3M248 276v8M255.4 276v3M262.8 276v3M270.2 276v3M277.6 276v3M285 276v5M292.4 276v3M299.8 276v3M307.2 276v3M314.6 276v3M322 276v8M329.4 276v3M336.8 276v3M344.2 276v3M351.6 276v3M359 276v5M366.4 276v3M373.8 276v3M381.2 276v3M388.6 276v3M396 276v8" class="quiet"></path><path d="M100 74V57H105.9V74zM137 74V57H142.9V74zM174 74V57H179.9V74zM248 74V57H253.9V74zM285 74V57H290.9V74zM322 74V57H327.9V74zM359 74V57H364.9V74zM105.9 130V113H113.3V130zM253.9 130V113H261.3V130zM327.9 130V113H335.3V130zM113.3 186V169H137V186zM142.9 186V169H148.8V186zM261.3 186V169H285V186zM290.9 186V169H296.8V186zM148.8 242V225H157.7V242zM187.3 242V225H196.2V242zM335.3 242V225H344.2V242z" class="job"></path><path d="M211 74V57H216.9V74zM179.9 130V113H187.3V130zM296.8 242V225H305.7V242z" class="job is-taken"></path><path d="M125.2 30V121.5H187.3V65.5H216.9V233.5H305.7V30" class="ac way"></path><path d="M125.2 21H305.7M305.7 16V26" class="ac"></path><path d="M-5 -7H5L0 1z" class="ac-fill" transform="translate(125.2 28)"></path><path d="M184.7 121.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM214.3 65.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM303.0 233.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z" class="ac-fill"></path><path d="M0 -22V0" class="ac" transform="translate(148.8 186)"></path><path d="M-5 -30H5L0 -22z" class="ac-fill" transform="translate(148.8 186)"></path></svg><span class="word word--mid word--pile" style="left: 0%; top: 21.2%;">姿態<span lang="en">Attitude</span></span><span class="word word--mid word--pile" style="left: 0%; top: 39.4%;">通訊<span lang="en">Radio</span></span><span class="word word--mid word--pile" style="left: 0%; top: 57.6%;">影像<span lang="en">Imaging</span></span><span class="word word--mid word--pile" style="left: 0%; top: 75.8%;">遙測<span lang="en">Telemetry</span></span><span class="word word--low" style="left: 0%; top: 100%;">ms</span><span class="word word--low num " style="left: 25%; top: 100%;"></span><span class="word word--low num word--centre" style="left: 43.5%; top: 100%;">100</span><span class="word word--low num word--centre" style="left: 62%; top: 100%;">200</span><span class="word word--low num word--centre" style="left: 80.5%; top: 100%;">300</span><span class="word word--low num word--end" style="left: 99%; top: 100%;">400</span><span class="word word--mid word--centre num on-sheet" style="left: 53.8%; top: 2.9%;"><b>244 ms</b></span><span class="word word--mid num ac-word" style="left: 39.4%; top: 52.2%;">40 ms</span></div></div>
+<div class="machine-foot"><div class="machine-hint">拖曳記號 <span lang="en">Drag the marks</span></div><output class="machine-out">處理器 <span lang="en">Processor</span> <b>58%</b></output></div>
 
-<div class="post-excerpt-container">
-    <div class="post-excerpt">
-      
-      
-      
+<figcaption class="machine-note"><p lang="zh-Hant">一個指令要等通訊、姿態、遙測依序執行，才會收到回報。四個週期性工作共用一個處理器，依固定優先權排程；數字為示意。</p><p lang="en">A command is answered once radio, attitude and telemetry have each had their turn. Four periodic tasks share one processor with fixed priorities; the numbers are an illustration.</p></figcaption>
+</figure>
+<div class="course-card-text" data-item="">
+<h3 class="duo duo--zh"><a href="/courses/space-software-system-design/"><span lang="zh-Hant"><span class="nb">太空</span><span class="nb">軟體</span><span class="nb">系統設計</span></span> <span lang="en">Space Software System Design</span></a></h3>
+<p lang="zh-Hant" data-ui="">太空任務中的飛行軟體設計、驗證、容錯與深度學習應用。</p>
 
-      
-        <a href="/courses/space-software-system-design/" class="post-excerpt-image">
-          <img src="/images/courses/space-software-system-design.jpg" alt="太空軟體系統設計 Space Software System Design">
-        </a>
-      
+</div>
+</article><article class="course-card" id="spacecraft-dynamics-and-control">
+<figure class="fig machine machine--attitude" data-figure="course-attitude" lang="zh-Hant" data-ui="" data-hero="/courses/spacecraft-dynamics-and-control/">
+<div class="machine-area"><div class="machine-draw" style="--w: 400; --h: 256;"><svg viewBox="0 0 400 256" aria-hidden="true"><path d="M161.5 71.3L144.6 65.6L161.7 96.2L178.1 102.4zM143.1 65.1L127.2 59.7L144.8 89.8L160.2 95.6zM125.8 59.2L110.8 54.2L128.8 83.8L143.4 89.3zM225.8 92.9L247.6 100.2L260.6 133.5L239.7 125.6zM249.7 100.9L273.2 108.8L284.8 142.6L262.6 134.2zM275.5 109.6L300.7 118.1L310.8 152.4L287 143.4zM197.7 90.4L242.6 70.3L240.8 118.5L197.8 142.2zM197.7 90.4L156.3 76L202 58.3L242.6 70.3zM197.7 90.4L197.8 142.2L158.1 125.3L156.3 76z" class="quiet dash" style="opacity: 0;"></path><path d="M154.1 119.3L90.5 148.9" class="quiet dash" style="opacity: 0;"></path><path d="M125.7 59.2L110.6 54.2L128.6 83.7L143.3 89.3z" class="solid"></path><path d="M131.8 69.6L116.9 64.4M137.6 79.6L122.9 74.3M118 56.7L135.9 86.5" class="thin"></path><path d="M143 65.1L127.1 59.7L144.7 89.8L160.2 95.6z" class="solid"></path><path d="M149 75.7L133.2 70.1M154.7 85.8L139 80.1M135 62.4L152.3 92.7" class="thin"></path><path d="M161.5 71.3L144.6 65.6L161.6 96.2L178 102.3z" class="solid"></path><path d="M167.2 82.1L150.5 76.2M172.7 92.4L156.2 86.4M152.9 68.4L169.7 99.2" class="thin"></path><path d="M180.5 91L175.8 98.1" class="quiet"></path><path d="M180.5 91L164 76" class="quiet"></path><path d="M197.7 90.5L156.3 76.1L201.9 58.3L242.5 70.3z" class="solid"></path><path d="M220.7 105.4L237.9 121.2" class="quiet"></path><path d="M197.7 90.5L242.5 70.3L240.8 118.5L197.8 142.3z" class="solid"></path><path d="M197.7 90.5L197.8 142.3L158.1 125.3L156.3 76.1z" class="solid"></path><path d="M220.7 105.4L227.9 97.9" class="quiet"></path><path d="M225.8 92.9L247.7 100.3L260.6 133.4L239.8 125.6z" class="solid"></path><path d="M230.7 104.3L252.2 111.9M235.3 115.2L256.5 122.9M236.6 96.5L250 129.5" class="thin"></path><path d="M249.8 101L273.4 108.9L284.9 142.6L262.6 134.2z" class="solid"></path><path d="M254.3 112.6L277.4 120.7M258.6 123.6L281.2 131.9M261.4 104.9L273.6 138.3" class="thin"></path><path d="M139.5 113.3L139.6 109.2L140.5 105.6L142 102.6L144.2 100.5L146.9 99.2L170 89.4L173.1 89.2L176.5 89.9L179.9 91.6L183.2 94.2L186.1 97.6L188.7 101.5L190.6 105.9L191.8 110.4L192.2 114.8L191.8 118.8L190.7 122.4L188.9 125.1L186.5 127.1L164.2 138.5L161.4 139.5L158.2 139.4L154.9 138.4L151.6 136.5L148.5 133.7L145.6 130.3L143.2 126.3L141.3 122L140 117.6z" class="solid"></path><path d="M169.6 125.9L169.1 121.4L167.8 116.7L165.8 112.1L163.2 108L160.2 104.4L156.8 101.7L153.4 99.8L150 99L146.9 99.2L144.2 100.5L142 102.6L140.5 105.6L139.6 109.2L139.5 113.3L140 117.6L141.3 122L143.2 126.3L145.6 130.3L148.5 133.7L151.6 136.5L154.9 138.4L158.2 139.4L161.4 139.5L164.2 138.5L166.6 136.6L168.3 133.7L169.4 130.1z" class="solid"></path><path d="M165.9 124.4L165.5 120.9L164.5 117.4L163 113.9L161 110.7L158.7 108L156.2 105.9L153.6 104.5L151 103.9L148.6 104L146.5 104.9L144.9 106.6L143.6 108.8L143 111.6L142.9 114.7L143.3 118L144.3 121.4L145.7 124.7L147.6 127.8L149.8 130.4L152.2 132.5L154.8 134L157.3 134.8L159.7 134.8L161.8 134L163.6 132.5L164.9 130.3L165.7 127.6z" class="glass"></path><path d="M275.6 109.7L300.9 118.2L310.9 152.4L287 143.4z" class="solid"></path><path d="M279.6 121.4L304.4 130.1M283.4 132.7L307.7 141.5M288.1 113.8L298.8 147.8" class="thin"></path><path d="M154.2 119.4L90.7 149.1" class="ac" style="opacity: 1;"></path><path d="M0 226v6M10 226v3M20 226v3M30 226v3M40 226v6M50 226v3M60 226v3M70 226v3M80 226v6M90 226v3M100 226v3M110.0 226v3M120 226v6M130 226v3M140 226v3M150 226v3M160 226v6M170 226v3M180 226v3M190 226v3M200 226v6M210 226v3M220.0 226v3M229.9 226v3M240 226v6M250 226v3M260 226v3M270 226v3M280 226v6M290 226v3M300 226v3M310 226v3M320 226v6M330 226v3M340 226v3M350 226v3M360 226v6M370 226v3M380 226v3M390 226v3M400 226v6" class="quiet"></path><path d="M0 226H400" class="thin"></path><path d="M0.7 217.1L2 213.1L3.3 209.3L4.7 205.7L6 202.4L7.3 199.4L8.7 196.7L10 194.3L11.3 192.1L12.7 190.2L14 188.6L15.3 187.2L16.7 186.1L18 185.2L19.3 184.6L20.7 184.2L22 184L23.3 184L24.7 184.3L26 184.7L27.3 185.3L28.7 186L30 187L31.3 188L32.7 189.3L34 190.6L35.3 192L36.7 193.6L38 195.2L39.3 196.9L40.7 198.7L42 200.5L43.3 202.4L44.7 204.2L46 206.1L47.3 208L48.7 209.8L50 211.5L51.3 213.2L52.7 214.8L54 216.2L55.3 217.3L56.7 218.2L58 218.8L59.3 218.9L60.7 218.7L62 218.2L63.3 217.5L64.7 216.7L66 215.9L67.3 215L68.7 214.2L70 213.5L71.3 212.8L72.7 212.2L74 211.6L75.3 211.2L76.7 210.8L78 210.5L79.3 210.3L80.7 210.1L82 210.1L83.3 210.1L84.7 210.2L86 210.4L87.3 210.7L88.7 211L90 211.3L91.3 211.8L92.7 212.3L94 212.8L95.3 213.4L96.7 214L98 214.6L99.3 215.3L100.7 216L102 216.7L103.3 217.4L104.7 218.2L106 218.9L107.3 219.6L108.7 220.3L110 221L111.3 221.7L112.7 222.4L114 223L115.3 223.5L116.7 223.9L118 224.1L119.3 224.2L120.7 224L122 223.7L123.3 223.4L124.7 223L126 222.6L127.3 222.2L128.7 221.9L130 221.6L131.3 221.3L132.7 221L134 220.8L135.3 220.6L136.7 220.5L138 220.3L139.3 220.3L140.7 220.2L142 220.2L143.3 220.2L144.7 220.2L146 220.3L147.3 220.4L148.7 220.5L150 220.6L151.3 220.8L152.7 220.9L154 221.1L155.3 221.3L156.7 221.6L158 221.8L159.3 222L160.7 222.3L162 222.5L163.3 222.8L164.7 223.1L166 223.3L167.3 223.6L168.7 223.9L170 224.1L171.3 224.4L172.7 224.6L174 224.8L175.3 225L176.7 225.1L178 225.2L179.3 225.2L180.7 225.1L182 225L183.3 224.9L184.7 224.8L186 224.7L187.3 224.5L188.7 224.4L190 224.3L191.3 224.2L192.7 224.1L194 224L195.3 224L196.7 223.9L198 223.9L199.3 223.8L200.7 223.8L202 223.8L203.3 223.8L204.7 223.8L206 223.9L207.3 223.9L208.7 223.9L210 224L211.3 224L212.7 224.1L214 224.2L215.3 224.3L216.7 224.4L218 224.4L219.3 224.5L220.7 224.6L222 224.7L223.3 224.8L224.7 224.9L226 225L227.3 225.1L228.7 225.2L230 225.3L231.3 225.4L232.7 225.5L234 225.6L235.3 225.6L236.7 225.7L238 225.7L239.3 225.7L240.7 225.7L242 225.7L243.3 225.6L244.7 225.6L246 225.5L247.3 225.5L248.7 225.4L250 225.4L251.3 225.3L252.7 225.3L254 225.3L255.3 225.2L256.7 225.2L258 225.2L259.3 225.2L260.7 225.2L262 225.2L263.3 225.2L264.7 225.2L266 225.2L267.3 225.2L268.7 225.2L270 225.3L271.3 225.3L272.7 225.3L274 225.3L275.3 225.4L276.7 225.4L278 225.4L279.3 225.5L280.7 225.5L282 225.5L283.3 225.6L284.7 225.6L286 225.6L287.3 225.7L288.7 225.7L290 225.7L291.3 225.8L292.7 225.8L294 225.8L295.3 225.9L296.7 225.9L298 225.9L299.3 225.9L300.7 225.9L302 225.9L303.3 225.9L304.7 225.8L306 225.8L307.3 225.8L308.7 225.8L310 225.8L311.3 225.8L312.7 225.7L314 225.7L315.3 225.7L316.7 225.7L318 225.7L319.3 225.7L320.7 225.7L322 225.7L323.3 225.7L324.7 225.7L326 225.7L327.3 225.7L328.7 225.7L330 225.7L331.3 225.7L332.7 225.7L334 225.8L335.3 225.8L336.7 225.8L338 225.8L339.3 225.8L340.7 225.8L342 225.8L343.3 225.8L344.7 225.9L346 225.9L347.3 225.9L348.7 225.9L350 225.9L351.3 225.9L352.7 225.9L354 225.9L355.3 226L356.7 226L358 226L359.3 226L360.7 226L362 226L363.3 225.9L364.7 225.9L366 225.9L367.3 225.9L368.7 225.9L370 225.9L371.3 225.9L372.7 225.9L374 225.9L375.3 225.9L376.7 225.9L378 225.9L379.3 225.9L380.7 225.9L382 225.9L383.3 225.9L384.7 225.9L386 225.9L387.3 225.9L388.7 225.9L390 225.9L391.3 225.9L392.7 225.9L394 225.9L395.3 225.9L396.7 225.9L398 225.9L399.3 225.9" class="ac"></path><circle r="2.6" class="ac-fill" cx="400" cy="225.9"></circle></svg><span class="word word--low num" style="left: 0%; top: 100%;">0</span><span class="word word--low num word--end" style="left: 100%; top: 100%;">10 s</span><span class="word word--low word--end num on-sheet" style="left: 100%; top: 84.3%;">誤差 <span lang="en">Error</span> <b>0.1°</b></span></div></div>
+<div class="machine-foot"><div class="machine-range"><span>阻尼 <span lang="en">Damping</span> <b>0.30</b></span></div></div>
 
-      <div class="post-excerpt-text">
-        <a href="/courses/space-software-system-design/">太空軟體系統設計 Space Software System Design</a>
-        <p>太空任務中的飛行軟體設計、驗證、容錯與深度學習應用。</p>
-        
-      </div>
-    </div>
-  </div>
+<figcaption class="machine-note"><p lang="zh-Hant">剛體運動與比例微分（PD）控制，以數值積分逐步計算。慣量與增益為示意值。</p><p lang="en">Rigid-body motion with a proportional-derivative controller, integrated step by step. Inertia and gains are an illustration.</p></figcaption>
+</figure>
+<div class="course-card-text" data-item="">
+<h3 class="duo duo--zh"><a href="/courses/spacecraft-dynamics-and-control/"><span lang="zh-Hant"><span class="nb">太空</span><span class="nb">載具</span><span class="nb">動力學</span>與<span class="nb">控制</span></span> <span lang="en">Spacecraft Dynamics and Control</span></a></h3>
+<p lang="zh-Hant" data-ui="">太空載具運動與控制理論，涵蓋姿態與軌道控制、導航與對接技術，含 F Prime 實作。</p>
 
-<div class="post-excerpt-container">
-    <div class="post-excerpt">
-      
-      
-      
+</div>
+</article></div>
+<div class="course-credit"><p lang="zh-Hant">衛星影像取自 Copernicus Sentinel-2；小型神經網路是教學範例，不是本實驗室的方法。</p><p lang="en">The satellite pictures contain modified Copernicus Sentinel data [2026]. The small neural network is a teaching example, not the lab's method.</p></div>
+</div></section>
 
-      
-        <a href="/courses/spacecraft-dynamics-and-control/" class="post-excerpt-image">
-          <img src="/images/courses/mission-and-system-design.webp" alt="太空載具動力學與控制 Spacecraft Dynamics and Control">
-        </a>
-      
-
-      <div class="post-excerpt-text">
-        <a href="/courses/spacecraft-dynamics-and-control/">太空載具動力學與控制 Spacecraft Dynamics and Control</a>
-        <p>太空載具運動與控制理論，涵蓋姿態與軌道控制、導航與對接技術，含 F Prime 實作。</p>
-        
-      </div>
-    </div>
-  </div>
-  </section>
 
 
     </main>
-    
+    <footer class="site-footer">
+  <section class="wrap clock js-only" lang="zh-Hant" data-ui aria-label="臺北的時間與太陽 Time and Sun in Taipei">
+  <div class="clock-hand">
+    <div class="clock-time"><b data-t="time">--:--</b><span>臺北 Taipei</span></div>
+    <div class="clock-line"><span data-t="date"></span><span data-t="day"></span><span data-t="utc"></span></div>
+  </div>
+  <div class="clock-words">
+    <p class="clock-why"><span lang="zh-Hant" data-t="zh"></span><span lang="en" data-t="en"></span></p>
+    <div class="clock-tools"><fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-foot" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-foot" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-foot" value="dark"><span>深色 Dark</span></label>
+</fieldset>
+<label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>
+</div>
+  </div>
+  <div class="clock-plot"><svg role="presentation"></svg><button type="button" class="clock-sun" role="slider" aria-label="拖曳太陽，看另一個時刻的網站 Drag the Sun to see the site at another hour" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"></button></div>
+  <button type="button" class="btn s clock-now">現在 Now</button>
+</section>
 
-
-
-
-
-
-<footer class="site-footer" data-dark="true">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="/" class="footer-home">
-        
-          <img src="/images/logo.png" alt="" loading="lazy">
-        
-        <span>AeroSat Vision Lab</span>
-      </a>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="foot-name" href="/"><span class="foot-logo"><img src="/images/logo.png" alt="" width="500" height="200" loading="lazy"></span>AeroSat Vision Lab</a>
       <p>AeroSat Vision Lab at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui, advances neural networks, computer vision, and remote sensing for smarter, more autonomous satellite systems.</p>
     </div>
-
-    <nav class="footer-nav" aria-label="Footer">
-      <p class="footer-heading">Explore</p>
-      
-      
-        <a href="/research/">Research</a>
-      
-        <a href="/projects/">Projects</a>
-      
-        <a href="/team/">Team</a>
-      
-        <a href="/news/">Lab News</a>
-      
-        <a href="/courses/">Courses</a>
-      
-        <a href="/contact/">Contact</a>
-      
+    <nav aria-label="Footer">
+      <h2><span lang="zh-Hant">網站</span> <span lang="en">Explore</span></h2>
+      <ul><li><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span></a></li><li><a href="/projects/"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a></li><li><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a></li><li><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span></a></li><li><a href="/courses/"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span></a></li><li><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span></a></li></ul>
     </nav>
-
-    <div class="footer-connect">
-      <p class="footer-heading">Connect</p>
-      <div class="footer-social">
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="mailto:trongan93@ntut.edu.tw" data-tooltip="Email" data-style="bare" aria-label="Email">
-      <i class="icon fa-solid fa-envelope"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://orcid.org/0000-0001-7660-4060" data-tooltip="ORCID" data-style="bare" aria-label="ORCID">
-      <i class="icon fa-brands fa-orcid"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://scholar.google.com/citations?user=eIJKsPYAAAAJ" data-tooltip="Google Scholar" data-style="bare" aria-label="Google Scholar">
-      <i class="icon fa-brands fa-google"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://github.com/trongan93" data-tooltip="GitHub" data-style="bare" aria-label="GitHub">
-      <i class="icon fa-brands fa-github"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://www.linkedin.com/in/trongan93" data-tooltip="LinkedIn" data-style="bare" aria-label="LinkedIn">
-      <i class="icon fa-brands fa-linkedin"></i>
-      
-    </a>
-  </div>
-
-
-        
-      </div>
+    <div>
+      <h2><span lang="zh-Hant">聯絡</span> <span lang="en">Connect</span></h2>
+      <ul><li><a href="mailto:trongan93@ntut.edu.tw"><svg class="icon icon-envelope" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.75 4.75h14.5v10.5H2.75zM3 5.25 10 11l7-5.75"/></svg>Email</a></li><li><a href="https://orcid.org/0000-0001-7660-4060"><svg class="icon icon-orcid" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M7 8.25V13.5M9.5 13.5V8.25h1.6a2.62 2.62 0 0 1 0 5.25z"/><path d="M7 6v.01" stroke-width="1.7"/></svg>ORCID</a></li><li><a href="https://scholar.google.com/citations?user=eIJKsPYAAAAJ"><svg class="icon icon-google" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7.75 10 3.25l7.5 4.5L10 12.25zM6 10v2.25a4 4 0 0 0 8 0V10M17.5 7.75v4"/></svg>Google Scholar</a></li><li><a href="https://github.com/trongan93"><svg class="icon icon-github" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.75 17v-2.3c-2.3.5-2.9-1.1-3.6-1.8M12.25 17v-2.8c0-.8-.2-1.3-.6-1.6 2.3-.3 4.1-1.2 4.1-4.4 0-1-.3-1.8-.9-2.4.2-.7.2-1.5-.1-2.3-1 0-1.9.5-2.6 1a8.6 8.6 0 0 0-4.3 0c-.7-.5-1.6-1-2.6-1-.3.8-.3 1.6-.1 2.3-.6.6-.9 1.4-.9 2.4 0 3.2 1.8 4.1 4.1 4.4-.4.3-.6.8-.6 1.6"/></svg>GitHub</a></li><li><a href="https://www.linkedin.com/in/trongan93"><svg class="icon icon-linkedin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6.5 9v4.75M9.75 13.75V9M9.75 10.9a2 2 0 0 1 4 0v2.85"/><path d="M6.5 6.4v.01" stroke-width="1.7"/></svg>LinkedIn</a></li></ul>
     </div>
   </div>
-
-  <div class="footer-bottom">
-    <span class="footer-copyright">
-      © 2026 AeroSat Vision Lab
-    </span>
-    <a href="#top" class="footer-top" aria-label="Back to top">
-      Back to top <i class="icon fa-solid fa-arrow-up"></i>
-    </a>
+  <div class="wrap foot-end">
+    <span>&copy; 2026 AeroSat Vision Lab</span>
+    <a class="foot-top" href="#top"><span lang="zh-Hant">回到頂端</span> <span lang="en">Back to top</span> <svg class="icon icon-arrow-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.5M5 8.5l5-5 5 5"/></svg></a><p class="foot-data"><span lang="zh-Hant">圖資</span> <span lang="en">Image data: NASA Blue Marble / Black Marble / GIBS, NASA SVS CGI Moon Kit; contains modified Copernicus Sentinel data 2024&ndash;2026; <a href="https://www.openstreetmap.org/copyright">&copy;&nbsp;OpenStreetMap contributors</a></span></p>
   </div>
 </footer>
+
+    <dialog class="finder" aria-label="搜尋全站 Search the site" id="finder" lang="zh-Hant" data-ui data-index="/finder.json?v=1798213002">
+  <form class="finder-box" role="search" action="https://www.google.com/search" method="get">
+    <label for="finder-q" class="finder-icon"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span class="sr">搜尋全站 Search the site</span></label>
+    <input type="hidden" name="sitesearch" value="asvlab.com">
+    <input type="text" name="q" id="finder-q" class="finder-q" placeholder="搜尋全站 Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
+    <button type="button" class="tool js-only" data-clear aria-label="清除 Clear" hidden><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    <button type="button" class="finder-close" data-close>關閉 <span lang="en">Close</span></button>
+  </form>
+  <div class="finder-rule js-only" aria-hidden="true"><i></i></div>
+  <div class="finder-kinds js-only" role="group" aria-label="種類 Kind"></div>
+  <div class="finder-body js-only"><div class="finder-hits" id="finder-hits" role="listbox" aria-label="結果 Results"></div><div class="finder-view" aria-hidden="true"></div></div>
+  <div class="finder-foot js-only">
+    <span role="status"></span>
+    <span class="finder-keys" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> 選擇 Select <kbd>Enter</kbd> 開啟 Open <kbd>Esc</kbd> 關閉 Close</span>
+    <a class="finder-google" href="https://www.google.com/" rel="noopener">用 Google 搜尋 <span lang="en">Search site with Google</span> <svg class="icon icon-arrow-up-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7.25 5H15v7.75"/></svg></a>
+  </div>
+  <template><span data-for="page"><svg class="icon icon-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c2 1.9 3 4.4 3 7.25s-1 5.35-3 7.25c-2-1.9-3-4.4-3-7.25s1-5.35 3-7.25z"/></svg></span><span data-for="paper"><svg class="icon icon-scroll" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2.75H5v14.5h10v-11zM11.5 2.75v3.5H15M7.75 9.75h4.5M7.75 12.75h4.5"/></svg></span><span data-for="project"><svg class="icon icon-satellite" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><path d="M8 7.5h4v5H8zM1.5 8h4.75v4H1.5zM13.75 8h4.75v4h-4.75zM6.25 10H8M12 10h1.75M3.9 8v4M16.1 8v4M10 12.5v1.75M8.1 15.4a2.7 2.7 0 0 1 3.8 0"/></g></svg></span><span data-for="person"><svg class="icon icon-user" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.75" r="3.25"/><path d="M3.75 17c.3-3.4 2.7-5 6.25-5s5.95 1.6 6.25 5"/></svg></span><span data-for="news"><svg class="icon icon-newspaper" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM5.75 7h4.25v3.25H5.75zM12.5 7h2M12.5 10.25h2M5.75 13.25h8.75"/></svg></span><span data-for="course"><svg class="icon icon-graduation-cap" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.25 8 10 4.5 17.75 8 10 11.5zM5.5 9.5v4c1 1.2 2.6 1.75 4.5 1.75s3.5-.55 4.5-1.75v-4M17.75 8v4.75"/></svg></span></template>
+</dialog>
 
   </body>
 </html>

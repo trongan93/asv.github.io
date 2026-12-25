@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-dark="false">
+<html lang="en" data-dark="false" data-mode="auto">
   <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <!--
   put your analytics (e.g. Google Analytics) tracking code here
 -->
@@ -41,7 +42,9 @@
 
 
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
 
 <title>Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning | AeroSat Vision Lab</title>
 
@@ -51,24 +54,25 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://asvlab.com/projects/enhancing-maritime-tracking/">
 
-<!-- tints browser chrome on mobile to match the site header -->
-<meta name="theme-color" content="#0b1220">
+<!-- colour of the browser bar on phones; head-script.html keeps it in step with the theme -->
+<meta name="theme-color" content="#eef0f2">
 
 <meta name="title" content="Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning">
-<meta name="description" content="Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait.   2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.
-">
+<meta name="description" content="Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait. 2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.">
 
 <meta property="og:title" content="Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning">
 <meta property="og:site_title" content="AeroSat Vision Lab">
-<meta property="og:description" content="Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait.   2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.
-">
+<meta property="og:description" content="Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait. 2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.">
 <meta property="og:url" content="https://asvlab.com/projects/enhancing-maritime-tracking/">
 <meta property="og:image" content="https://asvlab.com/images/share.jpg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
 <meta property="og:locale" content="en_US">
 
 <meta property="twitter:title" content="Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning">
-<meta property="twitter:description" content="Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait.   2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.
-">
+<meta property="twitter:description" content="Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait. 2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.">
 <meta property="twitter:url" content="https://asvlab.com/projects/enhancing-maritime-tracking/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:image" content="https://asvlab.com/images/share.jpg">
@@ -84,8 +88,7 @@
       "@type": "WebSite",
     
     "name": "Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning",
-    "description": "Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait.   2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.
-",
+    "description": "Pioneering AI and Satellite Innovation. 1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait. 2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.",
     "headline": "Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning",
     "publisher": {
       "@type": "Organization",
@@ -96,745 +99,334 @@
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="https://asvlab.com/feed.xml">
-  <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<!-- latin fonts: url is generated automatically from the theme file -->
-
-<link href="https://fonts.googleapis.com/css2?display=swap&&family=Barlow:ital,wght@0,200;0,400;0,500;0,600;0,700;1,200;1,400;1,500;1,600;1,700&amp;family=Roboto+Mono:ital,wght@0,200;0,400;0,500;0,600;0,700;1,200;1,400;1,500;1,600;1,700" rel="stylesheet">
-
-<!--
-  CJK face for the site's Chinese copy. Linked by hand rather than via the
-  theme file, because the auto-generated url always asks for italics and
-  Noto Sans TC has no italic (which would 400 the whole request).
-  Google serves this split by unicode-range, so browsers only fetch the
-  subsets a page actually uses.
--->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&amp;display=swap" rel="stylesheet">
-
-<!--
-  Display face for headings and the hero. Linked by hand for the same reason
-  as the CJK face: it has no italic, so it cannot go through the theme file.
--->
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-
-<!-- Font Awesome icons (load asynchronously due to size) -->
-
-<link href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
-<noscript>
-  <link href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" rel="stylesheet">
-</noscript>
-
-  <!-- third party styles -->
-<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
-<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
-
-<!-- include all sass in styles folder (?v= busts browser caches on each build) -->
-
-
-  
-    <link href="/_styles/-theme.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/alert.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/all.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/anchor.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/area.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/background.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/badge.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/bilingual-title.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/body.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/bold.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/button.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/card.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/checkbox.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/citation.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/code.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/cols.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/dark-toggle.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/feature.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/figure.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/float.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/font.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/footer.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/form.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/grant.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/grid.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/header.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/heading.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/hero.css?v=1798089777" rel="stylesheet">
-  
-
   
-    <link href="/_styles/highlight.css?v=1798089777" rel="stylesheet">
   
-
-  
-    <link href="/_styles/icon.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/image.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/link.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/list.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/main.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/metrics.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/news.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/paragraph.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/partner-grid.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/portrait.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-excerpt.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-info.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/post-nav.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/profile-link.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/quote.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/reveal.css?v=1798089777" rel="stylesheet">
   
-
-  
-    <link href="/_styles/rule.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/search-box.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/search-info.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/section.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/stat.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/statement.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/table.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/tags.css?v=1798089777" rel="stylesheet">
   
-
-  
-    <link href="/_styles/team.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/textbox.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/timeline.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/tooltip.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/util.css?v=1798089777" rel="stylesheet">
-  
-
-  
-    <link href="/_styles/year-jump.css?v=1798089777" rel="stylesheet">
-  
-
-
-<!-- include all css in styles folder -->
-
-
-
-  <!-- third party scripts -->
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
-<script src="https://unpkg.com/mark.js@8" defer></script>
-
-<!-- MathJax for LaTeX equations added by Andrew Bui 2026/3/1-->
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true
-    },
-    options: {
-      skipHtmlTags: ['script','noscript','style','textarea','pre','code'],
-      // Currency is written as "NT$1,234", so two amounts in one block look
-      // exactly like $...$ inline math and MathJax eats the text between them.
-      // Elements carrying money opt out with class="tex2jax_ignore". Single-$
-      // delimiters stay enabled because project write-ups use real inline math.
-      ignoreHtmlClass: 'tex2jax_ignore',
-      processHtmlClass: 'tex2jax_process'
-    }
+  <script>
+(() => {
+  const root = document.documentElement, KEY = "dark-mode", DAY = 864e5, RAD = Math.PI / 180, LAT = 25.04 * RAD, LON = 121.54;
+  const { sin, cos, asin, acos, atan2, round } = Math;
+  root.dataset.js = "";
+  const visit = () => { try { for (const [name, value] of [["motion", "off"], ["turned", ""]]) sessionStorage.getItem(name) === null ? delete root.dataset[name] : (root.dataset[name] = value); } catch {} };
+  visit();
+  addEventListener("pageshow", (e) => { if (e.persisted) { visit(); document.dispatchEvent(new Event("motion")); } });      // Back shows a page as it was left
+
+  // the clock
+  const start = Date.now(), ask = new URLSearchParams(location.search).get("sky");
+  let base = start, rate = 1, shown = null;
+  if (ask === "demo") rate = DAY / 9e4;
+  else if (ask) {
+    const today = new Date(start + 8 * 36e5).toISOString().slice(0, 11);
+    const t = Date.parse((/^\d{1,2}:\d\d$/.test(ask) ? today + ask.padStart(5, "0") : ask).replace(/(T\d\d:\d\d(:\d\d)?)$/, "$1+08:00"));
+    if (t) base = t;
+  }
+  const real = () => base + (Date.now() - start) * rate;
+
+  // the Sun: low-precision formulas of the Astronomical Almanac, good to a minute or so.
+  // dec = declination, hour = hour angle at Taipei; both in radians
+  const place = (ms) => {
+    const d = (ms - 946728e6) / DAY, g = (357.529 + .98560028 * d) * RAD, q = 280.459 + .98564736 * d;
+    const l = (q + 1.915 * sin(g) + .02 * sin(2 * g)) * RAD, e = (23.439 - 36e-8 * d) * RAD;
+    const h = (280.46062 + 360.98564737 * d + LON) * RAD - atan2(cos(e) * sin(l), cos(l));
+    return { dec: asin(sin(e) * sin(l)), hour: h - 2 * Math.PI * round(h / 2 / Math.PI) };
   };
+  const sun = (date) => {
+    const { dec, hour } = place(+date);
+    return {
+      altitude: asin(sin(LAT) * sin(dec) + cos(LAT) * cos(dec) * cos(hour)) / RAD,
+      azimuth: (atan2(-cos(dec) * sin(hour), sin(dec) * cos(LAT) - cos(dec) * cos(hour) * sin(LAT)) / RAD + 360) % 360,
+    };
+  };
+  const EDGE = -.833;                                   // the upper rim of the Sun touches the horizon
+  const day = (date) => {
+    const midday = Math.floor((+date + 8 * 36e5) / DAY) * DAY + 4 * 36e5;      // 12:00 in Taipei
+    const at = (side) => {
+      let t = midday;
+      for (let i = 0; i < 4; i++) {
+        const { dec, hour } = place(t), half = acos((sin(EDGE * RAD) - sin(LAT) * sin(dec)) / (cos(LAT) * cos(dec)));
+        t -= (hour - side * half) / (2 * Math.PI) * DAY;
+      }
+      return t;
+    };
+    return { rise: at(-1), noon: at(0), set: at(1) };
+  };
+
+  // the version of the site
+  let mode = "auto";
+  try { mode = { light: "light", dark: "dark" }[sessionStorage.getItem(KEY)] || mode; } catch {}
+  const now = () => new Date(shown ?? real());
+  const apply = (force) => {
+    const dark = shown === null && mode !== "auto" ? mode === "dark" : sun(now()).altitude < EDGE;
+    const changed = root.dataset.dark !== String(dark) || root.dataset.mode !== mode;
+    if (changed) {
+      if (document.body) root.dataset.fade = "";           // a change while the page is open: the pictures fade too
+      root.dataset.dark = dark; root.dataset.mode = mode;
+      document.querySelector("meta[name=theme-color]")?.setAttribute("content", dark ? "#050608" : "#eef0f2");
+    }
+    if (changed || force) document.dispatchEvent(new CustomEvent("sky", { detail: { dark, mode, date: now(), preview: shown !== null } }));
+  };
+  window.sky = {
+    now, sun, day, fast: rate > 1,
+    get dark() { return root.dataset.dark === "true"; },
+    get previewing() { return shown !== null; },
+    get mode() { return mode; },
+    set mode(m) {
+      mode = m; shown = null;
+      try { m === "auto" ? sessionStorage.removeItem(KEY) : sessionStorage.setItem(KEY, m); } catch {}
+      apply(true);
+    },
+    preview(ms) { shown = ms; apply(true); },
+  };
+  apply();
+  setInterval(() => shown === null && mode === "auto" && apply(rate > 1), rate > 1 ? 100 : 2e4);
+  document.addEventListener("visibilitychange", () => document.hidden || apply());
+
+
+  // the travelling picture
+  const mark = (path) => {
+    const el = [...document.querySelectorAll("[data-hero]")].find((x) => new URL(x.dataset.hero, location).pathname === path);
+    if (el) el.style.viewTransitionName = "hero-picture";
+    return el;
+  };
+  const swap = async (e, other) => {
+    if (!e.viewTransition) return;
+    e.viewTransition.ready.catch(() => {});                 // a skipped transition is no error
+    const el = mark(location.pathname) || (other && mark(new URL(other).pathname));
+    try { await e.viewTransition.finished; } catch {} finally { if (el) el.style.viewTransitionName = ""; }
+  };
+  addEventListener("pageswap", (e) => swap(e, e.activation?.entry?.url));
+  addEventListener("pagereveal", (e) => swap(e, window.navigation?.activation?.from?.url));
+})();
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<!-- include all js in scripts folder -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  {
+    let seen = false;
+    try { seen = sessionStorage.fonts === "1"; } catch {}
+    document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap" ${seen ? "" : `media="print" onload="this.media='all';try{sessionStorage.fonts=1}catch{}"`}>`);
+  }
+</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap"></noscript>
+
+  <link rel="stylesheet" href="/_styles/site.css?v=1798213002">
+
+  <script type="importmap">{"imports":{"/assets/js/figures/course-attitude.js":"/assets/js/figures/course-attitude.js?v=1798213002","/assets/js/figures/course-kernel.js":"/assets/js/figures/course-kernel.js?v=1798213002","/assets/js/figures/course-network.js":"/assets/js/figures/course-network.js?v=1798213002","/assets/js/figures/course-parts.js":"/assets/js/figures/course-parts.js?v=1798213002","/assets/js/figures/course-schedule.js":"/assets/js/figures/course-schedule.js?v=1798213002","/assets/js/figures/course-vee.js":"/assets/js/figures/course-vee.js?v=1798213002","/assets/js/figures/find-ships.js":"/assets/js/figures/find-ships.js?v=1798213002","/assets/js/figures/map.js":"/assets/js/figures/map.js?v=1798213002","/assets/js/figures/one-pass.js":"/assets/js/figures/one-pass.js?v=1798213002","/assets/js/figures/quantise.js":"/assets/js/figures/quantise.js?v=1798213002","/assets/js/figures/through-cloud.js":"/assets/js/figures/through-cloud.js?v=1798213002","/assets/js/pages/contact.js":"/assets/js/pages/contact.js?v=1798213002","/assets/js/pages/courses.js":"/assets/js/pages/courses.js?v=1798213002","/assets/js/pages/home.js":"/assets/js/pages/home.js?v=1798213002","/assets/js/pages/news.js":"/assets/js/pages/news.js?v=1798213002","/assets/js/pages/projects.js":"/assets/js/pages/projects.js?v=1798213002","/assets/js/pages/research.js":"/assets/js/pages/research.js?v=1798213002","/assets/js/pages/team.js":"/assets/js/pages/team.js?v=1798213002","/assets/js/parts/article.js":"/assets/js/parts/article.js?v=1798213002","/assets/js/parts/clock.js":"/assets/js/parts/clock.js?v=1798213002","/assets/js/parts/compare.js":"/assets/js/parts/compare.js?v=1798213002","/assets/js/parts/copy.js":"/assets/js/parts/copy.js?v=1798213002","/assets/js/parts/figure.js":"/assets/js/parts/figure.js?v=1798213002","/assets/js/parts/filters.js":"/assets/js/parts/filters.js?v=1798213002","/assets/js/parts/finder.js":"/assets/js/parts/finder.js?v=1798213002","/assets/js/parts/lightbox.js":"/assets/js/parts/lightbox.js?v=1798213002","/assets/js/parts/rows.js":"/assets/js/parts/rows.js?v=1798213002","/assets/js/parts/scale.js":"/assets/js/parts/scale.js?v=1798213002","/assets/js/parts/strip.js":"/assets/js/parts/strip.js?v=1798213002","/assets/js/parts/words.js":"/assets/js/parts/words.js?v=1798213002","/assets/js/scene/city-glsl.js":"/assets/js/scene/city-glsl.js?v=1798213002","/assets/js/scene/city-mesh.js":"/assets/js/scene/city-mesh.js?v=1798213002","/assets/js/scene/city.js":"/assets/js/scene/city.js?v=1798213002","/assets/js/scene/controls.js":"/assets/js/scene/controls.js?v=1798213002","/assets/js/scene/explore.js":"/assets/js/scene/explore.js?v=1798213002","/assets/js/scene/glsl.js":"/assets/js/scene/glsl.js?v=1798213002","/assets/js/scene/intro.js":"/assets/js/scene/intro.js?v=1798213002","/assets/js/scene/space.js":"/assets/js/scene/space.js?v=1798213002","/assets/js/scene/stage.js":"/assets/js/scene/stage.js?v=1798213002","/assets/js/site.js":"/assets/js/site.js?v=1798213002"}}</script>
+
+<script type="module" src="/assets/js/site.js?v=1798213002"></script>
 
 
-
-
-  <script src="/_scripts/anchors.js?v=1798089777"></script>
-
-  <script src="/_scripts/chrome.js?v=1798089777"></script>
-
-  <script src="/_scripts/dark-mode.js?v=1798089777"></script>
-
-  <script src="/_scripts/fetch-tags.js?v=1798089777"></script>
-
-  <script src="/_scripts/hero.js?v=1798089777"></script>
-
-  <script src="/_scripts/search.js?v=1798089777"></script>
-
-  <script src="/_scripts/site-search.js?v=1798089777"></script>
-
-  <script src="/_scripts/table-wrap.js?v=1798089777"></script>
-
-  <script src="/_scripts/timeline.js?v=1798089777"></script>
-
-  <script src="/_scripts/tooltip.js?v=1798089777"></script>
-
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/images/*","/*.pdf","/feed.xml"]}}]},"eagerness":"moderate"}]}</script>
 
 </head>
 
-  <body>
+  <body data-page="project">
     <a class="skip-link" href="#main">Skip to content</a>
-    
-
-
-
-
-
-
-
-
-<header class="site-header">
-  <a href="/" class="home">
-    
-      <span class="logo">
-        
-          <img src="/images/logo.png" alt="logo">
-        
-      </span>
-    
-    
-      <span class="title-text" data-tooltip="Home">
-        
-          <span class="title">AeroSat Vision Lab</span>
-        
-        
-          <span class="subtitle">Pioneering AI and Satellite Innovation</span>
-        
-      </span>
-    
-  </a>
-
-  
-  <button type="button" class="dark-toggle" data-tooltip="Light / dark" aria-label="change light/dark mode" onclick="onDarkToggleChange()">
-    <span class="dark-toggle-sun"></span>
-    <span class="dark-toggle-moon"></span>
-  </button>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav aria-label="Main">
-    
-    
-      
-        
-        
-        
-        <a href="/research/" data-tooltip="Publications and research areas">
-          Research
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/projects/" data-tooltip="Funded programs, software, and datasets" aria-current="page">
-          Projects
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/team/" data-tooltip="">
-          Team
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/news/" data-tooltip="Research results, events, and lab updates">
-          Lab News
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/courses/" data-tooltip="Teaching and training">
-          Courses
-        </a>
-      
-    
-      
-        
-        
-        
-        <a href="/contact/" data-tooltip="Email, address, and location">
-          Contact
-        </a>
-      
-    
-  </nav>
+    <header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-logo"><img src="/images/logo.png" alt="logo" width="500" height="200"></span>
+      <span class="brand-name">AeroSat <b>Vision Lab</b><small>Pioneering AI and Satellite Innovation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span></a><a href="/projects/" aria-current="true"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span></a><a href="/courses/"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span></a><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span></a></nav>
+    <div class="head-tools js-only">
+      <button type="button" class="tool" data-finder aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜尋全站 Search the site" data-tooltip="搜尋 Search　/"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg></button>
+      <button type="button" class="tool theme-icon" popovertarget="theme-pop" aria-label="外觀 Appearance" data-tooltip="外觀 Appearance"><svg class="icon icon-circle-half-stroke" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.25v2M10 15.75v2M2.25 10h2M15.75 10h2M4.5 4.5l1.45 1.45M14.05 14.05l1.45 1.45M4.5 15.5l1.45-1.45M14.05 5.95 15.5 4.5"/></svg><svg class="icon icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.1A7 7 0 1 1 7.9 3.5a5.6 5.6 0 0 0 8.6 8.6z"/></svg></button>
+      <button type="button" class="tool tool--menu" data-menu aria-haspopup="dialog" aria-controls="menu" aria-label="選單 Menu"><svg class="icon icon-bars" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.25h14M3 12.75h14"/></svg></button>
+    </div>
+  </div>
 </header>
 
-    
-    <main id="main">
-      <!--
-  modify main content of page:
-  - add section breaks
-  - attach section properties
-  - filter out blank sections
--->
+<div class="theme-pop panel" id="theme-pop" popover lang="zh-Hant" data-ui>
+  <fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-head" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-head" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-head" value="dark"><span>深色 Dark</span></label>
+</fieldset>
 
+  <p data-sun-times></p>
+  <label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>
 
+</div>
 
+<dialog class="menu" id="menu" aria-label="選單 Menu">
+  <div class="menu-top">
+    <a href="/" class="brand-logo"><img src="/images/logo.png" alt="logo" width="500" height="200" loading="lazy"></a>
+    <button type="button" class="tool" data-close aria-label="關閉 Close"><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Main"><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span><small>Publications and research areas</small></a><a href="/projects/" aria-current="true"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span><small>Funded programs, software, and datasets</small></a><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span><small>Research results, events, and lab updates</small></a><a href="/courses/"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span><small>Teaching and training</small></a><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span><small>Email, address, and location</small></a></nav>
+  <div class="menu-foot" lang="zh-Hant" data-ui>
+    <button type="button" class="btn" data-finder aria-haspopup="dialog"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span>搜尋 Search</span></button>
+    <fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-menu" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-menu" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-menu" value="dark"><span>深色 Dark</span></label>
+</fieldset>
 
+  </div>
+</dialog>
 
-
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <article>
-  <h1>Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning</h1>
-
-  <p><strong>Date:</strong> March 21, 2025</p>
-
-  
-    <img src="/images/projects/uaat-tamus.png" alt="Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning" style="max-width: 100%; height: auto;">
-  
-
-  <p><strong>Tags:</strong> international-research</p>
-
-  <p>1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait.   2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.
-</p>
-
-  <div>
-    <h2 id="-introduction">📌 Introduction</h2>
-
-<p>This project is supported by the <strong>Ministry of Education, Taiwan</strong>, under the <strong>2024 University Academic Alliance in Taiwan (UAAT) – The Texas A&amp;M University System (TAMUS) Integrated Program: Interdisciplinary Capacity Building for the New Space Generation</strong>. It represents a collaborative initiative between <strong>Taipei Tech (Taiwan Tech)</strong> and <strong>Texas A&amp;M University</strong> to strengthen academic and technological capabilities in aerospace and remote sensing through real-world research applications.</p>
-
-<hr>
-
-<p>This project focuses on <strong>real-time maritime object tracking</strong> using Edge AI and <strong>Deep Reinforcement Learning</strong>. While the overarching vision involves satellite-based processing, the <strong>current development and testing are centered on UAV platforms</strong>. Specifically, the project involves:</p>
-
-<ul>
-  <li>
-<strong>Processing remote sensing data with AI models on UAVs</strong> to simulate future satellite integration.</li>
-  <li>
-<strong>Tracking maritime activities in the Taiwan Strait</strong> using onboard Edge AI for real-time ship detection and classification.</li>
-  <li>
-<strong>Developing and testing a UAV-based communication network</strong> to validate architecture and data transmission strategies planned for eventual LEO satellite deployment.</li>
-</ul>
-
-<blockquote>
-  <p>🛠️ <em>Note:</em> Satellite systems are not included in the testing phase or KPIs of the current project cycle. UAVs serve as a testbed for core AI and communication technologies that will later scale to satellite applications.</p>
-</blockquote>
-
-<hr>
-
-<h2 id="-midterm-report-as-of-may-2025">📝 Midterm Report (as of May 2025)</h2>
-
-<h3 id="1-project-overview">1. Project Overview</h3>
-
-<p>This collaborative research project aims to enhance maritime object tracking using Edge AI and deep reinforcement learning technologies. Although the long-term vision includes <strong>satellite-based AI processing</strong>, the <strong>current phase is focused exclusively on UAV-based implementation and validation</strong>.</p>
-
-<h3 id="2-objectives">2. Objectives</h3>
-
-<ol>
-  <li>
-<strong>Implement Edge AI on UAV platforms</strong> to enable real-time processing of remote sensing data for ship detection and tracking.</li>
-  <li>
-<strong>Develop a UAV-based communication network</strong> to ensure efficient and reliable data transmission between UAVs and ground stations.</li>
+    <main id="main" tabindex="-1">
+      <article class="article article--project">
+  <header class="article-head">
+    <div class="wrap article-top">
+      <div class="article-title">
+        <a class="more" href="/projects/"><svg class="icon icon-arrow-left" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3.5M8.5 5l-5 5 5 5"/></svg><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a>
+        <h1 lang="en">Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning</h1>
+        <p class="article-sub" lang="en" data-ui>UAAT–TAMUS Collaborative Project · Phase 1 (2024/12–2025/11)</p>
+      </div>
+      <span class="cover cover--plate" style="--r:1.773"><img src="/images/projects/uaat-tamus.png" width="1193" height="673" srcset="/assets/img/w/projects/uaat-tamus-640.webp 640w, /images/projects/uaat-tamus.png 1193w" sizes="(min-width: 900px) 60vw, 100vw" data-hero="/projects/enhancing-maritime-tracking/" alt="Enhancing Real-Time Maritime Object Tracking with Satellite-Based Edge AI and Deep Reinforcement Learning" fetchpriority="high" decoding="async">
+</span>
+    </div>
+    <div class="wrap article-bar">
+      <div class="post-info">
+        <p><span class="low"><span lang="zh-Hant">日期</span> <span lang="en">Date</span></span> <time class="ink" datetime="2025-03-21">March 21, 2025</time></p>
+        <p><span class="low"><span lang="zh-Hant">標籤</span> <span lang="en">Tags</span></span> <span class="ink">international-research</span></p>
+      </div>
+    </div>
+  </header>
+  <div class="wrap article-body">
+    <div class="rail">
+      
+      <dl class="facts tex2jax_ignore" lang="zh-Hant" data-ui>
+        <div><dt><span lang="zh-Hant">角色</span> <span lang="en">Role</span></dt><dd>共同主持人 · Co-PI</dd></div>
+        <div><dt><span lang="zh-Hant">期間</span> <span lang="en">Period</span></dt><dd>2024-12 – 2025-11</dd></div>
+        <div><dt><span lang="zh-Hant">類別</span> <span lang="en">Scheme</span></dt><dd>國家重點領域國際合作聯盟整合型計畫<br><span lang="en">UAAT–TAMUS Integrated Program</span></dd></div>
+        
+      </dl>
+      
+      <div class="rail-stick"><nav class="toc" aria-label="本文內容 Contents">
+  <button class="toc-now js-only" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-word"><span lang="zh-Hant">本文內容</span> <span lang="en">Contents</span></span><span class="toc-here"></span><svg class="icon icon-angle-down" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7.5 10 13l5.5-5.5"/></svg></button>
+  <ol id="toc-list"><li class="toc-1"><a href="#introduction">Introduction</a></li><li class="toc-1"><a href="#midterm-report-as-of-may-2025">Midterm Report (as of May 2025)</a></li><li class="toc-2"><a href="#1-project-overview">1. Project Overview</a></li><li class="toc-2"><a href="#2-objectives">2. Objectives</a></li><li class="toc-2"><a href="#3-scope-clarification">3. Scope Clarification</a></li><li class="toc-2"><a href="#4-progress-highlights">4. Progress Highlights</a></li><li class="toc-2"><a href="#5-system-integration-diagram">5. System Integration Diagram</a></li><li class="toc-2"><a href="#51-uav-platform-setup">5.1 UAV Platform Setup</a></li><li class="toc-2"><a href="#52-tracking-performance-comparison">5.2 Tracking Performance Comparison</a></li><li class="toc-2"><a href="#53-real-time-tracking-demo-gif">5.3 Real-Time Tracking Demo (GIF)</a></li><li class="toc-2"><a href="#6-next-steps">6. Next Steps</a></li><li class="toc-2"><a href="#7-summary">7. Summary</a></li><li class="toc-2"><a href="#8-research-output">8. Research Output</a></li></ol>
+</nav>
+<button class="all-pictures js-only" type="button">
+  <span><img src="/assets/img/w/projects/uav-ground-station-architecture-640.webp" alt="" width="64" height="64" loading="lazy"><img src="/assets/img/w/projects/uav-hardware-setup-640.webp" alt="" width="64" height="64" loading="lazy"><img src="/images/projects/yolo-tracking.png" alt="" width="64" height="64" loading="lazy"><img src="/images/projects/proposed-tracking.png" alt="" width="64" height="64" loading="lazy"></span>
+  <span><span lang="zh-Hant">所有圖片</span> <span lang="en">All pictures</span> <span class="num">4</span></span>
+</button></div>
+    </div>
+    <div class="prose text">
+      <div class="abstract" id="description"><p lang="en">1. Implement Edge AI on satellites to process remote sensing data, enabling real-time detection and tracking of maritime activities in the Taiwan Strait.   2. Create an integrated communication network using LEO satellites and UAVs/Ships to optimize data rates and ensure reliable data transmission.
+</p></div>
+      
+      <h2 id="introduction" class="rank-1" lang="en">Introduction</h2><p lang="en">This project is supported by the <strong>Ministry of Education, Taiwan</strong>, under the <strong>2024 University Academic Alliance in Taiwan (UAAT) – The Texas A&amp;M University System (TAMUS) Integrated Program: Interdisciplinary Capacity Building for the New Space Generation</strong>. It represents a collaborative initiative between <strong>Taipei Tech (Taiwan Tech)</strong> and <strong>Texas A&amp;M University</strong> to strengthen academic and technological capabilities in aerospace and remote sensing through real-world research applications.</p><hr><p lang="en">This project focuses on <strong>real-time maritime object tracking</strong> using Edge AI and <strong>Deep Reinforcement Learning</strong>. While the overarching vision involves satellite-based processing, the <strong>current development and testing are centered on UAV platforms</strong>. Specifically, the project involves:</p><ul lang="en">
+  <li><strong>Processing remote sensing data with AI models on UAVs</strong> to simulate future satellite integration.</li>
+  <li><strong>Tracking maritime activities in the Taiwan Strait</strong> using onboard Edge AI for real-time ship detection and classification.</li>
+  <li><strong>Developing and testing a UAV-based communication network</strong> to validate architecture and data transmission strategies planned for eventual LEO satellite deployment.</li>
+</ul><blockquote>
+  <p><em>Note:</em> Satellite systems are not included in the testing phase or KPIs of the current project cycle. UAVs serve as a testbed for core AI and communication technologies that will later scale to satellite applications.</p>
+</blockquote><h2 id="midterm-report-as-of-may-2025" class="rank-1" lang="en">Midterm Report (as of May 2025)</h2><h3 id="1-project-overview" class="rank-2" lang="en">1. Project Overview</h3><p lang="en">This collaborative research project aims to enhance maritime object tracking using Edge AI and deep reinforcement learning technologies. Although the long-term vision includes <strong>satellite-based AI processing</strong>, the <strong>current phase is focused exclusively on UAV-based implementation and validation</strong>.</p><h3 id="2-objectives" class="rank-2" lang="en">2. Objectives</h3><ol lang="en">
+  <li><strong>Implement Edge AI on UAV platforms</strong> to enable real-time processing of remote sensing data for ship detection and tracking.</li>
+  <li><strong>Develop a UAV-based communication network</strong> to ensure efficient and reliable data transmission between UAVs and ground stations.</li>
   <li>Lay the groundwork for eventual integration with satellite systems through UAV-based testing of algorithms, models, and network behavior.</li>
-</ol>
-
-<h3 id="3-scope-clarification">3. Scope Clarification</h3>
-
-<p>While the project title references satellite-based tracking, all <strong>development, integration, and validation</strong> during this project period are performed using <strong>UAV platforms only</strong>. Satellites are not involved in hardware or system testing in this phase.</p>
-
-<h3 id="4-progress-highlights">4. Progress Highlights</h3>
-
-<ul>
-  <li>✅ <strong>Edge AI Deployment on UAVs</strong>: Onboard object detection models (e.g., YOLOv5, MobileNet) successfully integrated on embedded GPU platforms.</li>
-  <li>✅ <strong>Scenario Modeling</strong>: Simulated maritime activity and environmental data over the Taiwan Strait used to train AI models.</li>
-  <li>🔄 <strong>UAV Communication Prototyping</strong>: UAV-to-UAV and UAV-to-ground communication protocols prototyped and tested under various network topologies.</li>
-  <li>🔄 <strong>Reinforcement Learning Development</strong>: Initial RL policies under training to manage UAV routing and communication optimization.</li>
-</ul>
-
-<h3 id="5-system-integration-diagram">5. System Integration Diagram</h3>
-
-<p>The following diagram shows the integrated architecture for the UAV and ground station systems, including AI-based image recognition, RF front-end design, and broadband communication via the S-band:</p>
-
-<p><img src="/images/projects/uav-ground-station-architecture.png" alt="UAV and Ground Station System Architecture"></p>
-
-<h3 id="51-uav-platform-setup">5.1 UAV Platform Setup</h3>
-
-<p>This image shows the current hardware setup of the UAV testbed, integrating the FPGA-based AI payload, camera, and L-band communication chain on the flight-ready airframe:</p>
-
-<p><img src="/images/projects/uav-hardware-setup.png" alt="UAV Hardware Platform Setup"></p>
-
-<p><strong>Key Components:</strong></p>
-
-<ul>
-  <li>
-<strong>Payload for AI based on FPGA</strong> for onboard inference (ship detection and tracking)</li>
-  <li>
-<strong>Camera</strong> for visual input to the detection pipeline</li>
-  <li>
-<strong>L-band Communication Payload</strong> for transmitting detection results to the ground station</li>
-  <li>
-<strong>Power Amplifier for Communication</strong> to extend the effective downlink range</li>
-  <li>
-<strong>L-band Antenna</strong> mounted on the landing gear</li>
-  <li>
-<strong>Flight Controller</strong> and <strong>RC Receiver</strong> for flight management and manual override</li>
-</ul>
-
-<h3 id="52-tracking-performance-comparison">5.2 Tracking Performance Comparison</h3>
-
-<p>To evaluate object tracking robustness, a comparative analysis was conducted between the baseline YOLO tracker and the proposed architecture. The sequence below shows object ID consistency across frames under occlusion conditions.</p>
-
-<p><strong>Tracking by YOLO:</strong></p>
-
-<p><img src="/images/projects/yolo-tracking.png" alt="YOLO Tracking Sequence"></p>
-
-<p><strong>Tracking by Proposed Model:</strong></p>
-
-<p><img src="/images/projects/proposed-tracking.png" alt="Proposed Tracking Sequence"></p>
-
-<p>The results demonstrate that the proposed system improves tracking consistency by:</p>
-
-<ul>
+</ol><h3 id="3-scope-clarification" class="rank-2" lang="en">3. Scope Clarification</h3><p lang="en">While the project title references satellite-based tracking, all <strong>development, integration, and validation</strong> during this project period are performed using <strong>UAV platforms only</strong>. Satellites are not involved in hardware or system testing in this phase.</p><h3 id="4-progress-highlights" class="rank-2" lang="en">4. Progress Highlights</h3><ul lang="en">
+  <li><span class="mark-done" role="img" aria-label="Completed"></span> <strong>Edge AI Deployment on UAVs</strong>: Onboard object detection models (e.g., YOLOv5, MobileNet) successfully integrated on embedded GPU platforms.</li>
+  <li><span class="mark-done" role="img" aria-label="Completed"></span> <strong>Scenario Modeling</strong>: Simulated maritime activity and environmental data over the Taiwan Strait used to train AI models.</li>
+  <li><span class="mark-going" role="img" aria-label="In progress"></span> <strong>UAV Communication Prototyping</strong>: UAV-to-UAV and UAV-to-ground communication protocols prototyped and tested under various network topologies.</li>
+  <li><span class="mark-going" role="img" aria-label="In progress"></span> <strong>Reinforcement Learning Development</strong>: Initial RL policies under training to manage UAV routing and communication optimization.</li>
+</ul><h3 id="5-system-integration-diagram" class="rank-2" lang="en">5. System Integration Diagram</h3><p lang="en">The following diagram shows the integrated architecture for the UAV and ground station systems, including AI-based image recognition, RF front-end design, and broadband communication via the S-band:</p><figure class="shot shot--plate"><div class="shot-row"><img src="/images/projects/uav-ground-station-architecture.png" alt="UAV and Ground Station System Architecture" width="1600" height="1412" style="--r:1.133" loading="lazy" decoding="async" srcset="/assets/img/w/projects/uav-ground-station-architecture-640.webp 640w, /assets/img/w/projects/uav-ground-station-architecture-1320.webp 1320w, /images/projects/uav-ground-station-architecture.png 1600w" sizes="(min-width: 900px) 920px, 92vw"></div></figure><h3 id="51-uav-platform-setup" class="rank-2" lang="en">5.1 UAV Platform Setup</h3><p lang="en">This image shows the current hardware setup of the UAV testbed, integrating the FPGA-based AI payload, camera, and L-band communication chain on the flight-ready airframe:</p><figure class="shot shot--plate"><div class="shot-row"><img src="/images/projects/uav-hardware-setup.png" alt="UAV Hardware Platform Setup" width="1082" height="524" style="--r:2.065" loading="lazy" decoding="async" srcset="/assets/img/w/projects/uav-hardware-setup-640.webp 640w, /assets/img/w/projects/uav-hardware-setup-1082.webp 1082w" sizes="(min-width: 900px) 920px, 92vw"></div></figure><p lang="en"><strong>Key Components:</strong></p><ul lang="en">
+  <li><strong>Payload for AI based on FPGA</strong> for onboard inference (ship detection and tracking)</li>
+  <li><strong>Camera</strong> for visual input to the detection pipeline</li>
+  <li><strong>L-band Communication Payload</strong> for transmitting detection results to the ground station</li>
+  <li><strong>Power Amplifier for Communication</strong> to extend the effective downlink range</li>
+  <li><strong>L-band Antenna</strong> mounted on the landing gear</li>
+  <li><strong>Flight Controller</strong> and <strong>RC Receiver</strong> for flight management and manual override</li>
+</ul><h3 id="52-tracking-performance-comparison" class="rank-2" lang="en">5.2 Tracking Performance Comparison</h3><p lang="en">To evaluate object tracking robustness, a comparative analysis was conducted between the baseline YOLO tracker and the proposed architecture. The sequence below shows object ID consistency across frames under occlusion conditions.</p><p lang="en"><strong>Tracking by YOLO:</strong></p><figure class="shot shot--plate shot--side"><div class="shot-row"><img src="/images/projects/yolo-tracking.png" alt="YOLO Tracking Sequence" width="394" height="161" style="--r:2.447" loading="lazy" decoding="async"></div></figure><p lang="en"><strong>Tracking by Proposed Model:</strong></p><figure class="shot shot--plate shot--side"><div class="shot-row"><img src="/images/projects/proposed-tracking.png" alt="Proposed Tracking Sequence" width="390" height="161" style="--r:2.422" loading="lazy" decoding="async"></div></figure><p lang="en">The results demonstrate that the proposed system improves tracking consistency by:</p><ul lang="en">
   <li><strong>Reducing ID switches</strong></li>
   <li><strong>Improving occlusion handling</strong></li>
-</ul>
-
-<blockquote>
+</ul><blockquote>
   <p>The object retains a consistent ID even through temporary visual occlusion, showing the benefit of integrating motion prediction into the model.</p>
-</blockquote>
-
-<h3 id="53-real-time-tracking-demo-gif">5.3 Real-Time Tracking Demo (GIF)</h3>
-
-<p>The following animation demonstrates performance gains of the proposed tracking system compared to YOLO:</p>
-
-<p><img src="/images/projects/tracking-comparison.gif" alt="Tracking Comparison Animation"></p>
-
-<blockquote>
-  <p>📌 <em>The GIF highlights smoother tracking transitions and better ID retention through occlusion, critical for UAV-based missions.</em></p>
-</blockquote>
-
-<h3 id="6-next-steps">6. Next Steps</h3>
-
-<ul>
+</blockquote><h3 id="53-real-time-tracking-demo-gif" class="rank-2" lang="en">5.3 Real-Time Tracking Demo (GIF)</h3><p lang="en">The following animation demonstrates performance gains of the proposed tracking system compared to YOLO:</p><figure class="shot"><div class="shot-row"><div class="shot-missing"><span lang="zh-Hant">圖檔尚未提供</span> <span lang="en">Picture not yet available</span></div></div></figure><blockquote>
+  <p><em>The GIF highlights smoother tracking transitions and better ID retention through occlusion, critical for UAV-based missions.</em></p>
+</blockquote><h3 id="6-next-steps" class="rank-2" lang="en">6. Next Steps</h3><ul lang="en">
   <li>Conduct <strong>multi-UAV flight tests</strong> to validate full AI + communication system pipeline.</li>
   <li>Optimize <strong>model efficiency</strong> for edge hardware (compute, power, bandwidth).</li>
   <li>Expand and evaluate reinforcement learning performance under more complex environmental dynamics.</li>
-</ul>
-
-<h3 id="7-summary">7. Summary</h3>
-
-<p>Although satellites are a long-term integration target, this project cycle uses UAVs as a practical test platform to build, test, and refine AI and communication technologies needed for real-time maritime monitoring in the Taiwan Strait. The outcomes will directly support scalable transition to LEO satellite-based systems in future phases.</p>
-
-<h3 id="8-research-output">8. Research Output</h3>
-
-<p>As part of this <strong>UAAT–TAMUS project</strong>, the following peer-reviewed publication has been submitted and accepted for presentation:</p>
-
-<p><strong>Ho, T., Bui, T.-A., Lee, P.-J., Lin, H.-P., Selva, D., Le, T.-T., &amp; Tran, H.</strong><br>
+</ul><h3 id="7-summary" class="rank-2" lang="en">7. Summary</h3><p lang="en">Although satellites are a long-term integration target, this project cycle uses UAVs as a practical test platform to build, test, and refine AI and communication technologies needed for real-time maritime monitoring in the Taiwan Strait. The outcomes will directly support scalable transition to LEO satellite-based systems in future phases.</p><h3 id="8-research-output" class="rank-2" lang="en">8. Research Output</h3><p lang="en">As part of this <strong>UAAT–TAMUS project</strong>, the following peer-reviewed publication has been submitted and accepted for presentation:</p><p lang="en"><strong>Ho, T., Bui, T.-A., Lee, P.-J., Lin, H.-P., Selva, D., Le, T.-T., &amp; Tran, H.</strong><br>
 “<strong>Mitigating Occlusion and Re-Identification Challenges in UAV Object Tracking</strong>”<br>
-<em>Proceedings of the 2025 IEEE International Conference on Consumer Electronics – Taiwan (ICCE-Taiwan)</em>, Kaohsiung, Taiwan, July 15, 2025.</p>
-
-<blockquote>
-  <p>📝 <em>This paper addresses key challenges in UAV-based object tracking, including occlusion handling and identity preservation. It reflects foundational work developed under the scope of this project.</em></p>
+<em>Proceedings of the 2025 IEEE International Conference on Consumer Electronics – Taiwan (ICCE-Taiwan)</em>, Kaohsiung, Taiwan, July 15, 2025.</p><blockquote>
+  <p><em>This paper addresses key challenges in UAV-based object tracking, including occlusion handling and identity preservation. It reflects foundational work developed under the scope of this project.</em></p>
 </blockquote>
-
+    </div>
   </div>
 </article>
-  </section>
-
+<nav class="band after" aria-label="其他專案 Other projects"><div class="wrap">
+  <div class="after-head">
+    <h2 class="duo duo--zh"><span lang="zh-Hant">其他專案</span> <span lang="en">Other projects</span></h2>
+    <a class="more" href="/projects/"><span lang="zh-Hant">全部</span> <span lang="en">All</span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5"/></svg></a>
+  </div>
+  <div class="after-more"><a class="post-card post-card--1" href="/projects/cansat-disaster-reconstruction/">
+  <span class="cover cover--plate" style="--r:1.546"><img src="/images/projects/Result-water.png" width="1600" height="1035" srcset="/assets/img/w/projects/Result-water-640.webp 640w, /assets/img/w/projects/Result-water-1320.webp 1320w, /assets/img/w/projects/Result-water-1600.webp 1600w" sizes="(min-width: 900px) 580px, 92vw" data-hero="/projects/cansat-disaster-reconstruction/" alt="" loading="lazy" decoding="async">
+</span>
+  <span class="post-card-text"><time class="post-card-label" datetime="2026-02-28">2026.02.28</time><span class="post-card-title">Development of a Semi-Supervised Learning Model for Disaster Object Reconstruction in Partially Cloud-Covered Areas Using Edge Computing on a CanSAT Platform</span>
+  </span>
+</a>
+</div>
+</div></nav>
 
     </main>
-    
+    <footer class="site-footer">
+  <section class="wrap clock js-only" lang="zh-Hant" data-ui aria-label="臺北的時間與太陽 Time and Sun in Taipei">
+  <div class="clock-hand">
+    <div class="clock-time"><b data-t="time">--:--</b><span>臺北 Taipei</span></div>
+    <div class="clock-line"><span data-t="date"></span><span data-t="day"></span><span data-t="utc"></span></div>
+  </div>
+  <div class="clock-words">
+    <p class="clock-why"><span lang="zh-Hant" data-t="zh"></span><span lang="en" data-t="en"></span></p>
+    <div class="clock-tools"><fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-foot" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-foot" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-foot" value="dark"><span>深色 Dark</span></label>
+</fieldset>
+<label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>
+</div>
+  </div>
+  <div class="clock-plot"><svg role="presentation"></svg><button type="button" class="clock-sun" role="slider" aria-label="拖曳太陽，看另一個時刻的網站 Drag the Sun to see the site at another hour" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"></button></div>
+  <button type="button" class="btn s clock-now">現在 Now</button>
+</section>
 
-
-
-
-
-
-<footer class="site-footer" data-dark="true">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="/" class="footer-home">
-        
-          <img src="/images/logo.png" alt="" loading="lazy">
-        
-        <span>AeroSat Vision Lab</span>
-      </a>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="foot-name" href="/"><span class="foot-logo"><img src="/images/logo.png" alt="" width="500" height="200" loading="lazy"></span>AeroSat Vision Lab</a>
       <p>AeroSat Vision Lab at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui, advances neural networks, computer vision, and remote sensing for smarter, more autonomous satellite systems.</p>
     </div>
-
-    <nav class="footer-nav" aria-label="Footer">
-      <p class="footer-heading">Explore</p>
-      
-      
-        <a href="/research/">Research</a>
-      
-        <a href="/projects/">Projects</a>
-      
-        <a href="/team/">Team</a>
-      
-        <a href="/news/">Lab News</a>
-      
-        <a href="/courses/">Courses</a>
-      
-        <a href="/contact/">Contact</a>
-      
+    <nav aria-label="Footer">
+      <h2><span lang="zh-Hant">網站</span> <span lang="en">Explore</span></h2>
+      <ul><li><a href="/research/"><span lang="zh-Hant">研究</span> <span lang="en">Research</span></a></li><li><a href="/projects/"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a></li><li><a href="/team/"><span lang="zh-Hant">成員</span> <span lang="en">Team</span></a></li><li><a href="/news/"><span lang="zh-Hant">消息</span> <span lang="en">Lab News</span></a></li><li><a href="/courses/"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span></a></li><li><a href="/contact/"><span lang="zh-Hant">聯絡</span> <span lang="en">Contact</span></a></li></ul>
     </nav>
-
-    <div class="footer-connect">
-      <p class="footer-heading">Connect</p>
-      <div class="footer-social">
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="mailto:trongan93@ntut.edu.tw" data-tooltip="Email" data-style="bare" aria-label="Email">
-      <i class="icon fa-solid fa-envelope"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://orcid.org/0000-0001-7660-4060" data-tooltip="ORCID" data-style="bare" aria-label="ORCID">
-      <i class="icon fa-brands fa-orcid"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://scholar.google.com/citations?user=eIJKsPYAAAAJ" data-tooltip="Google Scholar" data-style="bare" aria-label="Google Scholar">
-      <i class="icon fa-brands fa-google"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://github.com/trongan93" data-tooltip="GitHub" data-style="bare" aria-label="GitHub">
-      <i class="icon fa-brands fa-github"></i>
-      
-    </a>
-  </div>
-
-
-        
-          
-          
-          
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://www.linkedin.com/in/trongan93" data-tooltip="LinkedIn" data-style="bare" aria-label="LinkedIn">
-      <i class="icon fa-brands fa-linkedin"></i>
-      
-    </a>
-  </div>
-
-
-        
-      </div>
+    <div>
+      <h2><span lang="zh-Hant">聯絡</span> <span lang="en">Connect</span></h2>
+      <ul><li><a href="mailto:trongan93@ntut.edu.tw"><svg class="icon icon-envelope" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.75 4.75h14.5v10.5H2.75zM3 5.25 10 11l7-5.75"/></svg>Email</a></li><li><a href="https://orcid.org/0000-0001-7660-4060"><svg class="icon icon-orcid" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M7 8.25V13.5M9.5 13.5V8.25h1.6a2.62 2.62 0 0 1 0 5.25z"/><path d="M7 6v.01" stroke-width="1.7"/></svg>ORCID</a></li><li><a href="https://scholar.google.com/citations?user=eIJKsPYAAAAJ"><svg class="icon icon-google" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7.75 10 3.25l7.5 4.5L10 12.25zM6 10v2.25a4 4 0 0 0 8 0V10M17.5 7.75v4"/></svg>Google Scholar</a></li><li><a href="https://github.com/trongan93"><svg class="icon icon-github" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.75 17v-2.3c-2.3.5-2.9-1.1-3.6-1.8M12.25 17v-2.8c0-.8-.2-1.3-.6-1.6 2.3-.3 4.1-1.2 4.1-4.4 0-1-.3-1.8-.9-2.4.2-.7.2-1.5-.1-2.3-1 0-1.9.5-2.6 1a8.6 8.6 0 0 0-4.3 0c-.7-.5-1.6-1-2.6-1-.3.8-.3 1.6-.1 2.3-.6.6-.9 1.4-.9 2.4 0 3.2 1.8 4.1 4.1 4.4-.4.3-.6.8-.6 1.6"/></svg>GitHub</a></li><li><a href="https://www.linkedin.com/in/trongan93"><svg class="icon icon-linkedin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6.5 9v4.75M9.75 13.75V9M9.75 10.9a2 2 0 0 1 4 0v2.85"/><path d="M6.5 6.4v.01" stroke-width="1.7"/></svg>LinkedIn</a></li></ul>
     </div>
   </div>
-
-  <div class="footer-bottom">
-    <span class="footer-copyright">
-      © 2026 AeroSat Vision Lab
-    </span>
-    <a href="#top" class="footer-top" aria-label="Back to top">
-      Back to top <i class="icon fa-solid fa-arrow-up"></i>
-    </a>
+  <div class="wrap foot-end">
+    <span>&copy; 2026 AeroSat Vision Lab</span>
+    <a class="foot-top" href="#top"><span lang="zh-Hant">回到頂端</span> <span lang="en">Back to top</span> <svg class="icon icon-arrow-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.5M5 8.5l5-5 5 5"/></svg></a><p class="foot-data"><span lang="zh-Hant">圖資</span> <span lang="en">Image data: NASA Blue Marble / Black Marble / GIBS, NASA SVS CGI Moon Kit; contains modified Copernicus Sentinel data 2024&ndash;2026; <a href="https://www.openstreetmap.org/copyright">&copy;&nbsp;OpenStreetMap contributors</a></span></p>
   </div>
 </footer>
+
+    <dialog class="finder" aria-label="搜尋全站 Search the site" id="finder" lang="zh-Hant" data-ui data-index="/finder.json?v=1798213002">
+  <form class="finder-box" role="search" action="https://www.google.com/search" method="get">
+    <label for="finder-q" class="finder-icon"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span class="sr">搜尋全站 Search the site</span></label>
+    <input type="hidden" name="sitesearch" value="asvlab.com">
+    <input type="text" name="q" id="finder-q" class="finder-q" placeholder="搜尋全站 Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
+    <button type="button" class="tool js-only" data-clear aria-label="清除 Clear" hidden><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    <button type="button" class="finder-close" data-close>關閉 <span lang="en">Close</span></button>
+  </form>
+  <div class="finder-rule js-only" aria-hidden="true"><i></i></div>
+  <div class="finder-kinds js-only" role="group" aria-label="種類 Kind"></div>
+  <div class="finder-body js-only"><div class="finder-hits" id="finder-hits" role="listbox" aria-label="結果 Results"></div><div class="finder-view" aria-hidden="true"></div></div>
+  <div class="finder-foot js-only">
+    <span role="status"></span>
+    <span class="finder-keys" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> 選擇 Select <kbd>Enter</kbd> 開啟 Open <kbd>Esc</kbd> 關閉 Close</span>
+    <a class="finder-google" href="https://www.google.com/" rel="noopener">用 Google 搜尋 <span lang="en">Search site with Google</span> <svg class="icon icon-arrow-up-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7.25 5H15v7.75"/></svg></a>
+  </div>
+  <template><span data-for="page"><svg class="icon icon-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c2 1.9 3 4.4 3 7.25s-1 5.35-3 7.25c-2-1.9-3-4.4-3-7.25s1-5.35 3-7.25z"/></svg></span><span data-for="paper"><svg class="icon icon-scroll" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2.75H5v14.5h10v-11zM11.5 2.75v3.5H15M7.75 9.75h4.5M7.75 12.75h4.5"/></svg></span><span data-for="project"><svg class="icon icon-satellite" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><path d="M8 7.5h4v5H8zM1.5 8h4.75v4H1.5zM13.75 8h4.75v4h-4.75zM6.25 10H8M12 10h1.75M3.9 8v4M16.1 8v4M10 12.5v1.75M8.1 15.4a2.7 2.7 0 0 1 3.8 0"/></g></svg></span><span data-for="person"><svg class="icon icon-user" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.75" r="3.25"/><path d="M3.75 17c.3-3.4 2.7-5 6.25-5s5.95 1.6 6.25 5"/></svg></span><span data-for="news"><svg class="icon icon-newspaper" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM5.75 7h4.25v3.25H5.75zM12.5 7h2M12.5 10.25h2M5.75 13.25h8.75"/></svg></span><span data-for="course"><svg class="icon icon-graduation-cap" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.25 8 10 4.5 17.75 8 10 11.5zM5.5 9.5v4c1 1.2 2.6 1.75 4.5 1.75s3.5-.55 4.5-1.75v-4M17.75 8v4.75"/></svg></span></template>
+</dialog>
 
   </body>
 </html>

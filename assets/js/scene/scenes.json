@@ -1,0 +1,99 @@
+{
+  "home": {
+    "next": ["sar-fusion"],
+    "cam": { "lat": 13.5, "lon": 122.5, "alt": 420, "heading": 304, "low": 7 }, "sun": { "az": 166, "el": 24 }, "exposure": 1.6, "life": { "go": 4, "turn": 1.5, "every": 64, "sat": 1 }, "limits": { "tilt": [-2.5, 3] },
+    "moon": { "on": true, "az": 307, "el": -4.5, "size": 2.2 },
+    "optical": { "on": true, "x": 0.9, "y": 0.05, "dist": 15.6, "yaw": 28, "pitch": 4 },
+    "sar": { "on": true, "x": 1.54, "y": 0.56, "dist": 82, "yaw": 34, "pitch": 6, "reach": 0.57 },
+    "mid": { "sar": { "x": 1.29, "y": 0.59, "dist": 92, "reach": 0.53 } },
+    "narrow": { "frame": 1, "cam": { "low": 8 }, "optical": { "x": -0.06, "y": 0.03, "dist": 19.5 }, "sar": { "x": 0.5, "y": 0.54, "dist": 96 }, "moon": { "az": 296, "el": -5 } },
+    "light": { "moon": { "on": false }, "narrow": { "cam": { "heading": 350, "low": 6.3 }, "sun": { "az": 212 }, "optical": { "yaw": 74 }, "sar": { "yaw": 80 } } }
+  },
+  "onboard-ai": {
+    "life": { "turn": 0.6, "sat": 0.22 },
+    "like": "home",
+    "optical": { "x": 1.42, "y": 0.02, "dist": 9.4, "yaw": 60, "pitch": 4, "bay": 1 }, "sar": { "on": false },
+    "mid": { "optical": { "x": 1.3, "y": 0.06, "dist": 9.8 } },
+    "narrow": { "optical": { "x": 0.3, "y": 0.17, "dist": 11.4 }, "moon": { "on": false } },
+    "light": { "narrow": { "optical": { "yaw": 106 } } }
+  },
+  "open-door": {
+    "cam": { "lat": 13.5, "lon": 122.5, "alt": 420, "heading": 304, "low": 10.2 }, "sun": { "az": 170, "el": 24 }, "exposure": 1.5,
+    "optical": { "on": true, "x": 1.42, "y": -0.24, "dist": 6, "yaw": 90, "pitch": 9, "bay": 1 },
+    "narrow": { "frame": 1, "optical": { "x": 0.24, "y": -0.16, "dist": 6.4, "yaw": 84 } }
+  },
+  "sar-fusion": {
+    "life": { "sat": 0.6 },
+    "cam": { "lat": 19.6, "lon": 120.85, "alt": 1400, "heading": 4, "tilt": 16 }, "sx": 1.04, "sun": { "az": 135, "el": 48 }, "exposure": 1.55, "clouds": 0, "overland": true, "hand": "globe", "limits": { "lat": 4, "lon": 6 },
+    "drape": [
+      { "id": "radar", "url": "taiwan_radar.webp", "bbox": [119.25, 21.65, 122.4, 25.55], "opacity": 1, "from": 0, "to": 0.5, "axis": "ew", "feather": 0.03, "above": true },
+      { "id": "optical", "url": "taiwan_optical.webp", "bbox": [119.25, 21.65, 122.4, 25.55], "opacity": 1, "from": 0.5, "to": 1, "axis": "ew", "feather": 0.03, "above": true }
+    ],
+    "optical": { "on": true, "x": 0.17, "y": 0.46, "dist": 34, "yaw": 64, "pitch": 4 }, "sar": { "on": true, "x": 1.64, "y": 0.3, "dist": 88, "yaw": 34, "pitch": 6, "reach": 0.36 },
+    "mid": { "sx": 0.94, "cam": { "lat": 19.4, "alt": 1450 }, "optical": { "x": 0.13, "y": 0.44, "dist": 41 }, "sar": { "x": 1.46 } },
+    "narrow": { "frame": 1, "sx": -0.02, "cam": { "lat": 19.4, "alt": 1560 }, "optical": { "x": -0.74, "y": 0.16, "dist": 54 }, "sar": { "x": 0.72, "y": 0.24, "dist": 104, "reach": 0.28 } }
+  },
+  "detection-tracking": {
+    "life": { "go": 0.12, "every": 50 },
+    "cam": { "lat": 23.94, "lon": 119.16, "alt": 430, "heading": 8, "tilt": 8 }, "sun": { "az": 140, "el": 36 }, "exposure": 1.55, "clouds": 0, "overland": true, "hand": "globe", "limits": { "lat": 3, "lon": 4 },
+    "narrow": { "frame": 1, "cam": { "lat": 24.15, "lon": 120.45, "alt": 520, "heading": 0, "tilt": 4 } }
+  },
+  "comms-security": {
+    "life": { "go": 0.8, "every": 60, "sat": 0.5 },
+    "cam": { "lat": 15.5, "lon": 120.5, "alt": 600, "heading": 350, "tilt": 58.5 }, "sun": { "az": 235, "el": -18 }, "exposure": 1.7,
+    "optical": { "on": true, "x": 1.0, "y": 0.4, "dist": 23, "yaw": 108, "pitch": 4 },
+    "narrow": { "frame": 1, "cam": { "heading": 3 }, "optical": { "x": 0.3, "y": 0.5, "dist": 30 } }
+  },
+  "research": {
+    "cam": { "lat": 22, "lon": 124, "alt": 1700, "heading": 80, "tilt": 58.53, "roll": -8 }, "sun": { "az": 99, "el": -37.523 }, "exposure": 9, "moonlight": 0.75, "life": { "go": 3.2, "every": 60 }, "limits": { "tilt": [-1, 3] },
+    "narrow": { "frame": 0.9, "limits": { "tilt": [-1, 0.5] }, "fov": 36, "cam": { "tilt": 61.13 }, "sun": { "az": 84 } }
+  },
+  "projects": {
+    "cam": { "lat": 13.4, "lon": 128, "alt": 1550, "heading": 336, "tilt": 40.5 }, "fov": 30, "sun": { "az": 100, "el": 4.5 }, "exposure": 3.3, "lights": 2.8, "clouds": 0.5, "frame": 3.4, "life": { "go": 2.4, "turn": 1, "every": 60 },
+    "narrow": { "frame": 1, "hand": "globe", "limits": { "lat": 4, "lon": 8 }, "fov": 38, "sy": -0.44, "cam": { "lat": 23.8, "lon": 121.9, "alt": 2200, "heading": 0, "tilt": 0 }, "sun": { "el": -2.5 }, "exposure": 3.4, "lights": 2, "clouds": 0.4 }
+  },
+  "team": {
+    "cam": { "lat": 12, "lon": 127, "alt": 1000, "heading": 330, "tilt": 56 }, "fov": 32, "sun": { "az": 300, "el": -55 }, "exposure": 1.9, "moonlight": 0.45, "frame": 3.4, "life": { "go": 2.2, "turn": 1, "every": 60 },
+    "narrow": { "frame": 1, "limits": { "tilt": [-4, 1.5] }, "fov": 40, "cam": { "lat": 14.5, "lon": 120.5, "alt": 900, "heading": 10, "tilt": 56 } }
+  },
+  "news": {
+    "life": { "spin": 2.4 },
+    "cam": { "lat": 16, "lon": 121, "alt": 25500, "heading": 0, "tilt": 0 }, "sx": 1.0, "sy": -0.11, "sun": { "az": 110, "el": 28 }, "exposure": 1.6, "clouds": 0.5, "hand": "globe",
+    "narrow": { "frame": 1, "sx": 0, "sy": 0, "cam": { "alt": 27000 } }
+  },
+  "courses": {
+    "life": { "go": 1.2, "turn": 1.2, "every": 60 },
+    "body": "moon", "cam": { "lat": -36, "lon": -14, "alt": 130, "heading": 200, "tilt": 67.5, "roll": -4 }, "fov": 30, "sun": { "az": 118, "el": 12.5 }, "exposure": 1.4, "frame": 3.4, "limits": { "tilt": [-2, 3] },
+    "narrow": { "frame": 1, "fov": 34, "cam": { "tilt": 69, "roll": -5 } }
+  },
+  "contact": { "like": "contact-taiwan", "cam": { "lat": 23.7, "lon": 120.95, "alt": 1080 } },
+  "contact-earth": {
+    "cam": { "lat": 20, "lon": 121, "alt": 24000, "heading": 0, "tilt": 0 }, "sun": { "az": 135, "el": 48 }, "exposure": 1.6, "clouds": 0.6, "hand": "globe", "narrow": { "frame": 1, "cam": { "alt": 27000 } }
+  },
+  "contact-taiwan": {
+    "cam": { "lat": 23.6, "lon": 121, "alt": 900, "heading": 0, "tilt": 0 }, "sun": { "az": 135, "el": 48 }, "exposure": 1.55, "clouds": 0, "hand": "globe", "limits": { "lat": 5, "lon": 6 }, "narrow": { "frame": 1 }
+  },
+  "contact-taipei": {
+    "cam": { "lat": 25.04, "lon": 121.54, "alt": 300, "heading": 0, "tilt": 0 }, "sun": { "az": 135, "el": 48 }, "exposure": 1.55, "clouds": 0, "hand": "globe", "limits": { "lat": 1.5, "lon": 2 }, "narrow": { "frame": 1 }
+  },
+  "article": {
+    "cam": { "lat": 25, "lon": 135, "alt": 420, "heading": 290, "tilt": 79.24, "roll": 6 }, "fov": 30, "sun": { "az": 208, "el": -4 }, "moon": { "on": true, "az": 276, "el": -12.5, "size": 3 }, "exposure": 2.2, "frame": 3.4, "life": { "go": 2, "every": 60 },
+    "narrow": { "frame": 1, "fov": 34, "cam": { "tilt": 80.74 }, "moon": { "az": 285, "el": -17 } }
+  },
+  "404": {
+    "life": { "spin": 1.4, "sat": 0.8 },
+    "body": "moon", "cam": { "lat": 4, "lon": 2, "alt": 9600, "heading": 0, "tilt": 0 }, "sx": 0.9, "sun": { "az": 91, "el": 2 }, "exposure": 1.4, "hand": "moon",
+    "optical": { "on": true, "x": 0.6, "y": 0.1, "dist": 21, "yaw": 34, "pitch": -64, "roll": 28 },
+    "narrow": { "frame": 1, "sx": 0.16, "optical": { "x": -0.34, "y": 0.1, "dist": 27 } }
+  },
+  "explore-earth": { "cam": { "lat": 18, "lon": 122, "alt": 35000, "heading": 0, "tilt": 0 }, "sun": { "az": 118, "el": 38 }, "exposure": 1.6, "hand": "globe" },
+  "explore-moon": { "body": "moon", "cam": { "lat": 4, "lon": 2, "alt": 9600, "heading": 0, "tilt": 0 }, "sun": { "az": 91, "el": 32 }, "exposure": 1.4, "hand": "moon" },
+  "explore-optical": {
+    "cam": { "lat": 13.5, "lon": 122.5, "alt": 420, "heading": 304, "low": 6 }, "sun": { "az": 170, "el": 34 }, "exposure": 1.5, "hand": "optical",
+    "optical": { "on": true, "x": 0, "y": 0.04, "dist": 13.5, "yaw": 8, "pitch": 6, "yawRef": "camera" }
+  },
+  "explore-sar": {
+    "cam": { "lat": 13.5, "lon": 122.5, "alt": 420, "heading": 304, "low": 6 }, "sun": { "az": 170, "el": 34 }, "exposure": 1.5, "hand": "sar",
+    "sar": { "on": true, "x": 0, "y": -0.12, "dist": 38, "yaw": 14, "pitch": 8, "roll": 24, "yawRef": "camera", "deploy": 1 }
+  }
+}
