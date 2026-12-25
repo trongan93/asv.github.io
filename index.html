@@ -184,17 +184,20 @@
 
   // the opening flight
   try {
-    const q = new URLSearchParams(location.search), net = navigator.connection, from = performance.getEntriesByType("navigation")[0]?.type;
-    const may = !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "off" && !matchMedia("(max-height: 479px) and (orientation: landscape)").matches, AGAIN = 12 * 36e5;
+    const q = new URLSearchParams(location.search), from = performance.getEntriesByType("navigation")[0]?.type;
+    const may = !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "off" && !matchMedia("(max-height: 479px) and (orientation: landscape)").matches;
     const inside = !!document.referrer && new URL(document.referrer).origin === location.origin;
+    // how far down the page was when it was left: a reload further down stays there
+    const depth = +sessionStorage.getItem("depth") || 0, keep = () => sessionStorage.setItem("depth", Math.round(scrollY));
+    addEventListener("pagehide", keep); document.addEventListener("visibilitychange", keep);
     // is a real chip there? Asked only when everything else speaks for the flight; the answer is kept for canRender() in stage.js
     const chip = () => { if (sessionStorage.getItem("gl")) return true; const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!g) return false; g.getExtension("WEBGL_lose_context")?.loseContext(); sessionStorage.setItem("gl", "yes"); return true; };
-    const first = !location.hash && !q.has("theme") && !q.has("explore") && from !== "back_forward" && !inside && !sessionStorage.getItem("intro") && !(Date.now() - localStorage.getItem("intro") < AGAIN) && !net?.saveData && !/2g|3g/.test(net?.effectiveType ?? "");
-    if (may && (first || q.has("intro")) && chip()) {
-      root.dataset.intro = "wait"; sessionStorage.setItem("intro", "seen");
-      // intro.js has not even taken over (then it cancels this event) five seconds after the page was there: the ordinary page. A hidden tab waits
-      const late = () => { if (document.hidden) return document.addEventListener("visibilitychange", () => setTimeout(late, 5000), { once: true }); if (root.dataset.intro === "wait" && document.dispatchEvent(new Event("intro:late", { cancelable: true }))) delete root.dataset.intro; };
-      addEventListener("load", () => setTimeout(late, 5000));
+    const arrives = from === "reload" ? depth < innerHeight / 2 : from !== "back_forward" && !(inside && sessionStorage.getItem("flown"));
+    if (may && ((arrives && !location.hash && !q.has("theme") && !q.has("explore")) || q.has("intro")) && chip()) {
+      root.dataset.intro = "wait";
+      // intro.js has not even taken over (then it cancels this event) eight seconds after the page was there: the ordinary page. A hidden tab waits
+      const late = () => { if (document.hidden) return document.addEventListener("visibilitychange", () => setTimeout(late, 8000), { once: true }); if (root.dataset.intro === "wait" && document.dispatchEvent(new Event("intro:late", { cancelable: true }))) delete root.dataset.intro; };
+      addEventListener("load", () => setTimeout(late, 8000));
     }
   } catch {}
 
@@ -231,18 +234,18 @@
 </script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap"></noscript>
 
-  <link rel="stylesheet" href="/_styles/site.css?v=1798213171">
+  <link rel="stylesheet" href="/_styles/site.css?v=1798216463">
 
-  <script type="importmap">{"imports":{"/assets/js/figures/course-attitude.js":"/assets/js/figures/course-attitude.js?v=1798213171","/assets/js/figures/course-kernel.js":"/assets/js/figures/course-kernel.js?v=1798213171","/assets/js/figures/course-network.js":"/assets/js/figures/course-network.js?v=1798213171","/assets/js/figures/course-parts.js":"/assets/js/figures/course-parts.js?v=1798213171","/assets/js/figures/course-schedule.js":"/assets/js/figures/course-schedule.js?v=1798213171","/assets/js/figures/course-vee.js":"/assets/js/figures/course-vee.js?v=1798213171","/assets/js/figures/find-ships.js":"/assets/js/figures/find-ships.js?v=1798213171","/assets/js/figures/map.js":"/assets/js/figures/map.js?v=1798213171","/assets/js/figures/one-pass.js":"/assets/js/figures/one-pass.js?v=1798213171","/assets/js/figures/quantise.js":"/assets/js/figures/quantise.js?v=1798213171","/assets/js/figures/through-cloud.js":"/assets/js/figures/through-cloud.js?v=1798213171","/assets/js/pages/contact.js":"/assets/js/pages/contact.js?v=1798213171","/assets/js/pages/courses.js":"/assets/js/pages/courses.js?v=1798213171","/assets/js/pages/home.js":"/assets/js/pages/home.js?v=1798213171","/assets/js/pages/news.js":"/assets/js/pages/news.js?v=1798213171","/assets/js/pages/projects.js":"/assets/js/pages/projects.js?v=1798213171","/assets/js/pages/research.js":"/assets/js/pages/research.js?v=1798213171","/assets/js/pages/team.js":"/assets/js/pages/team.js?v=1798213171","/assets/js/parts/article.js":"/assets/js/parts/article.js?v=1798213171","/assets/js/parts/clock.js":"/assets/js/parts/clock.js?v=1798213171","/assets/js/parts/compare.js":"/assets/js/parts/compare.js?v=1798213171","/assets/js/parts/copy.js":"/assets/js/parts/copy.js?v=1798213171","/assets/js/parts/figure.js":"/assets/js/parts/figure.js?v=1798213171","/assets/js/parts/filters.js":"/assets/js/parts/filters.js?v=1798213171","/assets/js/parts/finder.js":"/assets/js/parts/finder.js?v=1798213171","/assets/js/parts/lightbox.js":"/assets/js/parts/lightbox.js?v=1798213171","/assets/js/parts/rows.js":"/assets/js/parts/rows.js?v=1798213171","/assets/js/parts/scale.js":"/assets/js/parts/scale.js?v=1798213171","/assets/js/parts/strip.js":"/assets/js/parts/strip.js?v=1798213171","/assets/js/parts/words.js":"/assets/js/parts/words.js?v=1798213171","/assets/js/scene/city-glsl.js":"/assets/js/scene/city-glsl.js?v=1798213171","/assets/js/scene/city-mesh.js":"/assets/js/scene/city-mesh.js?v=1798213171","/assets/js/scene/city.js":"/assets/js/scene/city.js?v=1798213171","/assets/js/scene/controls.js":"/assets/js/scene/controls.js?v=1798213171","/assets/js/scene/explore.js":"/assets/js/scene/explore.js?v=1798213171","/assets/js/scene/glsl.js":"/assets/js/scene/glsl.js?v=1798213171","/assets/js/scene/intro.js":"/assets/js/scene/intro.js?v=1798213171","/assets/js/scene/space.js":"/assets/js/scene/space.js?v=1798213171","/assets/js/scene/stage.js":"/assets/js/scene/stage.js?v=1798213171","/assets/js/site.js":"/assets/js/site.js?v=1798213171"}}</script>
+  <script type="importmap">{"imports":{"/assets/js/figures/course-attitude.js":"/assets/js/figures/course-attitude.js?v=1798216463","/assets/js/figures/course-kernel.js":"/assets/js/figures/course-kernel.js?v=1798216463","/assets/js/figures/course-network.js":"/assets/js/figures/course-network.js?v=1798216463","/assets/js/figures/course-parts.js":"/assets/js/figures/course-parts.js?v=1798216463","/assets/js/figures/course-schedule.js":"/assets/js/figures/course-schedule.js?v=1798216463","/assets/js/figures/course-vee.js":"/assets/js/figures/course-vee.js?v=1798216463","/assets/js/figures/find-ships.js":"/assets/js/figures/find-ships.js?v=1798216463","/assets/js/figures/map.js":"/assets/js/figures/map.js?v=1798216463","/assets/js/figures/one-pass.js":"/assets/js/figures/one-pass.js?v=1798216463","/assets/js/figures/quantise.js":"/assets/js/figures/quantise.js?v=1798216463","/assets/js/figures/through-cloud.js":"/assets/js/figures/through-cloud.js?v=1798216463","/assets/js/pages/contact.js":"/assets/js/pages/contact.js?v=1798216463","/assets/js/pages/courses.js":"/assets/js/pages/courses.js?v=1798216463","/assets/js/pages/home.js":"/assets/js/pages/home.js?v=1798216463","/assets/js/pages/news.js":"/assets/js/pages/news.js?v=1798216463","/assets/js/pages/projects.js":"/assets/js/pages/projects.js?v=1798216463","/assets/js/pages/research.js":"/assets/js/pages/research.js?v=1798216463","/assets/js/pages/team.js":"/assets/js/pages/team.js?v=1798216463","/assets/js/parts/article.js":"/assets/js/parts/article.js?v=1798216463","/assets/js/parts/clock.js":"/assets/js/parts/clock.js?v=1798216463","/assets/js/parts/compare.js":"/assets/js/parts/compare.js?v=1798216463","/assets/js/parts/copy.js":"/assets/js/parts/copy.js?v=1798216463","/assets/js/parts/figure.js":"/assets/js/parts/figure.js?v=1798216463","/assets/js/parts/filters.js":"/assets/js/parts/filters.js?v=1798216463","/assets/js/parts/finder.js":"/assets/js/parts/finder.js?v=1798216463","/assets/js/parts/lightbox.js":"/assets/js/parts/lightbox.js?v=1798216463","/assets/js/parts/rows.js":"/assets/js/parts/rows.js?v=1798216463","/assets/js/parts/scale.js":"/assets/js/parts/scale.js?v=1798216463","/assets/js/parts/strip.js":"/assets/js/parts/strip.js?v=1798216463","/assets/js/parts/words.js":"/assets/js/parts/words.js?v=1798216463","/assets/js/scene/city-glsl.js":"/assets/js/scene/city-glsl.js?v=1798216463","/assets/js/scene/city-mesh.js":"/assets/js/scene/city-mesh.js?v=1798216463","/assets/js/scene/city.js":"/assets/js/scene/city.js?v=1798216463","/assets/js/scene/controls.js":"/assets/js/scene/controls.js?v=1798216463","/assets/js/scene/explore.js":"/assets/js/scene/explore.js?v=1798216463","/assets/js/scene/glsl.js":"/assets/js/scene/glsl.js?v=1798216463","/assets/js/scene/intro.js":"/assets/js/scene/intro.js?v=1798216463","/assets/js/scene/space.js":"/assets/js/scene/space.js?v=1798216463","/assets/js/scene/stage.js":"/assets/js/scene/stage.js?v=1798216463","/assets/js/site.js":"/assets/js/site.js?v=1798216463"}}</script>
 <script>
 // the opening flight plays: its modules come at once, not one after the other. It has to stand after the import map
-if (document.documentElement.dataset.intro !== undefined) for (const m of ["scene/intro", "scene/stage", "scene/controls", "scene/city", "scene/city-glsl", "scene/city-mesh", "scene/glsl", "scene/space"]) document.head.append(Object.assign(document.createElement("link"), { rel: "modulepreload", href: `/assets/js/${m}.js?v=1798213171` }));
+if (document.documentElement.dataset.intro !== undefined) for (const m of ["scene/intro", "scene/stage", "scene/controls", "scene/city", "scene/city-glsl", "scene/city-mesh", "scene/glsl", "scene/space"]) document.head.append(Object.assign(document.createElement("link"), { rel: "modulepreload", href: `/assets/js/${m}.js?v=1798216463` }));
 // and with them what the first picture is made of: the houses, the building, the ground. city.js takes them from here
 if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new Map(["city.bin", matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700 ? "everlight-p.bin" : "everlight.bin", "near.webp", "taipei.avif", "north.avif", "taipei_lights.webp", "north_lights.avif"].map((f) => { const r = fetch("/assets/city/" + f); r.catch(() => {}); return [f, r]; }));
 </script>
-<script type="module" src="/assets/js/site.js?v=1798213171"></script>
-<link rel="modulepreload" href="/assets/js/parts/scale.js?v=1798213171">
-<script type="module" src="/assets/js/pages/home.js?v=1798213171"></script>
+<script type="module" src="/assets/js/site.js?v=1798216463"></script>
+<link rel="modulepreload" href="/assets/js/parts/scale.js?v=1798216463">
+<script type="module" src="/assets/js/pages/home.js?v=1798216463"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/images/*","/*.pdf","/feed.xml"]}}]},"eagerness":"moderate"}]}</script>
 
 </head>
@@ -305,7 +308,7 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
   <i class="film-ground"></i>
 </div>
 <div class="film-ui">
-  <p class="film-read" aria-hidden="true"><span class="film-name"><span lang="zh-Hant">億光大樓</span> <span lang="en">Everlight Building</span></span> <span class="film-alt"><span lang="zh-Hant">高度</span> <span lang="en">Altitude</span> <b data-km="">14 m</b></span><i class="film-load"></i></p>
+  <p class="film-read" aria-hidden="true"><span class="film-name"><span lang="zh-Hant">億光大樓</span> <span lang="en">Everlight Building</span></span> <span class="film-alt"><span lang="zh-Hant">高度</span> <span lang="en">Altitude</span> <b data-km="">14 m</b></span><span class="film-wait"><span lang="zh-Hant">動畫載入中</span> <span lang="en">Loading</span></span><i class="film-load"></i></p>
   <button class="tool-btn film-skip" type="button" aria-label="略過開場動畫 Skip the opening animation"><span lang="zh-Hant">略過</span> <span lang="en">Skip</span></button>
 </div>
 
@@ -610,7 +613,7 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
   </div>
 </footer>
 
-    <dialog class="finder" aria-label="搜尋全站 Search the site" id="finder" lang="zh-Hant" data-ui data-index="/finder.json?v=1798213171">
+    <dialog class="finder" aria-label="搜尋全站 Search the site" id="finder" lang="zh-Hant" data-ui data-index="/finder.json?v=1798216463">
   <form class="finder-box" role="search" action="https://www.google.com/search" method="get">
     <label for="finder-q" class="finder-icon"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span class="sr">搜尋全站 Search the site</span></label>
     <input type="hidden" name="sitesearch" value="asvlab.com">

@@ -222,11 +222,13 @@ export async function createCity(canvas, opts = {}) {
     while (queries.length && gl.getQueryParameter(queries[0], gl.QUERY_RESULT_AVAILABLE)) { const q = queries.shift(), bad = gl.getParameter(timer.GPU_DISJOINT_EXT), ms = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(q); if (bad) continue; stats.last = ms; stats.gpu = stats.gpu ? stats.gpu * 0.8 + ms * 0.2 : ms; if (opts.auto !== false) { slow = ms > 12.5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 7 && scale > 0.5) { slow = -10; scale *= 0.82; stats.scale = scale; dirty = true; } } }
   }
   function size() { const k = Math.min(dpr, T.dpr, Math.sqrt(T.px / Math.max(1, cssW * cssH))) * scale, w = Math.max(1, Math.round(cssW * k)), h = Math.max(1, Math.round(cssH * k)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } }
+  /** for a device that cannot keep up: fewer pixels */
+  function ease() { if (scale > 0.45) { scale *= 0.8; stats.scale = scale; dirty = true; } }
   function resize(w, h, d = globalThis.devicePixelRatio || 1) { if (w === cssW && h === cssH && d === dpr) return; cssW = w; cssH = h; dpr = d; dirty = true; }
   function set(o) { for (const k in o) { const v = o[k]; if (v === undefined) continue; if (v && typeof v === "object") { const t = st[k] || (st[k] = {}); for (const j in v) if (v[j] !== undefined && t[j] !== v[j]) { t[j] = v[j]; dirty = true; } } else if (st[k] !== v) { st[k] = v; dirty = true; } } }
   function dispose() { if (dead) return; dead = true; live = false; fail(new Error("lost")); canvas.removeEventListener("webglcontextlost", onLost); gl.getExtension("WEBGL_lose_context")?.loseContext(); }
   const onLost = (e) => { e.preventDefault(); if (dead) return; live = false; fail(new Error("lost")); canvas.dispatchEvent(new CustomEvent("city:lost")); }; canvas.addEventListener("webglcontextlost", onLost);
-  const api = { ready, set, render, resize, project, dispose, state: st, stats, gl, LAB };
+  const api = { ready, set, render, resize, ease, project, dispose, state: st, stats, gl, LAB };
   load().catch((e) => { if (!dead) { fail(e); if (e.message !== "lost") console.error("city:", e); } });
   return api;
 }
