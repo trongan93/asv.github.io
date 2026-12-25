@@ -378,6 +378,8 @@ export function stage(host, name, opts = {}) {
       if (x) { tween?.done(); tween = null; swaps++; ctl?.stop?.(); if (ctl) ctl.state = null; settle(); pilot = x; area = x.area; unsized = true; return; }
       pilot = null; area = box; data && (target = resolve(data, list, shape(), !dark())); if (!space) return; setTo(target); day = dayTo = dark() ? 0 : 1; held = 0; stirred = performance.now(); space.calm = calm = false; resize(); space.render(true); craft?.render(true); warm(data[api.name]?.next); wake();
     },
+    /** the same for the Earth and the satellites */
+    ease() { if (level < 2) { level++; craft?.quality(level === 1 ? 2 : 1); unsized = true; } },
     fly(v, place, dt, alive) {
       Object.assign(cur, v); sync(); Object.assign(frame, place); day = v.day; if (!space) return false; if (unsized) resize();
       if (alive) { pace += (1 - pace) * (1 - Math.exp(-dt / 1500)); age += (dt / 1000) * pace; breathe((dt / 1000) * pace); }

@@ -13,6 +13,7 @@ import { createCity, LAB } from "./city.js";
 const D = Math.PI / 180, R = 6371, root = document.documentElement, $ = (q, from = document) => from.querySelector(q);
 const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x), lerp = (a, b, t) => a + (b - a) * t, wrap = (d) => ((d % 360) + 540) % 360 - 180;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PATIENCE = 14000, SWIPE = 14;      // ms the poster may stand; px a finger has to go to mean it
 const s5 = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };       // from 0 to 1 with no kink in speed or force at either end
 
 // ---------------------------------------------------------------- the flight
@@ -87,7 +88,7 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
   if (on) return; const film = $(".film"), ui = $(".film-ui"), opening = $(".opening"); if (!film || !opening) return;
   const s = stage(opening), day = root.dataset.dark === "true" ? 0 : 1, me = (on = { t: 0, s, hold }), off = [], listen = (el, type, f, o) => { el.addEventListener(type, f, o); off.push(() => el.removeEventListener(type, f, o)); };
   const poster = [...film.querySelectorAll("img")].find((i) => i.classList.contains(day ? "still-light" : "still-dark")), alt = $("[data-km]", ui), ring = $(".film-ring", film), earthGround = $(".film-ground", film), title = $(".film-name", ui);
-  let city = null, canvas = null, standing = false, at = null, earth = false, craft = false, W = 0, H = 0, raf = 0, last = 0, rate = 1, state = "wait", shown = "", ground = "", shape = "", waited = 0, count = 0, sum = 0, home = null, late = 0;
+  let city = null, canvas = null, standing = false, at = null, earth = false, craft = false, W = 0, H = 0, raf = 0, last = 0, rate = 1, state = "wait", shown = "", ground = "", shape = "", waited = 0, count = 0, mean = 16, eased = 0, home = null, late = 0;
   me.state = () => state;
 
   // ---- the way out
@@ -114,14 +115,19 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
   me.end = end;
   const words = (now) => { if (state !== "on") return; state = "text"; root.dataset.intro = "text"; root.toggleAttribute("data-intro-now", !!now); setTimeout(() => root.removeAttribute("data-intro-now"), 1500); };
 
-  // ---- anything a visitor does ends it. What cannot be seen yet cannot be pressed
-  let swallow = 0;
+  // ---- anything a visitor does ends it: Skip, a click or tap, a key, the wheel, a swipe. While it is still loading a touch of the screen is no wish to leave: then only Skip, a key and a real swipe. What cannot be
+  // seen yet cannot be pressed
+  let swallow = 0, touch = null, begun = 0;
+  const early = (e) => state === "wait" || (state === "on" && e.timeStamp < begun + 400);      // it was meant for the poster, the page was only too busy to hear it
   const hidden = () => state === "wait" || state === "on";
-  listen(window, "pointerdown", (e) => { if (e.button > 0) return; if (hidden()) { swallow = performance.now(); e.stopPropagation(); } end(); }, true);
-  listen(window, "click", (e) => { if (hidden() || performance.now() - swallow < 700) { e.preventDefault(); e.stopPropagation(); } if (hidden()) end(); }, true);
+  listen(window, "pointerdown", (e) => { if (e.button > 0) return; if (hidden()) { swallow = performance.now(); e.stopPropagation(); } if (!early(e) || e.target.closest?.(".film-skip")) end(); }, true);
+  listen(window, "click", (e) => { if (hidden() || performance.now() - swallow < 700) { e.preventDefault(); e.stopPropagation(); } if (hidden() && (!early(e) || e.target.closest?.(".film-skip"))) end(); }, true);
   listen(window, "keydown", (e) => { if (["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey || /^F\d+$/.test(e.key)) return; if (hidden() && (e.key === "Enter" || e.key === " ")) e.preventDefault(); end(); }, true);
-  for (const type of ["wheel", "touchmove"]) listen(window, type, end, { passive: true, capture: true });
-  listen(window, "scroll", () => scrollY > 2 && end(), { passive: true }); listen(window, "hashchange", end); listen(window, "beforeprint", end); listen(window, "pagehide", () => { if (state !== "over") { giveBack(); state = "over"; clean(); } });
+  listen(window, "wheel", end, { passive: true, capture: true });
+  listen(window, "touchstart", (e) => { touch = e.touches[0]; }, { passive: true, capture: true }); listen(window, "touchmove", (e) => { const m = e.touches[0]; touch ??= m; if (Math.hypot(m.clientX - touch.clientX, m.clientY - touch.clientY) > SWIPE) end(); }, { passive: true, capture: true });
+  // a browser puts a page that is loaded again back to where it was; the flight begins at the top
+  const again = !replay && performance.getEntriesByType("navigation")[0]?.type === "reload", up = () => scrollTo({ top: 0, behavior: "instant" }); if (again && scrollY) up();
+  listen(window, "scroll", () => { if (scrollY > SWIPE) again && state === "wait" ? up() : end(); }, { passive: true }); listen(window, "hashchange", end); listen(window, "beforeprint", end); listen(window, "pagehide", () => { if (state !== "over") { giveBack(); state = "over"; clean(); } });
   listen(document, "intro:late", (e) => e.preventDefault());      // the clock of waiting() counts from now on, not that of the head
   listen(document, "sky", () => { if ((root.dataset.dark === "true" ? 0 : 1) !== day) end(); });
 
@@ -167,21 +173,25 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
   }
   if (hold) window.introFilm = { at: (t) => at(t), full: () => full && craft, seek(t) { const dt = Math.max(0, t - me.t) * 1000; me.t = t; draw(t, dt); } };
   function frame(now) {
-    raf = requestAnimationFrame(frame); const gap = last ? now - last : 16, dt = Math.min(50, gap); last = now;
-    // a machine that is too slow: the first pictures tell
-    if (gap < 400) { count++; sum += gap; if (count === 14 && sum / 14 > 40) return end(); late = gap > 45 ? late + 1 : Math.max(0, late - 0.5); if (late > 40) return end(); }
+    raf = requestAnimationFrame(frame); const gap = last ? now - last : 16, dt = Math.min(100, gap); last = now;
+    // a device that cannot keep up (under 27 pictures a second) gets fewer pixels, step by step. Only when it stays under nine a second for a while the page comes
+    if (gap < 1000) {
+      count++; mean += (Math.min(gap, 300) - mean) * 0.1;
+      if (mean > 37 && count - eased > 15) { eased = count; (me.t < 7.6 ? city : s)?.ease(); }
+      late = mean > 110 ? late + 1 : 0; if (late > 25) return end();
+    }
     // the Earth or the satellites are not there yet: the flight slows down before it needs them
     const stop = !earth ? [5.6, 7.2] : !craft ? [10.5, 11.5] : null, k = stop ? clamp((stop[1] - me.t) / (stop[1] - stop[0])) : 1; if (k < 0.12) { waited += dt; if (waited > 6000) return end(); }
     me.t = Math.min(END, me.t + (dt / 1000) * rate * k); draw(me.t, dt);
     if (me.t >= END) { state = "over"; giveBack(); clean(true); }
   }
-  /** the poster is up: a line fills with what has arrived. A line that is too slow is known early, and then the page comes at once. Somebody who asked for the film waits longer */
+  /** the poster is up: a line fills with what has arrived. One has come for the flight, so it gets the time it needs. Only when it would take longer than PATIENCE the page comes, and that is known after six seconds */
   async function waiting() {
-    const patient = replay || new URLSearchParams(location.search).has("intro"), first = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now(), from = performance.now(); let up = replay ? 0 : from - first, then = from, there = 0;
+    const limit = replay || new URLSearchParams(location.search).has("intro") ? 2 * PATIENCE : PATIENCE, first = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now(), from = performance.now(); let up = replay ? 0 : from - first, then = from, there = 0;
     while (state === "wait") {
       await sleep(100); const now = performance.now(), got = city?.stats.got ?? 0; if (!document.hidden) up += now - then; then = now; if (got === 1) there ||= now;
       ui.style.setProperty("--load", (0.1 + 0.6 * got + (there ? 0.3 * (1 - Math.exp((there - now) / 700)) : 0)).toFixed(3));
-      if (!hold && state === "wait" && (up > (patient ? 15000 : 6000) || (!patient && up > 2500 && got < 1 && (got < 0.05 || ((1 - got) / got) * (now - first) > 2000)))) return end();
+      if (!hold && state === "wait" && (up > limit || (up > 6000 && city && got < 1 && ((1 - got) / Math.max(got, 0.02)) * (now - first) > limit - up))) return end();
     }
   }
 
@@ -193,7 +203,7 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
   /** a fast line: city.bin (188 KB, asked for by _includes/scripts.html) was here within 1.2 s. Then the satellites are fetched at once */
   const quick = () => { const r = performance.getEntriesByType("resource").find((x) => x.name.includes("/city.bin")); fast ||= r?.responseEnd > 0 && r.responseEnd - r.startTime < 1200; if (fast && home.optical.on) craftFiles(); };
   try {
-    if (navigator.connection?.saveData && !replay || !canRender()) throw new Error("no");
+    if (!canRender()) throw new Error("no");
     if (replay) { poster.loading = "eager"; await poster.decode().catch(() => {}); }
     film.append(s.layer); s.pilot({ area: film, later: true });
     canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); canvas.className = "film-city"; canvas.style.visibility = "hidden"; film.append(canvas); root.dataset.intro = hold ? "on" : "wait"; waiting();
@@ -216,8 +226,8 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
     }); both.catch(() => end());
     await city.ready; if (state !== "wait") return; standing = true; draw(0, 0);      // until now the poster: an empty canvas would be black
     await Promise.race([fast ? both : earthly, sleep(fast ? 2600 : 900)]); await sleep(40); if (state !== "wait") return;      // what makes the picture stand still for a moment is over before it moves
-    while (document.hidden) await sleep(200); if (scrollY > 2) return end();
-    state = "on"; root.dataset.intro = "on"; try { sessionStorage.setItem("intro", "seen"); localStorage.setItem("intro", Date.now()); } catch { /* private window */ }
+    while (document.hidden) await sleep(200); if (scrollY > SWIPE) return end();
+    state = "on"; root.dataset.intro = "on"; begun = performance.now(); try { sessionStorage.setItem("flown", "yes"); } catch { /* private window */ }
     if (!hold) raf = requestAnimationFrame(frame);
   } catch (e) { if (e.message !== "no") console.warn("intro:", e.message); if (state === "wait") end(); }
 }
