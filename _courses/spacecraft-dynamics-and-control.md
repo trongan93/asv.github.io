@@ -1,6 +1,5 @@
 ---
 title: 太空載具動力學與控制 Spacecraft Dynamics and Control
-image: /images/courses/mission-and-system-design.webp
 description: 太空載具運動與控制理論，涵蓋姿態與軌道控制、導航與對接技術，含 F Prime 實作。
 date: 2025-03-21
 layout: course

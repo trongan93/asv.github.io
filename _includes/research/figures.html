@@ -1,0 +1,27 @@
+{%- comment -%}
+  The four figures of the page, each a way into what it counts.
+
+  Publication figures are computed from _data/citations.yaml, which the cite
+  workflow regenerates from ORCID. Stub records with no venue and no date are
+  excluded so the counts match what actually renders below.
+
+  Liquid 4.0 (pinned via jekyll 4.3) has no `sum` filter; that arrived in
+  Liquid 5.4. An unknown filter passes its input through untouched, so
+  `map: "amount" | sum` would hand the whole array to divided_by and render 0.
+
+  Research programs only: MOE teaching grants are not research subsidies and
+  carry no funding figures at all. See rule 3 in _data/grants.yaml.
+{%- endcomment -%}
+{%- assign pubs = site.data.citations | where_exp: "c", "c.publisher != blank" -%}
+{%- assign first_year = pubs | map: "date" | compact | array_filter | sort | first | date: "%Y" -%}
+{%- assign journals = pubs | where_exp: "c", "c.publisher contains 'Journal' or c.publisher contains 'Transactions' or c.publisher contains 'Access' or c.publisher contains 'Letters'" -%}
+{%- assign coauthors = pubs | map: "authors" | join: "," | split: "," | uniq -%}
+{%- assign research_grants = site.data.grants | where_exp: "g", "g.category != 'teaching'" -%}
+{%- assign grant_total = 0 -%}
+{%- for g in research_grants -%}{%- assign grant_total = grant_total | plus: g.amount -%}{%- endfor -%}
+<ul class="counts plain tex2jax_ignore" lang="en">
+<li><a class="count" href="#papers"><span class="count-n">{{ pubs.size }}</span> <span class="count-what">Publications</span> <span class="count-sub">since {{ first_year }}</span>{% include icon.html icon="arrow-down" %}</a></li>
+<li><a class="count" href="?kind=journal#papers"><span class="count-n">{{ journals.size }}</span> <span class="count-what">Journal articles</span> <span class="count-sub">{{ pubs.size | minus: journals.size }} conference papers</span>{% include icon.html icon="arrow-down" %}</a></li>
+<li><div class="count"><span class="count-n">{{ coauthors.size }}</span> <span class="count-what">Co-authors</span> <span class="count-sub">unique collaborators</span></div></li>
+<li><div class="count"><span class="count-n">{{ grant_total | divided_by: 1000000.0 | round: 1 }}M</span> <span class="count-what">NT$ research funding</span> <span class="count-sub">institution-level · <a class="count-link" href="{{ "projects" | relative_url }}">see programs</a></span>{% include icon.html icon="arrow-right" %}</div></li>
+</ul>

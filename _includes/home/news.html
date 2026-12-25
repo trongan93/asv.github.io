@@ -1,0 +1,33 @@
+{%- comment -%}
+  最新消息 Lab News: the six newest posts. The large picture and its two lines of summary belong to the row that is pointed at.
+  A poster or a page of paper makes a poor large picture: then the first photograph of the post stands there.
+{%- endcomment -%}
+{%- assign news = site.posts | slice: 0, 6 -%}
+<section class="band band--tight stories" id="news"><div class="wrap">
+<div class="stories-head">
+<h2 class="duo"><span lang="zh-Hant">最新消息</span> <span lang="en">Lab News</span></h2>
+<a class="more" href="{{ "/news/" | relative_url }}">所有消息 All news {% include icon.html icon="arrow-right" %}</a>
+</div>
+<div class="stories-in">
+<div class="stories-pics" aria-hidden="true">
+{%- for p in news %}
+{%- assign kind = p.image | cover_kind: p.cover %}{%- assign pic = p.image %}
+{%- if kind == "plate" %}{% assign tags = p.content | split: "<img" %}{% for t in tags offset: 1 %}{% assign src = t | split: 'src="' | last | split: '"' | first %}{% assign size = src | image_size %}{% if size %}{% assign ratio = size[0] | times: 100 | divided_by: size[1] %}{% if ratio > 125 and ratio < 170 and size[0] > 1000 and src != p.image %}{% assign pic = src %}{% assign kind = "photo" %}{% break %}{% endif %}{% endif %}{% endfor %}{% endif %}
+{%- assign note = p.description | split: "。 " %}
+<a class="story-large" href="{{ p.url | relative_url }}" tabindex="-1" data-n="{{ forloop.index0 }}"{% if forloop.first %} data-on{% endif %}>
+{%- if pic %}<span class="cover cover--{{ kind }}">{% if pic == p.image %}{% include pic.html src=pic sizes="(min-width: 900px) 720px, 100vw" hero=p.url %}{% else %}{% include pic.html src=pic sizes="(min-width: 900px) 720px, 100vw" %}{% endif %}</span>{% endif %}
+<span class="story-note">{% if note.size == 2 %}<span lang="zh-Hant">{{ note[0] }}。</span> <span lang="en">{{ note[1] }}</span>{% else %}<span>{{ p.description }}</span>{% endif %}</span>
+</a>
+{%- endfor %}
+</div>
+<ol class="stories-list plain">
+{%- for p in news %}
+<li class="story" data-n="{{ forloop.index0 }}"{% if forloop.first %} data-on{% endif %}>
+<div class="story-meta">{% include news-badge.html category=p.news_category %} <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time></div>
+<h3 class="story-title"><a href="{{ p.url | relative_url }}">{% include bilingual-title.html title=p.title %}</a></h3>
+{%- if p.image %}<span class="story-thumb cover cover--{{ p.image | cover_kind: p.cover }}" aria-hidden="true">{% include pic.html src=p.image sizes="104px" %}</span>{% endif %}
+</li>
+{%- endfor %}
+</ol>
+</div>
+</div></section>

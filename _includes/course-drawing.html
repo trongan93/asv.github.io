@@ -1,0 +1,33 @@
+{%- comment -%}
+  The line drawing of a course: a small machine that computes what it shows. In the list of courses and at the top of a course page.
+  Usage: {% include course-drawing.html id=course.slug %}      A course without a drawing gives nothing.
+  Scripts assets/js/figures/course-<name>.js (what each one computes is written there), styles _sass/pages/_courses.scss.
+  _includes/courses/<name>.html is its first state, made by _tools/course_stills.py: shown until the script is there, and without one.
+  A new drawing: its script, a line below, a caption, then the tool.
+{%- endcomment -%}
+{%- assign cd = "" -%}
+{%- case include.id -%}
+{%- when "deep-learning-in-space-tech" -%}{%- assign cd = "network" -%}
+{%- assign cd_zh = "小型神經網路辨識方框裡的內容，在瀏覽器裡即時計算。影像：基隆港，Sentinel-2，2026 年 10 月 11 日。教學範例，不是本實驗室的方法。" -%}
+{%- assign cd_en = "A small neural network reads what the window holds, computed live in the browser. Picture: Keelung harbour, Sentinel-2, 11 October 2026. A teaching example, not the lab's method. Contains modified Copernicus Sentinel data [2026]." -%}
+{%- when "digital-image-processing" -%}{%- assign cd = "kernel" -%}
+{%- assign cd_zh = "九個像素分別乘上濾波器的一個係數，相加後得到一個新的像素。影像：龜山島，Sentinel-2，2026 年 10 月 11 日。" -%}
+{%- assign cd_en = "Nine pixels, each times one number of the filter, add up to one new pixel. Picture: Guishan Island, Sentinel-2, 11 October 2026. Contains modified Copernicus Sentinel data [2026]." -%}
+{%- when "mission-and-system-design" -%}{%- assign cd = "vee" -%}
+{%- assign cd_zh = "左側往下，把需求分解成系統與零件；右側往上，逐級驗證。數字為示意：望遠鏡高度 500 公里，波長 550 奈米，抖動 1.5 微弧度，側視 20°。" -%}
+{%- assign cd_en = "Down the left side a need becomes a system and a part; up the right side each step is checked. The numbers are an illustration: a telescope at 500 km, 550 nm, 1.5 µrad of shaking, looking 20° to the side." -%}
+{%- when "space-software-system-design" -%}{%- assign cd = "schedule" -%}
+{%- assign cd_zh = "一個指令要等通訊、姿態、遙測依序執行，才會收到回報。四個週期性工作共用一個處理器，依固定優先權排程；數字為示意。" -%}
+{%- assign cd_en = "A command is answered once radio, attitude and telemetry have each had their turn. Four periodic tasks share one processor with fixed priorities; the numbers are an illustration." -%}
+{%- when "spacecraft-dynamics-and-control" -%}{%- assign cd = "attitude" -%}
+{%- assign cd_zh = "剛體運動與比例微分（PD）控制，以數值積分逐步計算。慣量與增益為示意值。" -%}
+{%- assign cd_en = "Rigid-body motion with a proportional-derivative controller, integrated step by step. Inertia and gains are an illustration." -%}
+{%- endcase -%}
+{%- if cd != "" -%}
+{%- assign cd_course = site.courses | where: "slug", include.id | first -%}
+{%- assign cd_still = cd | prepend: "_includes/courses/" | append: ".html" | file_exists -%}
+<figure class="fig machine machine--{{ cd }}" data-figure="course-{{ cd }}" lang="zh-Hant" data-ui data-hero="{{ cd_course.url | relative_url }}">
+{% if cd_still %}{% include courses/{{ cd }}.html %}{% else %}<div class="machine-area"></div><div class="machine-foot"></div>{% endif %}
+<figcaption class="machine-note"><p lang="zh-Hant">{{ cd_zh }}</p><p lang="en">{{ cd_en }}</p></figcaption>
+</figure>
+{%- endif -%}

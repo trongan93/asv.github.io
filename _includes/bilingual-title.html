@@ -1,6 +1,5 @@
 {%- comment -%}
-  Splits a bilingual post title such as "中文標題 | English Title" (or the
-  full-width "中文｜English") and puts the English on its own line.
+  A post's title "中文標題 | English Title" (or "中文｜English") as two lines, one for each language.
   Titles without a separator are printed unchanged.
   Usage: {% include bilingual-title.html title=post.title %}
 {%- endcomment -%}
@@ -13,7 +12,7 @@
 {%- endif -%}
 {%- if bt_parts.size > 1 -%}
   {%- assign bt_rest = bt_parts | slice: 1, 99 | join: " | " | strip -%}
-  <span class="title-zh">{{ bt_parts[0] | strip }}</span><span class="title-en">{{ bt_rest }}</span>
+  <span class="title-zh" lang="zh-Hant">{{ bt_parts[0] | strip | escape_once | keep_words }}</span>&#32;<span class="title-en" lang="en">{{ bt_rest | escape_once }}</span>
 {%- else -%}
-  {{ bt_title }}
+  {{ bt_title | escape_once }}
 {%- endif -%}

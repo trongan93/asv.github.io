@@ -1,0 +1,35 @@
+@use "strip";
+// .tile: a card led by its picture; the whole card is one link (404.md).
+//   <article class="tile"> .tile-pic > img   .tile-text > .tile-meta  h3.tile-title > a.tile-link  .tile-sub  .tile-note  .tile-links
+//   --ratio on .tile-pic (3 / 2); data-fit="contain" on it for figures and posters. .tile--bare: no surface. .tile--side: picture at the left.
+
+.tile {
+  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: var(--r);
+  background: linear-gradient(180deg, var(--p2), var(--p1)); box-shadow: 0 0 0 1px var(--hl), inset 0 1px 0 var(--edge), var(--drop); transition: box-shadow var(--fast);
+}
+.tile-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r); }
+.tile:has(.tile-link:hover) { box-shadow: 0 0 0 1px var(--hl2), inset 0 1px 0 var(--edge), var(--drop); }
+.tile-link:focus-visible { outline: none; &::after { outline: 2px solid var(--ac); outline-offset: -2px; } }
+.tile :is(.tag, .tile-links a, .tile-meta a, button) { position: relative; z-index: 2; }
+
+.tile-pic {
+  position: relative; flex: none; aspect-ratio: var(--ratio, 3 / 2); overflow: hidden; background: var(--p1);
+  &::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 -1px 0 var(--hl); }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform var(--scene) var(--ease); }
+  &[data-fit="contain"] img { inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .tile:has(.tile-link:hover) .tile-pic:not([data-fit]) img { transform: scale(1.025); } }
+.tile-text { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 26px; font-size: var(--t-second); line-height: 1.65; color: var(--mid); }
+.tile-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: var(--t-small); line-height: 1.5; font-variant-numeric: tabular-nums; time { margin-left: auto; } }
+.tile-title {
+  font-size: 20px; font-weight: 450; line-height: 1.42; color: var(--ink); text-wrap: pretty;
+  &[lang] { line-height: 1.42; }
+  :is(.title-zh, .title-en) { display: block; }
+  .title-en { margin-top: 5px; font-size: var(--t-second); font-weight: 400; line-height: 1.5; color: var(--mid); }
+  .tile-link { transition: color var(--fast); &:hover { color: var(--ac); } }
+}
+.tile-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: auto; padding-top: 8px; .more { font-size: var(--t-small); } }
+.tile--paper:not(:has(> .tile-pic)) .tile-title { font-size: clamp(21px, 1.9vw, 27px); font-weight: 300; line-height: 1.36; }     // no figure: the title is the picture
+.tile--bare { overflow: visible; background: none; box-shadow: none !important; .tile-pic { border-radius: var(--r); &::after { box-shadow: inset 0 0 0 1px var(--hl); border-radius: inherit; } } .tile-text { padding: 16px 0 0; } }
+.tile--side { @media (min-width: 601px) { flex-direction: row; .tile-pic { width: 42%; aspect-ratio: auto; min-height: 100%; } } }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: var(--gap); }

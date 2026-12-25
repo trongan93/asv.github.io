@@ -1,0 +1,6 @@
+{%- comment -%} The measuring scale of this page: the globe, then the years there are (at most seven). Markup as in _includes/scale.html {%- endcomment -%}
+{%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse -%}
+<nav class="scale" aria-label="本頁內容 On this page"><div class="wrap scale-in"><div class="scale-body"><ol>
+<li><a href="#main"><span lang="zh-Hant">地點</span>&#32;<span lang="en">Places</span></a></li>
+{%- for y in by_year limit: 7 -%}<li><a href="#news-{{ y.name }}">{{ y.name }}</a></li>{%- endfor -%}
+</ol></div></div></nav>

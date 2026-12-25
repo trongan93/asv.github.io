@@ -1,0 +1,14 @@
+{%- comment -%}
+  List of contents of an article, drawn as an upright ruler; article.js moves its mark while you read.
+  On a phone it folds up into a bar under the header.   Usage: {% include article-contents.html headings=list languages=true %}
+    languages   the switch 中文 / 雙語 / English once more at the end of the list, for long articles
+{%- endcomment -%}
+<nav class="toc" aria-label="本文內容 Contents">
+  <button class="toc-now js-only" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-word"><span lang="zh-Hant">本文內容</span> <span lang="en">Contents</span></span><span class="toc-here"></span>{% include icon.html icon="angle-down" %}</button>
+  <ol id="toc-list">
+    {%- for h in include.headings -%}{%- if h.rank < 3 -%}
+    <li class="toc-{{ h.rank }}"><a href="#{{ h.id }}">{{ h.html | strip }}</a></li>
+    {%- endif -%}{%- endfor -%}
+    {%- if include.languages %}<li class="toc-read">{% include article-languages.html %}</li>{% endif -%}
+  </ol>
+</nav>

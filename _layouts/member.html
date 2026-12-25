@@ -1,51 +1,74 @@
 ---
 layout: default
+bands: true
 ---
+{%- comment -%}
+  A member's page. Front matter: name, image, role, affiliation, aliases, links.
+  Papers and news appear by themselves: papers whose list of authors has exactly this name (or an alias),
+  posts that mention it.
+{%- endcomment -%}
+{%- include member-names.html name=page.name -%}
+{%- assign type = site.data.types[page.role] -%}
+{%- assign size = page.image | image_size -%}
+{%- assign aliases = page.aliases | default: page.name | default: page.title | join: "," | split: "," | array_filter -%}
+{%- assign as_author = page.aliases | join: "," | append: "," | append: name_en | downcase | split: "," | array_filter | uniq -%}
+{%- assign called = name_zh -%}{%- if called == "" -%}{%- assign called = name_en -%}{%- endif -%}
+{%- comment -%} the search link in the card stands only where the search finds a paper {%- endcomment -%}
+{%- assign shown = 0 -%}
+{%- capture papers -%}
+  {%- for c in site.data.citations -%}
+    {%- if shown == 5 -%}{%- break -%}{%- endif -%}
+    {%- assign mine = false -%}
+    {%- for a in c.authors -%}{%- assign one = a | downcase | strip -%}{%- if as_author contains one -%}{%- assign mine = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+    {%- if mine -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a href="{{ c.link }}"><time datetime="{{ c.date }}">{{ c.date | date: "%Y.%m" }}</time><span class="paper-title" lang="en">{{ c.title | strip_html | escape_once }}</span><span class="paper-where" lang="en">{{ c.publisher | escape_once }}</span></a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign papers_shown = shown -%}
+<div class="wrap member">
+  <div class="member-card panel">
+    <div class="member-photo{% if size and size[0] < 240 %} member-photo--small{% endif %}">{% include team/face.html of=page width="320px" hero=true eager=true %}</div>
+    <div class="member-who">
+      <a class="more member-back" href="{{ "team/" | relative_url }}">{% include icon.html icon="arrow-left" %}<span lang="zh-Hant">成員</span> <span lang="en">Team</span></a>
+      <h1 class="duo duo--zh">{% if name_zh != "" %}<span lang="zh-Hant">{{ name_zh }}</span>{% endif %} {% if name_en != "" %}<span lang="en">{{ name_en }}</span>{% endif %}</h1>
+      <p class="member-role">{{ page.description | default: type.description }}{% if page.affiliation %}<br><span class="mid">{{ page.affiliation }}</span>{% endif %}</p>
+    </div>
+    {% if papers_shown > 0 or page.links %}<div class="member-links">
+      {%- if papers_shown > 0 -%}
+      {% capture search -%}
+        research/?search={% for alias in aliases %}"{{ alias }}" {% endfor %}
+      {%- endcapture %}
+      <a class="more member-search" href="{{ search | relative_url }}">{% include icon.html icon="magnifying-glass" %}<span>Search for {{ page.name | default: page.title }}'s papers on the Research page</span></a>
+      {%- endif -%}
+      {%- for link in page.links -%}{%- assign key = link[0] -%}{%- assign value = link[1] -%}
+      {% include button.html type=key link=value style="bare" %}
+      {%- endfor -%}
+    </div>{% endif %}
+  </div>
+  {%- assign text = content | article -%}
+  {%- comment -%} a text in one language leaves half of a wide page empty: the papers stand there {%- endcomment -%}
+  <div class="member-main">
+    <div{% if shown > 0 %}{% unless text contains 'class="twin"' %} class="member-split"{% endunless %}{% endif %}>
+    <div class="prose text">{{ text }}</div>
+    {% if shown > 0 %}<section class="member-list member-papers"><h2 class="duo duo--zh"><span lang="zh-Hant">{% if shown == 5 %}最近的{% endif %}論文</span> <span lang="en">{% if shown == 5 %}Recent papers{% else %}Papers{% endif %}</span></h2><ul class="plain papers">{{ papers }}</ul></section>{% endif %}
+    </div>
 
-{% capture floatcontent %}
-
-{% include portrait.html lookup=page.slug %}
-
-<div>
-  {% for link in page.links %}
-    {% assign key = link[0] %}
-    {% assign value = link[1] %}
-    {% include button.html type=key link=value style="bare" %}<br>
-  {% endfor %}
+    {%- assign shown = 0 -%}
+    {%- capture news -%}
+      {%- for p in site.posts -%}
+        {%- if shown == 3 -%}{%- break -%}{%- endif -%}
+        {%- if p.content contains called -%}{%- assign shown = shown | plus: 1 -%}{% include post-card.html post=p %}{%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {% if shown > 0 %}<section class="member-list"><h2 class="duo duo--zh"><span lang="zh-Hant">相關消息</span> <span lang="en">In the news</span></h2><div class="after-more">{{ news }}</div></section>{% endif %}
+  </div>
 </div>
-
-{% endcapture %}
-
-{% include float.html content=floatcontent %}
-
-{{ content }}
-
-{% assign aliases = page.aliases
-  | default: page.name
-  | default: page.title
-  | join: ","
-  | split: ","
-  | array_filter
-%}
-
-{% capture search -%}
-  research/?search={% for alias in aliases %}"{{ alias }}" {% endfor %}
-{%- endcapture %}
-
-<p class="center">
-  <a href="{{ search | relative_url }}">
-    Search for {{ page.name | default: page.title }}'s papers on the Research page
-  </a>
-</p>
-
-{% capture search -%}
-  news/?search={{ page.name }}
-{%- endcapture %}
-
-<!--
-<p class="center">
-  <a href="{{ search | relative_url }}">
-    See {{ page.name | default: page.title }}'s posts in Lab News
-  </a>
-</p>
--->
+{%- for m in site.members -%}{%- if m.url == page.url -%}{%- assign here = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign before = here | minus: 1 -%}{%- assign after = here | plus: 1 -%}
+{%- comment -%} the two names of a neighbour, each on its own line {%- endcomment -%}
+<nav class="band band--tight after" aria-label="其他成員 Other members"><div class="wrap member-next">
+  {%- if before >= 0 -%}{%- assign m = site.members[before] -%}{%- include member-names.html name=m.name -%}<a href="{{ m.url | relative_url }}">{% include icon.html icon="arrow-left" %}{% include team/face.html of=m width="52px" %}<span class="member-name">{% if name_zh != "" %}<span lang="zh-Hant">{{ name_zh }}</span> {% endif %}<span lang="en">{{ name_en }}</span></span></a>{%- else -%}<span></span>{%- endif -%}
+  {%- if after < site.members.size -%}{%- assign m = site.members[after] -%}{%- include member-names.html name=m.name -%}<a href="{{ m.url | relative_url }}"><span class="member-name">{% if name_zh != "" %}<span lang="zh-Hant">{{ name_zh }}</span> {% endif %}<span lang="en">{{ name_en }}</span></span>{% include team/face.html of=m width="52px" %}{% include icon.html icon="arrow-right" %}</a>{%- endif -%}
+</div></nav>

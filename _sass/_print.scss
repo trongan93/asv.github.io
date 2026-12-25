@@ -1,0 +1,28 @@
+@media print {
+  @page { margin: 18mm 16mm; }
+  // bars are colour without a word: they are printed also where the browser leaves out all grounds
+  .bar, .funders button::before, .funders button::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, [data-dark] {
+    --bg: #fff; --p1: #fff; --p2: #fff; --ink: #000; --mid: #333; --low: #555; --hl: #ccc; --hl2: #888; --ac: #000; --edge: transparent; --drop: none; color-scheme: light;
+  }
+  body { font-size: 10.5pt; line-height: 1.5; }
+  main nav, .site-header, .menu, .theme-pop, .tip, .stage, .skip-link, .field, .seg, .chips, .tool, .btns, .opening-tools, .search-info, .js-only, .btn:not(a), .tool-btn, .fig-act, .copy, .rec-copy, .excerpt-more, .search-none, input[type="range"], summary > .icon, iframe { display: none !important; }
+  main, .band, .opening, main > section { padding-top: 0 !important; }
+  .band + .band { margin-top: 10mm; }
+  .opening { display: block !important; min-height: 0 !important; padding-bottom: 8mm !important; overflow: visible; }
+  .opening-in, .opening-lead { display: block !important; > * + * { margin-top: 3mm !important; } }
+  .article-top > .cover { margin: 5mm 0 0 !important; }
+  .shot .shot-row { margin-inline: 0 !important; }      // on a narrow sheet not beyond the text
+  .papers { display: block !important; }          // its rail of filters is left out
+  // everything that the screen cuts short, in full
+  .excerpt { max-height: none !important; mask: none !important; }
+  .paper :is(.row-title, .row-sub, .row-side, .row-venue), .row-side { display: block !important; -webkit-line-clamp: none !important; overflow: visible !important; }
+  .display { font-size: 30pt; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  .group-head { display: block !important; grid-column: 1 / -1; } .group-head, .group-head > *, .group-sum { break-inside: avoid; break-after: avoid; }      // the name of a group and its line of numbers stay with the first row
+  figure, tr, .panel, .row, li { break-inside: avoid; }
+  // lower than their width asks for: whole, not pressed. Portraits and covers have a rule of their own
+  img { max-height: 110mm; object-fit: contain; object-position: 0 50%; }
+  // the address behind a link in running text
+  .prose a[href^="http"]:not([class])::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; overflow-wrap: anywhere; }
+}

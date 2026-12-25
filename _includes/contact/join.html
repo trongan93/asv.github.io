@@ -1,0 +1,12 @@
+{%- comment -%} 加入我們 Join Us: heading, Chinese, English (3 + 4 + 5) from join-us-note.html, then the ways on. {%- endcomment -%}
+<section class="band join" id="join"><div class="wrap">
+<div class="join-in">
+<h2 class="duo"><span lang="zh-Hant">加入我們</span> <span lang="en">Join Us</span></h2>
+{% include join-us-note.html %}
+</div>
+</div></section>
+<nav class="onward" aria-label="其他頁面 Other pages"><div class="wrap">
+<a href="{{ "/team/" | relative_url }}"><span class="onward-pic">{% include pic.html src="/images/lab-team.webp" alt="" sizes="(max-width: 700px) 100vw, 440px" %}</span><span class="onward-name"><span lang="zh-Hant">成員</span> <span lang="en">Team</span>{% include icon.html icon="arrow-right" %}</span></a>
+<a href="{{ "/projects/" | relative_url }}"><span class="onward-pic">{% include pic.html src="/images/blogs/2026-12-05-tsu-2026-booth-poster.jpg" alt="" sizes="(max-width: 700px) 100vw, 440px" %}</span><span class="onward-name"><span lang="zh-Hant">計畫</span> <span lang="en">Projects</span>{% include icon.html icon="arrow-right" %}</span></a>
+<a href="{{ "/courses/" | relative_url }}"><span class="onward-pic">{% include pic.html src="/images/blogs/2026-11-17-aggies-in-taiwan-class-lecture.jpg" alt="" sizes="(max-width: 700px) 100vw, 440px" %}</span><span class="onward-name"><span lang="zh-Hant">課程</span> <span lang="en">Courses</span>{% include icon.html icon="arrow-right" %}</span></a>
+</div></nav>

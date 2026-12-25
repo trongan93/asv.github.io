@@ -1,0 +1,18 @@
+{%- comment -%}
+  One group of the table: heading, time axis, number of programs and records, then the rows program by program.
+  Usage: {% include projects/group.html id="onboard-ai" name=html records=list amounts=true %}
+{%- endcomment -%}
+{%- assign group_ids = include.records | map: "program" | uniq -%}
+<section class="group" data-search-group{% if include.amounts %} data-kind="{{ include.id }}"{% endif %} aria-labelledby="kind-{{ include.id }}">
+<div class="group-lines" aria-hidden="true"><div>
+{%- assign ax_last = ax_n | minus: 1 | divided_by: 12 -%}
+{%- for i in (0..ax_last) -%}<i style="left:{{ i | times: 1200.0 | divided_by: ax_n | round: 3 }}%"></i>{%- endfor -%}
+</div></div>
+<div class="group-head">
+<h3 id="kind-{{ include.id }}">{{ include.name }}</h3>
+{% include projects/axis.html %}
+<p class="group-sum tex2jax_ignore"><span>{{ group_ids.size }} program{% if group_ids.size != 1 %}s{% endif %}{% if include.records.size != group_ids.size %} · {{ include.records.size }} records{% endif %}</span>
+{%- if include.amounts -%}{%- assign group_total = 0 -%}{%- for g in include.records -%}{%- assign group_total = group_total | plus: g.amount -%}{%- endfor -%}<span class="dot"> · </span><b>NT${% include number.html value=group_total %}</b>{%- endif -%}</p>
+</div>
+{% for id in group_ids %}{% assign records = include.records | where: "program", id %}{% include projects/program.html records=records %}{% endfor %}
+</section>

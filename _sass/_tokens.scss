@@ -1,0 +1,88 @@
+// Colours, sizes and speeds of the site. Everything else takes its values from here.
+// Any element can carry data-dark: a dark panel inside a light page gets the dark colours.
+
+[data-dark="true"] {
+  color-scheme: dark;
+  --bg: #050608;
+  --p1: #0b0d10;                       // panel, lower end
+  --p2: #101317;                       // panel, upper end
+  --ink: #eceef1;                      // text
+  --mid: #a0a6ae;                      // second voice, captions
+  --low: #7a818b;                      // least important text; still AA on --bg and --p1
+  --hl: rgba(214, 226, 240, .10);      // hairline
+  --hl2: rgba(214, 226, 240, .26);     // stronger hairline: outer lines, buttons
+  --rim: rgba(214, 226, 240, .46);     // around a field to write in: 3:1 against the page
+  --ac: #9cc3e6;                       // the one accent
+  --edge: rgba(255, 255, 255, .075);   // light along the top of a panel
+  --ok: #8fc7a6;
+  --warn: #dcb27a;
+  --drop: 0 0 0 transparent;
+  // one quiet colour per research theme, for thin marks only
+  --k-onboard-ai: #d3b98c;
+  --k-sar-fusion: #9cc3e6;
+  --k-detection-tracking: #8cc6bb;
+  --k-comms-security: #b5add9;
+}
+
+[data-dark="false"] {
+  color-scheme: light;
+  --bg: #eef0f2;
+  --p1: #f8f9fa;
+  --p2: #ffffff;
+  --ink: #101418;
+  --mid: #48515b;
+  --low: #5f6974;
+  --hl: rgba(16, 24, 34, .10);
+  --hl2: rgba(16, 24, 34, .28);
+  --rim: rgba(16, 24, 34, .52);
+  --ac: #1f5f94;
+  --edge: #ffffff;
+  --ok: #2c6b48;
+  --warn: #85561a;
+  --drop: 0 24px 48px -32px rgba(16, 24, 34, .35);
+  --k-onboard-ai: #805f1e;
+  --k-sar-fusion: #1f5f94;
+  --k-detection-tracking: #1d6c60;
+  --k-comms-security: #5b4d9b;
+}
+
+:root {
+  --font: "Hanken Grotesk", "Hanken Arial", "Hanken Roboto", "PingFang TC", "Noto Sans TC Lab", "Noto Sans TC", "Microsoft JhengHei", sans-serif;      // _fonts.scss
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, "PingFang TC", "Noto Sans TC Lab", monospace;
+
+  --t-display: clamp(52px, 7.6vw, 124px);
+  --t-display-zh: clamp(22px, 2.2vw, 34px);
+  --t-h2: clamp(28px, 3.4vw, 50px);
+  --t-h2-zh: clamp(16px, 1.35vw, 20px);
+  --t-h3: clamp(20px, 1.6vw, 25px);
+  --t-body: clamp(16px, 15.4px + .12vw, 17px);
+  // one step for each voice; sizes between them only blur
+  --t-note: 13px;                      // figures, axes, credits
+  --t-small: 14px;                     // captions, tags, buttons
+  --t-second: 15.5px;                  // second voice, text in panels
+  --t-row: 17px;                       // title of a row
+
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4.2vw, 60px);
+  --gap: clamp(16px, 1.8vw, 28px);
+  --unit: calc((100% - 11 * var(--gap)) / 12);      // one of the twelve columns of .grid; seven of them: calc(7 * var(--unit) + 6 * var(--gap))
+  --band: clamp(72px, 8.6vw, 128px);   // space above a band
+  --foot: clamp(64px, 6.6vw, 96px);    // space between the last block of a page and the footer
+  --r: 3px;
+
+  --head-top: 84px;                    // header at the top of a page
+  --head: 60px;                        // header after scrolling: sticky things stand below this
+  --scale: 0px;                        // height of the measuring scale, where a page has one
+
+  --fast: 160ms;                       // a state changes
+  --move: 280ms;                       // something moves
+  --panel: 480ms;                      // a panel opens, the theme changes
+  --scene: 900ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  @media (min-width: 1680px) { --wrap: 1400px; }
+  @media (max-width: 1040px) { --head-top: 68px; --head: 56px; }
+  @media (max-width: 600px) { --head-top: 64px; --head: 54px; }
+  @media (prefers-reduced-motion: reduce) { --fast: 0s; --move: 0s; --panel: 0s; --scene: 0s; }
+}
+:root:has(.scale) { --scale: 46px; }

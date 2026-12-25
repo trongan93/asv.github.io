@@ -1,0 +1,338 @@
+{
+ "version": 3,
+ "cloudFloor": 0.045,
+ "cloudSolid": 0.7,
+ "note": "equirectangular, first row north, first column west edge of bbox [west, south, east, north]; levels from large to small; see README.md",
+ "channels": {
+  "day": "sRGB colour of the ground, no light, no air in it",
+  "clouds": "grey, code 0..1 = max(0, value/255 - cloudFloor) / (1 - cloudFloor): 0..cloudSolid = thickness, cloudSolid..1 = brightness of the top of solid cloud; the floor removes the faint film that the codec leaves on open sea",
+  "lights": "grey, brightness = (value/255)^2",
+  "water": "grey, value/255 = share of water in the pixel (sea, lakes, rivers)"
+ },
+ "earth": {
+  "bbox": [
+   -180,
+   -90,
+   180,
+   90
+  ],
+  "wrapX": true,
+  "day": [
+   {
+    "src": "day_8k.avif",
+    "w": 8192,
+    "h": 4096,
+    "bytes": 854155
+   },
+   {
+    "src": "day_4k.avif",
+    "w": 4096,
+    "h": 2048,
+    "bytes": 324290
+   },
+   {
+    "src": "day_2k.avif",
+    "w": 2048,
+    "h": 1024,
+    "bytes": 117243
+   }
+  ],
+  "clouds": [
+   {
+    "src": "clouds_8k.avif",
+    "w": 8192,
+    "h": 4096,
+    "bytes": 1586366
+   },
+   {
+    "src": "clouds_4k.avif",
+    "w": 4096,
+    "h": 2048,
+    "bytes": 521834
+   },
+   {
+    "src": "clouds_2k.avif",
+    "w": 2048,
+    "h": 1024,
+    "bytes": 243962
+   }
+  ],
+  "lights": [
+   {
+    "src": "lights_8k.avif",
+    "w": 8192,
+    "h": 4096,
+    "bytes": 321560
+   },
+   {
+    "src": "lights_4k.avif",
+    "w": 4096,
+    "h": 2048,
+    "bytes": 130307
+   },
+   {
+    "src": "lights_2k.avif",
+    "w": 2048,
+    "h": 1024,
+    "bytes": 44402
+   }
+  ],
+  "water": [
+   {
+    "src": "water_4k.avif",
+    "w": 4096,
+    "h": 2048,
+    "bytes": 183003
+   },
+   {
+    "src": "water_2k.avif",
+    "w": 2048,
+    "h": 1024,
+    "bytes": 77015
+   }
+  ]
+ },
+ "regions": [
+  {
+   "id": "ea",
+   "bbox": [
+    100,
+    5,
+    145,
+    45
+   ],
+   "feather": 2.0,
+   "day": [
+    {
+     "src": "ea_day_4k.avif",
+     "w": 4096,
+     "h": 4096,
+     "bytes": 374006
+    },
+    {
+     "src": "ea_day_2k.avif",
+     "w": 2048,
+     "h": 2048,
+     "bytes": 137373
+    }
+   ],
+   "clouds": [
+    {
+     "src": "ea_clouds_4k.avif",
+     "w": 4096,
+     "h": 4096,
+     "bytes": 692694
+    },
+    {
+     "src": "ea_clouds_2k.avif",
+     "w": 2048,
+     "h": 2048,
+     "bytes": 283398
+    }
+   ],
+   "lights": [
+    {
+     "src": "ea_lights_4k.avif",
+     "w": 4096,
+     "h": 4096,
+     "bytes": 343888
+    },
+    {
+     "src": "ea_lights_2k.avif",
+     "w": 2048,
+     "h": 2048,
+     "bytes": 144834
+    }
+   ],
+   "water": [
+    {
+     "src": "ea_water_4k.avif",
+     "w": 4096,
+     "h": 4096,
+     "bytes": 135847
+    },
+    {
+     "src": "ea_water_2k.avif",
+     "w": 2048,
+     "h": 2048,
+     "bytes": 73343
+    }
+   ]
+  },
+  {
+   "id": "tw",
+   "bbox": [
+    119,
+    21,
+    123,
+    26
+   ],
+   "feather": 0.3,
+   "day": [
+    {
+     "src": "tw_day_2k.avif",
+     "w": 2048,
+     "h": 2560,
+     "bytes": 99763
+    },
+    {
+     "src": "tw_day_1k.avif",
+     "w": 1024,
+     "h": 1280,
+     "bytes": 38520
+    }
+   ],
+   "clouds": [
+    {
+     "src": "tw_clouds_2k.avif",
+     "w": 2048,
+     "h": 2560,
+     "bytes": 92743
+    },
+    {
+     "src": "tw_clouds_1k.avif",
+     "w": 1024,
+     "h": 1280,
+     "bytes": 46790
+    }
+   ],
+   "lights": [
+    {
+     "src": "tw_lights_2k.avif",
+     "w": 2048,
+     "h": 2560,
+     "bytes": 58278
+    },
+    {
+     "src": "tw_lights_1k.avif",
+     "w": 1024,
+     "h": 1280,
+     "bytes": 31720
+    }
+   ],
+   "water": [
+    {
+     "src": "tw_water_2k.avif",
+     "w": 2048,
+     "h": 2560,
+     "bytes": 29437
+    },
+    {
+     "src": "tw_water_1k.avif",
+     "w": 1024,
+     "h": 1280,
+     "bytes": 14380
+    }
+   ]
+  }
+ ],
+ "moon": {
+  "bbox": [
+   -180,
+   -90,
+   180,
+   90
+  ],
+  "wrapX": true,
+  "radiusKm": 1737.4,
+  "color": [
+   {
+    "src": "moon_color_8k.avif",
+    "w": 8192,
+    "h": 4096,
+    "bytes": 963186
+   },
+   {
+    "src": "moon_color_4k.avif",
+    "w": 4096,
+    "h": 2048,
+    "bytes": 572220
+   },
+   {
+    "src": "moon_color_2k.avif",
+    "w": 2048,
+    "h": 1024,
+    "bytes": 188981
+   }
+  ],
+  "height": {
+   "lo": {
+    "src": "moon_h_lo.webp",
+    "w": 512,
+    "h": 256,
+    "bytes": 186726
+   },
+   "hi": [
+    {
+     "src": "moon_h_hi_4k.avif",
+     "w": 4096,
+     "h": 2048,
+     "bytes": 1170342
+    },
+    {
+     "src": "moon_h_hi_2k.avif",
+     "w": 2048,
+     "h": 1024,
+     "bytes": 540372
+    }
+   ],
+   "min": -9200.0,
+   "max": 10900.0,
+   "residual": 3500,
+   "decode": "metres = min + (R*256+G)/65535*(max-min)  [decode lo to float first, then filter linearly]  +  sign(d)*d*d*residual, d = hi/127.5-1"
+  },
+  "patches": [
+   {
+    "id": "tycho",
+    "name": "Tycho and Clavius",
+    "bbox": [
+     -27,
+     -62,
+     5,
+     -30
+    ],
+    "feather": 2.0,
+    "kmPerPixel": 0.474,
+    "tycho": [
+     -43.3,
+     -11.4
+    ],
+    "clavius": [
+     -58.4,
+     -14.4
+    ],
+    "color": {
+     "src": "moon_patch_color.avif",
+     "w": 2048,
+     "h": 2048,
+     "bytes": 217403
+    },
+    "height": {
+     "lo": {
+      "src": "moon_patch_h_lo.webp",
+      "w": 256,
+      "h": 256,
+      "bytes": 86158
+     },
+     "hi": {
+      "src": "moon_patch_h_hi.avif",
+      "w": 2048,
+      "h": 2048,
+      "bytes": 438458
+     },
+     "min": -9200.0,
+     "max": 10900.0,
+     "residual": 3500,
+     "wrapX": false
+    }
+   }
+  ]
+ },
+ "stars": {
+  "src": "stars.bin",
+  "count": 9096,
+  "bytes": 109152,
+  "stride": 12,
+  "layout": "little endian: int16 x,y,z (/32767, J2000 equatorial: x to RA 0h, y to RA 6h, z to north pole); uint16 mag: V = value/1000-2; uint8 r,g,b (linear light, brightest channel 255); uint8 B-V: value/100-0.5; sorted bright to faint"
+ }
+}

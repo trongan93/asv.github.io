@@ -1,0 +1,42 @@
+{%- comment -%}
+  All publications: a rail with search, years, kinds and the two views, and the list. Works through assets/js/parts/filters.js
+  (search, year, kind) and assets/js/pages/research.js. Addresses: ?search= ?year= ?kind= ?view=figures, #pub-2025 a year, #paper-<doi> a paper.
+{%- endcomment -%}
+{%- assign pubs = site.data.citations | where_exp: "c", "c.publisher != blank" -%}
+{%- assign by_year = pubs | where_exp: "c", "c.date != blank" | group_by_exp: "c", "c.date | date: '%Y'" | sort: "name" | reverse -%}
+{%- assign most = 1 -%}{%- for y in by_year -%}{%- if y.items.size > most -%}{%- assign most = y.items.size -%}{%- endif -%}{%- endfor -%}
+{%- assign with_figure = pubs | map: "image" | compact -%}
+<div class="papers-head">
+<h2 class="duo"><span lang="zh-Hant">全部著作</span> <span lang="en">All Publications</span></h2>
+<p><span lang="zh-Hant">依年份排列，共 {{ pubs.size }} 篇。</span><span lang="en">{{ pubs.size }} publications, newest first. Filter by title, author, or venue.</span></p>
+</div>
+<div class="papers" data-view="list">
+<div class="rail" lang="zh-Hant" data-ui>
+<div class="rail-top">
+{% include search-box.html placeholder="標題、作者 Title, author" %}
+<button class="btn s rail-open js-only" type="button" aria-expanded="false" aria-controls="rail-more">{% include icon.html icon="sliders" %}<span>篩選 Filter</span><b data-hits hidden></b></button>
+</div>
+{% include search-info.html %}
+<div class="rail-more" id="rail-more">
+<nav class="years" data-filter="year" aria-label="年份 Year" style="--most:{{ most }}">
+{%- assign rising = by_year | reverse -%}
+{% for y in rising %}<a href="#pub-{{ y.name }}" data-value="{{ y.name }}" style="--n:{{ y.items.size }};--m:{{ y.items.size }}"><i aria-hidden="true"></i><span class="year"><span>{{ y.name | slice: 0, 2 }}</span>{{ y.name | slice: 2, 2 }}</span><small>{{ y.items.size }}</small></a>
+{% endfor %}</nav>
+<div class="kinds chips js-only" data-filter="kind" role="group" aria-label="類型 Kind"><button class="chip" type="button" data-value="">全部 All</button><button class="chip" type="button" data-value="journal">期刊 Journal</button><button class="chip" type="button" data-value="conference">研討會 Conference</button></div>
+<fieldset class="views seg wide js-only"><legend class="sr">檢視 View</legend><label><input type="radio" name="view" value="list" checked><span>清單 List</span></label><label><input type="radio" name="view" value="figures"><span>圖 Figures</span></label></fieldset>
+<p class="views-note" hidden><span lang="zh-Hant"><span data-figures>{{ with_figure.size }}</span> 篇有圖</span> <span lang="en"><span data-figures>{{ with_figure.size }}</span> with figures</span></p>
+</div>
+</div>
+<div class="list">
+{%- comment -%} The years after the first 20 papers are folded away by the script until they are asked for {%- endcomment -%}
+{% assign before = 0 %}{% assign old = 0 %}{% for y in by_year %}{% if before >= 20 %}{% assign old = old | plus: y.items.size %}{% endif %}<h3 class="year-head" id="pub-{{ y.name }}"{% if before >= 20 %} data-old{% endif %}>{{ y.name }} <span class="year-count" lang="en"><span data-shown>{{ y.items.size }}</span> publication{% if y.items.size != 1 %}<span data-plural>s</span>{% endif %}</span></h3>
+<div class="year-rows" data-search-group{% if before >= 20 %} data-old{% endif %}>
+{% assign items = y.items | sort: "date" | reverse %}{% for c in items %}{% include research/paper.html c=c %}
+{% endfor %}</div>
+{% assign before = before | plus: y.items.size %}{% endfor %}{% if old > 0 %}<button class="btn older js-only" type="button"><span lang="zh-Hant">更早的 {{ old }} 篇 Show {{ old }} earlier</span>{% include icon.html icon="angle-down" %}</button>{% endif %}
+<div class="none" hidden>
+<p><span lang="zh-Hant">沒有符合的著作</span> <span lang="en">No matching publications</span></p>
+<a class="more" href="https://orcid.org/{{ site.links.orcid }}" target="_blank" rel="noopener">{% include icon.html icon="orcid" %}<span>ORCID</span>{% include icon.html icon="arrow-up-right" %}</a>
+</div>
+</div>
+</div>

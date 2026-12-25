@@ -17,8 +17,8 @@ layout: post
 
 We are deeply grateful to the two EMI (English as a Medium of Instruction) advisors from The Pennsylvania State University, USA—**Dr. Jacob Rieker** and **Dr. Meredith Doran**—for their dedicated one-on-one coaching sessions throughout the semester. Their expert support significantly enhanced the quality and delivery of our graduate-level course:
 
-> 🎓 [任務與系統設計、驗證與確認 Mission and System Design, Verification and Validation](https://istudy.ntut.edu.tw/info/10096524)  
-> 📘 國立臺北科技大學太空系統工程研究所研究生核心課程  
+> [任務與系統設計、驗證與確認 Mission and System Design, Verification and Validation](https://istudy.ntut.edu.tw/info/10096524)  
+> 國立臺北科技大學太空系統工程研究所研究生核心課程  
 > A core course for graduate students at the Institute of Aerospace and System Engineering, National Taipei University of Technology (NTUT)
 
 透過他們的輔導，我們學會設計更具吸引力的課堂活動，並鼓勵學生主動參與。他們的指導讓我們更深入地反思自己的教學方式，也啟發我們為本地學生打造更包容、以學習者為中心的 EMI 學習環境。

@@ -1,0 +1,37 @@
+// One member. Layout: _layouts/member.html, portrait: _includes/team/face.html
+[data-page="member"] {
+  .member { padding-top: calc(var(--head-top) + clamp(12px, 2vw, 28px)); }
+  // a card: the photograph fills its left end, words and links beside it
+  .member-card { display: grid; grid-template: 1fr auto / clamp(232px, 25vw, 312px) minmax(0, 1fr); overflow: hidden; }
+  .member-photo { grid-row: span 2; .face { height: 100%; aspect-ratio: auto; min-height: clamp(290px, 31vw, 390px); border-radius: 0; } }
+  // a file of few pixels stays small
+  .member-photo--small { padding: clamp(24px, 3vw, 40px) 0 0 clamp(24px, 3vw, 44px); .face { width: 176px; height: 220px; min-height: 0; border-radius: 2px; } }
+  .member-who { min-width: 0; padding: clamp(24px, 3vw, 40px) clamp(24px, 3.6vw, 52px) 24px; }
+  h1 { margin-top: clamp(16px, 2.2vw, 32px); font-size: clamp(34px, 4.5vw, 64px); font-weight: 200; line-height: 1.12; [lang|="zh"] { font-weight: 200 !important; letter-spacing: .04em !important; line-height: 1.2 !important; } [lang="en"] { font-size: clamp(18px, 1.8vw, 26px) !important; } [lang="en"]:only-child { margin: 0; font-size: 1em !important; font-weight: 200; color: var(--ink); letter-spacing: -.035em; } }
+  .member-role { margin-top: 16px; font-size: var(--t-second); line-height: 1.6; }
+  .member-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin: 0 clamp(24px, 3.6vw, 52px); padding: 14px 0 18px; border-top: 1px solid var(--hl); font-size: var(--t-small); }
+  .member-search { text-align: left; }
+  .text { padding-top: clamp(32px, 3.6vw, 52px); }
+  .text > .twin { column-gap: clamp(32px, 6vw, 88px); }
+  .member-list { margin-top: clamp(48px, 5vw, 72px); h2 { margin-bottom: 20px; font-size: clamp(22px, 2vw, 28px); } }
+  @media (min-width: 1000px) {
+    .member-split { display: grid; grid-template-columns: calc(7 * var(--unit) + 6 * var(--gap)) minmax(0, 1fr); gap: 0 var(--gap);
+      .member-papers { position: sticky; top: calc(var(--head) + 28px); align-self: start; margin-top: 0; padding-top: clamp(32px, 3.6vw, 52px); padding-left: clamp(16px, 2.4vw, 40px); a { grid-template-columns: minmax(0, 1fr); padding: 13px 0 14px; } .paper-title { font-size: var(--t-second); } } }
+  }
+  .papers { border-top: 1px solid var(--hl2); li { margin: 0; } a { display: grid; grid-template-columns: 78px minmax(0, 1fr) minmax(0, 260px); gap: 4px 24px; padding: 17px 0; border-bottom: 1px solid var(--hl); font-size: var(--t-small); line-height: 1.5; color: var(--mid); &:hover .paper-title { color: var(--ac); } } .paper-title { font-size: var(--t-row); line-height: 1.45; color: var(--ink); transition: color var(--fast); } }
+  .member-next { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; a { display: flex; align-items: center; gap: 14px; min-width: 0; font-size: var(--t-second); line-height: 1.35; transition: color var(--fast); &:hover { color: var(--ac); } } a:last-child { text-align: right; } .face { flex: none; width: 48px; } .icon { flex: none; color: var(--low); } }
+  .member-name > span { display: block; } .member-name > [lang="en"]:not(:only-child) { font-size: var(--t-small); color: var(--mid); }
+  @media (max-width: 700px) {
+    // photo and name side by side, the links under both
+    .member-card { grid-template: auto auto / minmax(0, 38%) minmax(0, 1fr); }
+    .member-photo { grid-row: auto; .face { min-height: 210px; } }
+    .member-photo--small { padding: 20px 0 20px 20px; .face { width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
+    .member-who { padding: 18px 18px 20px; }
+    .member-back { display: none; }
+    h1 { margin-top: 0; font-size: 33px; [lang="en"] { font-size: var(--t-row) !important; } [lang="en"]:only-child { font-size: 29px !important; } }
+    .member-role { margin-top: 12px; font-size: var(--t-second); }
+    .member-links { grid-column: 1 / -1; margin-inline: 18px; }
+    .papers a { grid-template-columns: 1fr; }
+    .member-next { gap: 12px; a { gap: 10px; .icon { display: none; } } .member-name > [lang="en"] { font-size: var(--t-note); } }
+  }
+}

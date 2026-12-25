@@ -1,0 +1,18 @@
+{%- comment -%}
+  Two or more pictures of exactly the same place, compared by dragging (assets/js/parts/compare.js).
+  Usage:
+    {% include compare.html path="/assets/img/compare/" scenes="water-1" layers="a:有雲光學:Cloudy optical;c:重建結果:Reconstructed" start="a,c" zh="..." en="..." %}
+  The files are <path><scene>-<layer>.webp. Several scenes: "clouds-50-1:雲量約 50%:~50% cloud;clouds-100-1:..."
+  Only for pictures that really cover the same ground, pixel for pixel. Without a script they stand side by side.
+{%- endcomment -%}
+{%- assign cp_scenes = include.scenes | split: ";" -%}
+{%- assign cp_layers = include.layers | split: ";" -%}
+{%- assign cp_first = cp_scenes[0] | split: ":" | first -%}
+<figure class="compare" data-part data-path="{{ include.path | relative_url }}" data-start="{{ include.start }}"{% if cp_scenes.size > 1 %} data-scenes="{{ include.scenes }}"{% endif %}>
+<div class="compare-view">
+{%- for l in cp_layers -%}{%- assign p = l | split: ":" -%}
+<img src="{{ include.path | relative_url }}{{ cp_first }}-{{ p[0] }}.webp" data-key="{{ p[0] }}" data-zh="{{ p[1] }}" data-en="{{ p[2] }}" alt="{{ p[1] }} {{ p[2] }}" loading="lazy">
+{%- endfor -%}
+</div>
+{%- if include.zh -%}<figcaption><span lang="zh-Hant">{{ include.zh }}</span><span lang="en">{{ include.en }}</span></figcaption>{%- endif -%}
+</figure>

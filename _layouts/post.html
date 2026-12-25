@@ -1,28 +1,39 @@
 ---
 layout: default
+bands: true
 ---
-
-{% include section.html background=page.image %}
-
-{% if page.news_category %}
-  <div class="news-kicker center">{% include news-badge.html category=page.news_category %}</div>
-{% endif %}
-
-<h1 class="center">{% include bilingual-title.html title=page.title %}</h1>
-
-{%
-  include post-info.html
-  author=page.author
-  member=page.member
-  published=page.date
-  updated=page.last_modified_at
-  tags=page.tags
-%}
-
-{% include section.html %}
-
-{{ content }}
-
-{% include section.html %}
-
+{%- comment -%}
+  A post. Its text is plain Markdown; `article` (_plugins/article.rb) gives it the reading layout.
+  Front matter: title "中文 | English", description, image, news_category, tags, date; cover: plate shows a poster or a paper whole.
+{%- endcomment -%}
+{%- assign body = content | article: page.title, page.image -%}
+{%- assign list = body | headings -%}
+{%- assign size = page.image | image_size -%}
+{%- assign again = false -%}{%- if page.image and body contains page.image -%}{%- assign again = true -%}{%- endif -%}
+{%- assign ratio = 1.5 -%}
+{%- if size -%}{%- assign ratio = size[0] | times: 1.0 | divided_by: size[1] -%}{%- endif -%}
+<script>try { document.documentElement.dataset.read = sessionStorage.getItem("read") || "both" } catch {}</script>
+<article class="article">
+  <header class="article-head{% if ratio > 2.5 %} article-head--wide{% if again %} article-head--again{% endif %}{% endif %}">
+    <div class="wrap article-top">
+      <div class="article-title">
+        {% include news-badge.html category=page.news_category %}
+        <h1>{% include bilingual-title.html title=page.title %}</h1>
+      </div>
+      {% assign alt = content | picture_alt: page.image, page.title %}{% include cover.html of=page hero=true main=true alt=alt %}
+    </div>
+    <div class="wrap article-bar">
+      {% include post-info.html author=page.author published=page.date updated=page.updated %}
+      {% if body contains 'class="twin"' %}{% include article-languages.html %}{% endif %}
+    </div>
+  </header>
+  <div class="wrap article-body">
+    <div class="rail"><div class="rail-stick">
+      {% if list.size > 1 %}{% assign two = false %}{% if list.size > 4 and body contains 'class="twin"' %}{% assign two = true %}{% endif %}{% include article-contents.html headings=list languages=two %}{% endif %}
+      {% include article-pictures.html body=body headings=list %}
+      {% if page.tags.size > 0 %}<div class="rail-tags"><p class="rail-h"><span lang="zh-Hant">關鍵字</span> <span lang="en">Keywords</span></p>{% include tags.html tags=page.tags link="news/" %}</div>{% endif %}
+    </div></div>
+    <div class="prose text">{{ body }}</div>
+  </div>
+</article>
 {% include post-nav.html post=page %}

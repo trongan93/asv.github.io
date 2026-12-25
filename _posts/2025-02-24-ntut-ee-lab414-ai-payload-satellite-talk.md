@@ -35,9 +35,9 @@ The talk, **"Enhancing Satellite Data Compression and Remote Sensing with AI-Dri
 
 Thanks to the NTUT Department of Electrical Engineering and Lab 414 for the invitation and the engaging discussion with faculty and students.
 
-📷 更多活動照片請見 [北科大電機系 Lab 414 相簿](https://sites.google.com/view/ntuteelab414/更多/相簿-gallery/1132-以人工智慧驅動之酬載提升衛星數據壓縮與遙感技術)。
+更多活動照片請見 [北科大電機系 Lab 414 相簿](https://sites.google.com/view/ntuteelab414/更多/相簿-gallery/1132-以人工智慧驅動之酬載提升衛星數據壓縮與遙感技術)。
 
-📷 More event photos are available on the [NTUT EE Lab 414 gallery page](https://sites.google.com/view/ntuteelab414/更多/相簿-gallery/1132-以人工智慧驅動之酬載提升衛星數據壓縮與遙感技術).
+More event photos are available on the [NTUT EE Lab 414 gallery page](https://sites.google.com/view/ntuteelab414/更多/相簿-gallery/1132-以人工智慧驅動之酬載提升衛星數據壓縮與遙感技術).
 
 ---
 

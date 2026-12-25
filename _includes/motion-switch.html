@@ -1,0 +1,6 @@
+{%- comment -%}
+  Do the scenes move by themselves? Beside the choice of the appearance: in the footer and in the note under the header's switch.
+  Kept for as long as the tab is open (head-script.html: html[data-motion="off"]); behaviour in assets/js/site.js, looks in _sass/_forms.scss.
+  Where the device asks for less motion it stands at "off" and cannot be changed.
+{%- endcomment -%}
+<label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>

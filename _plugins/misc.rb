@@ -1,5 +1,6 @@
 require 'liquid'
 require 'html-proofer'
+require 'set'
 
 module Jekyll
   module MiscFilters
@@ -35,6 +36,12 @@ module Jekyll
         end
       end
       return data
+    end
+
+    # Chinese characters of a page that the font of the site does not have (_data/font.yaml)
+    def characters_beyond(html, known)
+      @known_characters ||= known.to_s.chars.to_set
+      html.to_s.scan(/[\u2E80-\u{3FFFF}&&[^\uFE00-\uFE0F]]/).uniq.reject { |c| @known_characters.include?(c) }.join
     end
 
     # from css text, find font family definitions and construct google font url

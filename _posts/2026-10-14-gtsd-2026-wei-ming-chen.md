@@ -11,7 +11,7 @@ redirect_from:
 layout: post
 ---
 
-## 🎉 恭喜 陳韋銘 同學！｜Congratulations, Wei-Ming Chen!
+## 恭喜 陳韋銘 同學！｜Congratulations, Wei-Ming Chen!
 
 本實驗室成員 **陳韋銘（Wei-Ming Chen）** 於碩士班期間完成的研究，已在 **第 8 屆綠色科技與永續發展國際研討會（8th International Conference on Green Technology and Sustainable Development, GTSD 2026）** 順利發表，論文全文亦已收錄於 **IEEE Xplore** 數位圖書館。韋銘於 2026 年自北科大電子所取得碩士學位。
 
@@ -23,19 +23,19 @@ GTSD 2026 was hosted by **Ho Chi Minh City University of Technology and Engineer
 
 ---
 
-### 📄 論文資訊｜Paper Information
+### 論文資訊｜Paper Information
 
 > **A Bandwidth-Aware Edge-AI Framework for UAV Vehicle Detection and 900 MHz Result Transmission**
 >
 > **作者 Authors**：Wei-Ming Chen、Trong-An Bui（通訊作者 corresponding author）、Shu-Hong Chou、Zhao-Xian Hong、Hsin-Piao Lin、Rong-Terng Juang、Yang-Lang Chang、Pei-Jun Lee、Daniel Selva
 > **單位 Affiliations**：國立臺北科技大學 National Taipei University of Technology；國立臺灣科技大學 National Taiwan University of Science and Technology；美國德州農工大學 Texas A&M University
 
-🔗 **正式出版版本（IEEE Xplore）Published version**：[ieeexplore.ieee.org/document/11722514](https://ieeexplore.ieee.org/document/11722514)
-📥 **作者接受稿（PDF，可免費下載）Accepted manuscript (PDF, free to download)**：[下載 Download](/images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.pdf)
+**正式出版版本（IEEE Xplore）Published version**：[ieeexplore.ieee.org/document/11722514](https://ieeexplore.ieee.org/document/11722514)
+**作者接受稿（PDF，可免費下載）Accepted manuscript (PDF, free to download)**：[下載 Download](/images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.pdf)
 
 ---
 
-### 🛰 研究簡介｜About the Research
+### 研究簡介｜About the Research
 
 無人機越來越常用於交通監測與低空遙測，但傳統做法是把拍攝到的影像整段傳回地面站處理，在長距離或頻寬有限的鏈路上，彩色影像串流往往難以負荷。這項研究把車輛偵測搬到無人機上完成，只傳回處理後的結果，讓「邊緣 AI」的概念在小型無人機酬載上落地。
 
@@ -57,7 +57,7 @@ The team built a complete UAV-to-ground workflow: RGB image capture, onboard YOL
 
 ---
 
-### 📊 主要成果｜Key Results
+### 主要成果｜Key Results
 
 | 項目 Metric | 結果 Result |
 | --- | --- |
@@ -81,7 +81,7 @@ The system was evaluated on the DroneVehicle dataset. The results show that vehi
 
 ---
 
-### 🙏 致謝｜Acknowledgements
+### 致謝｜Acknowledgements
 
 本研究由 **國家科學及技術委員會**（計畫編號 114-2634-F-027-001-MBK、114-2221-E-027-030-MY2），以及 **教育部 UAAT「強化海事智慧與跨國合作之邊緣 AI 空中系統研發」計畫** 支持。
 

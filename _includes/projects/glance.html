@@ -1,0 +1,40 @@
+{%- comment -%}
+  The totals in one line, and under them the three kinds of award they are made of. The three amounts add up to the first total.
+  A funder is a button: it filters the table below (assets/js/parts/filters.js).
+{%- endcomment -%}
+<div class="glance-in panel tex2jax_ignore">
+<h2 class="duo" id="計畫概況-funding-at-a-glance"><span lang="zh-Hant">計畫概況</span> <span lang="en">Funding at a Glance</span></h2>
+<ul class="totals plain">
+<li><b class="total">NT${{ total | divided_by: 1000000.0 | round: 1 }}M</b> <a href="#note">Approved research funding</a>
+<span>NT${% include number.html value=total %} across all phases</span></li>
+<li><b class="total">{{ programs.size }}</b> <a href="#programs">Research programs</a>
+<span>{{ grants.size }} annual funding records · <span data-filter="status"><button type="button" data-value="active">{{ active.size }} active</button></span></span></li>
+<li data-filter="role"><b class="total">{{ as_pi.size }}</b> <button type="button" data-value="pi">Led as PI</button>
+<span><button type="button" data-value="co-pi">{{ programs.size | minus: as_pi.size }} as Co-PI</button></span></li>
+<li><b class="total">{{ disciplines.size }}</b> <button type="button" popovertarget="disciplines">Disciplines</button>
+<span>across {{ agencies.size }} funding agencies, aerospace to cybersecurity</span>
+<div class="disciplines" id="disciplines" popover><ul class="plain">
+{%- for d in disciplines -%}{%- assign one = grants | where: "discipline-en", d | first -%}
+<li><a href="?search=&quot;{{ d | url_encode }}&quot;"><span lang="zh-Hant">{{ one.discipline }}</span> <span lang="en">{{ d }}</span></a></li>
+{%- endfor -%}
+</ul></div></li>
+</ul>
+{%- assign nstc = grants | where: "agency", "NSTC" -%}
+{%- assign moe = grants | where: "agency", "MOE" -%}
+{%- assign industry = grants | where: "category", "industry" -%}
+{%- assign nstc_total = 0 -%}{%- for g in nstc -%}{%- assign nstc_total = nstc_total | plus: g.amount -%}{%- endfor -%}
+{%- assign moe_total = 0 -%}{%- for g in moe -%}{%- assign moe_total = moe_total | plus: g.amount -%}{%- endfor -%}
+{%- assign industry_total = 0 -%}{%- for g in industry -%}{%- assign industry_total = industry_total | plus: g.amount -%}{%- endfor -%}
+{%- assign share_a = 0 -%}
+<div class="funders" data-filter="agency" lang="zh-Hant" data-ui>
+{%- if nstc.size > 0 -%}{%- assign share_b = nstc_total | times: 100.0 | divided_by: total | plus: share_a | round: 3 -%}
+<button type="button" data-value="NSTC" style="--a:{{ share_a }}%;--b:{{ share_b }}%"><strong>國科會 NSTC</strong> <span>研究計畫 · Research subsidy</span> <b>NT${% include number.html value=nstc_total %}</b></button>
+{%- assign share_a = share_b -%}{%- endif -%}
+{%- if moe.size > 0 -%}{%- assign share_b = moe_total | times: 100.0 | divided_by: total | plus: share_a | round: 3 -%}
+<button type="button" data-value="MOE" style="--a:{{ share_a }}%;--b:{{ share_b }}%"><strong>教育部 MOE</strong> <span>國際合作 · UAAT–TAMUS collaboration</span> <b>NT${% include number.html value=moe_total %}</b></button>
+{%- assign share_a = share_b -%}{%- endif -%}
+{%- if industry.size > 0 -%}
+<button type="button" data-value="TASA" style="--a:{{ share_a }}%;--b:100%"><strong>國家太空中心 TASA</strong> <span>產學合作 · Industry–academia</span> <b>NT${% include number.html value=industry_total %}</b></button>
+{%- endif -%}
+</div>
+</div>

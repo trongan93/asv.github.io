@@ -1,0 +1,36 @@
+{%- comment -%}
+  One publication: a row that opens (_sass/_rows.scss), with the permanent address #paper-<doi>. In the other view the same element is a picture.
+  Usage: {% include research/paper.html c=record %}, an entry of _data/citations.yaml. The citations hold nothing but fields of the record.
+{%- endcomment -%}
+{%- assign c = include.c -%}
+{%- capture kind -%}{% include venue-kind.html venue=c.publisher %}{%- endcapture -%}
+{%- case kind -%}{%- when "Journal" -%}{%- assign kind_zh = "期刊" -%}{%- when "Conference" -%}{%- assign kind_zh = "研討會" -%}{%- when "Preprint" -%}{%- assign kind_zh = "預印本" -%}{%- else -%}{%- assign kind_zh = "" -%}{%- endcase -%}
+{%- assign doi = c.id | remove_first: "doi:" -%}
+{%- assign id = doi | slugify | prepend: "paper-" -%}
+{%- assign year = c.date | date: "%Y" -%}
+{%- assign names = c.authors | join: ", " | strip -%}
+{%- assign lb = "%7B" | url_decode -%}{%- assign rb = "%7D" | url_decode -%}{%- assign quote = '"' -%}
+{%- capture nl -%}&#10;{%- endcapture -%}
+{%- if c.image -%}
+{%- capture key -%}/{{ c.image }}{%- endcapture -%}
+{%- assign size = site.data.pictures[key] -%}{%- if size -%}{%- assign w = size.w -%}{%- assign h = size.h -%}{%- else -%}{%- assign s = c.image | image_size -%}{%- assign w = s[0] | default: 3 -%}{%- assign h = s[1] | default: 2 -%}{%- endif -%}
+{%- assign ratio = w | times: 1.0 | divided_by: h -%}
+{%- endif -%}
+<article class="row paper" id="{{ id }}" data-item data-year="{{ year }}" data-kind="{{ kind | downcase }}" data-search="{{ doi }} {% if kind_zh != "" %}{{ kind_zh }}論文{% endif %}"{% if c.image %} data-figure="{% if ratio > 2 %}wide{% endif %}"{% endif %}><details>
+<summary class="row-in">
+<time class="row-date" datetime="{{ c.date | date: "%Y-%m" }}">{{ c.date | date: "%b %Y" }}</time>
+{% if c.image %}<span class="row-pic" data-fit="contain">{% include pic.html src=c.image sizes="(max-width: 900px) 84px, 160px" %}</span>{% endif %}
+<span class="row-main" lang="en"><a class="row-title" href="{{ c.link | relative_url }}">{{ c.title | default: "[no title info]" | strip_html | escape_once }}</a> <span class="row-sub">{{ names }}</span></span>
+<span class="row-side">{% if kind != "" %}<span class="row-kind"><span lang="zh-Hant">{{ kind_zh }}</span> <span lang="en">{{ kind }}</span></span>{% endif %} <span class="row-venue" lang="en">{{ c.publisher | escape_once }}</span></span>
+</summary>
+<div class="row-more">
+{% if c.image %}<div class="plate">{% include pic.html src=c.image sizes="(max-width: 900px) 90vw, 420px" %}</div>{% endif %}
+{% if names != "" %}<div class="who"><span class="low" lang="zh-Hant">作者 Authors</span><ul class="plain" lang="en">{% for a in c.authors %}{% assign a = a | strip %}<li><a href="?search=%22{{ a | url_encode }}%22">{{ a }}</a></li>{% endfor %}</ul></div>{% endif %}
+<div class="row-links">{% if c.link %}<a class="more" href="{{ c.link | relative_url }}"><span>View publication</span>{% include icon.html icon="arrow-up-right" %}</a>{% endif %}{% for b in c.buttons %} <a class="more" href="{{ b.link | relative_url }}">{% include icon.html icon=b.icon %}<span>{{ b.text }}</span></a>{% endfor %}</div>
+<div class="row-tools js-only" lang="zh-Hant" data-ui>
+<button class="btn s" type="button" data-copy="{% if names != "" %}{{ names | escape }}, {% endif %}“{{ c.title | strip_html | escape }},” {{ c.publisher | escape }}, {{ year }}. https://doi.org/{{ doi }}">{% include icon.html icon="quote" %}<span>複製引用 Copy citation</span></button>
+<button class="btn s" type="button" data-copy="{% case kind %}{% when "Journal" %}@article{% when "Conference" %}@inproceedings{% else %}@misc{% endcase %}{{ lb }}{{ c.authors | first | default: c.title | strip | split: " " | last | slugify | remove: "-" }}{{ year }}{{ c.title | slugify | split: "-" | first }},{{ nl }}  title = {{ lb }}{{ lb }}{{ c.title | strip_html | escape }}{{ rb }}{{ rb }},{% if names != "" %}{{ nl }}  author = {{ lb }}{{ c.authors | join: " and " | strip | escape }}{{ rb }},{% endif %}{{ nl }}  {% case kind %}{% when "Journal" %}journal{% when "Conference" %}booktitle{% else %}howpublished{% endcase %} = {{ lb }}{{ c.publisher | escape }}{{ rb }},{{ nl }}  year = {{ lb }}{{ year }}{{ rb }},{{ nl }}  doi = {{ lb }}{{ doi }}{{ rb }}{{ nl }}{{ rb }}">{% include icon.html icon="code" %}<span>BibTeX</span></button>
+<button class="btn s" type="button" data-copy="#{{ id }}">{% include icon.html icon="link" %}<span>複製連結 Copy link</span></button>
+</div>
+</div>
+</details></article>

@@ -1,0 +1,14 @@
+// Pages in plain Markdown that go through content.html, and small things that several of them use.
+
+.band--old { padding-top: calc(var(--band) * .55); }
+main > .band--old:first-child { padding-top: calc(var(--head-top) + clamp(28px, 5vw, 64px)); }
+.band--old .prose > :is(p, ul, ol, blockquote) { max-width: 46em; }
+.band--old :is(h1, h2, h3) > .icon:first-child { display: none; }
+.band--old .center { text-align: left; }
+.band[data-dark] { margin-top: calc(var(--band) * .55); padding-block: calc(var(--band) * .55); background: var(--bg); }
+.button-wrapper { display: contents; }
+.prose > .button-wrapper > .btn { margin: 20px 8px 0 0; }
+.title-zh, .title-en { display: block; }
+.title-en { margin-top: .3em; font-size: .66em; line-height: 1.4; letter-spacing: 0; color: var(--mid); }
+
+.band--old p > img, .band--old article > img { border-radius: var(--r); }

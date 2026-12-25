@@ -1,24 +1,16 @@
-{% assign button = include %}
-{% assign button = button | hash_default: site.data.types[include.type] %}
-
-{% if button.link or button.icon or button.text %}
-  <div class="button-wrapper">
-    <a
-      class="button"
-      href="{{ button.link | replace: "$LINK", button.link | relative_url }}"
-      {% if button.tooltip %}
-        data-tooltip="{{ button.tooltip }}"
-      {% endif %}
-      data-style="{{ include.style }}"
-      {% if include.flip %}
-        data-flip
-      {% endif %}
-      aria-label="{{ button.tooltip | default: button.icon | default: "button" }}"
-    >
-      {% include icon.html icon=button.icon %}
-      {% if button.text and button.text != "" %}
-        <span>{{ button.text }}</span>
-      {% endif %}
-    </a>
-  </div>
-{% endif %}
+{%- comment -%}
+  A link that looks like a button. Texts, icons and address patterns of the known kinds are in _data/types.yaml.
+  Usage: {% include button.html link="team" text="Meet our team" icon="arrow-right" flip=true style="bare" %}
+    type   email, orcid, github ... (see types.yaml)     flip   icon after the text
+    style  "bare" = text link, "outline" = ruled, nothing = filled
+{%- endcomment -%}
+{%- assign button = include | hash_default: site.data.types[include.type] -%}
+{%- if button.link or button.icon or button.text -%}
+{%- assign b_class = "btn f" -%}
+{%- if include.style == "bare" -%}{%- assign b_class = "more" -%}{%- elsif include.style == "outline" -%}{%- assign b_class = "btn" -%}{%- endif -%}
+<div class="button-wrapper"><a class="{{ b_class }}" href="{{ button.link | replace: "$LINK", button.link | relative_url }}"{% if button.tooltip and button.tooltip != button.text %} data-tooltip="{{ button.tooltip }}"{% endif %}{% unless button.text and button.text != "" %} aria-label="{{ button.tooltip | default: "link" }}"{% endunless %}>
+{%- unless include.flip %}{% include icon.html icon=button.icon %}{% endunless -%}
+{%- if button.text and button.text != "" %}<span>{{ button.text }}</span>{% endif -%}
+{%- if include.flip %}{% include icon.html icon=button.icon %}{% endif -%}
+</a></div>
+{%- endif -%}

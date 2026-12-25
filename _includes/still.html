@@ -1,0 +1,25 @@
+{%- comment -%}
+  The still picture of a stage, one for each version of the site, in two shapes: wide, and "-p" for screens up to 900 px.
+  They are frames of the live scene itself (rendered with a script that is not part of this repository), so the scene fades in over them without a jump.
+  Usage: {% include still.html scene="research" alt="" frame="narrow" %}
+    frame   "narrow" uses the second shape on every screen, for a stage that is about as high as wide; put
+            data-frame="narrow" on the .stage too
+  Files: assets/img/still/<scene>-dark.webp, -light.webp, -dark-p.webp, -light-p.webp, and for views with "mid" in scenes.json
+  -dark-m.webp, -light-m.webp for windows of 901 to 1250 px; "limb" stands in while they are missing.
+{%- endcomment -%}
+{%- assign st_file = include.scene | prepend: "assets/img/still/" | append: "-dark.webp" -%}
+{%- assign st_found = st_file | file_exists -%}
+{%- if st_found -%}{%- assign st_name = include.scene -%}{%- else -%}{%- assign st_name = "limb" -%}{%- endif -%}
+{%- assign st_base = st_name | prepend: "/assets/img/still/" | relative_url -%}
+{%- assign st_media = "(max-width: 900px)" -%}{%- if include.frame == "narrow" -%}{%- assign st_media = "all" -%}{%- endif -%}
+{%- assign st_mid = include.scene | prepend: "assets/img/still/" | append: "-dark-m.webp" | file_exists -%}
+<div class="still" data-scene="{{ include.scene }}">
+  {%- assign st_versions = "dark,light" | split: "," -%}
+  {%- for v in st_versions %}
+  <picture>
+    {%- unless st_name == "limb" %}<source media="{{ st_media }}" srcset="{{ st_base }}-{{ v }}-p.webp">{% endunless -%}
+    {%- if st_mid and include.frame != "narrow" %}<source data-mid media="(min-width: 901px) and (max-width: 1250px)" srcset="{{ st_base }}-{{ v }}-m.webp">{% endif -%}
+    <img class="still-{{ v }}" src="{{ st_base }}-{{ v }}.webp" alt="{{ include.alt }}" loading="lazy" decoding="async">
+  </picture>
+  {%- endfor %}
+</div>

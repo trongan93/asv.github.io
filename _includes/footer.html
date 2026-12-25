@@ -1,56 +1,30 @@
-{% assign dark = page.footer-dark | is_nil: site.footer-dark | is_nil: true %}
-
-{% assign svg = "images/logo.svg" | file_exists %}
-{% assign png = "images/logo.png" | file_exists %}
-{% assign jpg = "images/logo.jpg" | file_exists %}
-{% assign logo = svg | default: png | default: jpg | default: nil %}
-
-<footer
-  class="site-footer"
-  {% if dark == true or dark == false %}
-    data-dark="{{ dark }}"
-  {% endif %}
->
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="{{ "/" | relative_url }}" class="footer-home">
-        {% if logo %}
-          <img src="{{ logo | relative_url }}" alt="" loading="lazy">
-        {% endif %}
-        <span>{{ site.title }}</span>
-      </a>
+{%- assign nav_pages = site.pages | where_exp: "item", "item.nav" | sort: "nav.order" -%}
+<footer class="site-footer">
+  {% include clock.html %}
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="foot-name" href="{{ "/" | relative_url }}"><span class="foot-logo"><img src="{{ "/images/logo.png" | relative_url }}" alt="" width="500" height="200" loading="lazy"></span>{{ site.title }}</a>
       <p>{{ site.description }}</p>
     </div>
-
-    <nav class="footer-nav" aria-label="Footer">
-      <p class="footer-heading">Explore</p>
-      {% assign nav_pages = site.pages
-        | where_exp: "item", "item.nav"
-        | sort: "nav.order"
-      %}
-      {% for item in nav_pages %}
-        <a href="{{ item.dir | relative_url }}">{{ item.title }}</a>
-      {% endfor %}
+    <nav aria-label="Footer">
+      <h2><span lang="zh-Hant">網站</span> <span lang="en">Explore</span></h2>
+      <ul>
+        {%- for item in nav_pages -%}<li><a href="{{ item.dir | relative_url }}"><span lang="zh-Hant">{{ item.nav.zh }}</span> <span lang="en">{{ item.title }}</span></a></li>{%- endfor -%}
+      </ul>
     </nav>
-
-    <div class="footer-connect">
-      <p class="footer-heading">Connect</p>
-      <div class="footer-social">
-        {% for link in site.links %}
-          {% assign key = link[0] %}
-          {% assign value = link[1] %}
-          {% include button.html type=key text="" link=value style="bare" %}
-        {% endfor %}
-      </div>
+    <div>
+      <h2><span lang="zh-Hant">聯絡</span> <span lang="en">Connect</span></h2>
+      <ul>
+        {%- for link in site.links -%}{%- if link[1] -%}{%- assign key = link[0] -%}{%- assign type = site.data.types[key] -%}
+        <li><a href="{{ type.link | replace: "$VALUE", link[1] }}">{% include icon.html icon=type.icon %}{{ type.text }}</a></li>
+        {%- endif -%}{%- endfor -%}
+      </ul>
     </div>
   </div>
-
-  <div class="footer-bottom">
-    <span class="footer-copyright">
-      &copy; {{ site.time | date: "%Y" }} {{ site.title }}
-    </span>
-    <a href="#top" class="footer-top" aria-label="Back to top">
-      Back to top {% include icon.html icon="fa-solid fa-arrow-up" %}
-    </a>
+  <div class="wrap foot-end">
+    <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
+    <a class="foot-top" href="#top"><span lang="zh-Hant">回到頂端</span> <span lang="en">Back to top</span> {% include icon.html icon="arrow-up" %}</a>
+    {%- comment -%} the credit lines that the makers of the pictures ask for; the whole list is in assets/space/README.md {%- endcomment -%}
+    <p class="foot-data"><span lang="zh-Hant">圖資</span> <span lang="en">Image data: NASA Blue Marble / Black Marble / GIBS, NASA SVS CGI Moon Kit; contains modified Copernicus Sentinel data 2024&ndash;2026; <a href="https://www.openstreetmap.org/copyright">&copy;&nbsp;OpenStreetMap contributors</a></span></p>
   </div>
 </footer>

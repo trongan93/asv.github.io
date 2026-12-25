@@ -1,7 +1,17 @@
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   {% include analytics.html %}
   {% include verification.html %}
   {% include meta.html %}
+  {% comment %} pages with a scene tell the browser about its picture early {% endcomment %}
+  {% assign still = nil %}
+  {% assign scene = page.scene | default: layout.scene %}
+  {% if scene %}
+    {% assign still = scene | prepend: "assets/img/still/" | append: "-dark.webp" | file_exists %}
+    {% if still %}{% assign still = scene %}{% else %}{% assign still = "limb" %}{% endif %}
+  {% endif %}
+  {% include head-script.html still=still %}
   {% include fonts.html %}
   {% include styles.html %}
   {% include scripts.html %}

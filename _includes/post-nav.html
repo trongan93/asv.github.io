@@ -1,18 +1,34 @@
-<div class="post-nav">
-  <span>
-    {% if include.post.previous %}
-      {% include icon.html icon="fa-solid fa-angle-left" %} Previous post<br>
-      <a href="{{ include.post.previous.url | relative_url }}">
-        {% include bilingual-title.html title=include.post.previous.title %}
-      </a>
-    {% endif %}
-  </span>
-  <span>
-    {% if include.post.next %}
-      Next post {% include icon.html icon="fa-solid fa-angle-right" %}<br>
-      <a href="{{ include.post.next.url | relative_url }}">
-        {% include bilingual-title.html title=include.post.next.title %}
-      </a>
-    {% endif %}
-  </span>
-</div>
+{%- comment -%}
+  End of a post: the one before and the one after as picture cards, then up to three more of the same category.
+  Usage: {% include post-nav.html post=page %}
+{%- endcomment -%}
+{%- assign pn = include.post -%}
+<nav class="band after" aria-label="其他消息 Other posts"><div class="wrap">
+  <div class="post-nav">
+    {%- if pn.previous -%}
+      {%- capture pn_label -%}{% include icon.html icon="arrow-left" %}<span lang="zh-Hant">上一篇</span> <span lang="en">Previous post</span>{%- endcapture -%}
+      {% include post-card.html post=pn.previous size="large" label=pn_label %}
+    {%- endif -%}
+    {%- if pn.next -%}
+      {%- capture pn_label -%}<span lang="zh-Hant">下一篇</span> <span lang="en">Next post</span>{% include icon.html icon="arrow-right" %}{%- endcapture -%}
+      {% include post-card.html post=pn.next size="large" label=pn_label %}
+    {%- endif -%}
+  </div>
+  {%- assign pn_cat = site.data.news-categories | where: "id", pn.news_category | first -%}
+  {%- assign pn_same = site.posts | where: "news_category", pn.news_category -%}
+  {%- assign pn_count = 0 -%}
+  {%- capture pn_more -%}
+    {%- for p in pn_same -%}
+      {%- if p.url == pn.url or p.url == pn.previous.url or p.url == pn.next.url or pn_count == 3 -%}{%- continue -%}{%- endif -%}
+      {%- assign pn_count = pn_count | plus: 1 -%}
+      {% include post-card.html post=p %}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if pn_count > 0 and pn_cat -%}
+  <div class="after-head">
+    <h2 class="duo duo--zh"><span lang="zh-Hant">更多{{ pn_cat.label }}</span> <span lang="en">More in {{ pn_cat.label-en }}</span></h2>
+    <a class="more" href="{{ "news/" | relative_url }}?search=&quot;tag: {{ pn_cat.id }}&quot;"><span lang="zh-Hant">全部</span> <span lang="en">All</span>{% include icon.html icon="arrow-right" %}</a>
+  </div>
+  <div class="after-more">{{ pn_more }}</div>
+  {%- endif -%}
+</div></nav>

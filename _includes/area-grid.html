@@ -1,23 +1,31 @@
 {%- comment -%}
-  Research themes as a grid of cards. Themes come from
-  _data/project-kinds.yaml, the same file that groups the funded programs on
-  the projects page, so every page that shows them stays consistent.
+  The research themes, each beside the figure that explains it.
+  Themes come from _data/project-kinds.yaml, the same file that groups the funded programs on the
+  projects page, so every page that shows them stays consistent. The figures are in
+  _includes/figures/; a theme without one shows its words alone.
 
-  The program count is of distinct `program` ids, not entries: a multi-year
-  program holds one entry per annual phase. Teaching grants are excluded.
-  See the rules at the top of _data/grants.yaml.
-
-  Usage: {% include area-grid.html %}
+  The program count is of distinct `program` ids, not entries: a multi-year program holds one entry
+  per annual phase. Teaching grants are excluded. See the rules at the top of _data/grants.yaml.
 {%- endcomment -%}
 {%- assign ag_grants = site.data.grants | where_exp: "g", "g.category != 'teaching'" -%}
-<div class="area-grid">
-{% for kind in site.data.project-kinds %}
+{%- for kind in site.data.project-kinds -%}
 {%- assign ag_programs = ag_grants | where: "kind", kind.id | map: "program" | uniq -%}
-<div class="area">
- {% include icon.html icon=kind.icon %}
- <h3>{{ kind.label-en }}<span class="area-zh">{{ kind.label }}</span></h3>
- <p>{{ kind.blurb }}</p>
- {% if ag_programs.size > 0 %}<a class="area-link" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}">{{ ag_programs.size }} funded program{% if ag_programs.size != 1 %}s{% endif %}{% include icon.html icon="fa-solid fa-arrow-right" %}</a>{% endif %}
+{%- case kind.id -%}
+  {%- when "onboard-ai" -%}{%- assign ag_figure = "quantise" -%}
+  {%- when "sar-fusion" -%}{%- assign ag_figure = "through-cloud" -%}
+  {%- when "detection-tracking" -%}{%- assign ag_figure = "find-ships" -%}
+  {%- when "comms-security" -%}{%- assign ag_figure = "one-pass" -%}
+  {%- else -%}{%- assign ag_figure = "" -%}
+{%- endcase -%}
+{%- assign ag_file = ag_figure | prepend: "figures/" | append: ".html" -%}
+{%- if kind.id == "sar-fusion" -%}{%- assign ag_bleed = true -%}{%- else -%}{%- assign ag_bleed = nil -%}{%- endif -%}
+{%- assign ag_there = ag_file | prepend: "_includes/" | file_exists %}
+<article class="theme{% if ag_bleed and ag_there %} theme--bleed{% else %} wrap{% endif %}" id="{{ kind.id }}" data-kind="{{ kind.id }}" data-mark="{{ kind.label }} {{ kind.label-en }}">
+<div class="theme-text{% if ag_bleed and ag_there %} wrap{% endif %}">
+<h3>{{ kind.label-en }}<span class="theme-zh" lang="zh-Hant">{{ kind.label }}</span></h3>
+<p lang="en">{{ kind.blurb }}</p>
+{% if ag_programs.size > 0 %}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}"><span>{{ ag_programs.size }} funded program{% if ag_programs.size != 1 %}s{% endif %}</span>{% include icon.html icon="arrow-right" %}</a>{% endif %}
 </div>
+{% if ag_there %}<div class="theme-figure">{% include {{ ag_file }} n=forloop.index bleed=ag_bleed %}</div>{% endif %}
+</article>
 {% endfor %}
-</div>

@@ -3,6 +3,7 @@ title: Development of a Semi-Supervised Learning Model for Disaster Object Recon
 subtitle: 基於罐頭衛星 (CanSAT) 平台以邊緣運算的半監督學習模型
 group: featured
 image: /images/projects/Result-water.png
+mat: true
 link: https://github.com/
 description: >
   本計畫針對光學地球觀測影像易受雲層遮蔽影響、導致災害應變與 環境監測等任務缺乏即時可用資料之問題，提出以合成孔徑雷達（SAR）引導之光學影像雲去除與雲遮蔽區域重建流程。由於SAR具全天候成像能力，可在雲雨條件下提供穩定的結構與紋理線索，本研究以SAR結構資訊輔助光學多光譜影像之雲遮蔽修補，提升雲覆蓋情境下光學產品的可用性。<br/>方法面包含三個關鍵模組：(1) 以SAR與光學影像之重疊區域為處理範圍，採分塊（tile-wise）流程以符合資源受限的執行需求；(2)以確定性粗到細跨模態配準建立像素級對應：先利用地理定位/軌道等後設資訊將SAR與光學表達於共同網格，再以邊緣特徵之相位相關估測殘差平移並以門檻機制篩選不可靠配對，以降低幾何誤差造成的重建偽影；(3) 以雙分支深度網路分別萃取SAR與光學特徵，透過注意力導向融合整合SAR結構與光學光譜資訊，並以多階段聚合與殘差學習輸出雲修補後之多光譜影像。<br/> 訓練策略採雲感知（cloud-aware）更新：以改良之雲偵測（包含雪/冰抑制）於訓練階段產生雲區權重，對雲遮蔽像素進行損失加權以提升濃雲條件下的重建品質；推論階段不依賴雲遮罩以降低作業複雜度。實驗展示結果顯示，所提方法在中高雲量與近乎全雲覆蓋情境下仍可維持較佳的結構連續性，並支援下游應用（如水體輪廓擷取）。此外，本計畫完成邊緣運算驗證，將模型經量化與部署至FPGA平台，於維持重建品質下達成即時推論效能，顯示具備在邊緣/上板環境執行雲去除與快速產製可用光學產品之可行性。<br/> Cloud contamination remains a major limitation of optical Earth observation (EO), particularly in tropical and monsoon regions where persistent cloud cover reduces the availability of timely imagery for disaster response and environmental monitoring. This project develops a SAR-guided optical restoration workflow to generate cloud-refined multispectral imagery from paired synthetic aperture radar (SAR) and cloud-contaminated optical observations. SAR is largely insensitive to illumination and weather, and therefore provides stable structural cues (geometry, edges, and texture) that can complement the spectral information of optical sensors when optical measurements are degraded. <br/> The proposed workflow is designed with operational constraints in mind and consists of three key components. First, pre-processing is performed over the SAR–optical overlap region using a tile-wise strategy to keep memory usage bounded and to support resource-constrained execution. Second, a deterministic coarse-to-fine cross-modality co-registration module establishes pixel-level correspondence prior to fusion. Coarse alignment maps both modalities to a common projected grid using geolocation metadata and inverse geocoding/resampling. Residual within-tile misalignment is then approximated as an in-plane translation and refined using FFT-based phase correlation on modality-robust edge representations. A lightweight acceptance gate screens unreliable pairs (e.g., low-texture areas or insufficient optical structure under dense cloud) to reduce the risk of reconstruction artifacts caused by misregistration. Third, cloud restoration is performed by a two-stream neural network that extracts modality-specific features from SAR and optical inputs, integrates complementary cues through attention-guided fusion, and reconstructs a cloud-refined multispectral output via multi-stage feature aggregation and residual prediction. This design preserves radiometric consistency in clear-sky regions while focusing correction capacity on occluded areas. <br/> To address the strong spatial imbalance introduced by clouds, a cloud-aware training strategy is applied during model optimization. A refined cloud mask is generated at training time using multispectral cues and snow/ice suppression, and is used to form a pixel-wise weight map for loss reweighting. This increases supervision emphasis on cloud-occluded pixels, improving reconstruction fidelity under heavy cloud coverage. Importantly, the cloud mask is not required at inference, which reduces operational dependency on mask generation and simplifies deployment. Project results, as summarized in the poster materials, indicate that the SAR-guided approach improves structural completeness under both moderate and extreme cloud coverage and supports downstream analytics such as water-body delineation from the reconstructed products. In addition, the project validates edge/onboard feasibility using an FPGA-based edge-computing prototype. The deployment pathway includes calibration-driven low-precision quantization, compilation to an accelerator-ready artifact, tile-wise inference execution, and quantitative verification. The experiment measurements demonstrate real-time inference latency while maintaining high reconstruction quality, supporting the practicality of executing cloud removal locally under constrained compute, memory, and power budgets.<br/> Overall, this project provides an end-to-end, deployable pathway for cloud-resilient optical EO: deterministic SAR–optical co-registration to enable reliable pixel-level fusion, attention-guided SAR–optical restoration with cloud-aware training to improve performance under dense
@@ -10,7 +11,7 @@ description: >
 
 tags:
   - NSTC
-  - 國科會計劃
+  - 國科會計畫
 date: 2026-02-28
 layout: project
 ---
@@ -48,11 +49,11 @@ The overall goal is to develop a practical and deployable SAR-guided capability 
 
 Prior work on cloud-contaminated optical remote sensing can be grouped into (i) SAR–optical fusion for cloud removal, (ii) cloud masking and guided learning, (iii) cross-modality co-registration, and (iv) deployment-oriented processing under resource constraints. SAR–optical fusion is widely adopted because SAR provides weather-insensitive structural cues that complement the spectral information of optical imagery.
 
-**SAR–optical fusion:** Early fusion relied on rule-based/statistical operations (e.g., histogram matching and filtering) to replace cloud-covered pixels using SAR cues . Deep learning improved end-to-end fusion, including CNN-based designs , graph aggregation , GAN-based restoration , and attention-based models that better capture long-range interactions . However, many high-performing architectures incur substantial compute and memory cost, limiting suitability for real-time or onboard execution.
+**SAR–optical fusion:** Early fusion relied on rule-based/statistical operations (e.g., histogram matching and filtering) to replace cloud-covered pixels using SAR cues. Deep learning improved end-to-end fusion, including CNN-based designs, graph aggregation, GAN-based restoration, and attention-based models that better capture long-range interactions. However, many high-performing architectures incur substantial compute and memory cost, limiting suitability for real-time or onboard execution.
 
-**Cloud masking and learning strategy:** Mask-aware training can improve convergence and accuracy under dense occlusion , but inference-time dependence on masks increases operational complexity and can require additional detection pipelines that are error-prone in heterogeneous scenes . Mask-free approaches reduce dependencies but may degrade under severe occlusion .
+**Cloud masking and learning strategy:** Mask-aware training can improve convergence and accuracy under dense occlusion, but inference-time dependence on masks increases operational complexity and can require additional detection pipelines that are error-prone in heterogeneous scenes. Mask-free approaches reduce dependencies but may degrade under severe occlusion.
 
-**Deployment considerations and gap:** Reliable SAR–optical co-registration is essential for pixel-level fusion and must be computationally efficient for edge/onboard workflows. In addition, diffusion-based methods can yield strong perceptual quality but are typically too slow for low-latency missions . Overall, the key gap is an end-to-end solution that jointly addresses *robust co-registration*, *cloud-focused learning without inference-time mask dependence*, and *bounded compute/memory suitable for edge/onboard deployment*.
+**Deployment considerations and gap:** Reliable SAR–optical co-registration is essential for pixel-level fusion and must be computationally efficient for edge/onboard workflows. In addition, diffusion-based methods can yield strong perceptual quality but are typically too slow for low-latency missions. Overall, the key gap is an end-to-end solution that jointly addresses *robust co-registration*, *cloud-focused learning without inference-time mask dependence*, and *bounded compute/memory suitable for edge/onboard deployment*.
 
 # 研究方法 / Research Methods
 
@@ -88,7 +89,7 @@ Accurate SAR–optical co-registration is required for pixel-level fusion; resid
 
 #### Coarse stage (common-grid mapping):
 
-A projected reference grid is defined over the overlap region. SAR geolocation metadata provides correspondences between slant-geometry sampling coordinates $(p,\ell)$ and map coordinates, forming $\mathcal{G}=\{(p_i,\ell_i)\leftrightarrow(x_i,y_i)\}_{i=1}^{N}$. An inverse map is constructed by scattered interpolation,
+A projected reference grid is defined over the overlap region. SAR geolocation metadata provides correspondences between slant-geometry sampling coordinates $(p,\ell)$ and map coordinates, forming $\mathcal{G}=\\{(p_i,\ell_i)\leftrightarrow(x_i,y_i)\\}_{i=1}^{N}$. An inverse map is constructed by scattered interpolation,
 
 $$
 (p(\mathbf{u}),\ell(\mathbf{u})) = G^{-1}(\mathbf{u};\mathcal{G})
@@ -100,7 +101,7 @@ $$
 \tilde{I}_{S}(\mathbf{u}) = \mathrm{Bilinear}\big(I_S^{\mathrm{lin}},\, p(\mathbf{u}),\, \ell(\mathbf{u})\big)
 $$
 
-forming the coarse-aligned pair $\{\tilde{I}_S,\,\tilde{I}_O\}$.
+forming the coarse-aligned pair $\\{\tilde{I}_S,\,\tilde{I}_O\\}$.
 
 <figure id="fig:coreg_flowchart" data-latex-placement="H">
 <img src="/images/projects/coreg_flowchart.png" style="width:50.0%" />
@@ -138,7 +139,7 @@ T_\theta \leftarrow T_\theta \circ \mathcal{T}_{\Delta}, \qquad
 \mathcal{T}_{\Delta}(\mathbf{u}) = \mathbf{u} + (\Delta x,\Delta y),
 $$
 
-yielding the refined pair $\{I_S^{\mathrm{fine}},\, I_O^{\mathrm{fine}}\}$.
+yielding the refined pair $\\{I_S^{\mathrm{fine}},\, I_O^{\mathrm{fine}}\\}$.
 
 #### Acceptance gate:
 
@@ -148,13 +149,13 @@ $$
 \mathrm{IoU}_{\mathrm{edge}}=\frac{|D_k(E_S)\cap D_k(E_O)|}{|D_k(E_S)\cup D_k(E_O)|}.
 $$
 
-A candidate is accepted if $\mathrm{IoU}_{\mathrm{edge}}\ge \tau_{\mathrm{IoU}}$ and $\delta_{\mathrm{res}}\le \tau_{\delta}$; otherwise it is rejected or deferred.
+A candidate is accepted if $\mathrm{IoU}\_{\mathrm{edge}}\ge \tau\_{\mathrm{IoU}}$ and $\delta_{\mathrm{res}}\le \tau_{\delta}$; otherwise it is rejected or deferred.
 
 ## Feature Extraction, Fusion, and Cloud-Free Reconstruction
 
-A two-stream network combines SAR structural cues with optical spectral information. SAR and optical inputs are first encoded independently to preserve modality characteristics. SAR provides stable structure under cloud cover but is affected by speckle noise , while optical imagery provides rich spectra but is degraded by cloud-induced occlusion . The optical stream is encoded into a multi-scale feature pyramid using strided convolutional embedding, and the SAR stream is encoded into matched-scale features using lightweight residual blocks and pooling.
+A two-stream network combines SAR structural cues with optical spectral information. SAR and optical inputs are first encoded independently to preserve modality characteristics. SAR provides stable structure under cloud cover but is affected by speckle noise, while optical imagery provides rich spectra but is degraded by cloud-induced occlusion. The optical stream is encoded into a multi-scale feature pyramid using strided convolutional embedding, and the SAR stream is encoded into matched-scale features using lightweight residual blocks and pooling.
 
-Attention-guided fusion integrates SAR structure into optical features by combining dense residual feature propagation with attention-based refinement. Window-based self-attention is used to model spatial context with manageable complexity . The fusion mechanism is summarized in Fig. <a href="#fig:affm_flowchart" data-reference-type="ref" data-reference="fig:affm_flowchart">5</a>.
+Attention-guided fusion integrates SAR structure into optical features by combining dense residual feature propagation with attention-based refinement. Window-based self-attention is used to model spatial context with manageable complexity. The fusion mechanism is summarized in Fig. <a href="#fig:affm_flowchart" data-reference-type="ref" data-reference="fig:affm_flowchart">5</a>.
 
 <figure id="fig:affm_flowchart" data-latex-placement="H">
 <img src="/images/projects/2-AFFM-flowchart.png" style="width:70.0%" />
@@ -185,7 +186,7 @@ Cloud occlusion introduces strong spatial imbalance: only a subset of pixels is 
 
 #### Refined cloud mask generation (training-only):
 
-A cloud probability score is computed from multispectral cues using an enhanced Sen2Cor-style procedure . A binary cloud mask is formed with a threshold $T_{\text{cloud}}$ and refined using the Normalized Difference Snow Index (NDSI) to reduce snow/ice false positives. The refined mask is denoted by $M'(x,y)\in\{0,1\}$. An example is shown in Fig. <a href="#fig:cloud-mask" data-reference-type="ref" data-reference="fig:cloud-mask">7</a>.
+A cloud probability score is computed from multispectral cues using an enhanced Sen2Cor-style procedure. A binary cloud mask is formed with a threshold $T_{\text{cloud}}$ and refined using the Normalized Difference Snow Index (NDSI) to reduce snow/ice false positives. The refined mask is denoted by $M'(x,y)\in\\{0,1\\}$. An example is shown in Fig. <a href="#fig:cloud-mask" data-reference-type="ref" data-reference="fig:cloud-mask">7</a>.
 
 #### Adaptive loss weighting:
 
@@ -219,11 +220,11 @@ The refined mask is used only to reweight the training objective and is not requ
 
 1.  **Tiling and overlap selection.** Determine the SAR–optical overlap region and form tiles (or AOI crops).
 
-2.  **Co-registration.** Map both modalities to a common grid, refine residual translation via phase correlation on edge maps, and apply an acceptance gate to obtain $\{I_S^{\mathrm{fine}}, I_O^{\mathrm{fine}}\}$.
+2.  **Co-registration.** Map both modalities to a common grid, refine residual translation via phase correlation on edge maps, and apply an acceptance gate to obtain $\\{I_S^{\mathrm{fine}}, I_O^{\mathrm{fine}}\\}$.
 
 3.  **Encoding and fusion.** Extract modality-specific multi-scale features and integrate SAR and optical cues using attention-guided fusion.
 
-4.  **Reconstruction.** Aggregate multi-stage features (GFF) and reconstruct the optical output (IRN) with residual prediction: $\hat{I}_{\mathrm{opt}}=\mathrm{IRN}(F_{\mathrm{GFF}}^{\mathrm{final}})+I_{\mathrm{opt}}^{\mathrm{cloud}}$.
+4.  **Reconstruction.** Aggregate multi-stage features (GFF) and reconstruct the optical output (IRN) with residual prediction: $\hat{I}\_{\mathrm{opt}}=\mathrm{IRN}(F\_{\mathrm{GFF}}^{\mathrm{final}})+I\_{\mathrm{opt}}^{\mathrm{cloud}}$.
 
 5.  **Cloud-aware optimization (training only).** Reweight the objective using $W_{\mathrm{cloud}}$ derived from $M'$ and minimize $\mathcal{L}_{\mathrm{final}}$; inference runs without cloud masks.
 
@@ -238,7 +239,7 @@ Rapid-response Earth observation (EO) is often constrained by limited downlink c
 
 ## Deployment Workflow and Edge Performance
 
-Deployment follows a quantization-oriented workflow to satisfy hardware resource limits while preserving reconstruction quality. A trained floating-point checkpoint is exported and calibrated using data processed with the same normalization and tiling policy intended for deployment. Calibration statistics are used to determine stable low-precision scales, and the model is compiled into an accelerator-ready artifact for board-side execution . During inference, processing is performed **tile-wise** to bound the working set within on-chip memory and maintain predictable runtime. Platform I/O requirements are handled through interface-aligned formatting (e.g., channel padding to hardware-friendly dimensions) without altering the semantic content of the original spectral bands . The output is bounded to $[0,1]$ using a hardware-friendly piecewise-linear function (PWS) implemented as a clipped affine transform, which avoids expensive nonlinear operators and improves numerical stability under embedded execution .
+Deployment follows a quantization-oriented workflow to satisfy hardware resource limits while preserving reconstruction quality. A trained floating-point checkpoint is exported and calibrated using data processed with the same normalization and tiling policy intended for deployment. Calibration statistics are used to determine stable low-precision scales, and the model is compiled into an accelerator-ready artifact for board-side execution. During inference, processing is performed **tile-wise** to bound the working set within on-chip memory and maintain predictable runtime. Platform I/O requirements are handled through interface-aligned formatting (e.g., channel padding to hardware-friendly dimensions) without altering the semantic content of the original spectral bands. The output is bounded to $[0,1]$ using a hardware-friendly piecewise-linear function (PWS) implemented as a clipped affine transform, which avoids expensive nonlinear operators and improves numerical stability under embedded execution.
 
 <figure id="fig:edge-perform" data-latex-placement="H">
 <img src="/images/projects/edge-perform.png" style="width:82.0%" />
@@ -262,6 +263,8 @@ Figure <a href="#fig:water-result" data-reference-type="ref" data-reference="fig
 <figcaption>End-to-end outcome: <strong>cloudy optical</strong> + <strong>SAR</strong> <span class="math inline">⇒</span> <strong>cloud-free reconstruction</strong> <span class="math inline">⇒</span> <strong>water recognition</strong> (red contour).</figcaption>
 </figure>
 
+{% include compare.html path="/assets/img/compare/" scenes="water-1" layers="a:光學影像:Optical image;b:SAR 影像:SAR image;c:重建結果:Reconstructed;d:水體辨識:Water recognition" start="a,c" zh="取自上圖的四個畫面，同一地點，可拖曳比較。" en="The four panels of the figure above, same place. Drag to compare." %}
+
 <figure id="fig:compare-50" data-latex-placement="H">
 <img src="/images/projects/Results-50.png" />
 <figcaption>Visual comparison under approximately ~50% cloud coverage. Labels (a)–(e) correspond to: Cloudy input, SAR, GLF-CR, Proposed method, and Ground truth.</figcaption>
@@ -272,11 +275,13 @@ Figure <a href="#fig:water-result" data-reference-type="ref" data-reference="fig
 <figcaption>Visual comparison under approximately ~100% cloud coverage. Labels (a)–(e) correspond to: Cloudy input, SAR, GLF-CR, Proposed method, and Ground truth.</figcaption>
 </figure>
 
+{% include compare.html path="/assets/img/compare/" scenes="clouds-50-1:約 50% 雲:~50% cloud;clouds-50-2:約 50% 雲:~50% cloud;clouds-50-3:約 50% 雲:~50% cloud;clouds-100-1:約 100% 雲:~100% cloud;clouds-100-2:約 100% 雲:~100% cloud;clouds-100-3:約 100% 雲:~100% cloud" layers="a:有雲輸入:Cloudy input;b:SAR:SAR;c:GLF-CR:GLF-CR;d:本研究方法:Proposed method;e:真實影像:Ground truth" start="c,d" zh="取自上面兩張圖的六個地點，每一列是同一地點，可拖曳比較。" en="Six places from the two figures above; each row shows one place. Drag to compare." %}
+
 #### Quantitative comparison with baseline methods:
 
 Table <a href="#tab:comparison" data-reference-type="ref" data-reference="tab:comparison">1</a> reports poster-provided metrics comparing the proposed method with representative baseline approaches. The proposed method achieves the best scores among the listed baselines (PSNR 31.01 dB, SSIM 0.918, MAE 0.017). Improvements over GLF-CR (PSNR 29.73 dB, SSIM 0.885, MAE 0.025) are consistent with the expected benefit of SAR-guided fusion together with cloud-aware training emphasis, which reduces reconstruction error in regions where optical spectral information is missing or corrupted. The qualitative panels in Fig. <a href="#fig:compare-50" data-reference-type="ref" data-reference="fig:compare-50">12</a> and Fig. <a href="#fig:compare-100" data-reference-type="ref" data-reference="fig:compare-100">13</a> are consistent with these numerical trends, showing improved structural continuity under heavy cloud coverage.
 
-<div id="tab:comparison">
+<div id="tab:comparison" markdown="1">
 
 | **Method** | **PSNR (dB)**$\uparrow$ | **SSIM**$\uparrow$ | **MAE**$\downarrow$ |
 |:---|:--:|:--:|:--:|
@@ -287,7 +292,7 @@ Table <a href="#tab:comparison" data-reference-type="ref" data-reference="tab:co
 | UnCRtainTS | 30.15 | 0.880 | 0.023 |
 | **Proposed Method** | **31.01** | **0.918** | **0.017** |
 
-Comparison of cloud removal methods using PSNR, SSIM, and MAE .
+Comparison of cloud removal methods using PSNR, SSIM, and MAE.
 
 </div>
 
@@ -341,7 +346,7 @@ This project delivers algorithmic, system, and validation outputs that strengthe
 
 ## Dissemination Outputs
 
-- **Conference publications (2 papers).** Two conference papers were produced, covering SAR–optical cloud removal and transformer-based fusion for cloud removal .
+- **Conference publications (2 papers).** Two conference papers were produced, covering SAR–optical cloud removal and transformer-based fusion for cloud removal.
 
 - **Journal manuscript (in preparation).** An extended manuscript draft that consolidates the system workflow, co-registration approach, and deployment-oriented design considerations.
 

@@ -1,0 +1,57 @@
+// Figure "one-pass": _includes/figures/one-pass.html, assets/js/figures/one-pass.js
+
+.pass-desk { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 29%, 372px); background: var(--p1); border-radius: var(--r); box-shadow: 0 0 0 1px var(--hl2); canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; } }
+.fig-pass .fig-stage { height: clamp(330px, 50svh, 520px); border-radius: 3px 0 0; background: none; box-shadow: none; cursor: grab; &[data-near] { cursor: ew-resize; } &[data-held] { cursor: grabbing; } &:focus-visible { outline: none; &::after { content: ""; position: absolute; z-index: 2; inset: 0; border: 2px solid var(--ac); border-radius: inherit; pointer-events: none; } } }
+.pass-view { position: absolute; right: 16px; bottom: 16px; background: var(--p1); }
+.pass-hint { position: absolute; left: 14px; top: 12px; max-width: calc(100% - 28px); padding: 2px 8px 3px 6px; background: var(--p1); font-size: var(--t-small); line-height: 1.5; pointer-events: none; transition: opacity var(--panel); [lang="en"] { color: var(--mid); } }
+.fig-pass[data-used] .pass-hint { opacity: 0; }
+.pass-side { display: flex; flex-direction: column; padding: 14px 22px 0; border-left: 1px solid var(--hl); }
+.pass-name { font-size: var(--t-small); line-height: 1.5; [lang="en"] { color: var(--mid); } }
+.pass-sky { position: relative; flex: 1; min-height: 0; margin: 4px -8px 0; touch-action: pan-y pinch-zoom; cursor: pointer; &[data-near] { cursor: grab; } &[data-held] { cursor: grabbing; } }
+.pass-read { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0 20px; margin: 4px 0 0; > div { flex-direction: column; gap: 0; padding: 6px 0 7px; border-top: 1px solid var(--hl); } dt { font-size: var(--t-note); line-height: 1.5; color: var(--mid); } dd { font-size: var(--t-second); line-height: 1.4; } }
+
+.pass-line { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; padding: 14px 24px 12px 14px; border-top: 1px solid var(--hl); }
+.pass-play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--hl2); transition: box-shadow var(--fast); .icon { width: 18px; height: 18px; } &:hover { box-shadow: inset 0 0 0 1px var(--ink); } &[aria-pressed="true"] .icon-play, &[aria-pressed="false"] .icon-pause { display: none; } }
+.pass-time { position: relative; height: 168px; input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; touch-action: pan-y; &::-webkit-slider-thumb { width: 2px; height: 168px; } &::-moz-range-thumb { width: 2px; height: 168px; border: 0; } } &:has(input:focus-visible) { outline: 2px solid var(--ac); outline-offset: 5px; border-radius: 2px; } }
+.pass-sum { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 12px 22px; border-top: 1px solid var(--hl); border-left: 1px solid var(--hl); font-size: var(--t-small); line-height: 1.55; font-variant-numeric: tabular-nums; b { font-weight: 500; } [lang="en"] { color: var(--mid); } }
+.pass-all { margin-bottom: 4px; > span:first-child { display: block; } b { margin-right: 4px; font-size: 32px; font-weight: 250; line-height: 1.25; letter-spacing: -.02em; } }
+
+.pass-set { display: grid; grid-template-columns: 1fr 1fr; gap: 10px clamp(20px, 2.4vw, 36px); margin-top: 10px; }
+.pass-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px clamp(20px, 2.4vw, 36px);
+  > p { grid-column: 1 / -1; display: flex; align-items: center; gap: 0 6px; height: 45px; border-bottom: 1px solid var(--hl); font-size: var(--t-small); line-height: 1.5; [lang="en"] { color: var(--mid); } .fig-act { margin-left: auto; } }
+  > div { display: flex; flex-wrap: wrap; align-content: start; justify-content: space-between; gap: 2px 10px; font-size: var(--t-small); line-height: 1.5; } label [lang="en"] { color: var(--mid); } b { font-weight: 500; font-variant-numeric: tabular-nums; } .range { margin-top: 2px; }
+}
+
+// before the script the picture stands in the same place; without it the picture is all there is
+.pass-still { position: absolute; inset: 0; z-index: 3; border-radius: var(--r); overflow: clip; visibility: visible; img { display: block; width: 100%; height: auto; } }
+[data-dark="false"] .pass-still .only-dark, [data-dark="true"] .pass-still .only-light { display: none; }
+.fig-pass[data-live] .pass-still { display: none; }
+.fig-pass:not([data-live]) .pass-desk { visibility: hidden; }
+:is(html:not([data-js]) .fig-pass, .fig-pass[data-failed]) { .pass-set, .pass-desk > :not(.pass-still) { display: none; } .pass-desk { display: block; } .pass-still { position: static; } }
+
+@container fig (max-width: 900px) {
+  .pass-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pass-globe, .pass-line { grid-column: 1 / -1; order: -1; }
+  .fig-pass .fig-stage { border-radius: 3px 3px 0 0; }
+  .pass-side { border-left: 0; border-top: 1px solid var(--hl); } .pass-sky { flex: none; height: 300px; } .pass-read { margin-bottom: 14px; }
+  .pass-group label [lang="en"] { display: block; }
+}
+// a tablet: the sky at the left, everything one reads at the right
+@media (min-width: 601px) { @container fig (max-width: 900px) {
+  .pass-desk { grid-template-rows: auto auto auto 1fr auto; } .pass-side { display: contents; }
+  .pass-name { grid-area: 3 / 1; padding: 14px 0 0 22px; border-top: 1px solid var(--hl); } .pass-sky { grid-area: 4 / 1 / 6 / 2; height: 340px; margin: 4px 0 14px; }
+  .pass-read { grid-area: 3 / 2 / 5 / 3; align-content: center; margin: 0; padding: 14px 22px; border-top: 1px solid var(--hl); border-left: 1px solid var(--hl); } .pass-sum { grid-area: 5 / 2; }
+} }
+// a phone: every control stands next to what it changes
+@media (max-width: 600px) {
+  .fig-pass { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
+  .pass-desk, .pass-set { display: contents; }
+  .pass-globe, .pass-line, .pass-side, .pass-sum, .pass-group { background: var(--p1); box-shadow: inset 1px 0 0 var(--hl2), inset -1px 0 0 var(--hl2); }
+  .fig-pass .fig-stage { order: 1; width: 100vw; height: 340px; margin-inline: calc(50% - 50vw); border-radius: 0; box-shadow: 0 0 0 1px var(--hl2); } .pass-view { right: 12px; bottom: 12px; }
+  .pass-line { order: 2; grid-template-columns: minmax(0, 1fr); padding: 14px 14px 10px; border-top: 0; } .pass-play { position: absolute; z-index: 2; left: calc(12px - var(--gutter)); bottom: calc(100% + 13px); background: var(--p1); } .pass-line { position: relative; }
+  .pass-orbit { order: 3; } .pass-side { order: 4; } .pass-sum { order: 5; } .pass-link { order: 6; box-shadow: inset 1px 0 0 var(--hl2), inset -1px 0 0 var(--hl2), inset 0 -1px 0 var(--hl2); } .fig-pass .fig-cap { order: 7; }
+  .pass-group { padding: 4px 14px 10px; border-top: 1px solid var(--hl); > div > :is(label, b) { width: 100%; } }
+  .pass-side { padding: 12px 14px 0; } .pass-sky { height: 276px; margin: 0 -8px; }
+  .pass-sum { padding: 14px; border-left: 0; }
+  html[data-js] .fig-pass:not([data-failed]) .pass-still { display: none; }
+}

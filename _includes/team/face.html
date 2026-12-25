@@ -1,0 +1,20 @@
+{%- comment -%}
+  A portrait on the light plate, cut so that all heads have the same size and all eyes the same height.
+  Usage: {% include team/face.html of=member width="248px" hero=true %}
+    width   how wide the plate is at most, one length; it only decides which copy of the picture is loaded
+  In the member's front matter:
+    crop: "50% 36% 52%"     the point between the eyes (from the left, from the top) and the height of the head, hair to chin,
+                            all in percent of the picture. Without it the upper middle of the picture is shown.
+                            No picture yet, or a wrong name of the file: a quiet outline stands there.
+    ground: "#ecdfc2"       the colour of the paper behind the head, only for a yellowed scan: it becomes white again
+{%- endcomment -%}
+{%- assign fc = include.of -%}
+{%- assign fc_c = fc.crop | default: "" | remove: "%" | split: " " -%}
+{%- assign fc_size = fc.image | image_size -%}
+{%- assign fc_sizes = include.width -%}
+<span class="face"{% if include.hero %} data-hero="{{ fc.url | relative_url }}"{% endif %}{% if fc_c.size == 3 %}
+  {%- assign fc_h = fc_c[2] | divided_by: 100.0 -%}
+  {%- if fc_size -%}{%- assign fc_f = fc_size[0] | times: 0.9 | divided_by: fc_size[1] | divided_by: fc_h | round: 2 -%}{%- assign fc_sizes = "calc(" | append: include.width | append: " * " | append: fc_f | append: ")" -%}{%- endif %} data-crop style="--x:{{ fc_c[0] }};--y:{{ fc_c[1] }};--h:{{ fc_h }}{% if fc.ground %};--ground:{{ fc.ground }}{% endif %}"{% endif %}{% if fc.ground %} data-ground{% endif %}>
+  {%- if fc_size -%}{%- include pic.html src=fc.image alt=fc.name sizes=fc_sizes eager=include.eager -%}
+  {%- else -%}<svg class="face-none" viewBox="0 0 80 100" role="img" aria-label="{{ fc.name | escape }}"><circle cx="40" cy="42" r="15"/><path d="M8 100c2-24 14-36 32-36s30 12 32 36"/></svg>{%- endif -%}
+</span>

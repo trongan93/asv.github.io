@@ -1,0 +1,38 @@
+{%- comment -%}
+  Papers and posts in which a member is named, newest first; empty if there are none. Sets refs_papers, refs_posts (numbers), refs_urls (addresses of the posts) and refs (HTML).
+  Papers: the list of authors has exactly this name or one of the aliases. Posts: the text has the Chinese name, or one of the others as whole words.
+  Usage: {% include team/refs.html of=member papers=3 posts=0 %}     papers, posts: how many at most, 99 without a word
+         seen=addresses   posts that have just been shown: they come without their picture
+{%- endcomment -%}
+{%- assign rf = include.of -%}
+{%- include member-names.html name=rf.name -%}
+{%- assign rf_max_a = include.papers | default: 99 -%}{%- assign rf_max_b = include.posts | default: 99 -%}
+{%- assign rf_names = rf.aliases | join: "," | append: "," | append: name_en | downcase | split: "," | array_filter | uniq -%}
+{%- assign rf_words = "" -%}{%- for n in rf_names -%}{%- assign rf_code = n | url_encode -%}{%- unless rf_code contains "%" -%}{%- assign rf_words = rf_words | append: "|\b" | append: n | append: "\b" -%}{%- endunless -%}{%- endfor -%}
+{%- assign rf_words = rf_words | remove_first: "|" | prepend: "(?i)(" | append: ")" -%}
+{%- assign refs_papers = 0 -%}{%- assign refs_posts = 0 -%}{%- assign refs_urls = "" -%}
+{%- capture rf_a -%}
+{%- for c in site.data.citations -%}
+  {%- if refs_papers >= rf_max_a -%}{%- break -%}{%- endif -%}
+  {%- assign rf_mine = false -%}
+  {%- for a in c.authors -%}{%- assign rf_one = a | downcase | strip -%}{%- if rf_names contains rf_one -%}{%- assign rf_mine = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- if rf_mine -%}{%- assign refs_papers = refs_papers | plus: 1 -%}
+<li><a href="{{ c.link }}"><time datetime="{{ c.date }}">{{ c.date | date: "%Y.%m" }}</time><span class="ref-kind" lang="zh-Hant">論文 <span lang="en">Paper</span></span><span lang="en">{{ c.title | strip_html | escape_once }}</span></a></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- capture rf_b -%}
+{%- for p in site.posts -%}
+  {%- if refs_posts >= rf_max_b -%}{%- break -%}{%- endif -%}
+  {%- assign rf_mine = false -%}
+  {%- if name_zh != "" and p.content contains name_zh -%}{%- assign rf_mine = true -%}
+  {%- else -%}{%- assign rf_hit = p.content | regex_scan: rf_words -%}{%- if rf_hit and rf_hit != "" -%}{%- assign rf_mine = true -%}{%- endif -%}{%- endif -%}
+  {%- if rf_mine -%}{%- assign refs_posts = refs_posts | plus: 1 -%}{%- assign refs_urls = refs_urls | append: p.url | append: " " -%}{%- assign rf_pic = p.image -%}{%- if include.seen contains p.url -%}{%- assign rf_pic = nil -%}{%- endif -%}
+<li><a href="{{ p.url | relative_url }}"><time datetime="{{ p.date | date: "%Y-%m-%d" }}">{{ p.date | date: "%Y.%m" }}</time><span class="ref-kind" lang="zh-Hant">消息 <span lang="en">News</span></span>{% if rf_pic %}<span class="ref-pic">{% include pic.html src=rf_pic sizes="84px" %}</span>{% endif %}<span>{% include bilingual-title.html title=p.title %}</span></a></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- capture refs -%}
+{%- if refs_papers > 0 -%}<div class="refs-papers"><h4><span lang="zh-Hant">論文</span> <span lang="en">Papers</span></h4><ul class="plain">{{ rf_a }}</ul></div>{%- endif -%}
+{%- if refs_posts > 0 -%}<div class="refs-posts"><h4><span lang="zh-Hant">消息</span> <span lang="en">News</span></h4><ul class="plain">{{ rf_b }}</ul></div>{%- endif -%}
+{%- endcapture -%}

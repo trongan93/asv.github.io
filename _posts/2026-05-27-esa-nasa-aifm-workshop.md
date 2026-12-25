@@ -9,9 +9,9 @@ date: 2026-05-27
 layout: post
 ---
 
-## 🛰 第二屆 ESA-NASA 地球觀測 AI 基礎模型研討會｜2nd ESA-NASA Workshop on AI Foundation Models for Earth Observation
+## 第二屆 ESA-NASA 地球觀測 AI 基礎模型研討會｜2nd ESA-NASA Workshop on AI Foundation Models for Earth Observation
 
-### 📢 前往亨茨維爾｜Heading to Huntsville
+### 前往亨茨維爾｜Heading to Huntsville
 
 很高興能參加由 **NASA 馬歇爾太空飛行中心（Marshall Space Flight Center, MSFC）** 在美國阿拉巴馬州亨茨維爾主辦的 **第二屆 ESA-NASA 地球觀測 AI 基礎模型研討會**。
 
@@ -38,7 +38,7 @@ The image above shows the engineering model of our AI-based compression payload 
 
 ---
 
-### 🎤 回顧：在亨茨維爾的精彩一週｜Recap: A Great Week in Huntsville
+### 回顧：在亨茨維爾的精彩一週｜Recap: A Great Week in Huntsville
 
 在執行立方衛星平台 **Lilium 計畫** 的過程中，我們探討的關鍵問題之一，是全球太空社群與國際研究團隊如何推動星載 AI 與基礎模型在太空應用上的發展。
 

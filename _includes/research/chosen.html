@@ -1,0 +1,12 @@
+{%- comment -%} One of the selected publications. lookup: its id or a part of its title. {%- endcomment -%}
+{%- assign c = site.data.citations | where_exp: "c", "c.id == include.lookup or c.title contains include.lookup" | first -%}
+{%- capture ch_kind -%}{% include venue-kind.html venue=c.publisher %}{%- endcapture -%}
+<article class="chosen-one">
+{% if c.image %}<a class="chosen-pic plate" href="#paper-{{ c.id | remove_first: "doi:" | slugify }}" aria-label="在清單中打開 Open in the list">{% include pic.html src=c.image sizes="(max-width: 600px) 90vw, 400px" %}</a>{% endif %}
+<div class="chosen-text" lang="en">
+<h3><a href="{{ c.link | relative_url }}">{{ c.title | strip_html | escape_once }}</a></h3>
+<p class="chosen-who">{% for a in c.authors %}<span class="nb">{{ a }}{% unless forloop.last %},{% endunless %}</span> {% endfor %}</p>
+<p class="chosen-where"><span class="badge">{{ ch_kind }}</span> <span>{{ c.publisher | escape_once }} · <time datetime="{{ c.date | date: "%Y-%m" }}">{{ c.date | date: "%b %Y" }}</time></span></p>
+<div class="chosen-links"><a class="more" href="{{ c.link | relative_url }}"><span>View publication</span>{% include icon.html icon="arrow-up-right" %}</a> {% unless c.image %}<a class="more" href="#paper-{{ c.id | remove_first: "doi:" | slugify }}"><span>在清單中 In the list</span>{% include icon.html icon="arrow-down" %}</a>{% endunless %}</div>
+</div>
+</article>

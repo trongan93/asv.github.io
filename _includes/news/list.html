@@ -1,0 +1,26 @@
+{%- comment -%}
+  All posts under their years. The size goes by the place in the whole list: the newest three large, the next three in
+  a line, the rest as rows. If a year ends inside one of these, what there is of it fills the line. An older year begins
+  with one large post, so that the rows get a break.
+{%- endcomment -%}
+{%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse -%}
+{%- assign at = 0 -%}
+{%- for year in by_year -%}
+{%- assign n = year.items.size -%}
+{%- assign large = 3 | minus: at -%}{%- if large < 0 -%}{%- assign large = 0 -%}{%- endif -%}{%- if large > n -%}{%- assign large = n -%}{%- endif -%}
+{%- assign first = large -%}{%- if large == 0 -%}{%- assign first = 1 -%}{%- endif -%}
+{%- assign rest = n | minus: first -%}
+{%- assign small = 6 | minus: at | minus: large -%}{%- if small > rest -%}{%- assign small = rest -%}{%- endif -%}{%- if small > 3 -%}{%- assign small = 3 -%}{%- endif -%}{%- if small < 2 -%}{%- assign small = 0 -%}{%- endif %}
+<h2 class="year" id="news-{{ year.name }}"><span>{{ year.name }}</span> <small><span data-shown>{{ n }}</span> post{% if n != 1 %}<span data-plural>s</span>{% endif %}</small></h2>
+<ol class="posts" data-search-group>
+{% for p in year.items -%}
+{%- assign i = forloop.index0 -%}{%- assign j = i | minus: first -%}
+{%- if i < first -%}
+  {%- if first == 1 -%}{%- assign size = "wide" -%}{%- elsif large == 2 -%}{%- assign size = "half" -%}{%- elsif i == 0 -%}{%- assign size = "lead" -%}{%- else -%}{%- assign size = "side" -%}{%- endif -%}
+{%- elsif j < small -%}
+  {%- if small == 3 -%}{%- assign size = "third" -%}{%- else -%}{%- assign size = "half" -%}{%- endif -%}
+{%- else -%}{%- assign size = "row" -%}{%- endif -%}
+{% include news/post.html post=p size=size %}
+{% endfor %}</ol>
+{%- assign at = at | plus: first | plus: small -%}
+{%- endfor -%}

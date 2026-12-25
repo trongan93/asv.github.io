@@ -1,0 +1,19 @@
+{%- comment -%}
+  Reads a period of _data/grants.yaml, "2025-07-01 – 2026-06-30" or "2025-08 – 2027-07" (whole months), and sets
+    term_a, term_b     start and end in months since the year 0, with the days as a fraction
+    term_from, term_to the first and the last month, "2025-07"
+  Usage: {% include projects/term.html period=grant.period %}
+{%- endcomment -%}
+{%- assign tm = include.period | split: "–" -%}
+{%- assign tm_days = "31,28,31,30,31,30,31,31,30,31,30,31" | split: "," -%}
+{%- assign term_from = tm[0] | strip | slice: 0, 7 -%}
+{%- assign term_to = tm[1] | strip | slice: 0, 7 -%}
+{%- assign tm_p = tm[0] | strip | split: "-" -%}
+{%- assign tm_m = tm_p[1] | minus: 1 -%}
+{%- assign term_a = tm_p[0] | times: 12 | plus: tm_m -%}
+{%- if tm_p[2] -%}{%- assign tm_f = tm_p[2] | minus: 1.0 | divided_by: tm_days[tm_m] -%}{%- assign term_a = term_a | plus: tm_f -%}{%- endif -%}
+{%- assign tm_p = tm[1] | strip | split: "-" -%}
+{%- assign tm_m = tm_p[1] | minus: 1 -%}
+{%- assign term_b = tm_p[0] | times: 12 | plus: tm_m -%}
+{%- if tm_p[2] -%}{%- assign tm_f = tm_p[2] | times: 1.0 | divided_by: tm_days[tm_m] | at_most: 1 -%}{%- else -%}{%- assign tm_f = 1 -%}{%- endif -%}
+{%- assign term_b = term_b | plus: tm_f -%}

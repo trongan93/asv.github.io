@@ -1,0 +1,12 @@
+{%- comment -%}
+  The time axis above a group of records: one tick per month, a longer one per half year, the years by name.
+  ax_start (months since the year 0, a January) and ax_n (number of months) are set in projects/index.md from the data.
+  The script adds the date cursor (assets/js/pages/projects.js).
+{%- endcomment -%}
+<div class="axis" lang="zh-Hant" data-ui><div class="axis-in">
+{%- assign ax_last = ax_n | minus: 1 | divided_by: 12 -%}
+{%- for i in (0..ax_last) -%}
+{%- assign ax_x = i | times: 1200.0 | divided_by: ax_n | round: 3 -%}
+<span class="axis-year" style="left:{{ ax_x }}%">{{ ax_start | divided_by: 12 | plus: i }}</span>
+{%- endfor -%}
+</div></div>

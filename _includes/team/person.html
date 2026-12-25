@@ -1,0 +1,38 @@
+{%- comment -%}
+  A member, for both views of the page (?view=bios): as a photo with name, or as a row with the text of the member's own page,
+  its papers and posts. One element for both, so that the photo can move from one place to the other. Styles in _sass/pages/_team.scss.
+  A post that the person before already shows comes without its picture; ps_posts carries the addresses from one person to the next.
+  Usage: {% include team/person.html of=member width="248px" %}
+{%- endcomment -%}
+{%- assign ps = include.of -%}
+{%- include team/refs.html of=ps seen=ps_posts -%}
+{%- assign ps_posts = refs_urls -%}
+{%- assign ps_id = name_en | default: ps.slug | slugify: "latin" -%}
+{%- assign ps_type = site.data.types[ps.role] -%}
+{%- comment -%} the text in its two languages: Chinese is what has Chinese punctuation; a short line above the texts stands alone {%- endcomment -%}
+{%- assign ps_zh = "" -%}{%- assign ps_en = "" -%}{%- assign ps_line = "" -%}
+{%- assign ps_parts = ps.content | split: "</p>" -%}
+{%- for part in ps_parts -%}
+  {%- assign ps_p = part | strip -%}{%- if ps_p == "" -%}{%- continue -%}{%- endif -%}
+  {%- assign ps_p = ps_p | append: "</p>" -%}
+  {%- if ps_p contains "。" -%}{%- assign ps_zh = ps_zh | append: ps_p -%}
+  {%- elsif ps_p contains "，" -%}{%- assign ps_line = ps_line | append: ps_p -%}
+  {%- else -%}{%- assign ps_en = ps_en | append: ps_p -%}{%- endif -%}
+{%- endfor -%}
+<article class="person" id="{{ ps_id }}">
+  <div class="person-face">{% include team/face.html of=ps width=include.width hero=true %}</div>
+  <div class="person-name">
+    <h3><a href="{{ ps.url | relative_url }}">{% if name_zh != "" %}<span lang="zh-Hant">{{ name_zh }}</span> {% endif %}<span lang="en">{{ name_en }}</span></a></h3>
+    <p class="person-role" lang="zh-Hant" data-ui>{{ ps.description | default: ps_type.description }}</p>
+    {% if ps.affiliation %}<p class="person-place" lang="en">{{ ps.affiliation }}</p>{% endif %}
+    {% if ps_line != "" %}<div class="person-line" lang="zh-Hant">{{ ps_line }}</div>{% endif %}
+    <button lang="zh-Hant" class="person-open js-only" type="button" aria-label="簡介 Bio: {{ ps.name }}"><span>簡介 <span lang="en">Bio</span></span>{% include icon.html icon="plus" %}</button>
+  </div>
+  <div class="person-more">
+    <div class="person-bio{% if ps_zh == "" or ps_en == "" %} person-bio--one{% endif %}">
+      {% if ps_zh != "" %}<div lang="zh-Hant">{{ ps_zh }}</div>{% endif %}
+      {% if ps_en != "" %}<div lang="en">{{ ps_en }}</div>{% endif %}
+    </div>
+    {% if refs != "" %}<div class="refs">{{ refs }}</div>{% endif %}
+  </div>
+</article>

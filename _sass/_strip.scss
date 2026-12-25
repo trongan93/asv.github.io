@@ -1,0 +1,29 @@
+// .strip: a sideways row of pictures that shows there is more (assets/js/parts/strip.js). In a .wrap it runs on to the right edge of the window.
+//   <div class="strip" aria-label="..."> <ul> <li><figure><img ...><figcaption>...</figcaption></figure></li> ... </ul> </div>
+//   --h: height of the pictures. A cell may also be a .tile; then give it a width with --w.
+
+.strip {
+  --side: max(var(--gutter), (100vw - var(--wrap)) / 2);
+  margin-inline: calc(-1 * var(--side) + var(--bar, 0px));
+  > :is(ul, ol) {
+    display: flex; gap: clamp(8px, 1vw, 14px); margin: 0; padding: 2px var(--side); overflow: auto hidden; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab;
+    &::-webkit-scrollbar { display: none; }
+    &:focus-visible { outline-offset: -2px; }
+    > li { flex: none; margin: 0; scroll-snap-align: start; }
+    > li:has(> .tile) { display: grid; width: var(--w, min(78vw, 340px)); }
+  }
+  figure { display: grid; grid-template-columns: min-content; }
+  figure img { display: block; width: auto; max-width: none; height: var(--h, clamp(220px, 30vw, 400px)); border-radius: 2px; user-select: none; }
+  figcaption { padding-top: 12px; font-size: var(--t-small); line-height: 1.6; color: var(--mid); }
+}
+// without the script the ordinary scroll bar has to show the way
+html:not([data-js]) .strip > :is(ul, ol) { scrollbar-width: thin; }
+.strip[data-drag] > :is(ul, ol) { cursor: grabbing; scroll-snap-type: none; a { pointer-events: none; } }
+
+.strip-bar { display: flex; align-items: center; gap: 2px; margin: 14px var(--side) 0; .tool:first-of-type { margin-left: 18px; } .tool:last-child { margin-right: -11px; } .tool:disabled { opacity: .3; cursor: default; } }
+// one tick for each picture; the bright part is what is in view
+.strip-rule {
+  position: relative; flex: 1; height: 24px; cursor: ew-resize; touch-action: none;
+  &::before { content: ""; position: absolute; inset: 8px 0 auto; height: 8px; background: repeating-linear-gradient(90deg, var(--low) 0 1px, transparent 1px calc((100% - 1px) / var(--n))); opacity: .7; }
+  i { position: absolute; top: 7px; height: 2px; background: var(--ac); }
+}

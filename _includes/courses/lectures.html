@@ -1,0 +1,45 @@
+{%- comment -%}
+  The recorded courses: player, texts, and the lectures on a ruler of minutes. A course is here when its file has `playlist:`.
+  The lectures come from the table in the course file (| Lecture 1 | 60 min | [Watch on YouTube](...watch?v=...) |).
+  The picture is the one of the post that announces the series, found by the address of the playlist; without one, a plain panel.
+  Nothing is asked of YouTube before a click: assets/js/pages/courses.js. Without a script everything here is a link to YouTube.
+{%- endcomment -%}
+{%- assign recorded = site.courses | where_exp: "c", "c.playlist" -%}
+{%- if recorded.size > 0 -%}
+<section class="lectures" id="lectures">
+{%- for course in recorded -%}
+{%- assign post = site.posts | where_exp: "p", "p.content contains course.playlist" | last -%}
+{%- assign zh = course.title | split: " " | first -%}{%- assign en = course.title | remove_first: zh | strip -%}
+{%- assign rows = course.content | split: "<tr>" -%}
+{%- assign longest = 1 -%}
+{%- capture list -%}
+{%- for row in rows -%}{%- if row contains "watch?v=" -%}
+{%- assign cells = row | split: "</td>" -%}
+{%- assign name = cells[0] | strip_html | strip -%}{%- assign length = cells[1] | strip_html | strip -%}{%- assign minutes = length | split: " " | first | plus: 0 -%}
+{%- assign video = row | split: "watch?v=" | last | split: "&" | first | split: '"' | first -%}
+{%- if minutes > longest -%}{%- assign longest = minutes -%}{%- endif -%}
+{%- if minutes > 0 -%}
+<li style="--m: {{ minutes }}"><a href="https://www.youtube.com/watch?v={{ video }}&amp;list={{ course.playlist }}" data-video="{{ video }}" data-minutes="{{ minutes }}"><span class="lecture-name">{{ name }}</span> <span class="lecture-length">{{ length }}</span></a></li>
+{%- endif -%}
+{%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+<div class="wrap lecture-set" data-playlist="{{ course.playlist }}" data-title="{{ course.title | escape }}">
+<div class="player">
+<a class="player-start" href="https://www.youtube.com/playlist?list={{ course.playlist }}">
+{% if post.image %}{% include pic.html src=post.image sizes="(max-width: 900px) 100vw, 820px" eager=true %}{% endif %}
+<span class="player-play"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35"/><path d="M29 23.5v25L50 36z"/></svg></span>
+<span class="sr" lang="zh-Hant">播放 Play</span>
+</a>
+</div>
+<div class="lecture-text">
+<h2 class="lecture-kicker"><span lang="zh-Hant">課程錄影</span> <span lang="en">Lecture series · NTUT ON AIR</span></h2>
+<h3 class="duo duo--zh lecture-title"><a href="{{ course.url | relative_url }}"><span lang="zh-Hant">{{ zh }}</span> <span lang="en">{{ en }}</span></a></h3>
+<p lang="{{ course.description | lang_of }}" data-ui>{{ course.description }}</p>
+<p class="lecture-by"><span lang="zh-Hant">{{ course.videos }} 講完整錄影，由國立臺北科技大學 NTUT ON AIR 製作。</span><br><span lang="en">{{ course.videos }} full lectures, produced by NTUT ON AIR, National Taipei University of Technology.</span></p>
+<a class="more" href="{{ course.url | relative_url }}"><span>Course page &amp; all lectures</span>{% include icon.html icon="arrow-right" %}</a>
+</div>
+{% if list != "" %}<ol class="lecture-scale plain" style="--longest: {{ longest }}" aria-label="各講 Lectures">{{ list }}</ol>{% endif %}
+</div>
+{%- endfor -%}
+</section>
+{%- endif -%}

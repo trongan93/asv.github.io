@@ -1,6 +1,5 @@
 ---
 title: 太空軟體系統設計 Space Software System Design
-image: /images/courses/space-software-system-design.jpg
 description: 太空任務中的飛行軟體設計、驗證、容錯與深度學習應用。
 date: 2025-03-21
 layout: course

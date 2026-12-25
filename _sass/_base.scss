@@ -1,0 +1,69 @@
+// Registered as colours, so that a change of theme fades instead of jumping.
+@each $name in bg, p1, p2, ink, mid, low, hl, hl2, rim, ac, edge {
+  @property --#{$name} { syntax: "<color>"; inherits: true; initial-value: transparent; }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  scroll-padding-top: calc(var(--head) + var(--scale) + 20px);
+  transition: --bg var(--panel), --p1 var(--panel), --p2 var(--panel), --ink var(--panel), --mid var(--panel), --low var(--panel), --hl var(--panel), --hl2 var(--panel), --rim var(--panel), --ac var(--panel), --edge var(--panel);
+  &[data-glide] { @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; } }     // only after a click on a link into the page: site.js
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 350 var(--t-body)/1.8 var(--font);
+  font-synthesis: none;
+  text-autospace: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+[data-dark] { color: var(--ink); }
+main { flex: 1 0 auto; }
+
+img, svg, video, canvas, iframe { max-width: 100%; }
+img, video { height: auto; vertical-align: middle; }
+img { image-orientation: from-image; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+iframe { border: 0; }
+
+a { color: inherit; text-decoration: none; }
+a, button, label, summary, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: 2px; }
+::selection { background: color-mix(in srgb, var(--ac) 32%, transparent); }
+
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+// things that do nothing without a script
+html:not([data-js]) .js-only { display: none !important; }
+
+.skip-link {
+  position: fixed; left: var(--gutter); top: 0; z-index: 60; padding: 12px 18px;
+  background: var(--ink); color: var(--bg); font-size: var(--t-second); line-height: 1.2; transform: translateY(-110%);
+  &:focus { transform: none; }
+}
+
+// ---- from page to page: the header stays, a marked picture (data-hero) travels, the rest cross-fades
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(hero-picture), ::view-transition-new(hero-picture) { height: 100%; object-fit: cover; }
+::view-transition { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+}

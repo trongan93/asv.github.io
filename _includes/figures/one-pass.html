@@ -1,0 +1,47 @@
+{%- comment -%}
+  Figure "one-pass": a satellite on a circular orbit passes over Taipei; how long, how far, how much weaker than overhead, and how many pictures fit through the link.
+  Usage: {% include figures/one-pass.html n="4" %}
+  Script assets/js/figures/one-pass.js (all geometry is in there), styles _sass/figures/_one-pass.scss, coast lines assets/data/one-pass-coast.bin (made from the water mask of the site's own globe).
+  Data rate, compression ratio and the size of a picture are assumptions: the caption has to say so.
+{%- endcomment -%}
+{%- assign op_img = "/assets/img/figures/one-pass" | relative_url -%}
+<figure class="fig fig-pass" data-figure="one-pass" data-coast="{{ "/assets/data/one-pass-coast.bin" | relative_url }}" lang="zh-Hant" data-ui>
+<div class="pass-desk">
+<div class="pass-still"><img class="only-dark" src="{{ op_img }}-dark.webp" width="1240" height="696" alt="衛星經過臺北上空的軌道、天空圖和時間軸。 The orbit over Taipei, the sky chart and the time axis." loading="lazy" decoding="async"><img class="only-light" src="{{ op_img }}-light.webp" width="1240" height="696" alt="衛星經過臺北上空的軌道、天空圖和時間軸。 The orbit over Taipei, the sky chart and the time axis." loading="lazy" decoding="async"></div>
+<div class="fig-stage pass-globe" tabindex="0" role="application" aria-label="地球上的一次衛星經過。方向鍵轉動；衛星的位置用下面的時間軸移動。 One pass drawn on the globe. Arrow keys turn it; move the satellite with the time axis below.">
+<canvas aria-hidden="true"></canvas>
+<p class="pass-hint">拖曳衛星，或轉動地球 <span lang="en">Drag the satellite, or turn the globe</span></p>
+<fieldset class="seg pass-view"><legend class="sr">視角 View</legend><label><input type="radio" name="pass-view{{ include.n }}" value="side" checked><span>斜看 <span lang="en">Oblique</span></span></label><label><input type="radio" name="pass-view{{ include.n }}" value="above"><span>俯視 <span lang="en">From above</span></span></label></fieldset>
+</div>
+<div class="pass-side">
+<p class="pass-name">臺北的天空 <span lang="en">The sky over Taipei</span></p>
+<div class="pass-sky"><canvas aria-hidden="true"></canvas></div>
+<dl class="fig-read pass-read"><div><dt>仰角 <span lang="en">Elevation</span></dt><dd data-out="el">60°</dd></div><div><dt>方位 <span lang="en">Azimuth</span></dt><dd data-out="az">77° E</dd></div><div><dt>距離 <span lang="en">Range</span></dt><dd data-out="r">627 km</dd></div><div><dt>比頭頂多損失 <span lang="en">Extra loss</span></dt><dd data-out="loss">1.1 dB</dd></div></dl>
+</div>
+<div class="pass-line">
+<button class="pass-play" type="button" data-play aria-pressed="false" aria-label="播放這次經過 Play the pass">{% include icon.html icon="play" %}{% include icon.html icon="pause" %}</button>
+<div class="pass-time"><canvas aria-hidden="true"></canvas><input type="range" data-set="t" min="0" max="1000" step="5" value="500" aria-label="時間 Time"></div>
+</div>
+<div class="pass-sum" aria-live="off">
+<p class="pass-all"><span>這次經過傳得下 <span lang="en">This pass carries</span></span> <b data-out="all">193</b> <span>張 <span lang="en" data-out="one">pictures</span></span></p>
+<p>到這一刻 <span lang="en">So far</span> <b data-out="sent">96</b></p>
+<p>10° 以上 <span lang="en">Above 10°</span> <b data-out="long">7 分 43 秒</b> <b lang="en" data-out="long-en">7 min 43 s</b></p>
+<p>一張 <span lang="en">Each</span> <b data-out="each">2.4 s</b>，每格 <span lang="en">Per frame</span> <b data-out="group">10</b></p>
+</div>
+</div>
+<div class="pass-set">
+<div class="pass-group pass-orbit">
+<p>軌道 <span lang="en">Orbit</span></p>
+<div><label for="pass-h{{ include.n }}">高度 <span lang="en">Altitude</span></label><b data-out="h">550 km</b><input class="range" style="--n:8" id="pass-h{{ include.n }}" data-set="h" type="range" min="400" max="1200" step="10" value="550"></div>
+<div><label for="pass-e{{ include.n }}">最高仰角 <span lang="en">Highest elevation</span></label><b data-out="e">60° 東 E</b><input class="range" style="--n:10" id="pass-e{{ include.n }}" data-set="e" type="range" min="15" max="165" step="1" value="120"></div>
+</div>
+<div class="pass-group pass-link">
+<p>鏈路，假設值 <span lang="en">Link, assumed values</span> <button class="fig-act" type="button" data-reset disabled>{% include icon.html icon="rotate" %}<span>重設 <span lang="en">Reset</span></span></button></p>
+<div><label for="pass-r{{ include.n }}">資料率 <span lang="en">Data rate</span></label><b data-out="rate">100 Mbit/s</b><input class="range" style="--n:9" id="pass-r{{ include.n }}" data-set="r" type="range" min="0" max="9" step="1" value="6"></div>
+<div><label for="pass-c{{ include.n }}">壓縮比 <span lang="en">Compression</span></label><b data-out="ratio">10 : 1</b><input class="range" style="--n:15" id="pass-c{{ include.n }}" data-set="c" type="range" min="0" max="15" step="1" value="8"></div>
+</div>
+</div>
+{% capture op_zh %}衛星沿圓形軌道由南往北通過臺北一次，時間與距離由幾何關係算出。空中的線是軌道，每半分鐘有一條細線連到地面軌跡；仰角 10° 以上才能通聯。資料率、壓縮比和影像大小（10,000 × 10,000 像素、三個波段、每波段 8 位元，未壓縮 300 MB）都是假設值，並非特定衛星的規格。{% endcapture %}
+{% capture op_en %}A satellite on a circular orbit passes Taipei once, from south to north; times and distances are computed from the geometry. The line in space is the orbit, a fine line drops to its ground track every half minute; the link counts above 10° only. Data rate, compression and the size of a picture (10,000 × 10,000 pixels, three bands of 8 bits, 300 MB before compression) are assumptions, not the data of any satellite.{% endcapture %}
+{% include figures/caption.html n=include.n zh=op_zh en=op_en kind="illustration" more="Coast lines from the MODIS water mask, NASA GIBS." %}
+</figure>

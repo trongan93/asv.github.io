@@ -1,0 +1,12 @@
+{%- comment -%}
+  From four pictures on: a button that opens the overview of all of them (lightbox.js).
+  Usage: {% include article-pictures.html body=body headings=list %}
+{%- endcomment -%}
+{%- assign ap = include.body | pictures -%}
+{%- if ap.size > 3 -%}
+{%- comment -%} data-long: beside a long list of contents there is no room for the small pictures {%- endcomment -%}
+<button class="all-pictures js-only" type="button"{% if include.headings.size > 15 %} data-long{% endif %}>
+  <span>{% for p in ap limit: 4 %}<img src="{{ p | relative_url }}" alt="" width="64" height="64" loading="lazy">{% endfor %}</span>
+  <span><span lang="zh-Hant">所有圖片</span> <span lang="en">All pictures</span> <span class="num">{{ ap.size }}</span></span>
+</button>
+{%- endif -%}

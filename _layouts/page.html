@@ -1,0 +1,10 @@
+---
+layout: default
+bands: true
+---
+{%- comment -%}
+  A page made of an opening and bands. The page itself writes, in this order:
+    include opening.html, include scale.html, then <section class="band" id="..."> ... </section>
+  Front matter: title, scene (picture of the opening), sections (for the scale), script (its module in assets/js/pages/).
+{%- endcomment -%}
+{{ content }}

@@ -22,11 +22,11 @@
   >
     {% for tag in tags %}
       <a
-        href="{{ link }}?search=&quot;tag: {{ tag }}&quot;"
+        href="{{ link }}?search=%22tag:%20{{ tag | url_encode }}%22"
         class="tag"
-        data-tooltip="Show items with the tag &quot;{{ tag }}&quot;"
+        data-tooltip="Show items with the tag &quot;{{ tag | escape }}&quot;"
       >
-        {{ tag }}
+        {{ tag | escape }}
       </a>
     {% endfor %}
   </div>

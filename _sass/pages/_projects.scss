@@ -1,0 +1,276 @@
+// Only for this page: start every rule with [data-page="projects"]
+
+[data-page="projects"] {
+--px: clamp(22px, 2.6vw, 36px);          // inner margin of the panel with the totals
+--gx: clamp(24px, 2.6vw, 40px);
+
+// ---- opening: low, and the picture goes on behind the totals
+.opening { overflow: visible; padding-bottom: calc(var(--scale) + 26px); }
+@media (max-width: 1099px) { .opening { padding-bottom: calc(var(--scale) + 78px); } }      // the picture shows under the last line of the text, and there stand the hint and the way back
+.opening > .stage { bottom: -250px; }
+// the words stand on a ground of their own: the picture comes up from behind them
+.opening > .stage::before { z-index: 2; opacity: 1; background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 62%, transparent) 36%, color-mix(in srgb, var(--bg) 38%, transparent) 58%, transparent 78%); }
+.opening-in { gap: 24px var(--gx); align-items: start; align-content: start; }
+.opening-lead { font-size: var(--t-second); }
+@media (min-width: 1100px) {
+  // the text stands over the figures of the panel below
+  .opening-in { grid-template-columns: calc((100% - 2 * var(--px) - var(--gx)) / 4 + var(--px)) 1fr; }
+  .opening-lead { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0 clamp(24px, 3vw, 44px); padding-right: var(--px); > * + * { margin-top: 0; } }
+}
+.glance { position: relative; padding-top: 28px; }
+// which Sun the picture shows, after a date was chosen in the table
+.sun-note { margin-right: 6px; font-size: var(--t-small); line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; [lang="en"] { color: var(--mid); } }
+.sun-note:not([hidden]) ~ .stage-hint { display: none; }
+@media (max-width: 480px) { .sun-note:not([hidden]) ~ .stage-reset { width: 44px; padding: 0; [lang] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } }      // both in one row
+
+// ---- the four totals, and the three awards they are made of
+.glance-in { display: grid; grid-template-columns: 3fr 9fr; gap: 0 var(--gx); padding: clamp(24px, 2.5vw, 34px) var(--px) clamp(20px, 2vw, 28px); }
+.glance h2 { grid-row: 1 / 3; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.22; > [lang|="zh"] { font-size: var(--t-second); } }
+.totals { display: grid; grid-template-columns: 1.2fr 1.28fr .66fr 1.06fr; gap: 26px clamp(20px, 2.2vw, 32px); font-size: var(--t-small); line-height: 1.5; color: var(--mid); > li { margin: 0; } > li > span { display: block; margin-top: 3px; } }
+.total { display: block; margin-bottom: 6px; font-size: 30px; font-weight: 250; line-height: 1.1; letter-spacing: -.025em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.totals > li > :is(a, button) { font-size: var(--t-second); color: var(--ink); }
+.totals :is(a, button), .rec-more dd a { background: linear-gradient(var(--hl2), var(--hl2)) 0 100% / 100% 1px no-repeat; transition: color var(--fast); &:hover { color: var(--ac); } }
+.totals button[aria-pressed="true"] { color: var(--ac); background-image: linear-gradient(var(--ac), var(--ac)); }
+// without a script the filters are plain words
+html:not([data-js]) & [data-filter] button { background: none; cursor: default; pointer-events: none; }
+html:not([data-js]) & .disciplines { inset: 0; height: fit-content; margin: auto; }      // the list opens without one, in the middle of the window
+.disciplines { position: fixed; inset: auto; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; margin: 0; padding: 10px 0; border: 0; border-radius: var(--r); background: var(--p2); color: var(--ink); box-shadow: 0 0 0 1px var(--hl2), 0 18px 50px -20px rgba(0, 0, 0, .55); font-size: var(--t-small); line-height: 1.45; li { margin: 0; } a { display: block; padding: 8px 20px; background: none; &:hover { background: var(--hl); color: inherit; } } [lang="en"] { display: block; font-size: var(--t-small); color: var(--mid); } }
+// no popover (Safari before 17): the list opens in the page, under its word
+@supports not selector(:popover-open) { .disciplines { position: static; margin-top: 10px; } }
+
+.funders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px clamp(20px, 2.2vw, 32px); margin-top: clamp(22px, 2.4vw, 32px);
+  button { position: relative; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 2px 12px; padding: 16px 0 8px; font-size: var(--t-small); line-height: 1.5; color: var(--mid); }
+  strong { font-size: var(--t-second); font-weight: 450; color: var(--ink); transition: color var(--fast); }
+  b { grid-area: 1 / 2; font-size: var(--t-second); font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+  span { grid-column: 1 / 3; }
+  // each line is the whole sum; the thick part is this funder's part of it, laid end to end from one line to the next
+  button::before, button::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--hl2); }
+  button::after { top: -2px; left: var(--a); right: calc(100% - var(--b)); height: 5px; background: var(--mid); transition: background-color var(--fast); }
+  button:hover { strong { color: var(--ac); } &::after { background: var(--ac); } }
+  button[aria-pressed="true"] { strong { color: var(--ac); } &::after { background: var(--ac); } }
+}
+
+// ---- tools above the table
+.desk { display: grid; grid-template-columns: minmax(200px, 1fr) auto auto auto; gap: 14px clamp(16px, 1.8vw, 28px); align-items: end; .field { max-width: none; input { height: 42px; &:placeholder-shown { padding-right: 8px; } } } }
+.desk-open { display: none; }
+.desk-more { display: contents; }
+.desk-set .label { margin-bottom: 7px; font-size: var(--t-small); }
+.desk .seg button { min-height: 42px; }
+.desk [data-n] { font-size: var(--t-note); color: var(--low); font-variant-numeric: tabular-nums; }
+.desk .seg .bar { --k: var(--mid); width: 22px; margin-right: 3px; }
+.desk button:disabled { opacity: .45; cursor: default; }
+.desk-themes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-radius: 2px; box-shadow: inset 0 0 0 1px var(--hl2);
+  button { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 11px 16px 12px; border-radius: 2px; font-size: var(--t-second); line-height: 1.45; color: var(--ink); transition: box-shadow var(--fast), background-color var(--fast); }
+  button + button::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: var(--hl); }
+  [lang="en"] { grid-column: 1 / 3; font-size: var(--t-small); color: var(--mid); }
+  button::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; background: var(--k); opacity: .55; transition: opacity var(--fast); }
+  button:not(:disabled):hover { background: var(--hl); &::after { opacity: 1; } }
+  button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); &::after { opacity: 1; } }
+}
+.search-info { grid-column: 1 / -1; min-height: 36px; a { margin-left: 14px; text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .25em; } }
+
+// ---- the table: title 5, time 5, amount 2
+.ledger { --cols: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr); --cg: clamp(24px, 2.8vw, 40px); --pad: 21px; --month: calc((100% - 1px) / var(--n)); }
+.group { position: relative; margin-top: clamp(40px, 3.6vw, 52px); }
+.desk + .ledger > .group:first-child { margin-top: 14px; }
+.group-head { position: relative; display: grid; grid-template-columns: var(--cols); column-gap: var(--cg); align-items: end; border-bottom: 1px solid var(--hl2);
+  // the colour of the theme, as a short thick start of the line
+  &::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 34px; height: 2px; background: var(--k, var(--low)); }
+}
+.group h3 { padding-bottom: 14px; font-size: clamp(19px, 1.5vw, 22px); font-weight: 350; line-height: 1.3; [lang|="zh"] { display: block; margin-bottom: 2px; font-size: var(--t-small); font-weight: 400; color: var(--mid); } }
+.group h3 a { display: block; width: fit-content; transition: color var(--fast); .icon { width: 15px; height: 15px; margin-left: 7px; vertical-align: -.05em; color: var(--low); transition: transform var(--move) var(--ease), color var(--fast); } &:hover { color: var(--ac); .icon { color: inherit; transform: translate(2px, -2px); } } }
+.group .dot { display: none; }
+.group-sum { padding-bottom: 14px; font-size: var(--t-small); line-height: 1.5; text-align: right; color: var(--mid); font-variant-numeric: tabular-nums; > * { display: block; } b { font-size: var(--t-row); font-weight: 400; line-height: 1.5; color: var(--ink); } }
+.group-part { color: var(--ac); }
+
+.axis-in { position: relative; height: 66px; margin-bottom: -1px;
+  &::before { content: ""; position: absolute; inset: auto 0 0; height: 14px; opacity: .55;
+    background: repeating-linear-gradient(90deg, var(--low) 0 1px, transparent 1px calc(var(--month) * 6)) 0 100% / 100% 9px no-repeat, repeating-linear-gradient(90deg, var(--low) 0 1px, transparent 1px var(--month)) 0 100% / 100% 5px no-repeat; }
+}
+html[data-js] & .axis-in { cursor: ew-resize; touch-action: pan-y; }
+.axis-year { position: absolute; bottom: 0; height: 32px; padding-left: 7px; border-left: 1px solid var(--low); font-size: var(--t-note); line-height: 1; color: var(--mid); font-variant-numeric: tabular-nums; }
+
+// lines of the years and the date behind the rows; the same place in front of them, to be held (.group-grip)
+.group-lines, .group-grip, .rec-links { position: absolute; inset: 0; display: grid; grid-template-columns: var(--cols); column-gap: var(--cg); pointer-events: none; > div { grid-column: 2; position: relative; } i { position: absolute; } }
+.group-lines i, .grip { top: 66px; bottom: 0; }
+.group-lines i { width: 1px; background: var(--hl); }
+
+// ---- the date: a handle on every axis, a window one month wide with a hairline, the words above the years
+.handle { position: absolute; bottom: 0; left: 0; width: 1px; height: 38px; outline-offset: 6px;
+  &::before { content: ""; position: absolute; left: -22px; top: 0; bottom: 0; width: 44px; }
+  &::after { content: ""; position: absolute; left: -5px; top: 0; width: 11px; height: 100%; background: var(--ac); clip-path: polygon(0 0, 100% 0, 6px 7px, 6px 100%, 5px 100%, 5px 7px); }
+}
+.ledger[data-on] .handle { left: calc(var(--on) + var(--month) / 2); }
+.group-lines .cursor { display: none; left: var(--on, 0); width: calc(var(--month) + 1px); background: linear-gradient(var(--ac), var(--ac)) 50% 0 / 1px 100% no-repeat, color-mix(in srgb, var(--ac) 13%, transparent); }
+.ledger[data-on] .cursor { display: block; }
+.group-lines .ghost { left: var(--ghost); background: var(--low); opacity: 0; }
+.group[data-ghost] .ghost { opacity: .7; }
+.ledger:not([data-on]) .group[data-ghost] { .axis-in::after { content: attr(data-month); position: absolute; top: 0; left: clamp(26px, var(--ghost), 100% - 26px); font-size: var(--t-note); line-height: 22px; color: var(--ink); font-variant-numeric: tabular-nums; transform: translateX(-50%); } .flag-hint { opacity: 0 !important; } }
+.group-grip { z-index: 1; }             // over the row, under its links and buttons
+.grip { display: none; left: calc(var(--on, 0%) - 8px); width: calc(var(--month) + 17px); pointer-events: auto; cursor: ew-resize; touch-action: pan-y; }
+.ledger[data-on] .grip { display: block; }
+html[data-dating] & * { cursor: ew-resize !important; }
+
+.flag { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 0 9px; height: 22px; font-size: var(--t-note); line-height: 22px; white-space: nowrap; color: var(--ink); cursor: default;
+  b { font-weight: 450; color: var(--ac); font-variant-numeric: tabular-nums; } small { font-size: var(--t-note); color: var(--mid); font-variant-numeric: tabular-nums; &:empty { display: none; } } [lang="en"] { color: var(--mid); }
+  button { position: relative; display: grid; place-items: center; width: 20px; height: 22px; color: var(--mid); &::before { content: ""; position: absolute; inset: -11px -8px; } &:hover { color: var(--ink); } .icon { width: 15px; height: 15px; } }
+}
+.ledger[data-on] .flag-hint, .ledger:not([data-on]) .flag > :not(.flag-hint) { display: none; }
+.flag-hint { color: var(--mid); transition: opacity var(--fast); }
+.group:not(:first-child) .axis:not(:hover, :focus-within) .flag-hint { opacity: 0; }
+
+// ---- a record
+.record { z-index: auto; scroll-margin-top: 0; .badge { --k: var(--low); } .badge--ac { --k: var(--ac); } .badge-active { --k: var(--ok); } }
+.record .row-in { grid-template-columns: var(--cols); gap: 0 var(--cg); align-items: start; padding: var(--pad) 0; &::before { z-index: 0; } > * { position: relative; } }
+.record:target .row-in::before { opacity: .75; }
+@media (hover: hover) { .record:has(summary:hover) .row-in::before { opacity: .75; } }
+.rec-title { max-width: 36em; font-size: var(--t-row); font-weight: 400; line-height: 1.45; color: var(--ink); text-wrap: pretty; a { position: relative; z-index: 2; background: linear-gradient(var(--hl2), var(--hl2)) 0 100% / 100% 1px no-repeat; &:hover { color: var(--ac); } } }
+.rec-title-zh { margin-top: 5px; font-size: var(--t-second); line-height: 1.6; color: var(--mid); }
+.rec-tags { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 10px; line-height: 1.5; [data-tooltip] { position: relative; z-index: 2; } }
+.rec-amount { font-size: var(--t-small); line-height: 1.5; text-align: right; color: var(--mid); b { display: block; font-size: var(--t-row); font-weight: 400; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; } }
+
+// a term: filled while the record is active, an outline when it is completed
+.bar { display: block; height: 9px; border-radius: 1px; background: color-mix(in srgb, var(--k, var(--mid)) 86%, var(--bg)); }
+.record .bar { position: relative; margin: 7px calc(100% - var(--b)) 0 var(--a); transition: opacity var(--fast); }
+.record[data-status="completed"] .bar, .bar[data-done] { background: none; box-shadow: inset 0 0 0 1px var(--k, var(--mid)); }
+// year, period and number hang from the start of the bar at its right
+// (at its left, with data-flip); where the column is too narrow for that they move under the bar instead of breaking.
+// Each line has a ground of its own: the lines of the years, of the date and between the phases pass behind the digits
+.rec-term { display: grid; grid-template-columns: minmax(0, calc(var(--a, 0%) + 6px)) max-content; padding-top: 8px; font-size: var(--t-small); line-height: 1.65; color: var(--mid); font-variant-numeric: tabular-nums;
+  > span { grid-column: 2; justify-self: start; padding-inline: 4px; white-space: nowrap; background: var(--bg); box-shadow: inset 0 0 0 40px transparent; transition: box-shadow var(--fast); }
+}
+.rec-when[data-flip] .rec-term { grid-template-columns: max-content minmax(0, calc(100% - var(--a) + 6px)); justify-content: end; margin-left: calc(-1 * var(--cg)); > span { grid-column: 1; justify-self: end; } }
+@media (min-width: 1100px) { .record:is(:target, :has(summary:hover)) .rec-term > span { box-shadow: inset 0 0 0 40px color-mix(in srgb, var(--hl) 75%, transparent); } }
+.rec-no { position: relative; b { font-weight: 400; } }
+.rec-no-label { margin-right: 4px; font-size: var(--t-note); color: var(--low); }
+.rec-copy { position: relative; z-index: 2; display: inline-flex; align-items: center; margin: -6px -7px -6px 1px; padding: 6px; vertical-align: middle; color: var(--low); transition: color var(--fast); .icon { width: 15px; height: 15px; } &:hover { color: var(--ac); }
+  // the answer of the button (parts/copy.js) shows for two seconds, as a note under it: the number stays where it is
+  span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); &[style*="width"] { top: 100%; right: 0; width: auto; height: auto; padding: 6px 9px; border-radius: 2px; clip-path: none; background: var(--ink); color: var(--bg); font-size: var(--t-note); line-height: 1.2; white-space: nowrap; } }
+}
+
+// lines from phase to phase of one program
+.rec-links i { border: 0 solid color-mix(in srgb, var(--k, var(--mid)) 55%, transparent); transition: border-color var(--fast); }
+.rec-links .link-down { left: var(--a); top: calc(var(--pad) + 16px); bottom: -1px; border-left-width: 1px; }
+.rec-links .link-up { left: var(--q); width: calc(var(--p) - var(--q) + 1px); top: 0; height: calc(var(--pad) + 12px); border-right-width: 1px; }
+.program:hover .rec-links i { border-color: var(--k, var(--mid)); }
+.program:has(> [hidden]) .rec-links { display: none; }
+
+// a term that does not include the chosen month steps back; its text keeps enough contrast to be read
+.ledger { --out: color-mix(in srgb, var(--mid) 45%, var(--low)); }
+.rec-title, .rec-title-zh, .rec-tags .badge, .rec-term, .rec-amount, .rec-amount b { transition: color var(--fast); }
+.ledger[data-on] .record[data-from]:not([data-in]) { --low: var(--out); :is(.rec-title, .rec-title-zh, .rec-tags .badge, .rec-term, .rec-amount, .rec-amount b) { color: var(--low); } .rec-title a { background-image: linear-gradient(var(--hl), var(--hl)); } .badge { --k: var(--hl2); } .bar { opacity: .3; } }
+
+// the whole row opens it; links and buttons in it lie above
+.record summary { height: 0; list-style: none; cursor: pointer; &::-webkit-details-marker { display: none; } &::after { content: ""; position: absolute; inset: 0; z-index: 1; } &:focus-visible { outline: none; &::after { inset: 0 -14px; outline: 2px solid var(--ac); border-radius: 2px; } }
+  .icon { position: absolute; right: -2px; top: calc(var(--pad) + 56px); width: 18px; height: 18px; color: var(--low); transition: transform var(--move) var(--ease), color var(--fast); }
+}
+.record:has(summary:hover) summary .icon { color: var(--ink); }
+.record details[open] summary .icon { transform: rotate(45deg); }
+.record details { --k: var(--low); }
+.rec-more { position: relative; z-index: 2; display: grid; grid-template-columns: var(--cols); gap: 14px var(--cg); padding: 0 0 var(--pad); pointer-events: none; > * { pointer-events: auto; } .more { align-self: end; justify-self: start; background-color: var(--bg); } }
+.rec-more dl { display: grid; gap: 8px; font-size: var(--t-small); line-height: 1.55; justify-items: start; dt { font-size: var(--t-note); color: var(--low); } dd { color: var(--ink); } }
+
+// ---- statement on the figures
+.note { padding-top: calc(var(--band) * .62); }
+.note-in { display: grid; grid-template-columns: 5fr 7fr; gap: 14px var(--gx); font-size: var(--t-second); strong { color: var(--ink); } }
+.note h2 { grid-column: 1 / -1; font-size: var(--t-second); font-weight: 400; letter-spacing: 0; color: var(--mid); > * { display: inline; } }
+.note-en { font-size: var(--t-small); color: var(--mid); a { text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .22em; transition: color var(--fast); &:hover { color: var(--ac); } } }
+
+// ---- teaching: heading over the title column, text over the axis
+.teaching-head { display: grid; grid-template-columns: 5fr 7fr; gap: 12px var(--gx); align-items: end; h2 { font-size: clamp(26px, 2.6vw, 38px); } p + p { color: var(--mid); } }
+#teaching .group { margin-top: 32px; }
+// no amounts here: role, status and agency take their column
+@media (min-width: 1100px) {
+  #teaching { .rec-what { display: contents; } .rec-title { grid-area: 1 / 1; } .rec-title-zh { grid-area: 2 / 1; } .rec-when { grid-area: 1 / 2 / 3; } .rec-tags { grid-area: 1 / 3 / 3; justify-content: flex-end; gap: 0 16px; margin-top: 2px; } .row-in { grid-template-rows: auto 1fr; } }
+}
+
+// ---- write-ups: the newest large at the left; the heading stands at the head of the right column
+.writeups { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto 1fr; gap: 52px clamp(32px, 4.4vw, 64px); align-items: start; }
+.writeups-head { display: grid; gap: 20px; font-size: var(--t-second); h2 { font-size: clamp(28px, 2.9vw, 42px); } p + p { color: var(--mid); } }
+@media (min-width: 901px) { .writeups-head { grid-column: 2; } .writeups-head + .writeup { grid-area: 1 / 1 / 3; } }
+.writeup { display: flex; flex-direction: column; gap: 24px; min-width: 0; .plate { display: block; transition: box-shadow var(--fast); img { display: block; width: 100%; } } }
+.writeup:has(h3 a:hover, .plate:hover) { .plate { box-shadow: 0 0 0 1px var(--ac); } h3 { color: var(--ac); } }
+.writeup-text { display: grid; gap: 12px; justify-items: start; font-size: var(--t-second); line-height: 1.7; color: var(--mid); h3 { font-size: 21px; font-weight: 350; line-height: 1.4; color: var(--ink); transition: color var(--fast); text-wrap: pretty; } }
+.excerpt { max-width: 41em; > * + * { margin-top: .8em; } > [lang|="zh"] { line-height: 1.8; } }
+html[data-js] & .excerpt:not([data-open]) { max-height: 11.1em; overflow: hidden; mask: linear-gradient(#000 64%, transparent); }
+.writeup-links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+
+// a search that finds nothing in a section
+.nothing { margin-top: 24px; font-size: var(--t-small); color: var(--mid); }
+
+// ---- from the title column to a table in lines: the axis stays under the header and takes the place of the ruler
+@media (max-width: 1099px) {
+  .glance-in { grid-template-columns: 1fr; gap: 24px; } .glance h2 { grid-row: auto; }
+  .funders { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 0; }
+  .desk { display: flex; flex-wrap: wrap; > .desk-find, .search-info { flex: 1 0 100%; } }
+  .desk-themes { flex: 1 0 100%; grid-template-columns: 1fr 1fr; button:nth-child(odd)::before { display: none; } button:nth-child(n + 3) { box-shadow: 0 -1px 0 var(--hl); } }
+
+  .ledger { --cols: minmax(0, 1fr); --pad: 20px; --hh: 32px; }      // --hh: height of the heading that stays under the header
+  .group { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .group-head { display: contents; &::after { display: none; } }
+  .group h3, .axis { position: sticky; z-index: 16; grid-column: 1 / -1; &::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background: var(--bg); } }
+  .group h3 { top: var(--head); height: var(--hh); padding: 9px 0 0; font-size: var(--t-second); line-height: 23px; white-space: nowrap; [lang|="zh"] { display: inline; font-size: var(--t-second); color: var(--ink); } [lang="en"] { margin-left: 8px; font-weight: 400; color: var(--mid); } .icon { margin-left: 5px; } }
+  .group + .group h3::before { top: -40px; }      // the room between two themes as well: the ruler of the page would come through there
+  .group h3 a { position: relative; &::after { content: ""; position: absolute; inset: -21px 0 -9px; } }      // 44 px for a finger
+  .record { scroll-margin-top: calc(var(--hh) - 22px); }
+  .axis { top: calc(var(--head) + var(--hh)); border-bottom: 1px solid var(--hl2); &::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 34px; height: 2px; background: var(--k, var(--low)); } }
+  .axis-in { height: 44px; }
+  .flag { top: -23px; left: auto !important; right: 0; .flag-text [lang="en"] { margin-left: 2px; } }
+  .group-sum { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 12px 0 0; > * { display: inline; } b { line-height: 1.25; } }
+  .program { grid-column: 1 / -1; min-width: 0; }
+  .group-lines, .group-grip, .rec-links { display: none; }
+
+  .record .row-in { grid-template-columns: minmax(0, 1fr) auto; }
+  .rec-when { grid-row: 2; grid-column: 1 / -1; margin-top: 16px; padding-top: 6px;
+    // each bar on its own short piece of the axis
+    &::before { content: ""; position: absolute; inset: 0 0 auto; height: 21px; opacity: .8; background: linear-gradient(var(--hl2), var(--hl2)) 0 10px / 100% 1px no-repeat, repeating-linear-gradient(90deg, var(--hl2) 0 1px, transparent 1px calc((100% - 1px) / var(--n) * 12)); }
+  }
+  .record .bar { margin-top: 0; }
+  .record[data-status="completed"] .bar { background: var(--bg); }
+  .rec-term, .rec-when[data-flip] .rec-term { display: flex; flex-wrap: wrap; justify-content: start; gap: 0 26px; margin: 0; padding: 10px 0 0; > span { padding: 0; background: none; box-shadow: none; } }
+  .ledger[data-on] .rec-when::after { content: ""; position: absolute; top: -3px; left: var(--on); width: calc((100% - 1px) / var(--n) + 1px); height: 27px; background: linear-gradient(var(--ac), var(--ac)) 50% 0 / 1px 100% no-repeat, color-mix(in srgb, var(--ac) 16%, transparent); }
+  .rec-more { grid-template-columns: 1fr; padding-top: 4px; }
+  .note-in, .teaching-head { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 900px) {
+  // the introduction is long here: a firmer ground down to its last line
+  .opening > .stage::before { background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 84%, transparent) 26%, color-mix(in srgb, var(--bg) 76%, transparent) 50%, transparent 74%); }
+}
+@media (max-width: 900px) { .writeups { grid-template-columns: 1fr; grid-template-rows: none; } .opening-lead { max-width: 40em; } .totals { grid-template-columns: 1.2fr 1.2fr .7fr 1fr; } }
+@media (max-width: 700px) {
+  .opening { min-height: 0; }
+  .totals { grid-template-columns: 1fr 1fr; }
+  .funders { grid-template-columns: 1fr; gap: 14px; }
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 10px; align-items: center; .field { grid-column: 1 / -1; input { height: 46px; } } }
+  .desk-find { display: contents; .label { grid-area: 1 / 1; margin: 0; > span:not([data-left]) { display: none; } } }      // the button says "filter"
+  .desk-open { display: inline-flex; grid-area: 1 / 2; min-height: 44px; white-space: nowrap; }
+  .desk-more { display: none; grid-column: 1 / -1; gap: 16px; .seg { display: flex; } }
+  .desk[data-open] .desk-more { display: grid; }
+  .desk .seg button { min-height: 44px; padding-inline: 10px; }
+  .desk-themes button { padding: 10px 12px 12px; [lang="en"] { line-height: 1.35; } &::after { left: 12px; right: 12px; } }
+  .flag :is(.flag-text, .flag-hint) { display: none; }
+  // no room for the words "drag the date": the handle shows it once by itself
+  @media (prefers-reduced-motion: no-preference) { .ledger:not([data-on]) .handle[data-nudge] { animation: nudge 1.5s .3s var(--ease); } }
+  // the heading in two lines: the longest one does not fit into one, and a finger finds it
+  .ledger { --hh: 48px; }
+  .group h3 { padding-top: 6px; line-height: 20px; [lang|="zh"] { display: block; margin: 0; } [lang="en"] { margin: 0; font-size: var(--t-small); } a::after { inset: -4px -12px 0 0; } }
+  .flag { top: -47px; }
+  // the meaning of the date, while it is being moved
+  html[data-dating] & .flag .flag-text { display: block; position: absolute; right: 0; top: 94px; padding: 6px 11px; border-radius: 2px; background: var(--ink); color: var(--bg); line-height: 1.4; [lang="en"] { color: inherit; } }
+  .rec-title { padding-right: 30px; font-size: var(--t-row); }
+  .record summary .icon { top: calc(var(--pad) + 3px); right: 0; }
+  .record .row-in { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .rec-when, .rec-amount { grid-row: auto; grid-column: auto; }
+  .rec-amount { display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px; text-align: left; }
+}
+// ---- a finger: 44 px for everything that can be pressed
+@media (pointer: coarse) {
+  // the word under a number takes the number too, the button in the line below reaches into the room under it
+  .totals { > li { position: relative; } > li > :is(a, button)::after, > li > span button::after { content: ""; position: absolute; inset: 0 -8px auto; height: 62px; } > li > span button { position: relative; &::after { inset: -1px -8px -22px; height: auto; } } }
+  .desk { .field input, .seg button { min-height: 44px; } }
+  .rec-copy { margin-block: -14px; padding: 14px; margin-left: -8px; }
+  .writeup-links .more { min-height: 44px; }
+}
+@media print { .desk, .handle, .flag { display: none; } .record details::details-content { height: auto; content-visibility: visible; } }
+}
+@keyframes nudge { 40%, 55% { transform: translateX(46px); } 100% { transform: none; } }

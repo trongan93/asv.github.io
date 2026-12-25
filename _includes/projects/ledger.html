@@ -1,0 +1,48 @@
+{%- comment -%}
+  The funding records: a list and a chart in time as one table. Rows in _includes/grant.html, the axis in projects/axis.html.
+  The numbers at the filters are funding records, not programs; the line above the search field says so (rule 2 in _data/grants.yaml).
+  Filters: assets/js/parts/filters.js. Date cursor, counts: assets/js/pages/projects.js.
+{%- endcomment -%}
+<div class="band-head"><h2 class="duo" id="補助計畫-funded-research-programs"><span lang="zh-Hant">補助計畫</span> <span lang="en">Funded Research Programs</span></h2>
+<div><p lang="zh-Hant">國科會與教育部補助之研究計畫一覽，依研究主題分類。</p><p lang="en">Research programs supported by the NSTC and the Ministry of Education, grouped by research theme.</p></div></div>
+
+{%- assign n_pi = grants | where: "role", "pi" -%}{%- assign n_co = grants | where: "role", "co-pi" -%}
+{%- assign n_on = grants | where: "status", "active" -%}{%- assign n_done = grants | where: "status", "completed" -%}
+<div class="desk js-only" lang="zh-Hant" data-ui>
+<button class="btn s desk-open" type="button" aria-expanded="false" aria-controls="desk-more">{% include icon.html icon="sliders" %}篩選 Filter<span data-chosen></span></button>
+<div class="desk-set desk-find"><span class="label"><span>篩選 Filter · </span><span data-left>{{ grants.size }}</span> 筆紀錄 records</span>
+{% include search-box.html placeholder="標題、編號 Title, no." %}</div>
+<div class="desk-more" id="desk-more">
+<div class="desk-set"><span class="label" id="f-role">角色 Role</span><div class="seg" data-filter="role" role="group" aria-labelledby="f-role">
+<button type="button" data-value="pi">主持人 PI<i data-n>{{ n_pi.size }}</i></button><button type="button" data-value="co-pi">共同主持人 Co-PI<i data-n>{{ n_co.size }}</i></button></div></div>
+<div class="desk-set"><span class="label" id="f-agency">單位 Agency</span><div class="seg" data-filter="agency" role="group" aria-labelledby="f-agency">
+{%- assign own = grants | map: "agency" | uniq -%}{%- for a in own -%}{%- assign n_own = grants | where: "agency", a -%}<button type="button" data-value="{{ a }}">{{ a }}<i data-n>{{ n_own.size }}</i></button>{%- endfor -%}</div></div>
+<div class="desk-set"><span class="label" id="f-status">狀態 Status</span><div class="seg" data-filter="status" role="group" aria-labelledby="f-status">
+<button type="button" data-value="active"><span class="bar"></span>Active<i data-n>{{ n_on.size }}</i></button><button type="button" data-value="completed"><span class="bar" data-done></span>Completed<i data-n>{{ n_done.size }}</i></button></div></div>
+<div class="desk-themes" data-filter="theme" role="group" aria-label="研究主題 Research theme">
+{%- for kind in kinds -%}{%- assign in_kind = grants | where: "kind", kind.id -%}{%- if in_kind.size > 0 -%}
+<button type="button" data-value="{{ kind.id }}" data-kind="{{ kind.id }}"><span lang="zh-Hant">{{ kind.label }}</span><i data-n>{{ in_kind.size }}</i> <span lang="en">{{ kind.label-en }}</span></button>
+{%- endif -%}{%- endfor -%}
+</div>
+</div>
+{% include search-info.html %}
+</div>
+
+<div class="ledger" data-start="{{ ax_start | divided_by: 12 }}-01" data-n="{{ ax_n }}" style="--n:{{ ax_n }}">
+{%- assign classified = 0 -%}
+{%- for kind in kinds -%}
+{%- assign in_kind = grants | where: "kind", kind.id | sort: "year" | reverse -%}
+{%- if in_kind.size > 0 -%}
+{%- assign classified = classified | plus: in_kind.size -%}
+{%- capture name -%}<a href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span lang="zh-Hant">{{ kind.label }}</span><span class="dot"> · </span><span lang="en">{{ kind.label-en }}</span>{% include icon.html icon="arrow-up-right" %}</a>{%- endcapture -%}
+{%- include projects/group.html id=kind.id name=name records=in_kind amounts=true -%}
+{%- endif -%}
+{%- endfor -%}
+{%- assign leftovers = grants.size | minus: classified -%}
+{%- if leftovers > 0 -%}
+{%- assign other = "" | split: "" -%}
+{%- for g in grants -%}{%- assign known = kinds | where: "id", g.kind -%}{%- if known.size == 0 -%}{%- assign other = other | push: g -%}{%- endif -%}{%- endfor -%}
+{%- capture name -%}<span lang="zh-Hant">其他</span><span class="dot"> · </span><span lang="en">Other</span>{%- endcapture -%}
+{%- include projects/group.html id="other" name=name records=other amounts=true -%}
+{%- endif -%}
+</div>

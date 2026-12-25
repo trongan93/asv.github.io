@@ -1,0 +1,37 @@
+{%- comment -%}
+  Figure "quantise": a tiny network looks for water in a satellite picture; the visitor takes bits away from its weights and sees where the answer breaks.
+  Usage: {% include figures/quantise.html n="1" %}
+  Script assets/js/figures/quantise.js, styles _sass/figures/_quantise.scss, weights assets/data/quantise.bin (32-bit floats), picture assets/img/figures/quantise/.
+  How the network was trained and how well it does: _tools/quantise/README.md. It is not a model of the lab: the caption has to say so.
+{%- endcomment -%}
+{%- assign qn_img = "/assets/img/figures/quantise" | relative_url -%}
+<figure class="fig fig-bits" data-figure="quantise" data-weights="{{ "/assets/data/quantise.bin" | relative_url }}" lang="zh-Hant" data-ui>
+<div class="bits-desk">
+<div class="fig-stage" tabindex="0" role="application" aria-label="衛星影像，網路找到的水塗成藍色，和 32 位元時不同的像素是亮的。方向鍵移動讀數點。 Satellite picture. Water found by the network is blue, pixels that differ from the answer with 32 bits are bright. Arrow keys move the reading point.">
+<img src="{{ qn_img }}/guandu.webp" width="512" height="512" alt="關渡與社子島，臺北，光學影像。 Guandu and Shezi island, Taipei, optical." loading="lazy" decoding="async">
+<canvas data-net aria-hidden="true"></canvas>
+<span class="fig-tag fig-tag--corner">關渡 <span lang="en">Guandu</span> 2026-11-05</span>
+<span class="fig-km fig-km--left" style="width:19.531%">1 km</span>
+<div class="bits-probe" hidden><span class="fig-tag">是水 <span lang="en">Water</span> <span data-out="sure"></span></span></div>
+</div>
+<div class="bits-side">
+<p class="bits-name">權重 <span lang="en">Weights</span></p>
+<p class="bits-help">點選某一層，讓它維持 32 位元。 <span lang="en">Press a layer to keep it at 32 bits.</span></p>
+<div class="bits-lines"><canvas aria-hidden="true"></canvas>
+{% assign qn_sizes = "216,864,1728,2304,336,1440,8" | split: "," %}{% for size in qn_sizes %}<button type="button" data-layer aria-pressed="false" aria-label="第 {{ forloop.index }} 層留在 32 位元 Keep layer {{ forloop.index }} at 32 bits"><span>第 {{ forloop.index }} 層 <span lang="en">Layer {{ forloop.index }}</span></span><span class="bits-size">{{ size }}</span><span class="bits-kept">32 位元 <span lang="en">bits</span></span></button>
+{% endfor %}</div>
+</div>
+</div>
+<dl class="fig-read bits-read"><div><dt><i class="bits-blue"></i>水 <span lang="en">Water</span></dt><dd data-out="water"></dd></div><div><dt><i class="bits-warm"></i>答案變了 <span lang="en">Changed</span></dt><dd data-out="changed"></dd></div><div><dt>權重 <span lang="en">Weights</span></dt><dd data-out="kb"></dd></div><div><dt>算一次 <span lang="en">One run</span></dt><dd data-out="ms"></dd></div></dl>
+<div class="bits-scope">
+<p class="bits-up">大小 <span lang="en">Size, KB</span></p><p class="bits-mid"><label for="bits{{ include.n }}">每個權重的位元 <span lang="en">Bits per weight</span></label></p><p class="bits-down">改變的像素 <span lang="en">Changed, %</span></p>
+<div class="bits-axis"><canvas aria-hidden="true"></canvas><input id="bits{{ include.n }}" type="range" min="0" max="7" step="1" value="5"></div>
+</div>
+<div class="fig-bar">
+<fieldset class="seg"><legend class="sr">畫面 View</legend><label><input type="radio" name="bits-view{{ include.n }}" value="answer" checked><span>答案 <span lang="en">Answer</span></span></label><label><input type="radio" name="bits-view{{ include.n }}" value="picture"><span>原圖 <span lang="en">Picture</span></span></label></fieldset>
+<span class="fig-end"><button class="fig-act" type="button" data-reset disabled>{% include icon.html icon="rotate" %}<span>重設 <span lang="en">Reset</span></span></button></span>
+</div>
+{% capture qn_zh %}關渡與社子島，臺北。一個小型網路在瀏覽器裡判斷每個像素是不是水，每次改變位元數都會重新計算；亮起來的像素，表示答案和 32 位元時不同。這是為本頁訓練的教學用網路，不是實驗室的模型：六千八百多個權重，訓練標籤由水體指數 NDWI 產生，取自臺灣另外四個地點；這張影像未用於訓練，判斷也會有錯。<span class="nb">Sentinel-2</span>，2026 年 11 月 5 日。{% endcapture %}
+{% capture qn_en %}Guandu and Shezi island, Taipei. A small network in your browser decides for every pixel whether it is water, again after every change of the bits; bright pixels differ from its answer with 32 bits. It is a teaching network made for this page, not the lab's model: some 6,900 weights, taught by the water index NDWI at four other places in Taiwan. It has never seen this picture, and it makes mistakes. <span class="nb">Sentinel-2</span>, 5 November 2026.{% endcapture %}
+{% include figures/caption.html n=include.n zh=qn_zh en=qn_en source="sentinel" %}
+</figure>

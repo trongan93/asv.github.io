@@ -1,0 +1,109 @@
+// Header, appearance menu, and the full-screen menu of narrow screens
+
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 20;
+  background: var(--bg);
+  .wrap { display: flex; align-items: center; gap: 20px; height: var(--head-top); transition: height var(--move) var(--ease); }
+  &::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--hl); }
+  transition: background-color var(--move);
+}
+// over the picture of a page's opening the bar is clear, until the visitor scrolls
+[data-js] .site-header:not([data-scrolled]) { background-color: transparent; &::after { opacity: 0; } }
+.site-header[data-scrolled] .wrap { height: var(--head); }
+
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; margin-right: auto; }
+.brand-logo {
+  flex: none; display: block; padding: 3px 7px; border-radius: 2px; transition: background-color var(--panel);
+  img { display: block; width: auto; height: 40px; }
+}
+// the logo has dark letters: in the dark version it lies on a small light plate
+[data-dark="true"] .brand-logo { background: #d6dce2; }
+[data-dark="false"] .brand-logo { padding-left: 0; }
+.brand-name { min-width: 0; font-size: var(--t-row); font-weight: 500; line-height: 1.2; letter-spacing: -.005em; white-space: nowrap; }
+.brand-name small { display: block; margin-top: 3px; font-size: var(--t-note); font-weight: 400; letter-spacing: .01em; opacity: .74; }
+
+.site-nav { display: flex; align-self: stretch; gap: clamp(20px, 2.3vw, 34px); }
+.site-nav a {
+  position: relative; display: flex; flex-direction: column; justify-content: center; font-size: var(--t-small); line-height: 1.2; white-space: nowrap; opacity: .76;
+  transition: opacity var(--fast);
+  [lang="en"] { margin-top: 3px; font-size: var(--t-note); opacity: .84; }
+  // the mark of the measuring scale: a short line at the edge of the instrument
+  &::before { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 14px; background: var(--ac); transform: scaleY(0); transform-origin: top; transition: transform var(--move) var(--ease); }
+  &:hover { opacity: 1; &::before { transform: scaleY(.5); } }
+  &[aria-current] { opacity: 1; &::before { transform: none; } }
+}
+// in the lower bar the mark has less room above the characters
+.site-header[data-scrolled] .site-nav a::before { height: 8px; }
+
+.head-tools { display: flex; align-items: center; gap: 2px; margin-right: -11px; }
+.tool {
+  display: grid; place-items: center; width: 40px; height: 44px; border-radius: 2px; opacity: .8; transition: opacity var(--fast);
+  .icon { width: 20px; height: 20px; }
+  &:hover, &[aria-expanded="true"] { opacity: 1; }
+}
+.tool--menu { display: none; }
+@media (max-width: 1160px) { .brand-name small { display: none; } }
+@media (max-width: 1040px) {
+  .site-header .wrap { gap: 8px; }
+  .tool { width: 44px; }
+  .tool--menu { display: grid; }
+  [data-js] .site-header .site-nav { display: none; }
+  // without a script the entries stay in reach as a second row
+  html:not([data-js]) .site-header {
+    .wrap { flex-wrap: wrap; height: auto; padding-block: 12px; }
+    .site-nav { width: 100%; overflow-x: auto; }
+  }
+  html:not([data-js]) { --head-top: 116px; }
+}
+@media (max-width: 600px) {
+  .brand { gap: 10px; }
+  .brand-logo { padding: 2px 5px; img { height: 32px; } }
+  .brand-name { font-size: var(--t-second); }
+}
+// a phone: the name stands on two lines, as high as the logo, and leaves the tools their room
+@media (max-width: 440px) {
+  .site-header .brand-name { width: min-content; font-size: var(--t-small); line-height: 1.16; white-space: normal; b { font-weight: inherit; white-space: nowrap; } }
+}
+@media (max-width: 350px) { .site-header { .brand-logo img { height: 28px; } .head-tools { gap: 0; } .theme-icon { display: none; } } }   // appearance is in the menu as well
+// the icon says what is on: half disc = follows the Sun
+.theme-icon .icon { display: none; }
+[data-mode="auto"] .theme-icon .icon-circle-half-stroke, [data-mode="light"] .theme-icon .icon-sun, [data-mode="dark"] .theme-icon .icon-moon { display: block; }
+
+.theme-pop {
+  position: fixed; inset: calc(var(--head-top) - 14px) max(var(--gutter), (100vw - var(--wrap)) / 2) auto auto;
+  width: 300px; padding: 16px; border: 0; color: var(--ink);
+  .seg span { padding-inline: 8px; }
+  p { margin-top: 12px; font-size: var(--t-small); line-height: 1.6; color: var(--mid); }
+  .switch { width: 100%; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--hl); i { margin-left: auto; } .switch-on, .switch-off { min-width: 3.6em; } }
+  opacity: 0; transform: translateY(-6px); transition: opacity var(--move), transform var(--move) var(--ease), display var(--move) allow-discrete, overlay var(--move) allow-discrete;
+  &:popover-open { opacity: 1; transform: none; @starting-style { opacity: 0; transform: translateY(-6px); } }
+}
+// Safari before 17 cannot open it, and would leave it over the page, unseen: the menu and the footer have the same switch
+@supports not selector(:popover-open) { .theme-pop, .theme-icon { display: none; } }
+[data-scrolled] ~ .theme-pop { top: calc(var(--head) + 8px); }
+
+// ---- menu of narrow screens: a modal dialog, so the focus stays inside
+.menu {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; padding: 0 var(--gutter) 28px; border: 0;
+  background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; transition: opacity var(--move), display var(--move) allow-discrete, overlay var(--move) allow-discrete;
+  &::backdrop { background: none; }
+  &[open] { display: flex; flex-direction: column; opacity: 1; @starting-style { opacity: 0; } }
+}
+.menu-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--head); }
+.menu-nav {
+  position: relative; margin: 10px 0 26px; padding-left: 26px;
+  a {
+    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 14px; padding: 13px 0 14px; border-bottom: 1px solid var(--hl);
+    // the scale again, upright: one long tick per page
+    &::before, &::after { content: ""; position: absolute; left: -26px; top: 0; }
+    &::before { width: 16px; height: 1px; background: currentColor; opacity: .6; }
+    &::after { bottom: 0; width: 7px; opacity: .42; background: repeating-linear-gradient(currentColor 0 1px, transparent 1px calc(100% / 8)); }
+    &[aria-current]::before { width: 20px; height: 2px; background: var(--ac); opacity: 1; }
+  }
+  [lang|="zh"] { font-size: 24px; font-weight: 300; line-height: 1.4; letter-spacing: .04em; }
+  [lang="en"] { font-size: var(--t-second); color: var(--mid); }
+  small { grid-column: 1 / -1; font-size: var(--t-small); line-height: 1.5; color: var(--low); }
+}
+.menu-foot { display: grid; gap: 14px; margin-top: auto; }
+body:has(.menu[open]) { overflow: hidden; }

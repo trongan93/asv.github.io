@@ -1,0 +1,16 @@
+{%- comment -%}
+  The picture that stands for a post or a write-up. Photographs fill the frame; posters, paper pages and
+  figures are shown whole on a plate.
+  Usage: {% include cover.html of=post %}     options: hero=true (it travels to its page), main=true (loads at once), alt="..."
+  Which one it is: `cover: plate` or `cover: photo` in the front matter; without it, upright pictures and .png files get a plate.
+{%- endcomment -%}
+{%- assign cv = include.of -%}
+{%- if cv.image -%}
+{%- assign cv_size = cv.image | image_size -%}
+{%- assign cv_ratio = 1.5 -%}
+{%- if cv_size -%}{%- assign cv_ratio = cv_size[0] | times: 1.0 | divided_by: cv_size[1] -%}{%- endif -%}
+{%- assign cv_kind = cv.image | cover_kind: cv.cover -%}
+{%- assign cv_sizes = "(min-width: 900px) 580px, 92vw" -%}{%- if include.main -%}{%- assign cv_sizes = "(min-width: 900px) 60vw, 100vw" -%}{%- endif -%}
+{%- assign cv_hero = nil -%}{%- if include.hero -%}{%- assign cv_hero = cv.url -%}{%- endif -%}
+<span class="cover cover--{{ cv_kind }}" style="--r:{{ cv_ratio | round: 3 }}">{% include pic.html src=cv.image alt=include.alt sizes=cv_sizes eager=include.main hero=cv_hero %}</span>
+{%- endif -%}

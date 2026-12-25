@@ -1,0 +1,40 @@
+// Column, grid and bands
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.wrap--wide { --wrap: 1600px; }
+.bleed { width: 100%; }
+.read { max-width: 40em; }              // 36 Chinese characters, about 70 English letters
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+@for $n from 1 through 12 { .c-#{$n} { grid-column-end: span #{$n}; } }
+@for $n from 2 through 12 { .s-#{$n} { grid-column-start: #{$n}; } }
+// tablet: six columns. up to 3 = a third, 4 to 6 = half, more = full width
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid > * { grid-column: span 6; }
+  .grid > :is(.c-1, .c-2, .c-3) { grid-column: span 2; }
+  .grid > :is(.c-4, .c-5, .c-6) { grid-column: span 3; }
+}
+// phone: full width; .m-1 = half
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid > * { grid-column: span 2 !important; }
+  .grid > .m-1 { grid-column: span 1 !important; }
+}
+
+// the room after the last band is a matter of the footer alone (--foot)
+.band { padding-top: var(--band); }
+.band--tight { padding-top: calc(var(--band) * .5); }
+.band--panel { margin-top: var(--band); padding-block: calc(var(--band) * .8); background: var(--p1); }
+
+// heading of a band: title left, text or a control right
+.band-head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(32px, 5vw, 72px); align-items: end; margin-bottom: clamp(28px, 3.2vw, 44px); }
+.band-head > p, .band-head > div { max-width: 38em; color: var(--mid); }
+@media (max-width: 900px) { .band-head { grid-template-columns: 1fr; align-items: start; } }
+
+.panel { background: linear-gradient(180deg, var(--p2), var(--p1)); border-radius: var(--r); box-shadow: 0 0 0 1px var(--hl), inset 0 1px 0 var(--edge), var(--drop); }
+
+// a result figure drawn on white keeps its white ground
+.plate { padding: clamp(10px, 1.4vw, 20px); border-radius: 2px; background: #fff; }
+[data-dark="true"] .plate { background: #eceff2; }
+[data-dark="true"] .plate img { mix-blend-mode: multiply; }

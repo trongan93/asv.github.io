@@ -1,94 +1,33 @@
-{% comment %}
-  capture the current url before the loop below, which shadows `page`
-{% endcomment %}
-{% assign current_url = page.url %}
-
-{% assign svg = "images/logo.svg" | file_exists %}
-{% assign png = "images/logo.png" | file_exists %}
-{% assign jpg = "images/logo.jpg" | file_exists %}
-{% assign logo = svg | default: png | default: jpg | default: nil %}
-
-{% comment %}
-  One slim bar on every page, light or dark with the rest of the page. On the
-  home page it starts out transparent and lies over the hero (data-home);
-  _scripts/chrome.js sets data-scrolled once the reader moves down, which
-  gives it the frosted background back.
-{% endcomment %}
-<header
-  class="site-header"
-  {% if page.url == "/" %}
-    data-home
-  {% endif %}
->
-  <a href="{{ "/" | relative_url }}" class="home">
-    {% if logo %}
-      <span class="logo">
-        {% if svg %}
-          {{ svg | file_read }}
-        {% else %}
-          <img src="{{ logo | relative_url }}" alt="logo">
-        {% endif %}
-      </span>
-    {% endif %}
-    {% if site.logo-text != false %}
-      <span class="title-text" data-tooltip="Home">
-        {% if site.title and site.show-title != false %}
-          <span class="title">{{ site.title }}</span>
-        {% endif %}
-        {% if site.subtitle and site.show-subtitle != false %}
-          <span class="subtitle">{{ site.subtitle }}</span>
-        {% endif %}
-      </span>
-    {% endif %}
-  </a>
-
-  {% comment %}
-    The light/dark switch sits in the bar itself, not in the nav, so it stays
-    in reach when the nav is folded away on a narrow screen. It comes before
-    the nav in the markup and is placed after it by `order` in header.scss.
-    It steps through three modes — auto, light, dark — kept by
-    _scripts/dark-mode.js, which also writes its label.
-  {% endcomment %}
-  <button
-    type="button"
-    class="dark-toggle"
-    data-tooltip="Light / dark"
-    aria-label="change light/dark mode"
-    onclick="onDarkToggleChange()"
-  >
-    <span class="dark-toggle-sun"></span>
-    <span class="dark-toggle-moon"></span>
-  </button>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav aria-label="Main">
-    {% assign nav_pages = site.pages
-      | where_exp: "item", "item.nav"
-      | sort: "nav.order"
-    %}
-    {% for item in nav_pages %}
-      {% if item.nav %}
-        {% comment %}
-          mark the section the reader is currently in, including its
-          child pages (e.g. /projects/orbit-ai/ highlights "Projects")
-        {% endcomment %}
-        {% assign is_current = false %}
-        {% if item.dir and item.dir != "/" %}
-          {% if current_url == item.dir or current_url contains item.dir %}
-            {% assign is_current = true %}
-          {% endif %}
-        {% endif %}
-        <a
-          href="{{ item.dir | relative_url }}"
-          data-tooltip="{{ item.nav.tooltip }}"
-          {% if is_current %}
-            aria-current="page"
-          {% endif %}
-        >
-          {{ item.title }}
-        </a>
-      {% endif %}
-    {% endfor %}
-  </nav>
+{%- comment -%} Behaviour in assets/js/site.js, looks in _sass/_header.scss {%- endcomment -%}
+<header class="site-header">
+  <div class="wrap">
+    <a href="{{ "/" | relative_url }}" class="brand">
+      <span class="brand-logo"><img src="{{ "/images/logo.png" | relative_url }}" alt="logo" width="500" height="200"></span>
+      <span class="brand-name">{{ site.title | split: " " | first }} <b>{{ site.title | split: " " | slice: 1, 9 | join: " " }}</b><small>{{ site.subtitle }}</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">{% include nav-links.html %}</nav>
+    <div class="head-tools js-only">
+      <button type="button" class="tool" data-finder aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜尋全站 Search the site" data-tooltip="搜尋 Search　/">{% include icon.html icon="magnifying-glass" %}</button>
+      <button type="button" class="tool theme-icon" popovertarget="theme-pop" aria-label="外觀 Appearance" data-tooltip="外觀 Appearance">{% include icon.html icon="circle-half-stroke" %}{% include icon.html icon="sun" %}{% include icon.html icon="moon" %}</button>
+      <button type="button" class="tool tool--menu" data-menu aria-haspopup="dialog" aria-controls="menu" aria-label="選單 Menu">{% include icon.html icon="bars" %}</button>
+    </div>
+  </div>
 </header>
+
+<div class="theme-pop panel" id="theme-pop" popover lang="zh-Hant" data-ui>
+  {% include theme-switch.html name="head" %}
+  <p data-sun-times></p>
+  {% include motion-switch.html %}
+</div>
+
+<dialog class="menu" id="menu" aria-label="選單 Menu">
+  <div class="menu-top">
+    <a href="{{ "/" | relative_url }}" class="brand-logo"><img src="{{ "/images/logo.png" | relative_url }}" alt="logo" width="500" height="200" loading="lazy"></a>
+    <button type="button" class="tool" data-close aria-label="關閉 Close">{% include icon.html icon="xmark" %}</button>
+  </div>
+  <nav class="menu-nav" aria-label="Main">{% include nav-links.html notes=true %}</nav>
+  <div class="menu-foot" lang="zh-Hant" data-ui>
+    <button type="button" class="btn" data-finder aria-haspopup="dialog">{% include icon.html icon="magnifying-glass" %}<span>搜尋 Search</span></button>
+    {% include theme-switch.html name="menu" %}
+  </div>
+</dialog>

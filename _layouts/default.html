@@ -1,15 +1,21 @@
+{%- comment -%}
+  data-page: home, research, projects, team, news, courses, contact, post, project, course, member or 404.
+  Layouts and pages that bring their own bands say so with `bands: true`; the others go through content.html.
+{%- endcomment -%}
+{%- assign kinds = "post,project,course,member" | split: "," -%}
+{%- if page.url == "/" -%}{%- assign page_name = "home" -%}
+{%- elsif kinds contains page.layout -%}{%- assign page_name = page.layout -%}
+{%- else -%}{%- assign page_name = page.url | remove_first: "/" | split: "/" | first | remove: ".html" -%}{%- endif -%}
 <!DOCTYPE html>
-<html lang="en" data-dark="false">
+<html lang="en" data-dark="false" data-mode="auto">
   {% include head.html %}
-  <body>
+  <body data-page="{{ page_name }}">
     <a class="skip-link" href="#main">Skip to content</a>
     {% include header.html %}
-    {% if page.url == "/" %}
-      {% include hero.html %}
-    {% endif %}
-    <main id="main"{% if page.url == "/" %} data-home{% endif %}{% if page.layout == "post" %} data-post{% endif %}>
-      {% include content.html content=content %}
+    <main id="main" tabindex="-1">
+      {% if layout.bands or page.bands %}{{ content }}{% else %}{% include content.html content=content %}{% endif %}
     </main>
     {% include footer.html %}
+    {% include finder.html %}
   </body>
 </html>

@@ -7,7 +7,7 @@
 #
 # Keep ids distinct from post keyword tags, or a category filter would also
 # match posts that merely carry a keyword of the same name.
-# Colours are set per id in _styles/news.scss.
+# The badge on cards and posts is drawn by _includes/news-badge.html; icons come from _data/icons.yaml.
 
 - id: research
   label: 研究成果

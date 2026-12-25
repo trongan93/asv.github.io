@@ -1,0 +1,122 @@
+# Places on the globe of the Lab News page: where the things a post reports on took place.
+#
+# Only places that the post itself names, in its own words. A post without such a place has no entry.
+# For a new post add one line under its place:       - post: 2027-03-01-name-of-the-file      (the file in _posts, without .md)
+#   A new place needs id, name, name-en, lat, lon (decimal degrees; of the venue if the post names one, else of the city).
+#   A new country needs id, name, name-en. `near` is the camera for places too close together to be told apart on the
+#   whole globe: middle of the picture and height in km.
+# On the globe a post shows its own picture and description. If a post reports from several places, or its description
+# does not say what happened at this one, put into `zh` and `en` a sentence (or the start of one) copied from the post, and into `image` one of its pictures.
+
+- id: taiwan
+  name: 臺灣
+  name-en: Taiwan
+  near: { lat: 23.75, lon: 120.9, alt: 1500 }
+  places:
+    - id: taipei-tech
+      name: 北科大
+      name-en: Taipei Tech
+      lat: 25.0428
+      lon: 121.5356
+      posts:
+        - post: 2026-11-17-aggies-in-taiwan-tamu-student-visit
+          image: /images/blogs/2026-11-17-aggies-in-taiwan-campus.jpg
+          zh: 11 月 16 日，Aggies 在北科大校園度過一整天。
+          en: On November 16, the Aggies spent the day on the Taipei Tech campus.
+        - post: 2026-06-17-iase-selva-autonomous-satellites
+        - post: 2025-07-14-ntut-iase-workshop
+        - post: 2025-02-24-ntut-ee-lab414-ai-payload-satellite-talk
+    - id: taoyuan
+      name: 桃園
+      name-en: Taoyuan
+      lat: 25.0777          # Taoyuan International Airport, Terminal 2
+      lon: 121.2328
+      posts:
+        - post: 2026-11-17-aggies-in-taiwan-tamu-student-visit
+          image: /images/blogs/2026-11-17-aggies-in-taiwan-airport.jpg
+          zh: 11 月 7 日清晨，六位 Aggies 搭機抵達桃園國際機場第二航廈，實驗室同學一早就拿著交流布條在入境大廳等候，迎接他們來到台灣。
+          en: Early on the morning of November 7, the six Aggies landed at Terminal 2 of Taoyuan International Airport, where students from our lab were already waiting in the arrival hall with a welcome banner.
+    - id: hsinchu
+      name: 新竹
+      name-en: Hsinchu
+      lat: 24.783           # Taiwan Space Agency, Hsinchu Science Park
+      lon: 121.004
+      posts:
+        - post: 2026-11-17-aggies-in-taiwan-tamu-student-visit
+          image: /images/blogs/2026-11-17-aggies-in-taiwan-tasa.jpg
+          zh: 11 月 12 日上午，兩校師生一同前往新竹科學園區的 國家太空中心（Taiwan Space Agency, TASA），了解台灣的衛星計畫與太空發展。
+          en: On the morning of November 12, students and faculty from both universities visited the Taiwan Space Agency (TASA) in Hsinchu Science Park to learn about Taiwan's satellite programmes…
+    - id: feng-chia
+      name: 逢甲大學
+      name-en: Feng Chia University
+      lat: 24.1787
+      lon: 120.6467
+      posts:
+        - post: 2026-12-05-tsu-2026-students-day
+    - id: tainan
+      name: 臺南
+      name-en: Tainan
+      lat: 22.9235          # Tainan International Convention Center
+      lon: 120.2885
+      posts:
+        - post: 2026-11-17-aggies-in-taiwan-tamu-student-visit
+          image: /images/blogs/2026-11-17-aggies-in-taiwan-temple.jpg
+          zh: 抵台隔天，同學們便搭乘高鐵南下台南，參加在台南國際會議中心舉行的 TASTI 2026…
+          en: The day after landing, the group took the high-speed rail south to Tainan for TASTI 2026…
+        - post: 2026-11-12-tasti-2026-lab-presentations
+    - id: kaohsiung
+      name: 高雄
+      name-en: Kaohsiung
+      lat: 22.6273
+      lon: 120.3014
+      posts:
+        - post: 2025-07-10-ICCE-TW-2025-papers
+
+- id: vietnam
+  name: 越南
+  name-en: Vietnam
+  places:
+    - id: ho-chi-minh-city
+      name: 胡志明市
+      name-en: Ho Chi Minh City
+      lat: 10.8507          # Ho Chi Minh City University of Technology and Engineering
+      lon: 106.7719
+      posts:
+        - post: 2026-11-27-iceeis-2026-session-chair
+        - post: 2026-10-14-gtsd-2026-wei-ming-chen
+          zh: GTSD 2026 由越南 胡志明市科技與工程大學（HCMC University of Technology and Engineering, HCMUTE） 主辦，於 2026 年 7 月 30 日至 31 日 在胡志明市舉行。
+          en: GTSD 2026 was hosted by Ho Chi Minh City University of Technology and Engineering (HCMUTE) in Ho Chi Minh City, Vietnam, on July 30–31, 2026.
+
+- id: spain
+  name: 西班牙
+  name-en: Spain
+  places:
+    - id: madrid
+      name: 馬德里
+      name-en: Madrid
+      lat: 40.332           # Universidad Carlos III de Madrid
+      lon: -3.766
+      posts:
+        - post: 2026-09-08-metroaerospace-2026-ngram-mose
+          zh: 本次研討會於 2026 年 7 月 1 日至 3 日 在 西班牙馬德里（Universidad Carlos III de Madrid） 舉行，是航太量測與感測領域的重要國際交流平台。
+          en: The workshop took place on July 1–3, 2026 at Universidad Carlos III de Madrid, Spain, and is a major international forum for aerospace metrology and sensing.
+
+- id: usa
+  name: 美國
+  name-en: United States
+  places:
+    - id: huntsville
+      name: 亨茨維爾
+      name-en: Huntsville
+      lat: 34.7304
+      lon: -86.5861
+      posts:
+        - post: 2026-05-27-esa-nasa-aifm-workshop
+    - id: texas-am
+      name: 德州農工大學
+      name-en: Texas A&M University
+      lat: 30.6187
+      lon: -96.3365
+      posts:
+        - post: 2026-10-05-texas-am-visit-2026
+        - post: 2025-12-01-tamu-visit-recap

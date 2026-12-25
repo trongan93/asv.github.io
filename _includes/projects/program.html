@@ -1,0 +1,11 @@
+{%- comment -%}
+  The records of one program, newest phase first, so that its phases stand together.
+  Usage: {% include projects/program.html records=records %}
+{%- endcomment -%}
+<div class="program">
+{%- assign newer = nil -%}
+{%- for record in include.records -%}
+{%- include grant.html grant=record newer=newer older=forloop.rindex0 -%}
+{%- assign newer = record -%}
+{%- endfor -%}
+</div>

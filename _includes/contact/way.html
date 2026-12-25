@@ -1,0 +1,67 @@
+{%- comment -%}
+  How to reach the lab: texts, mail, telephone and addresses at the left; at the right the way down from the Earth to the campus.
+  Script assets/js/pages/contact.js and assets/js/figures/map.js, styles _sass/pages/_contact.scss.
+  The mail address is written as plain text and as a mailto link only: Cloudflare scrambles both on the live domain and a
+  script of theirs puts them right. Do not put it into another attribute.
+{%- endcomment -%}
+<section class="way" id="reach">
+<div class="way-text">
+<h1 class="display"><span lang="zh-Hant">聯絡我們</span> <span lang="en">Contact</span></h1>
+<div class="way-lead">
+<p lang="en">We welcome inquiries from prospective students, academic collaborators, and industry partners interested in space AI, satellite payloads, and remote sensing. The easiest way to reach us is by email.</p>
+<p lang="zh-Hant">我們歡迎有志投入太空人工智慧、衛星酬載與遙測研究的學生、學術夥伴與產業合作單位與我們聯繫。最快速的聯絡方式為電子郵件。</p>
+</div>
+<ul class="reach">
+<li><a href="mailto:trongan93@ntut.edu.tw" data-tooltip="Email">{% include icon.html icon="envelope" %}<span id="reach-mail">trongan93@ntut.edu.tw</span></a>{% include contact/copy.html of="reach-mail" what="電子郵件 Email" %}</li>
+<li><a href="tel:+886227712171#6612" data-tooltip="Phone number">{% include icon.html icon="phone" %}<span id="reach-phone">(886-2)27712171#6612</span></a>{% include contact/copy.html of="reach-phone" what="電話 Phone number" %}</li>
+<li><a href="https://maps.app.goo.gl/54ckh9XMWYX8CK1J8" data-tooltip="Our location on Google Maps for easy navigation">{% include icon.html icon="map-location-dot" %}<span>Address</span><small>Google Maps</small>{% include icon.html icon="arrow-up-right" %}</a></li>
+</ul>
+</div>
+
+<div class="way-view">
+<div class="way-stick">
+<div class="stage" data-frame="narrow" data-map="{{ "/assets/data/map/" | relative_url }}" tabindex="0" role="group" aria-label="從軌道到校園的地圖：拖曳移動，方向鍵移動，+ 與 − 縮放 Map from orbit to the campus: drag or arrow keys to move, + and − to zoom">
+{% include still.html scene="contact" frame="narrow" alt="從太空看臺灣 Taiwan from space" %}
+<div class="stage-live"></div>
+<noscript><img class="way-flat" src="{{ "/assets/img/figures/map-light.webp" | relative_url }}" alt="校園地圖 Map of the campus"></noscript>
+</div>
+<div class="way-ring" aria-hidden="true"></div>
+<div class="spot panel" role="status" hidden>
+<p class="spot-name"><b data-zh lang="zh-Hant"></b> <span data-en lang="en"></span></p>
+<p class="spot-kind" data-kind></p>
+<p class="spot-far"><span lang="zh-Hant">離實驗室直線 <b data-far></b></span> <span lang="en"><b data-far></b> from the lab, straight line</span></p>
+<p class="spot-lab"><a class="more" href="https://maps.app.goo.gl/54ckh9XMWYX8CK1J8">Google Maps {% include icon.html icon="arrow-up-right" %}</a></p>
+<button type="button" data-close aria-label="關閉 Close">{% include icon.html icon="xmark" %}</button>
+</div>
+<div class="fall js-only">
+<svg aria-hidden="true"><path/></svg>
+<div class="fall-stops" role="group" aria-label="停靠處 Stops">
+<button type="button" data-stop="earth" aria-pressed="false"><span lang="zh-Hant">地球</span> <span lang="en">Earth</span></button>
+<button type="button" data-stop="taiwan" aria-pressed="true"><span lang="zh-Hant">臺灣</span> <span lang="en">Taiwan</span></button>
+<button type="button" data-stop="taipei" aria-pressed="false"><span lang="zh-Hant">臺北</span> <span lang="en">Taipei</span></button>
+<button type="button" data-stop="campus" aria-pressed="false"><span lang="zh-Hant">校園</span> <span lang="en">Campus</span></button>
+</div>
+<input type="range" min="0" max="1000" step="1" value="700" aria-label="高度 Height">
+<div class="fall-mark" aria-hidden="true"><i></i><output></output></div>
+</div>
+<div class="way-foot">
+<span class="way-km js-only" aria-hidden="true"></span>
+<span class="way-north" aria-hidden="true"><svg viewBox="0 0 7 20"><path d="M3.5 20V1M.5 6l3-5 3 5"/></svg>N</span>
+<p class="way-from" lang="en"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> <span>Contains modified Copernicus Sentinel data 2024&ndash;2026</span></p>
+</div>
+<div class="way-tools js-only">
+<p class="way-hint" aria-hidden="true">{% include icon.html icon="hand-pointer" %}<span lang="zh-Hant">拖曳移動</span> <span lang="en">Drag to move</span></p>
+<button class="tool-btn" type="button" data-zoom="out" aria-label="拉遠 Zoom out">{% include icon.html icon="minus" %}</button>
+<button class="tool-btn" type="button" data-zoom="in" aria-label="拉近 Zoom in">{% include icon.html icon="plus" %}</button>
+</div>
+</div>
+</div>
+
+<div class="way-find" id="find">
+<div class="way-head"><h2 class="duo"><span lang="zh-Hant">實驗室位置</span> <span lang="en">Find Us</span></h2>
+<button class="btn s js-only" type="button" data-fly="campus">{% include icon.html icon="arrow-down" %}<span><span lang="zh-Hant">到校園</span> <span lang="en">Down to the campus</span></span></button></div>
+<div class="where"><p id="where-en" lang="en"><span><strong>AeroSat Vision Lab</strong></span> <span>Institute of Aerospace and Systems Engineering</span> <span>National Taipei University of Technology (Taipei Tech)</span> <span>No. 1, Sec. 3, Zhongxiao E. Rd., Da’an District, Taipei 106, Taiwan</span></p>{% include contact/copy.html of="where-en" what="英文地址 Address in English" %}</div>
+<div class="where"><p id="where-zh" lang="zh-Hant"><span>國立臺北科技大學 太空系統工程研究所</span> <span>106 台北市大安區忠孝東路三段 1 號</span></p>{% include contact/copy.html of="where-zh" what="中文地址 Address in Chinese" %}</div>
+<div class="way-pi">{% include pic.html src="/images/bio_trong_an_bui.jpg" alt="Trong-An Bui 裴重恩" sizes="64px" %}<p lang="en">For details about our Principal Investigator, see <a href="{{ "/team/" | relative_url }}">Prof. Trong-An Bui’s profile</a>.</p></div>
+</div>
+</section>

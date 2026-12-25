@@ -1,0 +1,41 @@
+{%- comment -%}
+  One post in the list of the News page. The size comes from the class (_sass/pages/_news.scss); with a filter on, all are rows.
+  Usage: {% include news/post.html post=p size="lead" %}      size: wide, lead, side, half, third, row
+{%- endcomment -%}
+{%- assign po = include.post -%}
+{%- assign po_url = po.url | relative_url -%}
+{%- assign po_note = po.description | split: "。 " -%}
+{%- assign po_kind = po.image | cover_kind: po.cover -%}
+{%- assign po_size = po.image | image_size -%}
+{%- assign po_wide = 9999 -%}{%- if po_size -%}{%- assign po_wide = po_size[1] | times: 2 -%}{%- endif -%}
+{%- capture po_places -%}{%- for area in site.data.places %}{% for place in area.places %}{% for v in place.posts %}{% if po.path contains v.post %} {{ place.id }} {{ area.id }}{% endif %}{% endfor %}{% endfor %}{% endfor -%}{%- endcapture -%}
+{%- case include.size -%}
+{%- when "lead", "wide" -%}{%- assign po_sizes = "(min-width: 901px) 712px, 100vw" -%}
+{%- when "third" -%}{%- assign po_sizes = "(min-width: 900px) 400px, 50vw" -%}
+{%- when "side" -%}{%- assign po_sizes = "(min-width: 1241px) 224px, (min-width: 761px) 600px, 100vw" -%}
+{%- when "row" -%}{%- assign po_sizes = "(min-width: 600px) 224px, 40vw" -%}
+{%- else -%}{%- assign po_sizes = "(min-width: 600px) 600px, 100vw" -%}{%- endcase -%}
+<li class="post post--{{ include.size }}" data-item data-year="{{ po.date | date: "%Y" }}" data-place="{{ po_places | strip }}" data-mark="{{ po.date | date: "%Y.%m.%d" }}"{% if po.tags.size > 0 %} data-search="{{ po.tags | join: " " | escape }}"{% endif %}>
+<time class="post-date" datetime="{{ po.date | date: "%Y-%m-%d" }}"><b>{{ po.date | date: "%m.%d" }}</b> <span>{{ po.date | date: "%b %Y" }}</span></time>
+{%- if po.image %}
+<div class="post-pic cover cover--{{ po_kind }}{% if po_size and po_size[1] > po_size[0] %} is-tall{% elsif po_size and po_size[0] > po_wide %} is-{% if po_kind == "plate" %}wide{% else %}long{% endif %}{% endif %}">{% include pic.html src=po.image sizes=po_sizes hero=po.url eager=include.eager %}</div>
+{%- endif %}
+<div class="post-head">
+<div class="post-kicker">{% include news-badge.html category=po.news_category %}
+{%- if po_places != "" -%}<span class="post-places js-only">{%- for area in site.data.places %}{% for place in area.places %}{% for v in place.posts %}{% if po.path contains v.post %}<button type="button" data-goto="{{ place.id }}" aria-label="在地球上看 Show on the globe: {{ place.name }} {{ place.name-en }}">{% include icon.html icon="map-location-dot" %}<span lang="zh-Hant">{{ place.name }}</span> <span lang="en">{{ place.name-en }}</span></button>{% endif %}{% endfor %}{% endfor %}{% endfor -%}</span>{%- endif -%}
+</div>
+<h3 class="post-title"><a href="{{ po_url }}">{% include bilingual-title.html title=po.title %}</a></h3>
+</div>
+<div class="post-tail">
+{%- if po_note.size == 2 %}
+<p class="post-note"><span lang="zh-Hant">{{ po_note[0] }}。</span> <span lang="en">{{ po_note[1] }}</span></p>
+{%- else %}
+<p class="post-note"><span>{{ po.description | default: po.excerpt | strip_html | truncatewords: 30 }}</span></p>
+{%- endif %}
+<a lang="zh-Hant" class="more post-more" href="{{ po_url }}" tabindex="-1">閱讀全文 Read more{% include icon.html icon="arrow-right" %}</a>
+</div>
+{%- comment -%} not shown here, but a keyword on a post links to this list ("tag: fpga") {%- endcomment -%}
+{%- if po.tags.size > 0 %}
+<div hidden>{% include tags.html tags=po.tags link="news/" %}</div>
+{%- endif %}
+</li>

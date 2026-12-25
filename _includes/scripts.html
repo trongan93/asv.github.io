@@ -1,36 +1,49 @@
-<!-- third party scripts -->
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
-<script src="https://unpkg.com/mark.js@8" defer></script>
+{%- assign v = site.time | date: "%s" -%}
+{%- comment -%}
+  All new code is ES modules in assets/js. The map gives every module, also one that another module
+  imports, an address that changes on each build (GitHub Pages lets browsers keep old files for a while).
+{%- endcomment -%}
+{%- assign modules = site.static_files | where: "extname", ".js" -%}
+<script type="importmap">{"imports":{
+{%- assign first = true -%}
+{%- for f in modules -%}{%- if f.path contains "/assets/js/" -%}
+{%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+"{{ f.path | relative_url }}":"{{ f.path | relative_url }}?v={{ v }}"
+{%- endif -%}{%- endfor -%}
+}}</script>
+{% if page.script == "home" %}<script>
+// the opening flight plays: its modules come at once, not one after the other. It has to stand after the import map
+if (document.documentElement.dataset.intro !== undefined) for (const m of ["scene/intro", "scene/stage", "scene/controls", "scene/city", "scene/city-glsl", "scene/city-mesh", "scene/glsl", "scene/space"]) document.head.append(Object.assign(document.createElement("link"), { rel: "modulepreload", href: `{{ "/assets/js/" | relative_url }}${m}.js?v={{ v }}` }));
+// and with them what the first picture is made of: the houses, the building, the ground. city.js takes them from here
+if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new Map(["city.bin", matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700 ? "everlight-p.bin" : "everlight.bin", "near.webp", "taipei.avif", "north.avif", "taipei_lights.webp", "north_lights.avif"].map((f) => { const r = fetch("{{ "/assets/city/" | relative_url }}" + f); r.catch(() => {}); return [f, r]; }));
+</script>{% endif %}
+<script type="module" src="{{ "/assets/js/site.js" | relative_url }}?v={{ v }}"></script>
+{% if page.sections %}<link rel="modulepreload" href="{{ "/assets/js/parts/scale.js" | relative_url }}?v={{ v }}">{% endif %}
+{% if page.script %}<script type="module" src="{{ page.script | prepend: "/assets/js/pages/" | append: ".js" | relative_url }}?v={{ v }}"></script>{% endif %}
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"{{ "/" | relative_url }}*"},{"not":{"href_matches":["{{ "/images/*" | relative_url }}","{{ "/*.pdf" | relative_url }}","{{ "/feed.xml" | relative_url }}"]}}]},"eagerness":"moderate"}]}</script>
 
-<!-- MathJax for LaTeX equations added by Andrew Bui 2026/3/1-->
+{%- comment -%}
+  Older scripts that still have a page to serve. They go, one by one, when their page is rebuilt;
+  put nothing new into _scripts.
+{%- endcomment -%}
+{% for f in modules %}{% if f.path contains "/_scripts/" %}<script defer src="{{ f.path | relative_url }}?v={{ v }}"></script>
+{% endif %}{% endfor %}
+
+{%- comment -%}
+  Formulas: only on pages that have some. A single $...$ is a formula too, which is why amounts of money
+  ("NT$1,234") on such a page need class="tex2jax_ignore" around them.
+{%- endcomment -%}
+{% if content contains "\[" or content contains "\(" or page.math %}
 <script>
   window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true
-    },
-    options: {
-      skipHtmlTags: ['script','noscript','style','textarea','pre','code'],
-      // Currency is written as "NT$1,234", so two amounts in one block look
-      // exactly like $...$ inline math and MathJax eats the text between them.
-      // Elements carrying money opt out with class="tex2jax_ignore". Single-$
-      // delimiters stay enabled because project write-ups use real inline math.
-      ignoreHtmlClass: 'tex2jax_ignore',
-      processHtmlClass: 'tex2jax_process'
-    }
+    tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true },
+    options: { ignoreHtmlClass: "tex2jax_ignore", processHtmlClass: "tex2jax_process" },
+    // a formula with an & but no environment around it is an aligned one
+    startup: { ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.document.inputJax[0].preFilters.add(({ math }) => { if (math.math.includes("&") && !math.math.includes("\\begin")) math.math = `\\begin{aligned}${math.math}\\end{aligned}`; });
+    } }
   };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-<!-- include all js in scripts folder -->
-{% comment %}
-  ?v= changes on every build, so browsers fetch the new file after a deploy
-  instead of running a cached copy (GitHub Pages lets them cache for hours)
-{% endcomment %}
-{% assign asset_version = site.time | date: "%s" %}
-{% assign scripts = site.static_files | where_exp: "file", "file.path contains '/_scripts'" %}
-{% for script in scripts %}
-  <script src="{{ script.path | relative_url }}?v={{ asset_version }}"></script>
-{% endfor %}
+{% endif %}

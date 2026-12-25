@@ -1,0 +1,2 @@
+{%- comment -%} Button that copies the text of another element.  {% include contact/copy.html of="id" what="電話 Phone" %} {%- endcomment -%}
+<button lang="zh-Hant" class="copy js-only" type="button" data-copy-of="{{ include.of }}" aria-label="複製{{ include.what }} Copy" aria-live="polite">{% include icon.html icon="copy" %}<span>複製 <span lang="en">Copy</span></span></button>

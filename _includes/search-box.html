@@ -1,16 +1,9 @@
-<div class="search-box">
-  <input
-    type="text"
-    class="search-input"
-    oninput="onSearchInput(this)"
-    placeholder="Search items on this page"
-  />
-  <button
-    disabled
-    data-tooltip="Clear search"
-    aria-label="clear search"
-    onclick="onSearchClear()"
-  >
-    {% include icon.html icon="fa-solid fa-magnifying-glass" %}
-  </button>
+{%- comment -%}
+  Search within the list of a page: assets/js/parts/filters.js, which also explains the filter chips.
+  Usage: {% include search-box.html placeholder="標題、作者 Title, author" %}
+{%- endcomment -%}
+<div class="search-box field js-only">
+  {% include icon.html icon="magnifying-glass" %}
+  <input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="{{ include.placeholder | default: "搜尋本頁 Search items on this page" }}" aria-label="搜尋本頁 Search items on this page">
+  <button type="button" disabled aria-label="清除 Clear">{% include icon.html icon="xmark" %}</button>
 </div>

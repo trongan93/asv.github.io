@@ -2,6 +2,7 @@
 title: "《深度學習與太空科技應用》全系列課程錄影上線 | Deep Learning in Space Technology Applications — Full Lecture Series Now on YouTube"
 description: "《深度學習與太空科技應用》六講全英語課程錄影，已由 NTUT ON AIR 公開於 YouTube。 All six lectures of the English-taught course Deep Learning in Space Technology Applications are now free on YouTube, produced by NTUT ON AIR."
 image: /images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg
+cover: plate
 author: AeroSat Vision Lab
 news_category: teaching
 tags: [Course, EMI, Deep Learning]
@@ -9,7 +10,7 @@ date: 2026-10-20
 layout: post
 ---
 
-## 🎬 課程錄影公開上線｜Full Lecture Series Now Online
+## 課程錄影公開上線｜Full Lecture Series Now Online
 
 由裴重恩老師主講的 **《深度學習與太空科技應用》（Deep Learning in Space Technology Applications）** 全系列課程錄影，已由 **國立臺北科技大學 NTUT ON AIR** 製作完成並公開於 YouTube，共 **6 講**，每講約 50 至 70 分鐘。本課程為北科大 **全英語授課（EMI, English as a Medium of Instruction）** 課程，此系列錄影亦是 NTUT ON AIR 推廣與介紹本校 EMI 課程的節目之一。
 
@@ -39,8 +40,8 @@ The course covers the fundamentals of neural networks, advanced deep learning ar
 | 第 5 講 Lecture 5 | 61 分鐘 min | [YouTube](https://www.youtube.com/watch?v=NmJz927nU9Q&list=PLf1Yqt-zimfg) |
 | 第 6 講 Lecture 6 | 46 分鐘 min | [YouTube](https://www.youtube.com/watch?v=3yLpNKS3yBc&list=PLf1Yqt-zimfg) |
 
-🔗 **完整播放清單 Full playlist**：[youtube.com/playlist?list=PLf1Yqt-zimfg](https://www.youtube.com/playlist?list=PLf1Yqt-zimfg)
-🔗 **課程頁面 Course page**：[深度學習與太空科技應用 Deep Learning in Space Technology Applications](/courses/deep-learning-in-space-tech/)
+**完整播放清單 Full playlist**：[youtube.com/playlist?list=PLf1Yqt-zimfg](https://www.youtube.com/playlist?list=PLf1Yqt-zimfg)
+**課程頁面 Course page**：[深度學習與太空科技應用 Deep Learning in Space Technology Applications](/courses/deep-learning-in-space-tech/)
 
 感謝 NTUT ON AIR 團隊的錄製與後製，讓這門課能以開放課程的形式分享給更多人。
 

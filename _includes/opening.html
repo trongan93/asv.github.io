@@ -1,0 +1,27 @@
+{%- comment -%}
+  The top of a page: picture or live scene, title, introduction. Put scale.html directly after it.
+  Usage: {% include opening.html kind="low" scene="team" zh="團隊" en="Team" lead=lead tools=tools %}
+    kind    "object"  the thing to look at stands on the right, all text on the left (Home, News, Contact, 404);
+                      up to 900 px wide the picture has its own place under the text
+            "limb"    a large title over the edge of the Earth (Research); this is also what you get without kind
+            "low"     a strip with a smaller title (Projects, Team, Courses); .rise on the next block lets it overlap the picture
+    scene   which view (assets/js/scene/scenes.json); the scene goes live by itself. Write it into the front matter of the
+            page (or of its layout) too, `scene: team`: only then does the browser fetch the picture first
+    zh, en  the title in both languages; either may be left out
+    over    HTML above the title; lead  HTML of the introduction, made with capture; tools  HTML under it, e.g. buttons
+    scene_tools   HTML of buttons (.tool-btn) for the scene, at its lower right
+    object  only on the home page: the button 「自由把玩」, and what it starts with
+    size    "tall" or "short" (old names, still understood)
+{%- endcomment -%}
+{%- assign op_kind = include.kind | default: "limb" -%}
+<section class="opening opening--{{ op_kind }}{% if include.size %} opening--{{ include.size }}{% endif %}" data-scene="{{ include.scene }}">
+  <div class="stage">{% include still.html scene=include.scene %}<div class="stage-live"></div></div>
+  <div class="wrap opening-in">
+    {% if op_kind == "object" %}<div class="opening-text">{% endif %}
+    {{ include.over }}
+    <h1 class="display">{% if include.zh %}<span lang="zh-Hant">{{ include.zh }}</span> {% endif %}{% if include.en %}<span lang="en">{{ include.en }}</span>{% endif %}</h1>
+    {% if include.lead or include.tools %}<div class="opening-lead">{{ include.lead }}{% if include.tools %}<div class="opening-tools">{{ include.tools }}</div>{% endif %}</div>{% endif %}
+    {% if op_kind == "object" %}</div>{% endif %}
+  </div>
+  {% include explore.html object=include.object tools=include.scene_tools %}
+</section>

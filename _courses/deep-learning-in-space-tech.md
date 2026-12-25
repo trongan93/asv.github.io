@@ -1,6 +1,5 @@
 ---
 title: 深度學習與太空科技應用 Deep Learning in Space Technology Applications
-image: /images/courses/deep-learning-in-space-tech.jpg
 description: 深度學習技術在太空資料分析與自主系統中的實際應用與實作。
 date: 2025-03-21
 playlist: PLf1Yqt-zimfg
@@ -38,4 +37,4 @@ This is one of Taipei Tech's **EMI (English as a Medium of Instruction)** course
 | Lecture 5 | 61 min | [Watch on YouTube](https://www.youtube.com/watch?v=NmJz927nU9Q&list=PLf1Yqt-zimfg) |
 | Lecture 6 | 46 min | [Watch on YouTube](https://www.youtube.com/watch?v=3yLpNKS3yBc&list=PLf1Yqt-zimfg) |
 
-> 🎬 影片版權屬國立臺北科技大學 NTUT ON AIR 所有。Videos © NTUT ON AIR, National Taipei University of Technology.
+> 影片版權屬國立臺北科技大學 NTUT ON AIR 所有。Videos © NTUT ON AIR, National Taipei University of Technology.

@@ -1,0 +1,19 @@
+{%- comment -%}
+  The four research themes (_data/project-kinds.yaml, also behind Research and Projects). The name of a theme is a button: it takes the
+  sky above to that theme, a second press brings it back; the address keeps it (?theme=sar-fusion). On phones one text is open at a time.
+{%- endcomment -%}
+{%- assign th_grants = site.data.grants | where_exp: "g", "g.category != 'teaching'" -%}
+<section class="themes" id="themes" aria-label="研究主題 Themes"><div class="wrap">
+{%- for kind in site.data.project-kinds %}
+{%- assign th_programs = th_grants | where: "kind", kind.id | map: "program" | uniq %}
+<article class="theme" data-theme="{{ kind.id }}" data-kind="{{ kind.id }}"{% if forloop.first %} data-open{% endif %}>
+<h2 class="theme-name"><button type="button" aria-pressed="false" aria-controls="theme-{{ kind.id }} tool-{{ kind.id }}"><span lang="en">{{ kind.label-en }}</span> <span lang="zh-Hant">{{ kind.label }}</span>{% include icon.html icon="arrow-up" %}{% include icon.html icon="xmark" %}</button></h2>
+<div class="theme-text" id="theme-{{ kind.id }}">
+<p lang="en">{{ kind.blurb }}</p>
+<p class="theme-links">
+{%- if th_programs.size > 0 -%}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}">{{ th_programs.size }} funded program{% if th_programs.size != 1 %}s{% endif %} {% include icon.html icon="arrow-right" %}</a>{%- endif -%}
+<a class="more" href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> {% include icon.html icon="arrow-right" %}</a></p>
+</div>
+</article>
+{%- endfor %}
+</div></section>

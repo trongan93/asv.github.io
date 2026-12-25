@@ -1,0 +1,23 @@
+{%- comment -%}
+  Categories (_data/news-categories.yaml), search and years. The links work without a script; with it, assets/js/parts/filters.js
+  shows and hides the posts in place.
+{%- endcomment -%}
+{%- assign news_posts = site.posts | where_exp: "p", "p.news_category" -%}
+{%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse -%}
+<div class="tools" lang="zh-Hant" data-ui>
+<nav class="chips" data-filter="tag" aria-label="分類 Category">
+<a class="chip" href="./" data-value="">全部 All<small>{{ news_posts.size }}</small></a>
+{%- for cat in site.data.news-categories -%}
+{%- assign cat_posts = news_posts | where: "news_category", cat.id -%}
+{%- if cat_posts.size > 0 -%}
+<a class="chip" href="./?search=&quot;tag: {{ cat.id }}&quot;" data-value="{{ cat.id }}">{{ cat.label }} {{ cat.label-en }}<small>{{ cat_posts.size }}</small></a>
+{%- endif -%}
+{%- endfor -%}
+</nav>
+<div class="tools-more js-only">
+{% include search-box.html placeholder="搜尋消息 Search the news" %}
+<div class="chips" data-filter="year" role="group" aria-label="年份 Year">{%- for y in by_year -%}<button class="chip" type="button" data-value="{{ y.name }}">{{ y.name }} <small>{{ y.items.size }}</small></button>{%- endfor -%}</div>
+<div data-filter="place" hidden></div>
+{% include search-info.html %}
+</div>
+</div>

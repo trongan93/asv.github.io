@@ -9,7 +9,7 @@ date: 2026-11-17
 layout: post
 ---
 
-## 🇺🇸🤝🇹🇼 德州農工大學航太博士生訪台｜Texas A&M Aerospace Ph.D. Students Visit Taiwan
+## 德州農工大學航太博士生訪台｜Texas A&M Aerospace Ph.D. Students Visit Taiwan
 
 11 月 7 日至 17 日，美國 **德州農工大學（Texas A&M University）航太工程學系** 的六位博士生來到台灣，展開為期 **11 天** 的交流訪問。這次訪問由 **教育部 UAAT 國際學子團體訪臺交流計畫** 與 Texas A&M 航太工程學系共同支持，也延續了今年 9 月底我們〈[再訪德州農工大學航太工程學系]({% post_url 2026-10-05-texas-am-visit-2026 %})〉時與學生交流團一起討論的規劃。
 
@@ -28,7 +28,7 @@ The six visitors came from three labs:
 | Tanay Kumar | Intelligent Systems Research Laboratory (ISRL) | Prof. Raktim Bhattacharya |
 | Aidan Wesley Timofte | Vehicle Systems & Control Laboratory (VSCL) | Prof. John Valasek |
 
-### ✈️ 歡迎來到台灣｜Welcome to Taiwan
+### 歡迎來到台灣｜Welcome to Taiwan
 
 11 月 7 日清晨，六位 Aggies 搭機抵達桃園國際機場第二航廈，實驗室同學一早就拿著交流布條在入境大廳等候，迎接他們來到台灣。
 
@@ -48,7 +48,7 @@ On arrival day, everyone headed out together for the Aggies' first meal in Taiwa
 
 <p align="center"><em>抵台當天的第一餐。<br>The first meal together on arrival day.</em></p>
 
-### 🚀 TASTI 2026
+### TASTI 2026
 
 抵台隔天，同學們便搭乘高鐵南下台南，參加在台南國際會議中心舉行的 **TASTI 2026（Taiwan International Assembly of Space Science, Technology, and Industry）**（11 月 8–11 日，由國家太空中心與台南市政府共同主辦），五位同學在大會上發表研究：
 
@@ -80,7 +80,7 @@ Our own students brought one oral talk and four posters to the same conference; 
 </p>
 <p align="center"><em>TASTI 2026 期間，Texas A&M 博士生與北科大同學在台南國際會議中心前合影。<br>The visiting Aggies with Taipei Tech students outside ICC Tainan during TASTI 2026.</em></p>
 
-### 🏭 走訪 TASTI 太空產業展｜Meeting Taiwan's Space Industry at the TASTI Expo
+### 走訪 TASTI 太空產業展｜Meeting Taiwan's Space Industry at the TASTI Expo
 
 除了發表研究，同學們也走訪了大會同期舉辦的 **TASTI 太空產業博覽會**，逐一參觀多家台灣太空產業廠商的攤位，與業界人員交流。從衛星酬載、地面設備到星上運算，同學們近距離認識了台灣太空產業鏈的樣貌，也和廠商聊起研究與產業合作的可能。
 
@@ -92,7 +92,7 @@ Alongside their talks, the students toured the **TASTI space industry expo** hel
 </div>
 <p align="center"><em>TASTI 太空產業展期間，兩校同學走訪各廠商攤位，與業界交流。<br>Students from both universities visiting company booths on the TASTI expo floor.</em></p>
 
-### 🏮 走訪台南廟宇｜Exploring Tainan's Temples
+### 走訪台南廟宇｜Exploring Tainan's Temples
 
 在台南期間，兩校同學也一起走訪了安南區的 **四草大眾廟**，認識台灣的傳統廟宇建築與在地文化。
 
@@ -103,7 +103,7 @@ While in Tainan, students from both universities also visited **Sicao Dazhong Te
 </p>
 <p align="center"><em>Texas A&M 博士生與北科大同學在四草大眾廟前合影。<br>The visiting Aggies and Taipei Tech students in front of Sicao Dazhong Temple.</em></p>
 
-### 🛶 課餘時光：兩校同學的台南日常｜Off the Clock: Student Time in Tainan
+### 課餘時光：兩校同學的台南日常｜Off the Clock: Student Time in Tainan
 
 正式行程之外，兩校同學也利用空檔一起出遊。大家在四草穿上救生衣、戴上斗笠，搭船穿梭紅樹林綠色隧道；也到安平古堡前留下大合照；晚上則一起逛夜市、吃台菜，邊吃邊聊。這些輕鬆的時光，讓兩校同學很快就熟了起來。
 
@@ -127,13 +127,13 @@ Between the official events, students from both universities also found time to 
 
 <p align="center"><em>在台南一起吃晚餐，邊吃邊聊。<br>Dinner together in Tainan.</em></p>
 
-### 🎤 重頭戲：北科大研究生交流座談｜Highlight: Graduate Student Exchange at Taipei Tech
+### 重頭戲：北科大研究生交流座談｜Highlight: Graduate Student Exchange at Taipei Tech
 
 這趟 11 天的行程中，最熱鬧、也最重要的一場活動，是 11 月 11 日下午的 **Aggies in Taipei 研究生交流座談**。博士生們當天從台南回到台北，太空系統工程研究所在北科大億光大樓為他們舉辦了這場交流會，時間從下午 3 點到 6 點，共有 **超過 30 位北科大同學** 參加。整個下午分成三個部分：由 Aggies 授課的太空系統設計課程與分組實作、兩校的研究分享，最後是披薩時間。
 
 The biggest and most important event of the 11-day visit was the **Aggies in Taipei Graduate Student Exchange** on the afternoon of November 11. Back in Taipei from Tainan that day, the Aggies were hosted by the Institute of Aerospace and System Engineering in the Everlight Building at Taipei Tech from 3 to 6 p.m., with **more than 30 Taipei Tech students** taking part. The afternoon had three parts: a space system design class taught by the Aggies, with hands-on teamwork, then research talks from both universities, and pizza to finish.
 
-#### 🧑‍🏫 Aggies 授課：太空系統設計軟體與分組實作｜A Class Taught by the Aggies: Space System Design Software and Teamwork
+#### Aggies 授課：太空系統設計軟體與分組實作｜A Class Taught by the Aggies: Space System Design Software and Teamwork
 
 活動一開始是一堂由 Texas A&M 博士生親自授課的課程。他們帶來的 **太空系統設計軟體**，正是 **Texas A&M 航太工程學系在太空系統課程中使用的教學軟體**，可用來設計衛星與探測車等太空系統。Aggies 從軟體的操作方式、LLM 輔助設計探索（LLM-Assisted Design Exploration），到太空系統設計的完整流程，一一講解給北科大的同學，把 Texas A&M 的太空系統課堂直接帶到台北。更難得的是，Aggies 將這套軟體 **分享給北科大，作為教學教材與課堂活動使用**，讓之後的同學也能用它來學習太空系統設計。
 
@@ -161,7 +161,7 @@ The hands-on part of the class was a **Camp SOAR Concurrent Design Exercise** bu
 
 <p align="center"><em>分組實作時，整間教室的同學圍著電腦熱烈討論，大螢幕上的 Mission Control 即時排行榜隨時更新各組成績。<br>During the hands-on exercise the whole room was busy at the computers, with the live Mission Control leaderboard on the big screen tracking every team's score.</em></p>
 
-#### 🔬 兩校研究分享｜Research Talks from Both Sides
+#### 兩校研究分享｜Research Talks from Both Sides
 
 接著，兩校同學輪流上台分享自己實驗室的研究。Texas A&M 博士生介紹了多衛星系統在不確定環境下的多代理人協同與自主運作、結合地面與星上作業的封閉感測與追蹤迴路，以及針對關鍵系統的自主故障偵測、診斷與復原（A-FDDR）；北科大同學則分享 **PARUS-6U1** 6U 立方衛星的 GNSS 模擬地面測試，以及衛星通訊的調變技術。每場短講後都有熱烈的問答，大家深入討論研究細節，也聊到在美國與台灣讀研究所的經驗。
 
@@ -185,7 +185,7 @@ Next, students from both universities took turns presenting work from their labs
 
 <p align="center"><em>研究分享結束後，太空系統工程研究所所長林信標教授（左）與六位 Texas A&M 博士生合影。<br>Prof. Hsin-Piao Lin (left), Director of the Institute of Aerospace and System Engineering, with the six Aggies after the research talks.</em></p>
 
-#### 🍕 披薩時間，交流不停｜Pizza, Networking and Conversation
+#### 披薩時間，交流不停｜Pizza, Networking and Conversation
 
 正式活動結束後，大家移步享用披薩。同學們拿著披薩繼續聊天、交換聯絡方式，延續剛才的課程實作與研究討論，為這場交流畫下輕鬆熱絡的句點。
 
@@ -200,7 +200,7 @@ When the program ended, everyone moved on to pizza. Slices in hand, students kep
 
 <img src="/images/blogs/2026-11-17-aggies-in-taipei-poster.png" alt="Aggies in Taipei 研究生交流座談海報 / Poster for the Aggies in Taipei Graduate Student Exchange" style="display:block; margin:0 auto; max-width:min(100%, 480px); height:auto;">
 
-### 🛰️ 參訪國家太空中心｜Taiwan Space Agency (TASA)
+### 參訪國家太空中心｜Taiwan Space Agency (TASA)
 
 11 月 12 日上午，兩校師生一同前往新竹科學園區的 **國家太空中心（Taiwan Space Agency, TASA）**，了解台灣的衛星計畫與太空發展。參訪最後，大家拉起兩校的交流布條，與國家太空中心的接待人員在 TASA 標誌前合影。感謝國家太空中心的熱情接待。
 
@@ -218,7 +218,7 @@ After the TASA visit, everyone had lunch together before heading on to NCU.
 
 <p align="center"><em>參訪國家太空中心後的午餐。<br>Lunch after the TASA visit.</em></p>
 
-### 🌏 參訪國立中央大學｜National Central University
+### 參訪國立中央大學｜National Central University
 
 同一天下午，我們來到 **國立中央大學太空科學與工程學系**，由 **張起維特聘教授（Prof. Loren C. Chang）** 接待。同學們參觀了系上的實驗室與設施，也一起聆聽了來自英國的 **Prof. Adam Amara** 介紹歐洲太空總署 Euclid 太空望遠鏡與宇宙學研究的演講，會後與中央大學師生及英國訪客熱烈交流。
 
@@ -256,7 +256,7 @@ At NCU, the group also visited the department's labs. **Prof. Cissi Y. Lin (林�
 
 <p align="center"><em>在中央大學的衛星操作室聽取衛星追蹤示範。<br>A satellite tracking demonstration in a satellite operations room at NCU.</em></p>
 
-### 🏫 北科大校園與實驗室巡禮｜Campus and Lab Tour at Taipei Tech
+### 北科大校園與實驗室巡禮｜Campus and Lab Tour at Taipei Tech
 
 11 月 16 日，Aggies 在北科大校園度過一整天。同學們先帶他們走訪校園，在校內的歷史建築 **紅樓** 前合影，接著依序參觀多間研究實驗室、衛星地面站控制室與頂樓的天線區。每到一間實驗室，該實驗室的同學都會介紹自己的研究與設備，兩校同學也就近交流、互相提問。
 
@@ -303,7 +303,7 @@ Up on the **rooftop antenna area**, everyone gathered beside the antenna radomes
 
 <p align="center"><em>兩校師生在北科大頂樓的天線區合影，右三為林信標所長。<br>Students from both universities with Prof. Hsin-Piao Lin (third from right) by the antennas on the Taipei Tech rooftop.</em></p>
 
-### 🍽️ 歡送餐會｜Farewell Party
+### 歡送餐會｜Farewell Party
 
 行程尾聲，兩校師生齊聚一堂，為六位 Aggies 舉辦 **歡送餐會**。大家一邊用餐、一邊聊天，最後在餐廳裡留下一張比讚的大合照。
 
@@ -313,7 +313,7 @@ As the visit drew to a close, students and faculty from both universities came t
 
 <p align="center"><em>兩校師生在歡送餐會上比讚合影，前排中央為林信標所長。<br>Thumbs up from everyone at the farewell party, with Prof. Hsin-Piao Lin seated at the center of the front row.</em></p>
 
-### 👋 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
+### 北科大正門道別｜Saying Goodbye at the Taipei Tech Main Gate
 
 11 月 17 日是訪問的最後一天。在 Aggies 搭機返回德州之前，兩校同學來到北科大正門為他們送行，拉起交流布條，為這趟旅程留下最後一張合影。
 
@@ -335,7 +335,7 @@ After the photo, there were hugs, handshakes and waves in front of the gate, and
 
 <p align="center"><em>左：在北科大正門前擁抱、揮手道別；右：幫忙把行李搬上車，送 Aggies 啟程。<br>Left: hugs and waves at the Taipei Tech main gate. Right: loading the luggage as the Aggies set off.</em></p>
 
-### 🌟 結語：交流的意義｜Closing Thoughts: Why This Exchange Matters
+### 結語：交流的意義｜Closing Thoughts: Why This Exchange Matters
 
 這樣的國際交流，讓我們的同學能直接認識世界各地的航太產業，尤其是美國與德州的航太發展與研究環境。透過一起上課、一起參訪、一起討論，兩校同學有機會互相學習、交換想法，這是在課堂上很難得到的經驗。
 
@@ -349,7 +349,7 @@ What made this visit especially exciting was that our lab students took part in 
 
 The exchange also runs both ways. The Aggies brought us an American perspective on aerospace, and in hosting them we were able to share Taiwan's own perspective and its warm welcome with the world. We hope to welcome many more friends from around the world to Taiwan!
 
-### 🙏 感謝｜Thank You
+### 感謝｜Thank You
 
 感謝六位 Aggies 遠道而來，並慷慨分享系統設計軟體作為北科大的教學教材；也感謝 **Prof. Daniel Selva**、**Prof. Raktim Bhattacharya** 與 **Prof. John Valasek** 的支持。
 

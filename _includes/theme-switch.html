@@ -1,0 +1,7 @@
+{%- comment -%} The three appearances. Usage: {% include theme-switch.html name="menu" %} (a name of its own for each place) {%- endcomment -%}
+<fieldset class="seg wide" data-theme-switch lang="zh-Hant" data-ui>
+  <legend class="sr">外觀 Appearance</legend>
+  <label><input type="radio" name="theme-{{ include.name }}" value="auto"><span>自動 Auto</span></label>
+  <label><input type="radio" name="theme-{{ include.name }}" value="light"><span>淺色 Light</span></label>
+  <label><input type="radio" name="theme-{{ include.name }}" value="dark"><span>深色 Dark</span></label>
+</fieldset>

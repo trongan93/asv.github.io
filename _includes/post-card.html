@@ -1,0 +1,10 @@
+{%- comment -%} A post as a picture card. Usage: {% include post-card.html post=p size="large" label=html %} {%- endcomment -%}
+{%- assign pc = include.post -%}
+<a class="post-card{% if include.size %} post-card--{{ include.size }}{% endif %}" href="{{ pc.url | relative_url }}">
+  {% include cover.html of=pc hero=true %}
+  <span class="post-card-text">
+    {%- if include.label -%}<span class="post-card-label">{{ include.label }}</span>
+    {%- else -%}<time class="post-card-label" datetime="{{ pc.date | date: "%Y-%m-%d" }}">{{ pc.date | date: "%Y.%m.%d" }}</time>{%- endif -%}
+    <span class="post-card-title">{% include bilingual-title.html title=pc.title %}</span>
+  </span>
+</a>

@@ -13,7 +13,7 @@ date: 2025-03-21
 layout: project
 ---
 
-## 📌 Introduction
+## Introduction
 
 This project is supported by the **Ministry of Education, Taiwan**, under the **2024 University Academic Alliance in Taiwan (UAAT) – The Texas A&M University System (TAMUS) Integrated Program: Interdisciplinary Capacity Building for the New Space Generation**. It represents a collaborative initiative between **Taipei Tech (Taiwan Tech)** and **Texas A&M University** to strengthen academic and technological capabilities in aerospace and remote sensing through real-world research applications.
 
@@ -25,11 +25,11 @@ This project focuses on **real-time maritime object tracking** using Edge AI and
 - **Tracking maritime activities in the Taiwan Strait** using onboard Edge AI for real-time ship detection and classification.
 - **Developing and testing a UAV-based communication network** to validate architecture and data transmission strategies planned for eventual LEO satellite deployment.
 
-> 🛠️ *Note:* Satellite systems are not included in the testing phase or KPIs of the current project cycle. UAVs serve as a testbed for core AI and communication technologies that will later scale to satellite applications.
+> *Note:* Satellite systems are not included in the testing phase or KPIs of the current project cycle. UAVs serve as a testbed for core AI and communication technologies that will later scale to satellite applications.
 
 ---
 
-## 📝 Midterm Report (as of May 2025)
+## Midterm Report (as of May 2025)
 
 ### 1. Project Overview
 
@@ -47,10 +47,10 @@ While the project title references satellite-based tracking, all **development, 
 
 ### 4. Progress Highlights
 
-- ✅ **Edge AI Deployment on UAVs**: Onboard object detection models (e.g., YOLOv5, MobileNet) successfully integrated on embedded GPU platforms.
-- ✅ **Scenario Modeling**: Simulated maritime activity and environmental data over the Taiwan Strait used to train AI models.
-- 🔄 **UAV Communication Prototyping**: UAV-to-UAV and UAV-to-ground communication protocols prototyped and tested under various network topologies.
-- 🔄 **Reinforcement Learning Development**: Initial RL policies under training to manage UAV routing and communication optimization.
+- <span class="mark-done" role="img" aria-label="Completed"></span> **Edge AI Deployment on UAVs**: Onboard object detection models (e.g., YOLOv5, MobileNet) successfully integrated on embedded GPU platforms.
+- <span class="mark-done" role="img" aria-label="Completed"></span> **Scenario Modeling**: Simulated maritime activity and environmental data over the Taiwan Strait used to train AI models.
+- <span class="mark-going" role="img" aria-label="In progress"></span> **UAV Communication Prototyping**: UAV-to-UAV and UAV-to-ground communication protocols prototyped and tested under various network topologies.
+- <span class="mark-going" role="img" aria-label="In progress"></span> **Reinforcement Learning Development**: Initial RL policies under training to manage UAV routing and communication optimization.
 
 ### 5. System Integration Diagram
 
@@ -98,7 +98,7 @@ The following animation demonstrates performance gains of the proposed tracking 
 
 ![Tracking Comparison Animation](/images/projects/tracking-comparison.gif)
 
-> 📌 *The GIF highlights smoother tracking transitions and better ID retention through occlusion, critical for UAV-based missions.*
+> *The GIF highlights smoother tracking transitions and better ID retention through occlusion, critical for UAV-based missions.*
 
 ### 6. Next Steps
 
@@ -118,4 +118,4 @@ As part of this **UAAT–TAMUS project**, the following peer-reviewed publicatio
 “**Mitigating Occlusion and Re-Identification Challenges in UAV Object Tracking**”  
 *Proceedings of the 2025 IEEE International Conference on Consumer Electronics – Taiwan (ICCE-Taiwan)*, Kaohsiung, Taiwan, July 15, 2025.
 
-> 📝 *This paper addresses key challenges in UAV-based object tracking, including occlusion handling and identity preservation. It reflects foundational work developed under the scope of this project.*
+> *This paper addresses key challenges in UAV-based object tracking, including occlusion handling and identity preservation. It reflects foundational work developed under the scope of this project.*

@@ -1,0 +1,80 @@
+// The opening flight of the home page: _includes/home/film.html, assets/js/scene/intro.js.
+// html[data-intro]: "wait" the poster is up, "on" it flies, "text" the words of the page come in, "out" a visitor has ended it. Without it nothing of this is there.
+// The film lies under the page, as high as the window; the page above it is clear until its words come. What is hidden is only transparent: it stays there for
+// search engines and screen readers.
+
+.film, .film-ui { display: none; }
+[data-intro] {
+  main { position: relative; isolation: isolate; }
+  .film { position: absolute; inset: 0 0 auto; z-index: -1; display: block; height: 100svh; overflow: clip; background: #050608;
+    img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; } img { object-fit: cover; }
+    .stage-live { z-index: 1; opacity: 1; transition: none; } .film-city { z-index: 2; }
+    // the page's own ground, around the place where the picture of the opening will stand
+    .film-ground { position: absolute; inset: 0; z-index: 4; opacity: .002; background: linear-gradient(var(--bg) var(--top, 0), transparent 0 var(--foot, 100%), var(--bg) 0); }
+  }
+  &[data-dark="false"] .film { background: #c4ced9; }
+  // where the building is, once it is only a dot
+  .film-ring { position: absolute; z-index: 3; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; opacity: 0; box-shadow: 0 0 0 1.5px #fff, 0 0 0 4px rgba(5, 6, 8, .5), inset 0 0 0 2.5px rgba(5, 6, 8, .5); }
+  &[data-dark="false"] .film-ring { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 4px rgba(238, 240, 242, .5), inset 0 0 0 2.5px rgba(238, 240, 242, .5); }
+  // while the poster waits: two veils of haze drift across its sky. Only their place changes, so they move also while the page is busy
+  .film-air { position: absolute; z-index: 3; inset: 0 0 34%; overflow: clip; mask: linear-gradient(#000 40%, transparent); transition: opacity 500ms;
+    &::before, &::after { content: ""; position: absolute; inset: -6% -24%; animation: film-air 11s linear both; }
+    &::before { background: radial-gradient(34% 26% at 24% 34%, rgba(214, 178, 146, .13), transparent 72%), radial-gradient(30% 20% at 74% 58%, rgba(214, 178, 146, .12), transparent 72%); }
+    &::after { animation-name: film-air-2; background: radial-gradient(40% 18% at 58% 22%, rgba(150, 176, 214, .12), transparent 72%), radial-gradient(26% 16% at 12% 70%, rgba(214, 178, 146, .12), transparent 72%); }
+  }
+  &[data-dark="false"] .film-air { &::before { background: radial-gradient(34% 26% at 24% 34%, rgba(255, 255, 255, .62), transparent 72%), radial-gradient(30% 20% at 74% 58%, rgba(255, 255, 255, .55), transparent 72%); } &::after { background: radial-gradient(40% 18% at 58% 22%, rgba(255, 255, 255, .5), transparent 72%), radial-gradient(26% 16% at 12% 70%, rgba(255, 255, 255, .5), transparent 72%); } }
+  &:not([data-intro="wait"]) .film-air { opacity: 0; }
+  .film-ui { position: absolute; inset: 0 0 auto; z-index: 18; display: block; height: 100svh; pointer-events: none; transition: opacity 500ms; &[data-off] { opacity: 0; } }
+
+  // the page: clear at first
+  .site-header :is(.site-nav, .head-tools, .brand-name), .opening-text > *, .opening .stage-tools, .opening .sky, main > :not(.film, .film-ui, .opening) { opacity: .002; transition: opacity 450ms; will-change: opacity; }      // not 0: so they are painted while the poster is up, and not in the middle of the flight
+  .opening > .stage { opacity: .002; background: none; .still { visibility: hidden; } }
+}
+@keyframes film-air { from { transform: translateX(-3%); } to { transform: translateX(5%); } }
+@keyframes film-air-2 { from { transform: translateX(4%); } to { transform: translateX(-3%); } }
+@keyframes film-read { from { opacity: 0; transform: translateY(5px); } }
+// what cannot be seen yet has no hand and no tooltip either. A click still ends the flight
+:is([data-intro="wait"], [data-intro="on"]) :is(.site-header, .opening-text, .stage-tools, main > :not(.film, .film-ui)) { pointer-events: none; }
+// in the light version the logo has no plate: over roofs and trees it needs a soft ground
+[data-dark="false"][data-intro] .site-header .brand-logo { position: relative; &::before { content: ""; position: absolute; z-index: -1; inset: 2px 4px 2px 0; border-radius: 12px; background: rgba(238, 240, 242, .8); box-shadow: 0 0 16px 14px rgba(238, 240, 242, .8); transition: opacity 700ms; } }
+[data-dark="false"]:is([data-intro="text"], [data-intro="out"]) .site-header .brand-logo::before { opacity: 0; }
+// after the flight the still picture stays away: the live scene lies on it (intro.js, clean())
+.stage[data-flown][data-live] > .still { visibility: hidden; }
+[data-intro="wait"] { .opening > .stage .still { display: none; } .film .stage-live { visibility: hidden; } }      // the engine makes itself ready behind the poster
+.film-read {
+  position: absolute; left: max(var(--gutter), (100% - var(--wrap)) / 2); bottom: 34px; font-size: var(--t-small); line-height: 1.5; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 2px rgba(5, 6, 8, .6), 0 0 8px rgba(5, 6, 8, .5);
+  --soft: rgba(5, 6, 8, .26);
+  > span { display: block; width: max-content; border-radius: 9px; background: var(--soft); box-shadow: 0 0 12px 9px var(--soft); }      // the soft ground of the hints in the scenes, one for each line: that of the name goes with the name
+  b { margin-left: 4px; font-weight: 400; } [lang="en"] { opacity: .82; }
+}
+[data-intro="wait"] .film-read > span { animation: film-read 600ms ease-out both; &.film-alt { animation-delay: 160ms; } }
+.film-load { position: absolute; left: 0; bottom: -9px; width: 132px; height: 1px; background: currentColor; opacity: .8; transform: scaleX(var(--load, .06)); transform-origin: 0 50%; transition: transform 400ms ease-out, opacity 400ms; :root:not([data-intro="wait"]) & { opacity: 0; } }
+.film-name { transition: opacity 700ms; &[data-off] { opacity: 0; } }
+.film-skip.tool-btn { position: absolute; right: max(var(--gutter), (100% - var(--wrap)) / 2); bottom: 26px; padding-inline: 16px; pointer-events: auto; background: rgba(5, 6, 8, .5); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34); [lang="en"] { color: #d6dbe1; } }
+[data-dark="false"] {
+  .film-read { color: var(--ink); --soft: rgba(238, 240, 242, .56); text-shadow: 0 0 3px rgba(238, 240, 242, .8); [lang="en"] { opacity: 1; } }
+  .film-skip.tool-btn { background: rgba(238, 240, 242, .72); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hl2); [lang="en"] { color: var(--mid); } }
+}
+
+// the words come in, line by line, while the satellites still settle
+[data-intro="text"] {
+  .site-header :is(.site-nav, .head-tools, .brand-name), .opening-text > *, .opening .stage-tools, main > :not(.film, .film-ui, .opening) { opacity: 1; will-change: opacity; transition: opacity 800ms var(--wait, 0ms) ease-out; }
+  &:not([data-scrolled]) .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
+  .display { --wait: 90ms; } .opening-lead { --wait: 220ms; } .site-nav, .head-tools { --wait: 340ms; } .scale { --wait: 800ms; } .themes { --wait: 900ms; } .stage-tools { --wait: 560ms; }
+  main > :not(.film, .film-ui, .opening, .scale, .themes) { --wait: 900ms; }
+}
+[data-intro-now] :is(.site-nav, .head-tools, .display, .opening-lead, .scale, .themes, .stage-tools, main > section) { --wait: 0ms !important; }
+// ended by a visitor: the finished page comes in over the last picture
+[data-intro="out"] {
+  .site-header :is(.site-nav, .head-tools), .opening-text > *, .opening .stage-tools, main > :not(.film, .film-ui, .opening) { opacity: 1; transition: opacity 700ms; }
+  .opening > .stage { background: #050608; transition: opacity 700ms; .still { visibility: visible; } }
+  &[data-dark="false"] .opening > .stage { background: #c4ced9; }
+  .film-ground { transition: opacity 700ms; } .film-ring, .film-ui { opacity: 0; transition: opacity 300ms; }
+}
+
+// once more, from the row of tools
+.stage-replay { @media (max-height: 479px) and (orientation: landscape) { display: none; } @media (max-width: 600px) { padding-inline: 12px; [lang] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } @media (prefers-reduced-motion: reduce) { display: none; } [data-motion="off"] & { display: none; } .icon { width: 18px; height: 18px; } }
+@media print {
+  .film, .film-ui { display: none !important; }
+  [data-intro] :is(.site-header *, .opening-text > *, .opening .stage-tools, main > *, .opening > .stage) { opacity: 1 !important; transition: none !important; }
+}

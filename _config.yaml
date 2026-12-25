@@ -81,9 +81,17 @@ highlighter: rouge
 # jekyll theme
 theme: null
 
-# sass settings
+# no processor of this plugin is in use. the mathjax one loads a script from polyfill.io and
+# reads "NT$1,000 ... NT$2,000" as a formula; the table one spoils formulas with a | in them and
+# writes every page anew as HTML 4. ordinary Markdown tables work without it
+jekyll-spaceship:
+  processors: []
+
+# sass settings: _styles/site.scss is the only file compiled, its parts are in _sass
 sass:
-  sass_dir: _styles
+  sass_dir: _sass
+  style: compressed
+  sourcemap: never
 
 # force jekyll to include certain files/folders
 include:
@@ -93,5 +101,6 @@ include:
 # force jekyll to exclude certain files/folders
 exclude:
   - README.md
+  - assets/space/README.md
   - LICENSE.md
   - CITATION.cff

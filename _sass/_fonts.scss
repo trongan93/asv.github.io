@@ -1,0 +1,19 @@
+// The faces that do not come from Google Fonts. Hanken Grotesk does: _includes/fonts.html. The order is in --font (_tokens.scss).
+
+// Chinese: the font of the device where there is one (PingFang on Apple, Noto Sans TC on Windows 11), else one file with the
+// characters of this site (_tools/font.py)
+@font-face { font-family: "Noto Sans TC Lab"; font-weight: 200 500; font-display: swap; src: local("Noto Sans TC"), url("../assets/fonts/noto-sans-tc-lab.woff") format("woff"); }
+
+// Until Hanken Grotesk has arrived, Arial (on Android Roboto) stands in for it, set to its width and height, so that no line
+// breaks anew. The numbers are the widths of the site's own English texts, Hanken : Arial, for each weight; Roboto is .8 % wider
+// than Arial. Height 1000, depth 303 of 1000.
+$from: 1;
+@each $to, $width in (275: .972, 325: .982, 375: .991, 1000: .999) {
+  @each $name, $width in ("Arial": $width, "Roboto": $width * .992) {
+    @font-face {
+      font-family: "Hanken #{$name}"; font-weight: $from $to; src: local("#{$name}"); unicode-range: U+20-7E, U+A0-24F, U+1E00-1EFF, U+2010-2027, U+20AC;
+      size-adjust: $width * 100%; ascent-override: 100% / $width; descent-override: 30.3% / $width; line-gap-override: 0%;
+    }
+  }
+  $from: $to + 1;
+}

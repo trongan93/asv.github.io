@@ -2,6 +2,7 @@
 title: "誠徵研究助理（碩博士班） | Now Hiring: Research Assistants (M.S. and Ph.D.)"
 description: "實驗室誠徵碩博士班研究助理，參與 Orbit-AI 星載 AI 系統的開發。 We are hiring M.S. and Ph.D. research assistants to help develop Orbit-AI, our onboard AI system for spacecraft payloads."
 image: images/blogs/now-hiring.jpg
+cover: plate
 author: AeroSat Vision Lab
 news_category: join-us
 tags: [Hiring, Deep Learning, Space Systems]

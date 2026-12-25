@@ -1,10 +1,6 @@
-{% assign color = site.data.types[include.type].color | default: "#808080" %}
-<div class="alert" style="--color: {{ color }}">
-  {% assign icon = site.data.types[include.type].icon
-    | default: "fa-solid fa-circle-info"
-  %}
+{%- comment -%} A note in a panel. Usage: {% include alert.html type="info" content="..." %} ; types with their icons are in _data/types.yaml {%- endcomment -%}
+<div class="alert">
+  {% assign icon = site.data.types[include.type].icon | default: "circle-info" %}
   {% include icon.html icon=icon %}
-  <div class="alert-content">
-    {{ include.content | markdownify }}
-  </div>
+  <div class="alert-content">{{ include.content | markdownify | article }}</div>
 </div>

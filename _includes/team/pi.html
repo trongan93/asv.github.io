@@ -1,0 +1,22 @@
+{%- comment -%}
+  The principal investigator: portrait, links of the member file, first paragraph of the member page, newest papers.
+  "All papers" leads to the whole list, which comes from this person's ORCID record. A search for the name would leave out
+  papers that spell it in another way or have no authors in the data.
+  Usage: {% include team/pi.html of=member %}
+{%- endcomment -%}
+{%- assign pi = include.of -%}
+{%- include team/refs.html of=pi papers=3 posts=0 -%}
+{%- assign pi_text = pi.content | split: "</p>" | first | append: "</p>" -%}
+<article class="pi-in">
+  <a class="pi-face" href="{{ pi.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="face face--whole" data-hero="{{ pi.url | relative_url }}">{% include pic.html src=pi.image alt=pi.name sizes="(max-width: 600px) 92vw, 400px" eager=true %}</span></a>
+  <div class="pi-who">
+    <div class="pi-head">
+    <h2 class="duo"><span lang="zh-Hant">實驗室主持人</span> <span lang="en">Principal Investigator</span></h2>
+    <h3><a href="{{ pi.url | relative_url }}"><span lang="en">{{ name_en }}</span> <span lang="zh-Hant">{{ name_zh }}</span></a></h3>
+    <p class="pi-role"><span>{{ pi.description | default: site.data.types[pi.role].description }}</span> <span class="mid" lang="en">{{ pi.affiliation }}</span></p>
+    </div>
+    <div class="pi-links">{% for link in pi.links %}{% assign pi_key = link[0] %}{% assign pi_value = link[1] %}{% include button.html type=pi_key link=pi_value style="bare" %}{% endfor %}</div>
+  </div>
+  <div class="pi-text" lang="en">{{ pi_text }}<a class="more" href="{{ pi.url | relative_url }}"><span lang="zh-Hant">完整簡介 <span lang="en">Full profile</span></span>{% include icon.html icon="arrow-right" %}</a></div>
+  <div class="pi-papers refs">{{ refs }}<a class="more" href="{{ "research/" | relative_url }}#papers"><span lang="zh-Hant">全部論文 <span lang="en">All papers</span></span>{% include icon.html icon="arrow-right" %}</a></div>
+</article>

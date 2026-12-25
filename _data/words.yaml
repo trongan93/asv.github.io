@@ -1,0 +1,16 @@
+# Chinese words that a title does not break in two at the end of a line (filter keep_words, _plugins/words.rb).
+# Browsers may break Chinese between any two characters; "航 / 太工程學系" reads badly in large type. The names of the members are
+# added by themselves. A title breaks at a bad place? Add the word here, anywhere in the list, with a space on both sides.
+places: >
+  臺灣 臺北 臺中 臺南 新竹 桃園 高雄 南投 逢甲大學 中央大學 北科大 臺北科技大學 國立臺北科技大學 賓州 州立大學 德州 農工大學 德州農工大學 德州農工 美國 越南 西班牙 日本 韓國
+  馬德里 胡志明市 亨茨維爾 太空中心 國家太空中心 國科會 教育部
+space: >
+  太空 航太 航太工程 航太工程學系 衛星 立方衛星 罐頭衛星 低軌衛星 星系 星座 酬載 載具 軌道 遙測 遙感 遙感技術 地球 觀測 影像 光學 雷達 成像 雲層 遮蔽 災害 地面站
+  無人機 平台 通訊 訊號 韌性 太空科技 太空科學
+computing: >
+  人工智慧 深度學習 強化學習 監督學習 機器學習 模型 基礎模型 神經網路 數據 數據壓縮 壓縮 資料 演算法 邊緣運算 邊緣 運算 軟體 硬體 系統 系統設計 晶片 即時 偵測 追蹤
+  目標 多目標 多目標追蹤 辨識 融合 重建 增強 訓練 推論 數位 處理 動力學 控制 驗證 確認 驗證確認 驗測 任務 設計 架構 防護 防禦 資安 技術 應用
+lab: >
+  實驗室 一場 兩篇 四篇 論文 期刊 研討會 發表 刊登 刊登於 錄取 口頭報告 報告 海報 演講 受邀 專題 講座 議程 主席 擔任 參加 參訪 回顧 再訪 訪台 訪臺 交流 合作 國際 聯盟 學生 學生日 博士 博士生
+  碩士 碩士生 碩博士班 博士班 碩士班 畢業 畢業生 新生 成員 同學 老師 教授 所長 研究 研究助理 助理 誠徵 招生 招募 徵才 顧問 協助 提升 授課 全英語 英語 品質 課程 錄影 上線 系列
+  工作坊 摘要 計畫 補助 獲獎 頒獎 得獎 恭喜 歡迎 歡送 新學期 學期 開始 電機系 工程學系 科技 學習 科學 開發 強化 驅動 以人工智慧 並發表 全系列 系列課程

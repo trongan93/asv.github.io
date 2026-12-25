@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /finder.json
+
+Sitemap: https://asvlab.com/sitemap.xml

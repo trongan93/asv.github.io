@@ -9,7 +9,7 @@ date: 2026-09-30
 layout: post
 ---
 
-## 🎓 新學期，新成員｜A New Semester, New Faces
+## 新學期，新成員｜A New Semester, New Faces
 
 新學期正式開始。對實驗室來說，這也是一個交接的時刻：我們向今年畢業的同學道別，同時歡迎新加入的夥伴。
 

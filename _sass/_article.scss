@@ -1,0 +1,199 @@
+// Posts, project write-ups and courses. Layouts: post.html, project.html, course.html.
+// The structure inside .text (.twin, .duo, .shot, rank-1 ...) is made by _plugins/article.rb.
+
+.article { --rail: clamp(200px, 19vw, 262px); --col: clamp(36px, 4.4vw, 64px); }
+
+// ---- head: words left, the picture large on the right, running out of the page
+.article-head { padding-top: calc(var(--head-top) + 20px); }
+.article-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7.6fr); gap: clamp(32px, 4.4vw, 68px); }
+.article-top > .cover { margin-right: calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)); }
+.article-title {
+  display: flex; flex-direction: column; align-items: flex-start; padding-top: 22px;
+  h1 { margin-top: auto; padding-top: clamp(40px, 6vw, 88px); font-size: clamp(27px, 2.75vw, 42px); font-weight: 300; line-height: 1.32; letter-spacing: 0; text-wrap: pretty; }
+  h1[lang="en"] { line-height: 1.24; letter-spacing: -.015em; font-size: clamp(26px, 2.35vw, 36px); }
+  .title-zh, .title-en { display: block; }
+  .title-en { margin-top: .8em; font-size: clamp(17px, 1.34vw, 20px); font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--mid); }
+}
+// beside a poster or a figure the words begin at the top, so that the text below is reached on the first screen
+.article-top:has(> .cover--plate) h1 { margin-top: 0; padding-top: clamp(24px, 2.6vw, 40px); }
+.article-sub { margin-top: 18px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: var(--mid); }
+// a very wide picture stands under the title, over the whole width
+.article-head--wide .article-top {
+  display: block;
+  > .cover { margin: clamp(28px, 3.4vw, 48px) 0 0; }
+  h1 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px clamp(32px, 5vw, 72px); align-items: end; width: 100%; padding-top: clamp(28px, 4vw, 56px); }
+  .title-en { margin: 0; }
+}
+// the text shows this figure again, with its explanation: here it is only a small one
+.article-head--again .article-top > .cover { display: grid; place-items: center; background: #fff; img { width: auto; max-height: 270px; padding: 14px; } }
+[data-dark="true"] .article-head--again .article-top > .cover { background: #eceff2; img { mix-blend-mode: multiply; } }
+.article-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; min-height: 74px; margin-top: clamp(20px, 2.4vw, 34px); padding-block: 14px; border-block: 1px solid var(--hl); }
+.post-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: var(--t-small); line-height: 1.5; color: var(--mid); > * { display: inline-flex; align-items: center; gap: 9px; } a:hover, .ink { color: var(--ink); } .icon { width: 17px; height: 17px; color: var(--low); } }
+.article-lang button { min-width: 64px; }
+
+// ---- body: rail and text
+.article-body { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: var(--col); padding-top: clamp(40px, 4.6vw, 68px); }
+.rail { font-size: var(--t-small); line-height: 1.5; }
+.rail-stick { position: sticky; top: calc(var(--head) + 28px); display: grid; gap: 30px; max-height: calc(100vh - var(--head) - 56px); overflow: auto; scrollbar-width: none; }
+.rail-h { margin-bottom: 12px; font-size: var(--t-small); color: var(--low); }
+.facts { display: grid; gap: 10px; margin: 0 0 34px; div { padding-top: 9px; border-top: 1px solid var(--hl); } dt { color: var(--low); } dd { margin: 1px 0 0; font-size: var(--t-small); [lang="en"] { color: var(--mid); } } }
+
+// contents: an upright ruler, a long tick for each heading, the mark moves with the reading
+.toc { position: relative; }
+.toc-now { display: none; }
+.toc ol { position: relative; margin: 0; padding: 0; list-style: none; }
+.toc li { position: relative; margin: 0; padding-left: 28px; background: repeating-linear-gradient(var(--low) 0 1px, transparent 1px 8px) 0 0 / 6px 100% no-repeat; }
+.toc li::before { content: ""; position: absolute; left: 0; top: 0; width: 17px; height: 1px; background: var(--low); }
+.toc-2::before { width: 11px !important; }
+.toc-2 a { padding-left: 12px; }
+.toc a { position: relative; top: -10px; display: block; padding: 0 0 13px; color: var(--mid); text-wrap: pretty; transition: color var(--fast); &:hover, &[aria-current] { color: var(--ink); } }
+.toc .sr { display: none; }
+.toc .toc-read { margin-top: 12px; padding: 0; background: none; &::before { display: none; } button { min-width: 0; min-height: 36px; padding-inline: 6px; font-size: var(--t-small); } .seg { display: flex; } }
+@media (min-width: 901px) { html[data-js] .toc-read { opacity: 0; visibility: hidden; transition: opacity var(--move), visibility var(--move); } html[data-js] .toc[data-far] .toc-read { opacity: 1; visibility: visible; } }
+.toc a > [lang="en"]:not(:only-child), [data-read="en"] .toc a > [lang|="zh"]:not(:only-child) { display: none; }
+[data-read="en"] .toc a > [lang="en"]:not(:only-child) { display: inline; }
+// a bar beside the ticks of the current entry, which grows from its top to its bottom while that part is read
+.toc-mark { position: absolute; left: 0; top: 0; width: 2px; height: 1px; background: var(--ac); transform-origin: 0 0; pointer-events: none; will-change: transform; }
+.toc li:has(> [aria-current])::before { height: 2px; background: var(--ac); }
+.toc ol { padding-top: 10px; .toc-mark { top: 10px; } }
+
+.text { font-size: var(--t-body); }
+.text > *, .text > div:not([class]) > * { max-width: 41em; }
+.text > :is(.twin, .shot, .logos, .video, .table-scroll, .compare, .abstract, .shot ~ hr, h2, h3), .text > div:not([class]), .text > div:not([class]) > .table-scroll { max-width: none; }
+.text > mjx-container[display="true"] { max-width: 41em; }
+.text > * + *, .twin > div > * + * { margin-top: 1.1em; }
+.text > :first-child, .text > .is-title + * { margin-top: 0; }
+.is-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+// two languages side by side, each in its own voice
+.twin { display: grid; grid-template-columns: 1fr 1.13fr; gap: 0 clamp(28px, 3vw, 44px); }
+.twin + .twin { margin-top: 1.5em; }
+.twin > [lang="en"] { line-height: 1.68; color: var(--mid); strong, a { color: color-mix(in srgb, var(--ink) 82%, var(--mid)); } }
+.text > p[lang="en"], .text > :is(ul, ol)[lang="en"] { line-height: 1.7; }
+[data-read="zh"] .twin:not([data-keep]) > [lang="en"], [data-read="en"] .twin:not([data-keep]) > [lang|="zh"] { display: none; }
+[data-read="zh"] figcaption > [lang|="zh"] ~ [lang="en"], [data-read="en"] figcaption > [lang|="zh"]:has(~ [lang="en"]) { display: none; }
+[data-read="zh"] .twin:not([data-keep]), [data-read="en"] .twin:not([data-keep]) { grid-template-columns: minmax(0, 41em); }
+[data-read="en"] .twin > [lang="en"] { color: var(--ink); }
+// headings follow: the other language goes, English takes the full size. The title of the page keeps both and changes their order
+.article:has(.article-lang) {
+  [data-read="zh"] & .text .duo > :is([lang="en"], .sr), [data-read="en"] & .text .duo > :is([lang|="zh"], .sr) { display: none; }
+  [data-read="en"] & .text .duo > [lang="en"] { margin: 0; font-size: 1em; font-weight: inherit; line-height: inherit; color: inherit; }
+  [data-read="en"] & h1:has(.title-en) { display: flex; flex-direction: column; .title-en { order: -1; margin: 0; font-size: .9em; font-weight: 300; line-height: 1.24; letter-spacing: -.015em; color: var(--ink); } .title-zh { margin-top: .7em; font-size: clamp(16px, 1.25vw, 19px); font-weight: 400; color: var(--mid); } }
+}
+.twin--sections :is(h2, h3) { margin: 0; }
+
+// headings by rank: how many levels the article shows, not which ones its author used
+.text .rank-1, .text .rank-2, .text .rank-3 { text-wrap: balance; }
+.text .rank-1 { font-size: clamp(23px, 2vw, 30px); font-weight: 350; line-height: 1.35; letter-spacing: -.005em; }
+.text .rank-2 { font-size: clamp(19px, 1.5vw, 22px); font-weight: 400; line-height: 1.4; }
+.text .rank-3 { font-size: var(--t-row); font-weight: 500; line-height: 1.5; }
+.text > .rank-1:not(:first-child, .is-title + *) { margin-top: 2.35em; padding-top: 1em; border-top: 1px solid var(--hl2); }
+.text > .rank-2:not(:first-child) { margin-top: 2.1em; }
+.text > .rank-3:not(:first-child) { margin-top: 1.8em; }
+.text > .rank-1 + .rank-2:not(:first-child) { margin-top: 1.1em; }
+.text > .rank-1 + .rank-1:not(:first-child) { margin-top: .9em; padding-top: 0; border: 0; }
+.text > :is(.rank-1, .rank-2, .rank-3) + * { margin-top: .85em; }
+.text .duo > [lang] { display: block; margin: 0; font-size: 1em; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; }
+.text .duo > [lang="en"] { margin-top: .22em; font-size: max(14px, .7em); font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--mid); }
+
+.text .duo { position: relative; > .anchor { position: absolute; right: 100%; top: 0; width: auto; padding-right: .3em; font-size: .8em; &::before { padding: 0; } } }
+
+.text blockquote { padding: 4px 0 4px 26px; border: 0; background: linear-gradient(var(--ac), var(--ac)) 0 0 / 1px 100% no-repeat; font-size: .97em; color: var(--mid); strong { color: var(--ink); } > * + * { margin-top: .7em; } }
+.text strong { font-weight: 500; }
+.text .hash { max-width: none; padding-top: 1.4em; border-top: 1px solid var(--hl); font-size: var(--t-small); line-height: 1.8; color: var(--low); }
+.text table { font-size: var(--t-second); td { color: var(--mid); } td:first-child, td strong { color: var(--ink); } th { white-space: nowrap; } }
+.text .table-scroll { margin-block: 1.8em; &:focus-visible { outline-offset: 4px; } }
+.text .footnotes { font-size: var(--t-small); }
+// a table with its line of explanation
+.text > div:not([class]) > .table-scroll + p { margin-top: -1em; font-size: var(--t-small); line-height: 1.7; color: var(--mid); }
+
+// the long description above a write-up: folded to its beginning until asked for (article.js)
+.abstract { padding-bottom: clamp(28px, 3vw, 44px); font-size: var(--t-second); .twin { font-size: var(--t-second); } }
+html[data-js] .abstract[data-closed] { position: relative; max-height: 400px; padding-bottom: 0; overflow: hidden; &::after { content: ""; position: absolute; inset: auto 0 0; height: 180px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; } }
+.fold-button[aria-expanded="true"] .fold-more, .fold-button[aria-expanded="false"] .fold-less { display: none; }
+.fold-button { margin: 18px 0 clamp(28px, 3vw, 44px); .icon { transition: transform var(--move) var(--ease); } &[aria-expanded="true"] .icon { transform: rotate(180deg); } }
+
+// ---- after the article
+.after .wrap { border-top: 1px solid var(--hl2); padding-top: clamp(28px, 3vw, 40px); }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.after-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin: clamp(48px, 5vw, 76px) 0 26px; h2 { font-size: clamp(22px, 2vw, 28px); } }
+.after .wrap > .after-head:first-child { margin-top: 0; }
+.after-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+
+.after-more:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+// one card alone: picture left, words right
+@media (min-width: 700px) { :is(.after-more, .post-nav) > :only-child { grid-column: 1 / -1; grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); .cover { aspect-ratio: 2 / 1; border: 0; } .post-card-text { align-content: center; padding: 28px clamp(24px, 4vw, 56px); } } }
+
+// ---- course page
+.course-head { min-height: 0; padding-top: calc(var(--head-top) + 14px); padding-bottom: 150px; }
+// the horizon of the Moon stays below the words, however long the title is: the picture is taller than its frame
+@media (min-width: 901px) { .course-head > .stage { inset: 0 0 -60%; } .course-head > .stage::after, [data-dark="false"] .course-head:not(.opening--object) > .stage::after { bottom: 37.5%; background: linear-gradient(transparent 84%, var(--bg)); } }
+.course-top { flex: 1; display: grid; gap: clamp(32px, 5vw, 72px); .article-title { padding-top: 0; } h1 { margin: 0; padding-top: clamp(24px, 3vw, 44px); font-size: clamp(30px, 3.2vw, 46px); font-weight: 250; } h1 [lang="en"] { max-width: 24em; } h1 [lang="en"], .low { color: color-mix(in srgb, var(--ink) 72%, var(--mid)); } }
+.course-drawing { min-width: 0; padding: clamp(16px, 2vw, 28px); font-size: var(--t-small); line-height: 1.65; }
+.course-facts { display: grid; gap: 12px; max-width: 34em; margin: 26px 0 0; dt { font-size: var(--t-small); line-height: 1.5; color: color-mix(in srgb, var(--ink) 72%, var(--mid)); } dd { margin: 1px 0 0; font-size: var(--t-small); line-height: 1.6; } .course-about { font-size: inherit; line-height: 1.75; } }
+.course-head--drawing .course-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.article--course .article-bar { justify-content: flex-end; margin-top: 0; border-top: 0; &:empty { display: none; } }
+.course-body { padding-top: clamp(32px, 4vw, 56px); }
+.course-body > .twin { column-gap: clamp(32px, 6vw, 96px); }
+// on a wide screen the list of lectures stands beside the player
+@media (min-width: 1100px) {
+  .course-body > .video { float: left; width: 66%; margin: 28px clamp(32px, 4vw, 56px) 32px 0; }
+  .course-body > .video + .table-scroll { margin-top: 28px; td { padding-block: 15px; padding-right: 14px; } }
+  .course-body > .video + .table-scroll ~ * { clear: both; }
+}
+.course-list { border-top: 1px solid var(--hl); a { display: flex; align-items: center; gap: 6px 24px; padding: 17px 0; border-bottom: 1px solid var(--hl); transition: color var(--fast); [lang|="zh"] { flex: none; width: 13em; font-size: var(--t-row); } [lang="en"] { color: var(--mid); } .icon { margin-left: auto; color: var(--low); transition: transform var(--move) var(--ease); } &:hover { color: var(--ac); .icon { transform: translateX(4px); } } } li { margin: 0; } }
+
+// ---- a note in a panel: _includes/alert.html, and the invitation to join in join-us-note.html
+.alert { display: flex; gap: 18px; padding: clamp(22px, 2.6vw, 36px); background: linear-gradient(180deg, var(--p2), var(--p1)); border-radius: var(--r); box-shadow: 0 0 0 1px var(--hl), inset 0 1px 0 var(--edge), var(--drop); > .icon { width: 22px; height: 22px; margin-top: .22em; color: var(--ac); } a { text-decoration: underline 1px; text-underline-offset: .2em; &:hover { color: var(--ac); } } }
+.alert-content { flex: 1; min-width: 0; > * + * { margin-top: 1em; } .twin { gap: 16px clamp(32px, 5vw, 72px); } }
+
+// ---- tablet and phone
+@media (max-width: 1100px) and (min-width: 901px) { .twin { grid-template-columns: 1fr; gap: .7em; } .twin + .twin { margin-top: 1.7em; } }
+@media (max-width: 900px) {
+  :root:has(.toc) { --scale: 48px; }
+  .article-top { display: flex; flex-direction: column; gap: 26px; > .cover { margin-inline: calc(-1 * var(--gutter)); } }
+  .article-title { padding-top: 6px; h1 { padding-top: 26px; } }
+  .article-head--wide .article-top { display: flex; h1 { grid-template-columns: 1fr; } }
+  .article-bar { margin-top: 20px; }
+  .post-info { gap: 4px 22px; font-size: var(--t-small); }
+  .article-lang { width: 100%; }
+  .article-body { display: flex; flex-direction: column; gap: 0; padding-top: 0; }
+  .rail, .rail-stick { display: contents; }
+  .text { padding-top: 34px; }
+  .rail-tags { order: 2; margin-top: 40px; }
+  .all-pictures { max-width: 420px; margin-top: 22px; }
+  // many columns: the table keeps its width and is pushed sideways
+  .text table:not(.programme):has(th:nth-child(4)) { min-width: 520px; }
+  .facts { order: -1; grid-template-columns: 1fr 1fr; gap: 14px 24px; padding-top: 26px; font-size: var(--t-small); div { padding-top: 0; border: 0; } }
+  .twin { grid-template-columns: minmax(0, 1fr); gap: .75em; }
+  .twin + .twin, .text > .twin + p { margin-top: 1.9em; }
+  .twin--sections { gap: 2.4em; }
+  .course-head--drawing .course-top { grid-template-columns: 1fr; }
+  .post-nav { grid-template-columns: 1fr; }
+  .after-more { grid-template-columns: 1fr 1fr; > :nth-child(3) { display: none; } }
+
+  // the list of contents as a bar under the header
+  html[data-js] .toc {
+    position: sticky; top: var(--head); z-index: 14; margin-inline: calc(-1 * var(--gutter)); background: var(--bg); border-bottom: 1px solid var(--hl);
+    .toc-now { display: flex; align-items: center; gap: 14px; width: 100%; height: 47px; padding-inline: var(--gutter); font-size: var(--t-small); line-height: 1.3; color: var(--ink); .icon { margin-left: auto; transition: transform var(--move) var(--ease); } &[aria-expanded="true"] .icon { transform: rotate(180deg); } }
+    .toc-word { flex: none; color: var(--low); [lang="en"] { display: none; } }
+    .toc-here { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    ol { display: none; position: absolute; inset: 100% 0 auto; max-height: 62svh; overflow: auto; overscroll-behavior: contain; padding: 22px var(--gutter) 14px; background: var(--bg); border-bottom: 1px solid var(--hl2); font-size: var(--t-second); }
+    .toc-mark { left: var(--gutter); top: 22px; }
+    a { padding-bottom: 20px; }
+    .toc-read { position: sticky; bottom: -14px; margin: 0 calc(-1 * var(--gutter)) -14px; padding: 10px var(--gutter) 14px; background: var(--bg); border-top: 1px solid var(--hl); button { min-height: 44px; } }
+    &[data-open] ol { display: block; }
+    &::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: var(--ac); transform: scaleX(var(--read, 0)); transform-origin: 0; }
+  }
+  html:not([data-js]) .toc { order: -1; padding-top: 26px; }
+}
+// a programme (time, activity, speaker ...) on a phone: the time on the left, the rest of the line below each other
+@media (max-width: 700px) {
+  .text .programme {
+    display: block; thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } tbody { display: block; }
+    tr { display: grid; grid-template-columns: 104px minmax(0, 1fr); padding: 13px 0 14px; border-bottom: 1px solid var(--hl); }
+    td { grid-column: 2; padding: 0; border: 0; line-height: 1.6; } td:first-child { grid-area: 1 / 1 / span 8 / 2; } td:nth-child(2) { color: var(--ink); }
+  }
+}
+@media (max-width: 520px) { .after-more { grid-template-columns: 1fr; > :nth-child(3) { display: grid; } } .course-list a { flex-wrap: wrap; [lang|="zh"] { width: 100%; } } .facts { grid-template-columns: 1fr; } }
+@media print { .rail, .article-lang, .after, .fold-button { display: none !important; } .article-body, .article-top { display: block; } .abstract { max-height: none !important; } .twin { grid-template-columns: 1fr 1.13fr !important; } }

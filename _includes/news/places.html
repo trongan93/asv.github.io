@@ -1,0 +1,46 @@
+{%- comment -%}
+  The places of _data/places.yaml: the list beside the globe, and for each place what the posts say about it.
+  assets/js/pages/news.js opens them and sets the pins on the globe.
+{%- endcomment -%}
+<div class="places js-only">
+<ul class="places-list" aria-label="地點 Places">
+{%- for area in site.data.places -%}
+{%- assign one = false -%}{%- if area.places.size == 1 -%}{%- assign one = true -%}{%- endif -%}
+{%- capture area_name -%}<span lang="zh-Hant">{{ area.name }}</span> <span lang="en">{{ area.name-en }}</span>{%- endcapture -%}
+<li>
+{%- if one -%}<span class="country">{{ area_name }}</span>
+{%- else -%}<button class="country" type="button" data-area="{{ area.id }}" aria-pressed="false" data-view="{{ area.near | jsonify | escape }}">{{ area_name }}</button>{%- endif -%}
+<div class="area-places">
+{%- for place in area.places -%}
+<button class="place" type="button" data-id="{{ place.id }}" data-in="{{ area.id }}" data-lat="{{ place.lat }}" data-lon="{{ place.lon }}" aria-expanded="false" aria-controls="place-{{ place.id }}"><span lang="zh-Hant">{{ place.name }}</span> <span lang="en">{{ place.name-en }}</span> <small>{{ place.posts.size }}</small></button>
+{%- endfor -%}
+</div></li>
+{%- endfor -%}
+</ul>
+{%- for area in site.data.places -%}{%- for place in area.places -%}
+<section class="story panel" id="place-{{ place.id }}" tabindex="-1" aria-label="{{ place.name }} {{ place.name-en }}" hidden>
+<div class="story-head"><p><span lang="zh-Hant">{{ place.name }}</span> <span lang="en">{{ place.name-en }}</span></p>
+{%- if place.posts.size > 1 -%}<button type="button" data-step="-1" aria-label="較新的 Newer">{% include icon.html icon="angle-left" %}</button><button type="button" data-step="1" aria-label="較早的 Earlier">{% include icon.html icon="angle-right" %}</button>{%- endif -%}
+<button type="button" data-close aria-label="關閉 Close">{% include icon.html icon="xmark" %}</button></div>
+{%- for v in place.posts -%}
+{%- assign post = nil -%}{%- for p in site.posts -%}{%- if p.path contains v.post -%}{%- assign post = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- if post -%}
+{%- assign said = post.description | split: "。 " -%}
+{%- assign picture = v.image | default: post.image -%}
+{%- assign kind = v.image | default: post.image | cover_kind: post.cover -%}{%- if v.image -%}{%- assign kind = "photo" -%}{%- endif -%}
+<article class="visit"{% unless forloop.first %} hidden{% endunless %}>
+{%- assign size = picture | image_size -%}
+{%- assign tall = 0 -%}{%- if size -%}{%- assign tall = size[1] | times: 2.3 -%}{%- endif -%}
+<div class="visit-pic cover cover--{{ kind }}{% if size and size[0] > tall and kind == "plate" %} is-wide{% endif %}">{% include pic.html src=picture sizes="(min-width: 900px) 372px, 100vw" %}</div>
+<div class="visit-text">
+<time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+<a class="visit-title" href="{{ post.url | relative_url }}">{% include bilingual-title.html title=post.title %}</a>
+<p lang="zh-Hant">{% if v.zh %}{{ v.zh }}{% else %}{{ said[0] }}。{% endif %}</p>
+<p lang="en">{{ v.en | default: said[1] }}</p>
+</div>
+</article>
+{%- endif -%}
+{%- endfor -%}
+</section>
+{%- endfor -%}{%- endfor -%}
+</div>

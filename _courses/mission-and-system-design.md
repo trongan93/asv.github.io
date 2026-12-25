@@ -1,6 +1,5 @@
 ---
 title: 任務和系統設計驗證確認 Mission and System Design, Verification and Validation
-image: /images/courses/spacecraft-dynamics-and-control.jpg
 description: 航太系統的任務設計、驗證與確認理論與實務。
 date: 2025-03-21
 layout: course

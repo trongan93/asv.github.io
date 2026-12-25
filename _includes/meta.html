@@ -6,6 +6,8 @@
 {% else %}
 {% assign title = nil %}
 {% endif %}
+{% comment %} the home page has no title of its own: a shared link carries the name of the lab {% endcomment %}
+{% assign share_title = title | default: site.title %}
 
 {% assign fulltitle = "" | split: "," %}
 {% if title %}
@@ -18,7 +20,7 @@
 
 {% assign subtitle = site.subtitle %}
 
-{% assign description = page.description | default: site.description %}
+{% assign description = page.description | default: site.description | plain_words %}
 {% if site.subtitle %}
 {% capture description -%}
 {{ site.subtitle }}. {{ description }}
@@ -38,24 +40,24 @@
 {% assign icon_abs = "images/icon-lab.png" | absolute_url %}
 
 {% comment %}
-  social preview image. share.jpg is the wide 2:1 card made for this; the
+  social preview image. share.jpg is the 1200x630 card made for this; the
   logo is only a fallback. must be absolute — social platforms will not
   resolve a root-relative path.
 {% endcomment %}
 {% assign share_jpg = "images/share.jpg" | file_exists %}
 {% assign share_png = "images/logo.png" | file_exists %}
 {% assign share = share_jpg | default: share_png | absolute_url %}
+{% assign share_size = share_jpg | default: share_png | image_size %}
 
 {% assign published = page.date | date_to_xmlschema %}
-{% assign updated = page.last_modified_at | date_to_xmlschema %}
+{% comment %} `updated:` in the front matter; the dates of files and commits say nothing about the text {% endcomment %}
+{% assign updated = page.updated | default: page.date | date_to_xmlschema %}
 
 {% assign feed = "feed.xml" | absolute_url %}
 
 {% if page.robots %}
 <meta name="robots" content="{{ page.robots }}">
 {% endif %}
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>{{ fulltitle }}</title>
 
@@ -65,21 +67,25 @@
 <link rel="manifest" href="{{ "site.webmanifest" | relative_url }}">
 <link rel="canonical" href="{{ url }}">
 
-<!-- tints browser chrome on mobile to match the site header -->
-<meta name="theme-color" content="#0b1220">
+<!-- colour of the browser bar on phones; head-script.html keeps it in step with the theme -->
+<meta name="theme-color" content="#eef0f2">
 
-<meta name="title" content="{{ title }}">
-<meta name="description" content="{{ description }}">
+<meta name="title" content="{{ share_title | escape }}">
+<meta name="description" content="{{ description | escape }}">
 
-<meta property="og:title" content="{{ title }}">
+<meta property="og:title" content="{{ share_title | escape }}">
 <meta property="og:site_title" content="{{ site.title }}">
-<meta property="og:description" content="{{ description }}">
+<meta property="og:description" content="{{ description | escape }}">
 <meta property="og:url" content="{{ url }}">
 <meta property="og:image" content="{{ share }}">
+{% if share_size %}
+<meta property="og:image:width" content="{{ share_size[0] }}">
+<meta property="og:image:height" content="{{ share_size[1] }}">
+{% endif %}
 <meta property="og:locale" content="en_US">
 
-<meta property="twitter:title" content="{{ title }}">
-<meta property="twitter:description" content="{{ description }}">
+<meta property="twitter:title" content="{{ share_title | escape }}">
+<meta property="twitter:description" content="{{ description | escape }}">
 <meta property="twitter:url" content="{{ url }}">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:image" content="{{ share }}">
@@ -100,15 +106,15 @@
     "@context": "https://schema.org",
     {% if page.author %}
       "@type": "BlogPosting",
-      "author": { "@type": "Person", "name": "{{ title }}" },
+      "author": { "@type": "{% if page.author == site.title %}Organization{% else %}Person{% endif %}", "name": "{{ page.author }}" },
       "datePublished": "{{ published }}",
       "dateModified": "{{ updated }}",
     {% else %}
       "@type": "WebSite",
     {% endif %}
-    "name": "{{ title }}",
-    "description": "{{ description }}",
-    "headline": "{{ title }}",
+    "name": {{ share_title | jsonify }},
+    "description": {{ description | jsonify }},
+    "headline": {{ share_title | jsonify }},
     "publisher": {
       "@type": "Organization",
       "logo": { "@type": "ImageObject", "url": "{{ icon_abs }}" }

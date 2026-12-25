@@ -9,7 +9,7 @@ date: 2025-12-01
 layout: post
 ---
 
-## 🇹🇼🤝🇺🇸🚀 回顧參訪德州農工大學｜Looking Back at Our Visit to Texas A&M University
+## 回顧參訪德州農工大學｜Looking Back at Our Visit to Texas A&M University
 
 回顧去年 11 月與 **國立臺北科技大學（NTUT）** 團隊一同參訪 **德州農工大學（Texas A&M University）** 的旅程——也很高興看到那次參訪已經轉化為實際的進展。
 

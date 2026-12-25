@@ -1,0 +1,20 @@
+{%- comment -%}
+  The top of the home page: who we are, and the sky with the Earth, the Moon and the two satellites.
+  The tools (.tool-set) belong to one theme each and come with it; the names and lines over the picture are in home/sky.html.
+{%- endcomment -%}
+{%- capture over -%}<p class="school"><span lang="en">National Taipei University of Technology</span> <span lang="zh-Hant">國立臺北科技大學</span></p>{%- endcapture -%}
+{%- capture lead -%}
+<p class="tagline" lang="en">{{ site.subtitle }}</p>
+<p lang="zh-Hant">專注於神經網路、電腦視覺與遙測技術的研究，推動衛星系統的智慧化與自主化。</p>
+{%- endcapture -%}
+{%- capture tools -%}
+<a class="btn f" href="{{ "/research/" | relative_url }}">研究方向 Research {% include icon.html icon="arrow-right" %}</a>
+<a class="btn" href="#join">加入我們 Join us</a>
+{%- endcapture -%}
+{%- capture scene_tools -%}
+<div class="tool-set" id="tool-onboard-ai" data-for="onboard-ai" hidden><button class="tool-btn" type="button" data-door><span data-when="open"><span lang="zh-Hant">關上側板</span> <span lang="en">Close the side door</span></span><span data-when="shut" hidden><span lang="zh-Hant">打開側板</span> <span lang="en">Open the side door</span></span></button></div>
+<div class="tool-set" id="tool-sar-fusion" data-for="sar-fusion" hidden><label class="tool-range"><span><span lang="zh-Hant">光學</span> <span lang="en">Optical</span></span><input class="range" type="range" min="0" max="100" step="1" value="50" data-border aria-label="光學與雷達的分界 Border between optical and radar"><span><span lang="zh-Hant">雷達</span> <span lang="en">Radar</span></span></label></div>
+<div class="tool-set" id="tool-detection-tracking" data-for="detection-tracking" hidden><fieldset class="seg tool-seg"><legend class="sr">影像 Picture</legend><label><input type="radio" name="port" value="radar" checked><span>雷達 <span lang="en">Radar</span></span></label><label><input type="radio" name="port" value="optical"><span>光學 <span lang="en">Optical</span></span></label></fieldset></div>
+<div class="tool-set" id="tool-comms-security" data-for="comms-security" hidden><label class="tool-range"><span><span lang="zh-Hant">衛星位置</span> <span lang="en">Satellite position</span></span><input class="range" type="range" min="0" max="1000" step="5" value="350" data-orbit aria-label="衛星位置 Satellite position"></label></div>
+{%- endcapture -%}
+{% include opening.html kind="object" scene=page.scene over=over en=site.title lead=lead tools=tools scene_tools=scene_tools object="optical" %}

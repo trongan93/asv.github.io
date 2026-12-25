@@ -1,0 +1,28 @@
+// Registered pictures compared by dragging: _includes/compare.html, assets/js/parts/compare.js
+
+.compare { margin: 0; }
+// before the script has run, or without it: side by side
+.compare-view { display: flex; gap: 8px; img { flex: 1 1 0; min-width: 0; width: 100%; height: auto; border-radius: 2px; } }
+.compare[data-live] {
+  .compare-view { position: relative; display: block; overflow: hidden; border-radius: var(--r); background: var(--p2); box-shadow: 0 0 0 1px var(--hl2); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; aspect-ratio: var(--shape, 1); }
+  .compare-view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; opacity: 0; pointer-events: none; }
+  .compare-view > [data-side] { opacity: 1; }
+  .compare-view > [data-side="right"] { z-index: 1; clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+}
+.compare-line { position: absolute; inset: 0 auto 0 calc(var(--p) * 1%); z-index: 2; width: 1px; background: #fff; box-shadow: 0 0 0 .5px rgba(5, 6, 8, .45); pointer-events: none; }
+.compare-line::before, .compare-line::after { content: ""; position: absolute; left: -7px; border: 7.5px solid transparent; }
+.compare-line::before { top: 0; border-top: 9px solid #fff; border-bottom: 0; }
+.compare-line::after { bottom: 0; border-bottom: 9px solid #fff; border-top: 0; }
+.compare-name { position: absolute; bottom: 0; z-index: 2; max-width: 48%; padding: 7px 12px; background: rgba(5, 6, 8, .76); color: #fff; font-size: var(--t-small); line-height: 1.35; pointer-events: none; transition: opacity var(--fast); [lang="en"] { color: #dde1e6; } &[data-name="left"] { left: 0; } &[data-name="right"] { right: 0; text-align: right; } &[data-off] { opacity: 0; } }
+.compare .range { height: 30px; margin-top: 2px; cursor: ew-resize; }
+.compare-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+.compare-tools .btn[aria-pressed="true"] { background: var(--hl); box-shadow: inset 0 0 0 1px var(--ink); }
+// the glass shows the same spot of both pictures: left half and right half
+.compare-glass { position: absolute; left: 0; top: 0; z-index: 3; display: none; width: 176px; height: 176px; margin: -88px; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 1px #fff, 0 0 0 2px rgba(5, 6, 8, .5), 0 14px 34px rgba(0, 0, 0, .5); pointer-events: none; i { position: absolute; inset: 0; background-repeat: no-repeat; &:last-child { clip-path: inset(0 0 0 50%); } } &::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .7); } }
+.compare[data-glass] .compare-view { cursor: none; &[data-in] .compare-glass { display: block; } }
+
+// more than two layers: a list says which one is left, which one right
+.compare[data-many] { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 0 clamp(28px, 3vw, 44px); align-items: start; figcaption { grid-column: 1 / -1; } }
+.compare-pick { display: grid; font-size: var(--t-small); line-height: 1.4; > * { display: grid; grid-template-columns: 1fr 58px 58px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--hl); } > :first-child { min-height: 34px; border-color: var(--hl2); font-size: var(--t-small); color: var(--low); span { text-align: center; } } [lang="en"] { color: var(--mid); } label { position: relative; display: grid; place-items: center; height: 100%; min-height: 43px; cursor: pointer; } input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--low); transition: box-shadow var(--fast); } label:hover i { box-shadow: inset 0 0 0 1px var(--ink); } input:checked + i { box-shadow: inset 0 0 0 5px var(--ac); } input:focus-visible + i { outline: 2px solid var(--ac); outline-offset: 3px; } }
+.compare-scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 6px; margin-bottom: 16px; button { position: relative; display: grid; gap: 5px; font-size: var(--t-note); line-height: 1.3; color: var(--low); img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; } &:hover { color: var(--ink); } &[aria-pressed="true"] { color: var(--ink); img { outline: 2px solid var(--ac); outline-offset: -2px; } } } }
+@media (max-width: 700px) { .compare-name span { display: block; } .compare[data-many] { grid-template-columns: minmax(0, 1fr); } .compare-side { margin-top: 16px; } .compare-glass { width: 140px; height: 140px; margin: -150px -70px 0; } }

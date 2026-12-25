@@ -1,6 +1,5 @@
 ---
 title: 數位影像處理 Digital Image Processing
-image: /images/courses/digital-image-processing.jpg
 description: 從理論到實作，學習影像處理技術並應用於醫療、衛星與工業影像。
 date: 2025-03-21
 layout: course

@@ -1,0 +1,22 @@
+{%- comment -%} Project write-ups (_projects/). A write-up takes theme, role, agency and status from the grant whose `page` points to it, so the filters reach it too. {%- endcomment -%}
+<div class="writeups">
+<div class="writeups-head"><h2 class="duo" id="專案紀錄-project-write-ups"><span lang="zh-Hant">專案紀錄</span> <span lang="en">Project Write-ups</span></h2>
+<div><p lang="zh-Hant">深入介紹本實驗室的重點研究計畫，包含方法與實驗結果。</p><p lang="en">In-depth accounts of selected projects, covering methods, results, and hardware validation.</p></div></div>
+{%- assign newest = site.projects | sort: "date" | reverse -%}
+{%- for project in newest -%}
+{%- assign record = site.data.grants | where: "page", project.url | first -%}
+<article class="writeup" data-item data-theme="{{ record.kind }}" data-role="{{ record.role }}" data-agency="{{ record.agency }}" data-status="{{ record.status }}">
+{%- if project.image %}<a class="plate" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include pic.html src=project.image alt="" sizes="(max-width: 900px) 92vw, 680px" hero=project.url %}</a>{% endif %}
+<div class="writeup-text">
+<h3 lang="en"><a href="{{ project.url | relative_url }}">{{ project.title | escape_once }}</a></h3>
+{% if project.subtitle %}<p class="writeup-sub" lang="{{ project.subtitle | lang_of }}" data-ui>{{ project.subtitle }}</p>{% endif %}
+{% if project.tags %}{% include tags.html tags=project.tags %}{% endif %}
+{% comment %} the same first 45 words as before; the paragraphs of the description are kept {% endcomment %}
+{% assign parts = project.description | replace: "<br/>", "¶" | strip_html | truncatewords: 45 | split: "¶" %}
+<div class="excerpt">{% for part in parts %}<p{% if part contains "。" %} lang="zh-Hant"{% else %} lang="en"{% endif %}>{{ part | strip }}</p>{% endfor %}</div>
+<p class="writeup-links" lang="zh-Hant" data-ui><a class="more" href="{{ project.url | relative_url }}">Read more... {% include icon.html icon="arrow-right" %}</a>
+{% if record %}<a class="more" href="#grant-{{ record.program }}-{{ record.year }}">補助紀錄 Funding record {% include icon.html icon="arrow-up" %}</a>{% endif %}</p>
+</div>
+</article>
+{%- endfor -%}
+</div>

@@ -1,0 +1,30 @@
+# Partners and funders on the Team page, in this order.
+# name: as it is shown under the logo; link: may be left out; logo: file in images/blogs/, on a white or transparent ground
+
+partners:
+  - name: Institute of Aerospace and Systems Engineering, Taipei Tech
+    link: https://iase.ntut.edu.tw/
+    logo: ntut-iase-logo.png
+  - name: National Taipei University of Technology (Taipei Tech)
+    link: https://www.ntut.edu.tw/
+    logo: taipeitech-logo.jpg
+  - name: The Texas A&M University System (TAMUS)
+    link: https://www.tamus.edu/
+    logo: tamus-logo.png
+  - name: National Taiwan University of Science and Technology (Taiwan Tech)
+    link: https://www.ntust.edu.tw/
+    logo: taiwantech-logo.png
+  - name: University Academic Alliance in Taiwan (UAAT)
+    logo: uaat-logo.png
+
+funding:
+  - name: National Science and Technology Council (NSTC)
+    link: https://www.nstc.gov.tw/
+    logo: nstc-short-logo.png
+  - name: Ministry of Education, Taiwan (MOE)
+    link: https://www.edu.tw/
+    logo: moe-logo.png
+  - name: Taiwan Academic Cybersecurity Center (TACC)
+    logo: tacc-logo.jpg
+  - name: B5G Low-Earth-Orbit Satellite Communication Talent Program
+    logo: b5g-logo.png

@@ -1,0 +1,35 @@
+{%- comment -%}
+  實驗室亮點 Highlights, first part: 研究方向 Our Research. At the left Taiwan on one morning, seen by eye and by radar; the two
+  pictures cover the same ground pixel for pixel, their edges are the edges of the two swaths (assets/img/home/, made from Sentinel-1 and Sentinel-2 data with scripts that are not part of this repository).
+{%- endcomment -%}
+{%- assign tw = "/assets/img/home/taiwan-" | relative_url -%}
+<section class="band highlights" id="highlights"><div class="wrap study">
+<figure class="compare taiwan" data-start="optical,radar">
+<div class="compare-view">
+<img src="{{ tw }}optical-700.webp" srcset="{{ tw }}optical-700.webp 700w, {{ tw }}optical-1050.webp 1050w" sizes="(min-width: 900px) 510px, 92vw" width="1050" height="1300" data-key="optical" data-zh="光學" data-en="Optical" alt="臺灣，光學影像 Taiwan in visible light" loading="lazy">
+<img src="{{ tw }}radar-700.webp" srcset="{{ tw }}radar-700.webp 700w, {{ tw }}radar-1050.webp 1050w" sizes="(min-width: 900px) 510px, 92vw" width="1050" height="1300" data-key="radar" data-zh="雷達" data-en="Radar" alt="同一天清晨的臺灣，雷達影像 Taiwan by radar on the same morning" loading="lazy">
+</div>
+<figcaption>
+<span lang="zh-Hant">臺灣，光學影像，保留雲層，未做去雲處理。Sentinel-2，2026 年 10 月 11 日。<br>同一天清晨的臺灣，雷達影像。Sentinel-1，2026 年 10 月 11 日 05:52（臺灣時間），比光學影像早約 5 小時。</span>
+<span lang="en">Taiwan in visible light, clouds left as they were. Sentinel-2, 11 October 2026.<br>Taiwan by radar on the same morning. Sentinel-1, 11 October 2026, 05:52 Taiwan time, about 5 hours before the optical picture.</span>
+<span class="source" lang="en">Contains modified Copernicus Sentinel data [2026]. Sentinel-1 RTC by Microsoft Planetary Computer, CC BY 4.0.</span>
+</figcaption>
+</figure>
+<div class="study-text">
+<h2 class="duo"><span lang="zh-Hant">實驗室亮點</span> <span lang="en">Highlights</span></h2>
+<div class="study-words">
+<h3 class="feature-name"><span lang="zh-Hant">研究方向</span> <span lang="en">Our Research</span></h3>
+<p lang="zh-Hant">AeroSat Vision Lab 致力於神經網路、電腦視覺與遙測技術在航太與衛星應用領域的前瞻研究。我們專注於太空載具之人工智慧自主系統開發，特別是以 OrbitAI 為核心的嵌入式 AI 平台。透過深度學習、低功耗運算與感測器融合，我們正引領軌道上智慧系統的創新。</p>
+<p lang="en">AeroSat Vision Lab is dedicated to advancing the frontiers of neural networks, computer vision, and remote sensing in aerospace and satellite domains. We focus on AI-driven autonomy for spacecraft systems, particularly through the development of onboard platforms like OrbitAI. By combining deep learning, embedded computing, and space-grade sensor integration, our research aims to redefine how intelligent systems operate in orbit.</p>
+<a class="more" href="{{ "research" | relative_url }}">See our publications {% include icon.html icon="arrow-right" %}</a>
+</div>
+<div class="study-more">
+<a class="study-plate plate" href="{{ "/research/" | relative_url }}#sar-fusion" aria-label="研究方向 Our Research">{% include pic.html src="/images/lab-research.webp" alt="研究方向 Our Research" sizes="(min-width: 900px) 420px, 92vw" %}</a>
+<ul class="ways plain">
+{%- for kind in site.data.project-kinds %}
+<li><a href="{{ "/research/" | relative_url }}#{{ kind.id }}" data-kind="{{ kind.id }}"><span><span lang="zh-Hant">{{ kind.label }}</span> <span lang="en">{{ kind.label-en }}</span></span>{% include icon.html icon="arrow-right" %}</a></li>
+{%- endfor %}
+</ul>
+</div>
+</div>
+</div></section>

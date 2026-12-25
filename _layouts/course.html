@@ -1,19 +1,45 @@
 ---
 layout: default
+bands: true
+scene: courses
 ---
-
-<article class="course">
-  <h1>{{ page.title }}</h1>
-
-  {% if page.image %}
-    <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" style="max-width: 100%; height: auto;">
-  {% endif %}
-
-  <p><strong>Date:</strong> {{ page.date | date: "%B %d, %Y" }}</p>
-
-  <p><strong>Description:</strong> {{ page.description }}</p>
-
-  <div>
-    {{ content }}
-  </div>
+{%- comment -%}
+  A course. Front matter: title "中文 English", description, date, playlist, videos.
+  Its line drawing comes from course-drawing.html.
+{%- endcomment -%}
+{%- assign body = content | article: page.title -%}
+{%- assign zh = page.title | split: " " | first -%}
+{%- assign en = page.title | remove_first: zh | strip -%}
+{%- capture drawing -%}{% include course-drawing.html id=page.slug %}{%- endcapture -%}
+{%- assign drawing = drawing | strip -%}
+<script>try { document.documentElement.dataset.read = sessionStorage.getItem("read") || "both" } catch {}</script>
+<article class="article article--course">
+  <header class="opening opening--short course-head{% if drawing != "" %} course-head--drawing{% endif %}" data-scene="courses">
+    <div class="stage">{% include still.html scene="courses" %}<div class="stage-live"></div></div>
+    <div class="wrap course-top">
+      <div class="article-title">
+        <a class="more" href="{{ "courses/" | relative_url }}">{% include icon.html icon="arrow-left" %}<span lang="zh-Hant">課程</span> <span lang="en">Courses</span></a>
+        <h1 class="duo duo--zh"><span lang="zh-Hant">{{ zh | keep_words }}</span> <span lang="en">{{ en }}</span></h1>
+        <dl class="course-facts" lang="zh-Hant" data-ui>
+          <div><dt><span lang="zh-Hant">說明</span> <span lang="en">Description</span></dt><dd class="course-about" lang="{{ page.description | lang_of }}" data-ui>{{ page.description }}</dd></div>
+          <div><dt><span lang="zh-Hant">日期</span> <span lang="en">Date</span></dt><dd lang="en"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%B %d, %Y" }}</time></dd></div>
+        </dl>
+      </div>
+      {% if drawing != "" %}<div class="course-drawing panel">{{ drawing }}</div>{% endif %}
+    </div>
+  </header>
+  <div class="wrap article-bar">{% if body contains 'twin' %}{% include article-languages.html %}{% endif %}</div>
+  <div class="wrap course-body prose text">{{ body }}</div>
 </article>
+<nav class="band after" aria-label="其他課程 Other courses"><div class="wrap">
+  <div class="after-head">
+    <h2 class="duo duo--zh"><span lang="zh-Hant">其他課程</span> <span lang="en">Other courses</span></h2>
+    <a class="more" href="{{ "courses/" | relative_url }}"><span lang="zh-Hant">全部</span> <span lang="en">All</span>{% include icon.html icon="arrow-right" %}</a>
+  </div>
+  <ul class="plain course-list">
+    {%- for c in site.courses -%}{%- unless c.url == page.url -%}
+    {%- assign c_zh = c.title | split: " " | first -%}
+    <li><a href="{{ c.url | relative_url }}"><span lang="zh-Hant">{{ c_zh }}</span> <span lang="en">{{ c.title | remove_first: c_zh | strip }}</span>{% include icon.html icon="arrow-right" %}</a></li>
+    {%- endunless -%}{%- endfor -%}
+  </ul>
+</div></nav>

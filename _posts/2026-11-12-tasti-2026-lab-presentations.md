@@ -9,7 +9,7 @@ date: 2026-11-12
 layout: post
 ---
 
-## 🚀 實驗室在 TASTI 2026｜Our Lab at TASTI 2026
+## 實驗室在 TASTI 2026｜Our Lab at TASTI 2026
 
 11 月 8 日至 11 日，**TASTI 2026（Taiwan International Assembly of Space Science, Technology, and Industry）** 於台南國際會議中心舉行，由國家太空中心（TASA）與台南市政府共同主辦。北科大太空系統工程研究所的同學在會中帶來 **一場口頭報告與四篇海報**，主題圍繞星載 AI 與邊緣運算在地球觀測上的應用。
 
@@ -25,7 +25,7 @@ From November 8 to 11, **TASTI 2026, the Taiwan International Assembly of Space 
 </p>
 <p align="center"><em>大會前發布的發表預告。<br>Our pre-conference announcement of the lab's talk and posters.</em></p>
 
-### 🎤 口頭報告｜Oral Talk
+### 口頭報告｜Oral Talk
 
 **張天佑** 於 11 月 8 日（日）的 **Inter-University Space Systems Engineering Forum** 發表〈**Intelligent Observation: From Raw Data to On-Orbit Understanding**〉，談如何讓衛星從「只會拍照下傳」，走向在軌道上就能理解自己看到了什麼。
 
@@ -41,37 +41,37 @@ On Sunday, November 8, **Tien-Yu Chang** presented **"Intelligent Observation: F
 </p>
 <p align="center"><em>報告結束後的問答交流。<br>Q&amp;A after the talk.</em></p>
 
-### 📌 海報發表（11 月 10 日）｜Posters (November 10)
+### 海報發表（11 月 10 日）｜Posters (November 10)
 
-**🛰️ T0114 — Reference-Guided Selective Tile Compression for Nanosatellite Earth Observation**<br>
+**T0114 — Reference-Guided Selective Tile Compression for Nanosatellite Earth Observation**<br>
 王熙凱、張天佑、張銘介｜Hsi-Kai Wang, Tien-Yu Chang, Ming-Chieh Chang
 
 同一區域的重複拍攝，往往只有局部改變。這項研究只壓縮並傳送有變化的影像區塊，讓立方衛星更有效率地使用有限的下傳頻寬，並在具飛行代表性的硬體上完成測試。
 
 Repeat images of the same area usually change only locally. This work compresses and sends only the tiles that have changed, so a CubeSat makes better use of its limited downlink, and it was tested on flight-representative hardware.
 
-**🔥 T0192 — FPGA Implementation of SR-LUT for Onboard Satellite Image Super-Resolution on AMD Versal**<br>
+**T0192 — FPGA Implementation of SR-LUT for Onboard Satellite Image Super-Resolution on AMD Versal**<br>
 莊智宏｜Chih-Hung Chuang
 
 衛星影像的超解析目前多在下傳到地面站後才進行，從拍攝到取得增強影像往往要等上數小時。這項研究把以查表取代神經網路運算的 **SR-LUT** 實作在 **AMD Versal VEK280** 上，推論時不需要乘加運算：160 × 160 的 RGB 影像放大 3 倍至 480 × 480，**不使用 GPU、約 7.6 秒即完成一張完整影像**，並以野火偵測作為應用情境。
 
 Satellite image super-resolution is normally done at the ground station after downlink, hours after acquisition. This work implements **SR-LUT**, which replaces neural-network arithmetic with a precomputed look-up table, on an **AMD Versal VEK280**, with no multiply–accumulate operations at inference. It upscales a 160 × 160 RGB image 3× to 480 × 480 and **produces a complete scene in about 7.6 s without a GPU**, with wildfire detection as the application.
 
-**🚗 T0211 — FPGA-Based Onboard Edge AI for Occlusion-Aware Multi-Object Tracking on a Zynq UltraScale+ MPSoC**<br>
+**T0211 — FPGA-Based Onboard Edge AI for Occlusion-Aware Multi-Object Tracking on a Zynq UltraScale+ MPSoC**<br>
 周書弘｜Shu-Hung Chou
 
 在衛星影片中追蹤極小的移動車輛，即使目標被遮擋也能持續追蹤，並以低功耗的 FPGA 在星上完成運算。
 
 Low-power onboard tracking of tiny moving vehicles in satellite video, keeping track of them even through occlusion.
 
-**🏙️ T0191 — Evidence-Gated Multi-Source 3D Urban Reconstruction with UAV-Referenced Facade Texturing**<br>
+**T0191 — Evidence-Gated Multi-Source 3D Urban Reconstruction with UAV-Referenced Facade Texturing**<br>
 徐芳浩，與國家太空中心蔡佑霖合作｜Fang-Hao Hsu, with Yu-Lin Tsai of TASA
 
 結合空載點雲、無人機影像與地圖資料重建 3D 城市模型，每種資料只做它最可靠的事；生成式 AI 只在有實測影像支持時才為建物立面產生貼圖。完成的模型包含 **304 棟建物、1,794 棵樹、約 379 萬個三角形**，並可完全重現。
 
 A realistic 3D city model built by giving airborne point clouds, UAV imagery and map data each the job it does best; generative AI textures a facade only where measured imagery supports it. The finished model has **304 buildings, 1,794 trees and about 3.79 million triangles**, and rebuilds exactly from its manifests.
 
-### 💼 與國際企業的交流｜Conversations with Industry
+### 與國際企業的交流｜Conversations with Industry
 
 海報時段也吸引了國際企業的代表駐足，對實驗室在星載影像處理與邊緣 AI 上的研究表現出興趣。雙方在大會期間展開討論，並將在 TASTI 之後持續交流，探討進一步合作的可能。
 
@@ -83,7 +83,7 @@ The poster session also drew representatives of an international company, who sh
 </div>
 <p align="center"><em>裴重恩老師在海報區與國際企業代表討論實驗室的研究（右圖為 T0114 海報）。<br>Prof. Trong-An Bui discussing the lab's work with an industry visitor in the poster hall (right: poster T0114).</em></p>
 
-### 🤝 與 Texas A&M 博士生同場發表｜Presenting Alongside Texas A&M Ph.D. Students
+### 與 Texas A&M 博士生同場發表｜Presenting Alongside Texas A&M Ph.D. Students
 
 本屆大會也有六位來自美國德州農工大學航太工程學系的博士生參加並發表研究，他們這次訪台的完整行程，請見〈[Aggies in Taiwan：德州農工大學航太博士生訪台交流]({% post_url 2026-11-17-aggies-in-taiwan-tamu-student-visit %})〉。
 

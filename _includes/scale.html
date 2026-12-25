@@ -1,0 +1,13 @@
+{%- comment -%}
+  The measuring scale of a page: its sections on a ruler. Directly after opening.html, as a child of <main>.
+  Usage: {% include scale.html sections=page.sections %}
+  with, in the front matter:   sections: [ { id: themes, zh: 研究主題, en: Themes }, ... ]   (3 to 8, short words)
+  Any heading with an id, and any element with data-mark="2024", also has a name on the ruler.
+{%- endcomment -%}
+{%- if include.sections -%}
+<nav class="scale" aria-label="本頁內容 On this page"><div class="wrap scale-in"><div class="scale-body"><ol>
+{%- for s in include.sections -%}
+<li><a href="#{{ s.id }}">{% if s.zh %}<span lang="zh-Hant">{{ s.zh }}</span>{% endif %}{% if s.zh and s.en %}&#32;{% endif %}{% if s.en %}<span lang="en">{{ s.en }}</span>{% endif %}</a></li>
+{%- endfor -%}
+</ol></div></div></nav>
+{%- endif -%}

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Journal, Conference, Preprint or nothing, read from the name of the venue: the records come from ORCID without a type.
+  Usage: {% capture kind %}{% include venue-kind.html venue=citation.publisher %}{% endcapture %}
+{%- endcomment -%}
+{%- assign vk = include.venue | downcase -%}
+{%- if vk contains "journal" or vk contains "transactions" or vk contains "ieee access" or vk contains "letters" or vk contains "sensors" -%}Journal
+{%- elsif vk contains "conference" or vk contains "symposium" or vk contains "workshop" or vk contains "proceedings" or vk contains "congress" -%}Conference
+{%- elsif vk contains "arxiv" or vk contains "preprint" -%}Preprint{%- endif -%}

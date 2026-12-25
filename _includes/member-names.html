@@ -1,0 +1,13 @@
+{%- comment -%}
+  A name is written "周書弘 SHU-HUNG CHOU" or "Trong-An Bui 裴重恩". This sorts its words by script into
+  name_zh and name_en, for the page that includes it. (A word with a non-ascii letter changes when url-encoded.)
+  Usage: {% include member-names.html name=member.name %}
+{%- endcomment -%}
+{%- assign name_zh = "" -%}{%- assign name_en = "" -%}
+{%- assign mn_words = include.name | split: " " -%}
+{%- for word in mn_words -%}
+  {%- assign mn_code = word | url_encode -%}
+  {%- if mn_code contains "%" -%}{%- assign name_zh = name_zh | append: word | append: " " -%}
+  {%- else -%}{%- assign name_en = name_en | append: word | append: " " -%}{%- endif -%}
+{%- endfor -%}
+{%- assign name_zh = name_zh | strip -%}{%- assign name_en = name_en | strip -%}

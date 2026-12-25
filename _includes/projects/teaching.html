@@ -1,0 +1,10 @@
+{%- comment -%}
+  Education grants, kept apart from the research programs on purpose (rule 3 in _data/grants.yaml):
+  the role only, no amounts, no subtotal, outside the filters. Same rows and the same time axis as above.
+{%- endcomment -%}
+<div class="teaching-head"><h2 class="duo" id="教學與人才培育-teaching--talent-development"><span lang="zh-Hant">教學與人才培育</span> <span lang="en">Teaching &amp; Talent Development</span></h2>
+<div><p lang="zh-Hant">教育部補助之雙語教學與教學輔導計畫，本實驗室均擔任共同主持人。</p><p lang="en">Ministry of Education grants for bilingual teaching and teaching mentorship, all held as Co-PI.</p></div></div>
+<div class="ledger" data-start="{{ ax_start | divided_by: 12 }}-01" data-n="{{ ax_n }}" style="--n:{{ ax_n }}">
+{%- capture name -%}<span lang="zh-Hant">教學計畫</span><span class="dot"> · </span><span lang="en">Teaching Grants</span>{%- endcapture -%}
+{%- include projects/group.html id="teaching" name=name records=teaching -%}
+</div>

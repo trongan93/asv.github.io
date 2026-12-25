@@ -1,0 +1,43 @@
+{%- comment -%}
+  Figure "through-cloud": a cloudy optical picture, and a lens that shows the radar picture of the same morning.
+  Usage: {% include figures/through-cloud.html n="2" bleed=true %}
+    n      number of the figure          bleed   the picture runs from edge to edge of the window
+  Script assets/js/figures/through-cloud.js, styles _sass/figures/_through-cloud.scss.
+  Pictures in assets/img/figures/through-cloud/: <place>-optical, -radar, -clear (avif, webp as a spare) and -thumb.
+  The three of one place cover the same 16 x 10 km, pixel for pixel. To add a place, add its pictures and a button below:
+    data-at    where the lens starts, in per cent of the picture from the left and from the top
+    data-from  where it comes from when the figure is first seen
+  Without a script: the picture with the lens on it, and the caption.
+{%- endcomment -%}
+{%- assign tc = "/assets/img/figures/through-cloud/" | relative_url -%}
+<figure class="fig fig-cloud{% if include.bleed %} fig--bleed{% endif %}" data-figure="through-cloud" data-path="{{ tc }}" lang="zh-Hant" data-ui>
+<div class="fig-stage">
+<div class="cloud-layer"><div class="cloud-pan"><picture><source type="image/avif" srcset="{{ tc }}feitsui-optical.avif"><img src="{{ tc }}feitsui-optical.webp" width="1600" height="1000" alt="翡翠水庫，新北，光學影像，部分被雲遮住。 Feitsui reservoir, New Taipei, optical, partly under cloud." loading="lazy" decoding="async"></picture></div></div>
+<div class="cloud-layer cloud-over"><div class="cloud-pan"><picture><source type="image/avif" srcset="{{ tc }}feitsui-radar.avif"><img src="{{ tc }}feitsui-radar.webp" width="1600" height="1000" alt="翡翠水庫，新北，雷達影像，雲擋不住。 Feitsui reservoir, New Taipei, radar, through the cloud." loading="lazy" decoding="async"></picture></div></div>
+<svg class="cloud-rim" aria-hidden="true"><g class="cloud-ring"><circle/><circle/></g><g class="cloud-divide"><path d="M0 0V4000"/><path d="M0 0V4000"/><path d="M-7 0H7L0 9z"/><path d="M-7 0H7L0 -9z"/></g></svg>
+<div class="cloud-lens">
+<i></i><i></i><i></i><i></i>
+<input type="range" min="0" max="100" step="0.5" value="55" data-axis="x" aria-label="透鏡，左右 Lens, left and right">
+<input type="range" min="0" max="100" step="0.5" value="30" data-axis="y" aria-label="透鏡，上下 Lens, up and down">
+<span class="cloud-grip"><span data-in="radar">雷達 <span lang="en">Radar</span> 05:52</span><span data-in="clear" hidden>無雲的一天 <span lang="en">Clear day</span> 11-05</span></span>
+</div>
+<span class="fig-tag fig-tag--corner cloud-what">光學 <span lang="en">Optical</span> 2026-10-11 10:41</span>
+<span class="fig-km" style="width:12.5%">2 km</span>
+</div>
+<div class="cloud-trace"><p class="cloud-read"><span>光學 <span lang="en">Optical</span> <b data-out="optical"></b> <b data-out="cloud"></b></span><span>雷達 <span lang="en">Radar</span> <b data-out="radar"></b></span></p><canvas aria-hidden="true"></canvas></div>
+<div class="fig-bar">
+<div class="cloud-places" role="group" aria-label="地點 Place">
+<button type="button" data-place="feitsui" data-zh="翡翠水庫，新北" data-en="Feitsui reservoir, New Taipei" data-at="55,29" data-from="38,33" aria-pressed="true"><img src="{{ tc }}feitsui-thumb.webp" width="192" height="120" alt="" loading="lazy"><span>翡翠水庫<span lang="en">Feitsui reservoir</span></span></button>
+<button type="button" data-place="keelung" data-zh="基隆港" data-en="Keelung harbour" data-at="47,53" data-from="60,40" aria-pressed="false"><img src="{{ tc }}keelung-thumb.webp" width="192" height="120" alt="" loading="lazy"><span>基隆港<span lang="en">Keelung harbour</span></span></button>
+<button type="button" data-place="yilan" data-zh="蘭陽溪口，宜蘭" data-en="Lanyang river mouth, Yilan" data-at="27,47" data-from="45,47" aria-pressed="false"><img src="{{ tc }}yilan-thumb.webp" width="192" height="120" alt="" loading="lazy"><span>蘭陽溪口<span lang="en">Lanyang river mouth</span></span></button>
+</div>
+<fieldset class="seg"><legend class="sr">透鏡裡 In the lens</legend>
+<label><input type="radio" name="cloud-in{{ include.n }}" value="radar" checked><span>雷達 <span lang="en">Radar</span></span></label><label><input type="radio" name="cloud-in{{ include.n }}" value="clear"><span>無雲的一天 <span lang="en">Clear day</span></span></label></fieldset>
+<fieldset class="seg"><legend class="sr">形狀 Shape</legend>
+<label><input type="radio" name="cloud-as{{ include.n }}" value="lens" checked><span>透鏡 <span lang="en">Lens</span></span></label><label><input type="radio" name="cloud-as{{ include.n }}" value="line"><span>分界 <span lang="en">Divider</span></span></label></fieldset>
+<span class="fig-end"><button class="fig-act" type="button" data-reset disabled>{% include icon.html icon="rotate" %}<span>重設 <span lang="en">Reset</span></span></button></span>
+</div>
+{% capture tc_zh %}<span data-name="zh">翡翠水庫，新北</span>。底圖是光學影像，部分被雲遮住（<span class="nb">Sentinel-2</span>，2026 年 10 月 11 日 10:41）；透鏡內或分界右側是同一天清晨的雷達影像，不受雲層遮蔽（<span class="nb">Sentinel-1</span>，05:52，早約 5 小時）。平靜的水面會把雷達波反射到別處，因此呈黑色。無雲影像攝於 2026 年 11 月 5 日。圖下兩條曲線是通過透鏡中心的一列像素，填色處視為雲（比無雲影像明顯更亮、更白）。{% endcapture %}
+{% capture tc_en %}<span data-name="en">Feitsui reservoir, New Taipei</span>. The base picture is optical, partly under cloud (<span class="nb">Sentinel-2</span>, 11 October 2026, 10:41 Taiwan time). In the lens, or right of the divider: radar of the same morning, through the cloud (<span class="nb">Sentinel-1</span>, 05:52, about 5 hours earlier). Calm water reflects the radar waves away and looks black. The clear day is 5 November 2026. The two lines below the picture are the row of pixels through the centre of the lens, filled where it counts as cloud (much brighter and whiter than on the clear day).{% endcapture %}
+{% include figures/caption.html n=include.n zh=tc_zh en=tc_en source="sentinel-1" %}
+</figure>

@@ -1,0 +1,108 @@
+// Pictures: .cover (stands for a page), .post-card, .shot (pictures in an article), .logos, .video, .lightbox
+
+// ---- cover: a photograph fills its frame, a poster or a page of paper is shown whole on a plate
+.cover { position: relative; display: block; overflow: hidden; background: var(--p2); img { display: block; width: 100%; height: 100%; } }
+.cover--photo img { object-fit: cover; object-position: 50% 38%; }
+.cover--plate { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; background: linear-gradient(180deg, var(--p2), var(--p1)); box-shadow: inset 0 0 0 1px var(--hl); img { width: auto; height: auto; min-width: 0; max-width: 100%; max-height: 100%; object-fit: contain; } }
+.article-top > .cover--photo { height: min(76vh, (100vw - var(--gutter)) * .57 / var(--r), 820px); border-radius: var(--r) 0 0 var(--r); }
+.article-top > .cover--plate { height: clamp(360px, 48vh, 540px); padding: clamp(18px, 2.4vw, 36px); border-radius: var(--r) 0 0 var(--r); img { box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .55); } }
+// a figure drawn on white up to its edges, at the top of a write-up (`mat: true` in its front matter): white room around it
+.article--mat .article-top > .cover--plate img { padding: 14px 18px; background: #fff; }
+[data-dark="false"] .article-top > .cover--plate img { box-shadow: 0 0 0 1px var(--hl), 0 24px 50px -26px rgba(16, 24, 34, .4); }
+.article-head--wide .article-top > .cover { height: auto; padding: 0; border-radius: var(--r); img { width: 100%; box-shadow: none; } }
+@media (max-width: 900px) {
+  .article-top > .cover--photo, .article-head--wide .article-top > .cover { height: auto; border-radius: 0; }
+  .article-top > .cover--plate { height: auto; padding: 28px var(--gutter); border-radius: 0; img { max-height: 74svh; } }
+  .article-head--wide .article-top > .cover--plate { padding: 0; }
+}
+
+// ---- a portrait (_includes/team/face.html): placed by the point between the eyes, so that all heads have one size. The paper
+// behind the head takes the light tone of --plate; no frame around it
+.face {
+  position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: var(--plate, #f6f2ec); isolation: isolate;
+  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; mix-blend-mode: multiply; }
+}
+.face-none { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; fill: none; stroke: #1b2126; stroke-width: 1.25; opacity: .32; * { vector-effect: non-scaling-stroke; } }
+.face[data-crop] img { position: absolute; left: 50%; top: 46.5%; width: auto; max-width: none; height: calc(71.5% / var(--h)); transform: translate(calc(var(--x) * -1%), calc(var(--y) * -1%)); clip-path: inset(.8%); }     // scans have dark edges
+// yellowed paper: divided by its own colour it is white again
+.face[data-ground]::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--ground); filter: invert(1); mix-blend-mode: color-dodge; }
+.face[data-ground]::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--plate, #f6f2ec); mix-blend-mode: multiply; }
+.face[data-ground] { background: #fff; img { mix-blend-mode: normal; filter: saturate(.8); } }
+
+// ---- a page as a picture card
+.post-card {
+  display: grid; grid-template-rows: auto 1fr; overflow: hidden; background: linear-gradient(180deg, var(--p2), var(--p1)); border-radius: var(--r); box-shadow: 0 0 0 1px var(--hl), inset 0 1px 0 var(--edge), var(--drop); transition: box-shadow var(--fast);
+  .cover { aspect-ratio: 16 / 10; box-shadow: none; border-bottom: 1px solid var(--hl); img { transition: transform var(--scene) var(--ease); } }
+  .cover--plate { padding: 16px; img { box-shadow: 0 0 0 1px var(--hl), 0 12px 26px -14px rgba(0, 0, 0, .6); } }
+  &:hover { box-shadow: 0 0 0 1px var(--hl2), inset 0 1px 0 var(--edge), var(--drop); .cover--photo img { transform: scale(1.025); } .post-card-title { color: var(--ac); } .icon-arrow-right { transform: translateX(4px); } .icon-arrow-left { transform: translateX(-4px); } }
+}
+.post-card-text { display: grid; align-content: start; gap: 10px; padding: 20px 22px 26px; }
+.post-card-label { display: flex; align-items: center; gap: 8px; font-size: var(--t-small); line-height: 1.4; color: var(--mid); .icon { width: 17px; height: 17px; transition: transform var(--move) var(--ease); } }
+.post-card-title { font-size: var(--t-row); font-weight: 450; line-height: 1.5; text-wrap: pretty; transition: color var(--fast); .title-zh, .title-en { display: block; } .title-en { margin-top: 6px; font-size: var(--t-small); font-weight: 400; line-height: 1.5; color: var(--mid); } }
+.post-card--large { .cover { aspect-ratio: 2 / 1; } .post-card-title { font-size: 20px; .title-en { font-size: var(--t-second); } } }
+.post-card--large:last-child:not(:first-child) .post-card-label .icon { margin-left: auto; }
+
+// ---- pictures in an article: rows whose pictures all have the same height
+.shot { margin: 0; }
+.text > .shot, .text > .compare, .text > .video, .text > .logos { margin-block: clamp(30px, 3.2vw, 46px); }
+.text > .shot + .shot { margin-top: calc(-1 * clamp(4px, .6vw, 8px)); }
+.text > :is(.rank-1, .rank-2, .rank-3) + :is(.shot, .video, .compare) { margin-top: 1.4em; }
+.shot-row {
+  display: flex; gap: clamp(6px, .7vw, 10px);
+  > * { display: block; flex: var(--r, 1.5) 1 0; min-width: 0; border-radius: 2px; }
+  img { width: 100%; height: auto; border-radius: 2px; background: var(--p2); }
+  > img { width: 0; }
+  & + & { margin-top: clamp(6px, .7vw, 10px); }
+}
+.shot figcaption, .compare figcaption { display: grid; grid-template-columns: 1fr 1.13fr; gap: 2px clamp(28px, 3vw, 44px); padding-top: 13px; font-size: var(--t-small); line-height: 1.65; color: var(--mid); > [lang|="zh"] { color: color-mix(in srgb, var(--ink) 80%, var(--mid)); } > [lang="en"]:only-child { grid-column: 1 / -1; max-width: 48em; } strong { font-weight: 500; color: var(--ink); } }
+.shot figcaption > :only-child { grid-column: 1 / -1; }
+[data-read="zh"] .shot figcaption, [data-read="en"] .shot figcaption { grid-template-columns: 1fr; }
+// a figure without spans in its caption (written by hand)
+.shot figcaption:not(:has(> [lang])) { display: block; max-width: 52em; }
+// upright and small pictures: the caption stands beside them, at the foot
+.shot--side { display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 1fr); gap: 0 clamp(24px, 2.6vw, 38px); align-items: end; figcaption, figcaption:not(:has(> [lang])) { display: block; padding: 12px 0 0; border-top: 1px solid var(--hl2); > [lang] { display: block; } > [lang] + [lang] { margin-top: 8px; } } }
+.shot--side .shot-row > * { flex-grow: 1; }
+// figures drawn on white keep a light ground
+.shot--plate .shot-row { padding: clamp(10px, 1.6vw, 22px); border-radius: var(--r); background: #fff; box-shadow: 0 0 0 1px var(--hl); img { background: none; } }
+[data-dark="true"] .shot--plate .shot-row { background: #eceff2; img { mix-blend-mode: multiply; } }
+// the file is not on the server
+.shot-row:has(.shot-missing) { padding: 0 !important; background: none !important; box-shadow: none !important; }
+// a file the lab has not given yet: a line where the picture will stand, no empty frame
+.shot-missing { display: flex !important; gap: .6em; flex: 1 1 100%; padding-top: 14px; border-top: 1px solid var(--hl2); font-size: var(--t-small); color: var(--low); }
+
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px clamp(24px, 3vw, 44px); padding: 24px clamp(20px, 2.6vw, 34px); border-radius: var(--r); background: #fff; box-shadow: 0 0 0 1px var(--hl); img { flex: none; width: auto; max-width: 170px; height: 52px; object-fit: contain; } }
+[data-dark="true"] .logos { background: #eceff2; img { mix-blend-mode: multiply; } }
+.video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r); background: #000; box-shadow: 0 0 0 1px var(--hl); iframe { position: absolute; inset: 0; width: 100%; height: 100%; } }
+@media (max-width: 900px) {
+  .shot figcaption, .compare figcaption { grid-template-columns: 1fr; gap: 4px; }
+  .shot--side { grid-template-columns: 1fr; figcaption, figcaption:not(:has(> [lang])) { border: 0; } }
+  .logos { gap: 16px 24px; padding: 20px; img { height: 38px; max-width: 120px; } }
+  // from edge to edge
+  .text > .shot:not(.shot--plate) .shot-row { margin-inline: calc(-1 * var(--gutter)); & + .shot-row { margin-top: 4px; } gap: 4px; > *, img { border-radius: 0; } }
+}
+
+// ---- all pictures of a page, large: assets/js/parts/lightbox.js
+.shot-row [data-open], .cover [data-open] { cursor: zoom-in; }
+.shot-row img[data-open] { transition: filter var(--fast); &:hover { filter: brightness(1.05); } }
+.all-pictures {
+  display: grid; align-content: center; gap: 10px; width: 100%; min-height: 44px; color: var(--mid); transition: color var(--fast);
+  &:hover { color: var(--ink); text-decoration: underline 1px var(--hl2); text-underline-offset: .3em; }
+  > span:first-child:not(:last-child) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1px; } }
+}
+@media (min-width: 901px) { .all-pictures[data-long] > span:first-child { display: none; } }
+.lightbox {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow: hidden;
+  &::backdrop { background: var(--bg); }
+  &[open] { display: grid; grid-template-rows: 60px minmax(0, 1fr) auto; }
+}
+.lightbox-bar { display: flex; align-items: center; gap: 4px; padding: 0 calc(var(--gutter) - 11px) 0 var(--gutter); .tool { opacity: .85; &:hover { opacity: 1; } } }
+.lightbox-count { margin-right: auto; font-size: var(--t-small); font-variant-numeric: tabular-nums; color: var(--mid); b { font-weight: 450; color: var(--ink); } }
+.lightbox-stage { position: relative; display: grid; place-items: center; min-height: 0; padding-inline: clamp(0px, 5.4vw, 84px); overflow: hidden; touch-action: pan-y pinch-zoom; img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; border-radius: 2px; cursor: zoom-in; &.on-white { padding: 14px; background: #fff; } } }
+.lightbox-stage[data-big] { display: block; padding: 0; overflow: auto; touch-action: auto; img { max-width: none; max-height: none; margin: auto; cursor: zoom-out; } }
+.lightbox-step { position: absolute; top: 50%; display: grid; place-items: center; width: 52px; height: 76px; margin-top: -38px; color: var(--mid); &:hover { color: var(--ink); } &:disabled { opacity: .25; pointer-events: none; } .icon { width: 26px; height: 26px; } &[data-step="-1"] { left: calc(var(--gutter) - 17px); } &[data-step="1"] { right: calc(var(--gutter) - 17px); } }
+[data-big] ~ .lightbox-step { display: none; }
+.lightbox-text { display: grid; grid-template-columns: 1fr 1.13fr; gap: 4px clamp(28px, 4vw, 64px); width: min(100% - 2 * var(--gutter), 1040px); min-height: 84px; margin-inline: auto; padding: 16px 0 24px; font-size: var(--t-small); line-height: 1.65; > * { max-height: 6.6em; overflow: auto; } > [lang="en"] { color: var(--mid); } > :only-child { grid-column: 1 / -1; } }
+.lightbox-sheet { grid-row: 2 / 4; display: none; align-content: start; grid-auto-rows: max-content; grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 15vw, 190px), 1fr)); gap: 8px; padding: 6px var(--gutter) 40px; overflow-y: auto; overscroll-behavior: contain; button { position: relative; overflow: hidden; border-radius: 2px; background: var(--p2); img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } &[aria-current]::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--ac); } &:focus-visible { outline-offset: 2px; } } }
+.lightbox[data-sheet] { .lightbox-sheet { display: grid; } .lightbox-stage, .lightbox-text { display: none; } }
+@media (max-width: 700px) { .lightbox-step { display: none; } .lightbox-text { grid-template-columns: 1fr; min-height: 118px; } .lightbox-stage { padding: 0; } }
+::view-transition-group(shot) { animation-duration: 280ms; }

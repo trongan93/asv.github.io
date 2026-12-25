@@ -1,0 +1,16 @@
+{%- comment -%}
+  Time in Taipei and the Sun's way through today's sky: the reason why the page is in its day or its night version.
+  Drawn by assets/js/parts/clock.js, which is loaded when the footer comes near. Without a script it is not shown.
+{%- endcomment -%}
+<section class="wrap clock js-only" lang="zh-Hant" data-ui aria-label="臺北的時間與太陽 Time and Sun in Taipei">
+  <div class="clock-hand">
+    <div class="clock-time"><b data-t="time">--:--</b><span>臺北 Taipei</span></div>
+    <div class="clock-line"><span data-t="date"></span><span data-t="day"></span><span data-t="utc"></span></div>
+  </div>
+  <div class="clock-words">
+    <p class="clock-why"><span lang="zh-Hant" data-t="zh"></span><span lang="en" data-t="en"></span></p>
+    <div class="clock-tools">{% include theme-switch.html name="foot" %}{% include motion-switch.html %}</div>
+  </div>
+  <div class="clock-plot"><svg role="presentation"></svg><button type="button" class="clock-sun" role="slider" aria-label="拖曳太陽，看另一個時刻的網站 Drag the Sun to see the site at another hour" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"></button></div>
+  <button type="button" class="btn s clock-now">現在 Now</button>
+</section>

@@ -1,0 +1,29 @@
+// .tag (a word that is a link)  .badge (a state or a kind)  .tip (note at the pointer)
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.tag {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; max-width: 100%; padding: 3px 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--hl2); font-size: var(--t-small); line-height: 1.4; color: var(--mid);
+  transition: color var(--fast), box-shadow var(--fast);
+  .icon { width: 15px; height: 15px; }
+  &:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--mid); }
+  &[data-active] { color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
+}
+// a finger needs more than the frame shows
+@media (pointer: coarse) { .tags { row-gap: 16px; } .tag::after { content: ""; position: absolute; inset: -8px 0; } }
+.badge { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-small); line-height: 1.5; color: var(--mid); }
+.badge::before { content: ""; flex: none; width: 3px; height: 11px; background: var(--k, var(--low)); }
+.badge--ok, .badge-active { color: var(--ink); --k: var(--ok); }
+.badge--ac { --k: var(--ac); }
+// thin mark in the colour of a research theme: <span class="mark" data-kind="sar-fusion">
+[data-kind="onboard-ai"] { --k: var(--k-onboard-ai); }
+[data-kind="sar-fusion"] { --k: var(--k-sar-fusion); }
+[data-kind="detection-tracking"] { --k: var(--k-detection-tracking); }
+[data-kind="comms-security"] { --k: var(--k-comms-security); }
+.mark { display: inline-block; width: 3px; height: 1em; margin-right: .6em; vertical-align: -.12em; background: var(--k, var(--ac)); }
+
+.tip { position: fixed; inset: auto; margin: 0; max-width: 300px; padding: 7px 11px; border: 0; border-radius: 2px; background: var(--ink); color: var(--bg); font-size: var(--t-note); line-height: 1.45; pointer-events: none; overflow: visible; }
+
+// done / in progress marks of the project write-ups
+.mark-done, .mark-going { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; vertical-align: -.08em; box-shadow: inset 0 0 0 1.5px var(--ok); }
+.mark-done { background: radial-gradient(var(--ok) 3px, transparent 3.6px); }
+.mark-going { box-shadow: inset 0 0 0 1.5px var(--warn); background: linear-gradient(90deg, var(--warn) 50%, transparent 0); }

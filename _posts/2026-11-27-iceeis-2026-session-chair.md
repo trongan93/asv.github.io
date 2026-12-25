@@ -9,7 +9,7 @@ date: 2026-11-27
 layout: post
 ---
 
-## 🌏 ICEEIS 2026｜Ho Chi Minh City, Vietnam
+## ICEEIS 2026｜Ho Chi Minh City, Vietnam
 
 11 月 26 日至 27 日，**第一屆電機、電子與智慧系統國際研討會（The 1st International Conference on Electrical, Electronics and Intelligent Systems, ICEEIS 2026）** 於越南 **胡志明市科技與工程大學（HCM-UTE）** 舉行，由 HCM-UTE 與 **土龍木大學（Thu Dau Mot University）** 共同主辦，並獲 **IEEE 越南分會系統、人與控制學會（IEEE Vietnam Section SMC Chapter）** 技術協辦。
 
@@ -24,7 +24,7 @@ Lab director **Prof. Trong-An Bui** took part in three roles: as a member of the
 </p>
 <p align="center"><em>開幕典禮後，貴賓、主講人與大會委員於 HCM-UTE 大禮堂合影。<br>Guests, speakers and committee members after the opening ceremony in the HCM-UTE Main Hall.</em></p>
 
-### 🎙 開幕與專題演講｜Opening and Keynotes
+### 開幕與專題演講｜Opening and Keynotes
 
 27 日上午的全體議程由 HCM-UTE 校長 **Le Hieu Giang** 副教授致詞揭開序幕，接著是三場專題演講：
 
@@ -44,12 +44,12 @@ From 4D radar and camera fusion, through perception-to-action for autonomous veh
 </div>
 <p align="center"><em>議程之間，在報到大廳與演藝廳外和與會學者交流。<br>Between sessions, conversations with delegates in the registration foyer and outside the Performance Hall.</em></p>
 
-### 🚁 論文發表｜Our Paper
+### 論文發表｜Our Paper
 
 **Detector-Integrated Multi-Cue Association for Occlusion-Aware UAV Multi-Object Tracking**<br>
 Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin
 
-📄 **預印本（arXiv）Preprint**：[arXiv:2611.00105](https://arxiv.org/abs/2611.00105)（[PDF](https://arxiv.org/pdf/2611.00105)）
+**預印本（arXiv）Preprint**：[arXiv:2611.00105](https://arxiv.org/abs/2611.00105)（[PDF](https://arxiv.org/pdf/2611.00105)）
 
 這篇論文是團隊合作的成果，主要由 **周書弘** 同學完成。書弘在這個題目上投入了大量心力，在多段無人機飛行影像上反覆測試與調整，才讓方法在真實的空拍畫面中站得住腳。也感謝 **陳韋銘** 同學與北科大 **林信標** 教授的共同參與。
 
@@ -84,7 +84,7 @@ Results on the **UAVDT** benchmark (best among the compared trackers on all thre
 
 The paper has passed final proofreading and is being submitted with the conference proceedings for publication in **IEEE Xplore**; until then, the [arXiv preprint](https://arxiv.org/abs/2611.00105) is freely available.
 
-### 🪑 擔任議程主席｜Session Chair
+### 擔任議程主席｜Session Chair
 
 裴重恩老師與 **胡志明市開放大學（Ho Chi Minh City Open University）** 的 **Dr. Le Viet Tuan** 共同主持 **BS2-B：AI, Computer Vision, and Intelligent Systems**（27 日下午 15:15–17:00，A102 教室）。本議程的五篇論文涵蓋相機陷阱物種辨識、以 LiDAR 預測鳥瞰圖評估碰撞風險、DNA 序列分類、降雨預報，以及本實驗室的無人機多目標追蹤研究。
 
@@ -95,7 +95,7 @@ Prof. Bui co-chaired **BS2-B: AI, Computer Vision, and Intelligent Systems** (Ro
 </p>
 <p align="center"><em>議程結束後，兩位議程主席手持大會頒發的感謝狀合影。<br>The two session chairs with their certificates of appreciation after the session.</em></p>
 
-### 🌃 Gala Dinner 與交流｜Gala Dinner and Networking
+### Gala Dinner 與交流｜Gala Dinner and Networking
 
 27 日晚間的 Gala Dinner 匯集了大會委員、主講人與來自各國的與會學者。席間交換名片、討論研究，也為後續的合作留下了許多線索。
 
@@ -112,11 +112,11 @@ The gala dinner on the evening of the 27th brought together committee members, k
 </div>
 <p align="center"><em>在 Gala Dinner 上交換名片，並與與會學者合影。<br>Exchanging business cards and meeting fellow delegates at the gala dinner.</em></p>
 
-### 🙏 致謝｜Thank You
+### 致謝｜Thank You
 
 感謝 HCM-UTE、土龍木大學與 ICEEIS 2026 籌備團隊的周到安排與熱情接待，特別感謝 **Dr. Tran Vu Hoang** 的邀請與協調。期待未來與越南的學界夥伴有更多交流與合作。
 
 Our thanks to HCM-UTE, Thu Dau Mot University and the ICEEIS 2026 organizing team for a well-run conference and a warm welcome, and especially to **Dr. Tran Vu Hoang** for the invitation and coordination. We look forward to more exchanges and collaboration with our colleagues in Vietnam.
 
-🔗 **大會網站 Conference website**：[iceeis2026.hcmute.edu.vn](https://iceeis2026.hcmute.edu.vn/)
-📺 **HTV 新聞報導 HTV news coverage**：[YouTube](https://www.youtube.com/watch?v=rzkIOnB-sbs)
+**大會網站 Conference website**：[iceeis2026.hcmute.edu.vn](https://iceeis2026.hcmute.edu.vn/)
+**HTV 新聞報導 HTV news coverage**：[YouTube](https://www.youtube.com/watch?v=rzkIOnB-sbs)

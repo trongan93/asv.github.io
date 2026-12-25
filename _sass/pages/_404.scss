@@ -1,0 +1,20 @@
+// Only for this page: start every rule with [data-page="404"]
+
+[data-page="404"] {
+  .opening { min-height: clamp(430px, 60vh, 620px); padding-bottom: 170px; .display { font-size: clamp(46px, 5.8vw, 92px); } }
+  .stage-tools { bottom: 160px; }
+  // the finder lies on the lower edge of the picture
+  .lost-finder { position: relative; z-index: 1; margin-top: -140px; .finder-body { min-height: 214px; } }
+  .lost-pages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding-top: 28px; }
+  .tile-pic { aspect-ratio: 5 / 4; }
+  .tile-text { padding: 14px 16px 18px; font-size: var(--t-small); line-height: 1.5; }
+  .tile-title { font-size: var(--t-row); }
+  // while a page has no view of its own yet, the six show one horizon, from left to right
+  .still img[src*="limb-"] { object-position: calc(var(--i) * 20%) 100%; }
+  @media (max-width: 1040px) { .lost-pages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .opening { min-height: 0; padding-bottom: 0; } .lost-finder { margin-top: -44px; } .opening.opening--object .stage-tools { bottom: 60px; } }
+  @media (max-width: 600px) {
+    .lost-finder { width: 100%; .finder { border-radius: 0; } }
+    .lost-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}

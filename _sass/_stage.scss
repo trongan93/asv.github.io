@@ -1,0 +1,199 @@
+// The opening of a page, and the stage: a still picture first, the live scene fades in over it.
+// Markup in _includes/opening.html, still.html and explore.html; the scene in assets/js/scene/.
+
+.opening { position: relative; display: flex; flex-direction: column; min-height: clamp(500px, 60vh, 720px); padding: calc(var(--head-top) + 4vh) 0 clamp(96px, 13vh, 132px); overflow: clip; isolation: isolate; }
+.opening-in { flex: 1; display: grid; grid-template-columns: calc(7 * var(--unit) + 6 * var(--gap)) minmax(0, 1fr); gap: 28px var(--gap); align-items: end; align-content: center; }
+.opening-lead { font-size: var(--t-second); line-height: 1.85; > * + * { margin-top: .8em; } > [lang="en"] { line-height: 1.65; opacity: .8; } }
+.opening-tools { display: flex; flex-wrap: wrap; gap: 12px; .btn:not(.f, :hover) { background-color: color-mix(in srgb, var(--bg) 62%, transparent); } }     // the horizon may come up behind it
+
+// --- the thing to look at on the right, text on the left
+.opening--object {
+  // a little of the page's ground under the text, for the views where bright land or cloud lies there
+  > .stage::after { background: linear-gradient(transparent 80%, var(--bg) 99%), linear-gradient(90deg, color-mix(in srgb, var(--bg) 78%, transparent), color-mix(in srgb, var(--bg) 58%, transparent) 30%, transparent 58%); }
+  min-height: clamp(540px, 74vh, 900px); padding-bottom: calc(var(--scale) + 40px);
+  .opening-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .opening-text { display: grid; gap: clamp(18px, 2.6vh, 30px); justify-items: start; }
+  .display { font-size: clamp(44px, 5.4vw, 88px); }
+  .opening-lead { max-width: 34em; }
+}
+// --- a strip; the page's own content comes up into it
+.opening--low {
+  min-height: clamp(340px, 45vh, 520px); padding-top: calc(var(--head-top) + 2.5vh); padding-bottom: clamp(76px, 10vh, 104px);
+  .display { font-size: clamp(40px, 5vw, 72px); }
+  .display > [lang|="zh"] { font-size: clamp(18px, 1.7vw, 24px); }
+}
+.rise { position: relative; z-index: 1; margin-top: calc(-1 * var(--rise, 72px)); }
+
+.opening--tall { min-height: min(100svh - 130px, 980px); }
+.opening--short { min-height: clamp(400px, 52vh, 560px); }
+
+@media (max-width: 900px) {
+  .opening { min-height: clamp(500px, 70svh, 680px); }
+  .opening-in { grid-template-columns: 1fr; align-content: start; align-items: start; }
+  .opening--low { min-height: clamp(380px, 52svh, 520px); }
+  // text on plain ground, the picture under it: words never lie on a satellite
+  .opening.opening--object {
+    min-height: 0; padding-bottom: 0; overflow: visible;
+    .opening-in { flex: none; grid-template-columns: 1fr; }
+    > .stage { position: relative; inset: auto; order: 1; z-index: 0; flex: none; height: var(--stage-h, clamp(320px, 87vw, 560px)); margin-top: 28px; }
+    > .stage::after { background: linear-gradient(var(--bg), transparent 16% 82%, var(--bg) 99%); }
+    .stage-tools { order: 2; bottom: 14px; }
+  }
+  .opening--object:has(+ .scale) .stage-tools { bottom: calc(var(--scale) + 22px); }
+}
+
+.stage { position: relative; overflow: clip; background: #050608; }
+[data-dark="false"] .stage { background: #c4ced9; }
+.opening > .stage { position: absolute; inset: 0; z-index: -1; }
+// a trace of grain, as on film: it keeps the wide soft gradients of the sky free of steps
+.opening > .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+// the picture runs out into the ground of the page
+.opening > .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 80%, var(--bg) 99%); z-index: 2; pointer-events: none; }
+[data-dark="false"] .opening:not(.opening--object) > .stage::after { background: linear-gradient(transparent 72%, var(--bg) 99%); }
+
+// the still is a frame of the scene: both are shown like object-fit: cover, so that they lie on each other
+.still { position: absolute; inset: 0; transition: opacity var(--panel); picture { display: contents; } img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; } }
+.still[data-new] { opacity: 0; }
+// one picture per version, cross-faded with the theme; the other is not even fetched, because it is lazy and not displayed
+.still img { transition: opacity var(--panel), display var(--panel) allow-discrete; }
+[data-fade] .still img { @starting-style { opacity: 0; } }
+[data-dark="true"] .still-light, [data-dark="false"] .still-dark { display: none; opacity: 0; }
+// canvases of the live scene are put into this box
+.stage-live { position: absolute; inset: 0; opacity: 0; transition: opacity var(--scene); canvas { position: absolute; inset: 0; width: 100%; height: 100%; } }
+.stage[data-live] .stage-live { opacity: 1; }
+// the last picture of the Earth fades away over the first one of the Moon
+.stage-live canvas[data-off] { opacity: 0; transition: opacity 600ms; }
+
+// While the appearance changes the whole page waits for the sky (stage.js, turn()): between 0.32 and 0.52 s after the click the sky is
+// neither dark nor light, and there the colours of the page turn too. Before that dark words would stand on a dark picture
+html[data-turning] { transition-duration: 200ms; transition-delay: 320ms; .brand-logo { transition: background-color 200ms 320ms, padding-left 200ms 320ms; } :is(a, button, label, label > span):not(.brand-logo) { transition: none; } }      // these have a fade of their own, which would run after that of the page
+
+// land behind the menu ("overland" in scenes.json): a little of the page's ground above, and the menu in full ink
+.opening[data-overland] > .stage > :is(.still, .stage-live)::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(color-mix(in srgb, var(--bg) 60%, transparent), color-mix(in srgb, var(--bg) 46%, transparent) 50%, transparent); }
+body:has(.opening[data-overland]) .site-header:not([data-scrolled]) .site-nav a { &, [lang] { opacity: 1; } }
+
+// --- the hand
+.opening:has(> .stage[data-live]) { cursor: grab; :is(h1, h2, h3, p, li) { cursor: auto; } }
+[data-holding], [data-holding] * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.stage-tools { position: absolute; right: max(var(--gutter), (100% - var(--wrap)) / 2); bottom: calc(var(--scale) + 26px); z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 10px; max-width: calc(100% - 2 * var(--gutter)); }
+.stage-tools .tool-btn:not([aria-pressed="true"], :active) { background: color-mix(in srgb, var(--bg) 76%, transparent); }       // Moon and cloud may lie behind them
+.tool-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 6px 16px 6px 13px; border-radius: 2px; font-size: var(--t-small); line-height: 1.2; color: var(--ink); white-space: nowrap; cursor: pointer;
+  background: color-mix(in srgb, var(--bg) 62%, transparent); box-shadow: inset 0 0 0 1px var(--hl2); transition: box-shadow var(--fast), background-color var(--fast), color var(--fast);
+  [lang="en"] { color: var(--mid); transition: color var(--fast); }
+  &:hover { box-shadow: inset 0 0 0 1px var(--ink); [lang="en"] { color: inherit; } }
+  &:active { background: var(--p2); }
+  &[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; [lang="en"] { color: inherit; } }
+}
+// the way back, once the scene has been turned by hand
+.stage-reset { display: none; .opening[data-touched]:has(> .stage[data-live]) & { display: inline-flex; } .icon { width: 17px; height: 17px; } .stage-tools:has([data-whole]) & { display: none !important; } }      // News has 整個地球 for it
+// words, not a button: no plate, only a little of the page's ground around the letters
+.stage-hint { display: flex; white-space: nowrap; align-items: center; gap: 8px; margin: 6px 4px; border-radius: 9px; background: color-mix(in srgb, var(--bg) 44%, transparent); box-shadow: 0 0 9px 8px color-mix(in srgb, var(--bg) 44%, transparent); font-size: var(--t-small); line-height: 1.3; color: var(--ink); text-shadow: 0 0 2px var(--bg), 0 0 7px var(--bg), 0 0 14px var(--bg), 0 0 14px var(--bg); opacity: 0; transition: opacity var(--panel); pointer-events: none; .icon { width: 17px; height: 17px; } }
+.opening:has(> .stage[data-live]):not([data-touched]) .stage-hint { opacity: 1; }
+:is([data-touched], [data-used], [data-turned]) .stage-hint, .stage-tools:has([data-whole]:not([hidden])) .stage-hint { display: none; }      // turned by hand, here or on another page of this visit, or a tool of the scene has been used
+// the date of the Sun on the Projects page stands in the place of the hint, on the same ground
+.stage-tools .sun-note { border-radius: 9px; background: color-mix(in srgb, var(--bg) 60%, transparent); box-shadow: 0 0 9px 8px color-mix(in srgb, var(--bg) 60%, transparent); [lang="en"] { color: var(--ink); } }
+[data-no3d] .stage-tools { display: none; }
+@media (max-width: 600px) { .tool-btn { padding-inline: 11px 13px; } }
+@media print { .stage-tools { display: none; } }
+
+// ---- 「自由把玩 Explore」: the whole screen for the scene (assets/js/scene/explore.js). Always dark: real light, dark tools
+[data-exploring] { overflow: hidden; }
+.ex-spare { position: fixed; inset: 0; visibility: hidden; pointer-events: none; .stage { position: absolute; inset: 0; } }
+.explore {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #050608; color: var(--ink); font-size: var(--t-second); line-height: 1.4;
+  opacity: 1; transition: opacity var(--move);
+  @starting-style { &[open] { opacity: 0; } }
+  &[data-gone] { opacity: 0; }
+  &::backdrop { background: none; }
+  .stage-live { opacity: 0; }
+  &[data-live] .stage-live { opacity: 1; }
+  .tool-btn { background: rgba(5, 6, 8, .5); }
+  > :not(.ex-view, .ex-marks) { transition: opacity var(--move); }
+  &[data-leaving] > :not(.ex-view) { opacity: 0; pointer-events: none; }
+  @starting-style { > :not(.ex-view) { opacity: 0; } }
+}
+.ex-view { position: absolute; inset: 0; cursor: grab; outline-offset: -4px; user-select: none; -webkit-user-select: none; &[data-part="1"] { cursor: pointer; } &:focus-visible { outline: 1px solid var(--hl2); } }
+.ex-wait { position: absolute; z-index: 1; inset: 50% 0 auto; text-align: center; color: var(--ink); pointer-events: none; span:not([lang]) { padding: 8px 14px; border-radius: 2px; background: rgba(8, 10, 13, .84); } }
+[data-no3d] .explore :is(.ex-side, .ex-tools, .ex-objects) { display: none; }
+.ex-close.tool-btn { position: absolute; right: var(--gutter); top: 26px; background: rgba(8, 10, 13, .84); [lang] { color: var(--ink); } }
+.ex-info { display: none; }
+// the panels stand on the picture, which can be black sky or white cloud: solid enough to read on both
+.ex-side, .ex-tools, .ex-objects { border-radius: var(--r); background: rgba(8, 10, 13, .84); box-shadow: 0 0 0 1px var(--hl), inset 0 1px 0 var(--edge); }
+.ex-side { position: absolute; left: var(--gutter); bottom: 34px; width: 272px; max-height: calc(100% - 68px); overflow: auto; padding: 20px 20px 16px; h2 { font-size: 27px; font-weight: 300; line-height: 1.2; [lang="en"] { display: block; margin-top: 2px; font-size: var(--t-second); font-weight: 400; letter-spacing: 0; color: var(--mid); } } }
+.ex-day { white-space: nowrap; }
+.ex-note { margin-top: 14px; font-size: var(--t-note); line-height: 1.55; color: var(--mid); [lang="en"] { display: block; } }
+.ex-list {
+  h3 { margin-top: 18px; padding-bottom: 7px; font-size: var(--t-note); color: var(--mid); }
+  ul { padding: 0; list-style: none; border-top: 1px solid var(--hl2); }
+  li { margin: 0; border-bottom: 1px solid var(--hl); }
+  button { position: relative; display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 34px; padding: 6px 0; font-size: var(--t-small); line-height: 1.4; transition: color var(--fast), padding var(--move) var(--ease); [lang="en"] { color: var(--mid); text-align: right; } &:hover { color: var(--ac); [lang="en"] { color: inherit; } } }
+  button[aria-pressed="true"] { padding-left: 14px; color: var(--ac); [lang="en"] { color: inherit; } &::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 2px; background: var(--ac); } }
+}
+.ex-objects {
+  position: absolute; left: calc(var(--gutter) + 288px); right: calc(var(--gutter) + 230px); bottom: 34px; display: flex; width: fit-content; margin-inline: auto;      // between the two panels
+ 
+  button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 18px; border-radius: 2px; font-size: var(--t-small); white-space: nowrap; color: var(--mid); transition: color var(--fast), box-shadow var(--fast); &:hover { color: var(--ink); } &[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); } }
+}
+.ex-tools { position: absolute; right: var(--gutter); bottom: 34px; display: grid; gap: 14px; width: 214px; padding: 18px; }
+.ex-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; .tool-btn { padding-inline: 8px; background: none; &[aria-pressed="true"] { background: var(--ink); } } .ex-act, .ex-tilt, .ex-reset { grid-column: span 2; } .ex-act { flex-wrap: wrap; gap: 0 8px; } }
+.ex-zoom { display: contents; }
+.ex-alt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--hl); font-size: var(--t-note); color: var(--mid); white-space: nowrap; b { font-size: var(--t-second); font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; } }
+.ex-sun { display: grid; justify-items: center; gap: 8px; font-size: var(--t-small); color: var(--mid); }
+.ex-pad {
+  position: relative; width: 112px; height: 112px; border-radius: 50%; cursor: move; touch-action: none; box-shadow: inset 0 0 0 1px var(--hl2);
+  // a small ball under the same light, half as wide as the pad: the light can go behind it
+  &::before { content: ""; position: absolute; inset: 28px; border-radius: 50%; background: radial-gradient(circle at calc((var(--x, 50%) - 50%) * 1 + 50%) calc((var(--y, 50%) - 50%) * 1 + 50%), rgba(236, 238, 241, calc(.12 + .7 * var(--l, 1))), rgba(236, 238, 241, .07) 74%); box-shadow: inset 0 0 0 1px var(--hl2); }
+  i { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #fff4dc; box-shadow: 0 0 0 5px rgba(255, 244, 220, .16); }
+}
+.ex-marks {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; path { fill: none; stroke: var(--ink); stroke-opacity: .75; } }
+  span { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity var(--fast);
+    &::before { content: ""; position: absolute; left: -4px; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: rgba(5, 6, 8, .55); box-shadow: 0 0 0 1.25px rgba(236, 238, 241, .8); }
+    &[data-shown] { opacity: 1; }
+    [data-chosen] > &:not([data-open]) { opacity: .3; }
+    &[data-open]::before { background: var(--ac); box-shadow: 0 0 0 3px rgba(156, 195, 230, .3); }
+    b { position: absolute; left: 80px; top: -52px; padding: 5px 9px 6px; border-radius: 2px; background: rgba(8, 10, 13, .72); font-size: var(--t-second); font-weight: 400; line-height: 1.3; white-space: nowrap; opacity: 0; [lang="en"] { display: block; font-size: var(--t-small); color: #c3c8cf; } }
+    &[data-open] b { opacity: 1; } &[data-left] b { left: auto; right: 80px; text-align: right; }
+  }
+  span span { position: static; opacity: 1; &::before { content: none; } }
+}
+@media (max-width: 1400px) { .ex-objects button [lang="en"] { display: none; } }
+@media (max-width: 1080px) { .ex-objects button { padding-inline: 10px; } }
+@media (max-height: 760px) { .ex-side .ex-note [lang="en"] { display: inline; } .ex-list button { min-height: 30px; padding: 4px 0; } .ex-pad { width: 88px; height: 88px; &::before { inset: 22px; } } }
+// thumb reach: everything that can be pressed is in the lower third
+@media (max-width: 899px), (max-height: 519px) {
+  .ex-side { display: contents; h2, .ex-note { position: absolute; left: 20px; right: 20px; text-shadow: 0 0 12px #050608, 0 0 4px #050608; pointer-events: none; }
+    h2 { top: calc(14px + env(safe-area-inset-top)); font-size: 24px; [lang="en"] { display: inline; margin-left: 8px; font-size: var(--t-second); color: #c3c8cf; } }
+    .ex-note { top: calc(46px + env(safe-area-inset-top)); margin: 0; color: #c3c8cf; [lang="zh-Hant"] { display: block; } } }
+  .ex-marks::before { content: ""; position: absolute; inset: 0 0 auto; height: 236px; background: linear-gradient(rgba(5, 6, 8, .84), rgba(5, 6, 8, .76) 64%, transparent); }      // under the title and the credits, which may stand on white cloud
+  .explore:is([data-object="optical"], [data-object="sar"]) .ex-marks::before { height: 96px; }      // black sky up there, and one line of credits: no shade on the satellite
+  .ex-list { position: absolute; left: 0; right: 0; bottom: calc(82px + env(safe-area-inset-bottom)); h3 { display: none; }
+    ul { display: flex; gap: 8px; border: 0; padding: 2px 16px; overflow-x: auto; scrollbar-width: none; }
+    li { flex: none; border: 0; }
+    button, button[aria-pressed="true"] { align-items: center; min-height: 44px; padding: 6px 13px; gap: 6px; border-radius: 2px; background: rgba(8, 10, 13, .84); box-shadow: inset 0 0 0 1px var(--hl2); white-space: nowrap; }
+    button[aria-pressed="true"] { background: var(--ink); color: var(--bg); &::before { content: none; } } }
+  .ex-objects { left: 16px; right: 80px; bottom: calc(16px + env(safe-area-inset-bottom)); width: auto; button { flex: 1; flex-direction: column; gap: 3px; min-height: 54px; padding: 5px 2px; font-size: var(--t-note); } }
+  .ex-close.tool-btn { top: auto; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; padding: 0; gap: 0; span { display: none; } }
+  .ex-tools { left: 16px; right: 16px; bottom: calc(140px + env(safe-area-inset-bottom)); width: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0; background: none; box-shadow: none; pointer-events: none; > * { pointer-events: auto; } }
+  .ex-sun p { display: none; } .ex-pad { width: 92px; height: 92px; background: rgba(8, 10, 13, .6); &::before { inset: 23px; } }
+  // the word in the first row, nearer, farther and back in the second: the same for all four objects
+  .ex-btns { grid-template-columns: repeat(3, 48px); justify-content: end; .tool-btn { padding-inline: 12px; background: rgba(8, 10, 13, .84); } .ex-act, .ex-tilt { grid-column: 1 / -1; justify-self: end; } .ex-reset { grid-column: auto; } } .ex-word { display: none; }
+  .ex-tools { flex-wrap: wrap; } .ex-btns { max-width: calc(100% - 110px); }
+  .ex-alt { order: -1; flex: 1 0 100%; justify-content: flex-end; padding: 4px 10px; border: 0; pointer-events: none; color: #c3c8cf; background: linear-gradient(90deg, transparent 38%, rgba(8, 10, 13, .72) 58%); b { font-size: var(--t-second); } }
+  .ex-marks b { white-space: nowrap; text-align: left !important; }      // placed by the script: above its part, whole in the window
+}
+// a phone held sideways: the objects in a column on the left, the tools on the right, the places in one row at the foot, the credits behind an i. The object has the height
+@media (max-height: 519px) {
+  .ex-side { .ex-note { top: calc(44px + env(safe-area-inset-top)); left: calc(20px + env(safe-area-inset-left)); right: auto; max-width: 400px; padding: 10px 12px; border-radius: 2px; background: rgba(8, 10, 13, .95); visibility: hidden; } &[data-note] .ex-note { z-index: 2; visibility: visible; } h2 { right: auto; left: calc(20px + env(safe-area-inset-left)); top: 14px; font-size: 21px; } }
+  .ex-marks::before { height: 76px; }
+  .ex-info { position: absolute; z-index: 2; display: grid; place-items: center; right: calc(78px + env(safe-area-inset-right)); top: 14px; min-width: 44px; width: 44px; height: 44px; padding: 0; }
+  .explore .ex-info { background: rgba(8, 10, 13, .84); &[aria-expanded="true"] { background: var(--ink); color: var(--bg); } }
+  .ex-close.tool-btn { top: 14px; bottom: auto; right: calc(20px + env(safe-area-inset-right)); width: 48px; height: 44px; }
+  .ex-objects { left: calc(20px + env(safe-area-inset-left)); right: auto; top: 58px; bottom: 74px; flex-direction: column; width: 92px; margin: 0; button { min-height: 0; padding: 2px; } }
+  .ex-list { bottom: calc(12px + env(safe-area-inset-bottom)); ul { padding-inline: 20px; } }
+  .ex-tools { left: auto; right: calc(20px + env(safe-area-inset-right)); bottom: 74px; display: grid; justify-items: end; gap: 8px; }
+  .ex-btns { max-width: none; order: 1; gap: 6px; } .ex-pad { width: 74px; height: 74px; &::before { inset: 18px; } }
+  .ex-alt { padding: 3px 8px; border-radius: 2px; background: rgba(8, 10, 13, .72); }
+}

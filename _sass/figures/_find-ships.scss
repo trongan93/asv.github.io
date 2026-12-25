@@ -1,0 +1,30 @@
+// Figure "find-ships": _includes/figures/find-ships.html, assets/js/figures/find-ships.js
+
+.fig-ships .fig-stage { aspect-ratio: 3 / 2; background: #0a0b0d; cursor: crosshair; > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } }
+.ships-layer { position: absolute; inset: 0; overflow: clip; img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } }
+
+.ships-tell { min-height: 44px; margin-top: 12px; p { font-size: var(--t-second); line-height: 1.5; } .fig-end { gap: 18px; } button:disabled { visibility: hidden; } }
+.ships-ask [lang="en"], .ships-sum [lang="en"] { color: var(--mid); }
+.ships-sum { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-size: var(--t-small); line-height: 1.5; li { margin: 0; } b { margin-left: .3em; font-weight: 500; font-variant-numeric: tabular-nums; } i { position: relative; display: inline-block; width: 15px; height: 15px; margin-right: 8px; vertical-align: -.16em; } }
+p.ships-sum { display: block; b { margin-inline: .1em; } }
+.mark-you::before, .mark-both::before { content: ""; position: absolute; inset: 1px; border: 1.5px solid var(--ink); border-radius: 50%; }
+.mark-box::after, .mark-both::after { content: ""; position: absolute; inset: 0; border: 1.25px solid var(--ac); }
+.mark-both::before { inset: 3px; }
+
+.ships-desk { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 clamp(18px, 2vw, 28px); margin-top: 12px; }
+.ships-loupe { position: relative; aspect-ratio: 1; border-radius: 2px; overflow: clip; background: #0a0b0d; box-shadow: 0 0 0 1px var(--hl2); canvas { display: block; width: 100%; height: 100%; } span { position: absolute; left: 0; bottom: 0; padding: 3px 8px 4px; background: rgba(5, 6, 8, .72); color: #eceef1; font-size: var(--t-note); line-height: 1.35; font-variant-numeric: tabular-nums; } }
+.ships-scope { display: flex; flex-direction: column; min-width: 0; > p { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: var(--t-small); line-height: 1.5; color: var(--mid); } b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; } }
+.ships-n { margin-left: auto; }
+.fig-ships:not([data-on]) .ships-n { visibility: hidden; }
+.ships-curve { position: relative; flex: 1; min-height: 92px; margin-top: 6px; canvas { position: absolute; inset: 0; width: 100%; height: 100%; } input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; touch-action: pan-y; &::-webkit-slider-thumb { width: 12px; height: 100px; } &::-moz-range-thumb { width: 12px; height: 100px; border: 0; } } &:has(input:focus-visible) { outline: 2px solid var(--ac); outline-offset: 5px; border-radius: 2px; } }
+:is(html:not([data-js]) .fig-ships, .fig-ships[data-failed]) .ships-desk { display: none; }
+
+@container fig (max-width: 640px) {
+  .ships-desk { grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; }
+  .ships-scope > p { gap: 0 10px; [data-out="times"] { display: none; } }
+  .ships-n { width: 100%; margin-left: 0; }
+  .ships-curve { min-height: 84px; }
+  .ships-tell .fig-end { width: 100%; justify-content: space-between; flex-direction: row-reverse; }
+}
+// a phone: the picture takes the whole width of the screen
+@media (max-width: 600px) { .fig-ships .fig-stage { width: 100vw; margin-inline: calc(50% - 50vw); border-radius: 0; } }

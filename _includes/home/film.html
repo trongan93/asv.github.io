@@ -1,0 +1,18 @@
+{%- comment -%}
+  The opening flight of the home page, from the Everlight Building to the satellites (assets/js/scene/intro.js, looks _sass/_film.scss).
+  It takes no room and is not shown unless html[data-intro] is set: _includes/head-script.html decides that before the first paint.
+{%- endcomment -%}
+{%- assign fi_base = "/assets/img/still/intro" | relative_url -%}
+<div class="film" aria-hidden="true">
+  {%- assign fi_versions = "dark,light" | split: "," -%}
+  {%- for v in fi_versions %}
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="{{ fi_base }}-{{ v }}-p.webp"><img class="still-{{ v }}" src="{{ fi_base }}-{{ v }}.webp" alt="" loading="lazy" decoding="async"></picture>
+  {%- endfor %}
+  <i class="film-air"></i>
+  <i class="film-ring"></i>
+  <i class="film-ground"></i>
+</div>
+<div class="film-ui">
+  <p class="film-read" aria-hidden="true"><span class="film-name"><span lang="zh-Hant">億光大樓</span> <span lang="en">Everlight Building</span></span> <span class="film-alt"><span lang="zh-Hant">高度</span> <span lang="en">Altitude</span> <b data-km>14 m</b></span><i class="film-load"></i></p>
+  <button class="tool-btn film-skip" type="button" aria-label="略過開場動畫 Skip the opening animation"><span lang="zh-Hant">略過</span> <span lang="en">Skip</span></button>
+</div>

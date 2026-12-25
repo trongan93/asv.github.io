@@ -1,0 +1,10 @@
+{%- comment -%}
+  The six pages of the header and of the menu: every page with `nav:` in its front matter, in the order given there.
+  Usage: {% include nav-links.html %} ; with notes=true the short description comes under each name.
+{%- endcomment -%}
+{%- assign here = page.url -%}
+{%- if page.layout == "post" -%}{%- assign here = "/news/" -%}{%- elsif page.layout == "member" -%}{%- assign here = "/team/" -%}{%- endif -%}
+{%- assign nav_pages = site.pages | where_exp: "item", "item.nav" | sort: "nav.order" -%}
+{%- for item in nav_pages -%}
+<a href="{{ item.dir | relative_url }}"{% if here contains item.dir %} aria-current="{% if page.url == item.url %}page{% else %}true{% endif %}"{% endif %}><span lang="zh-Hant">{{ item.nav.zh }}</span> <span lang="en">{{ item.title }}</span>{% if include.notes and item.nav.tooltip %}<small>{{ item.nav.tooltip }}</small>{% endif %}</a>
+{%- endfor -%}

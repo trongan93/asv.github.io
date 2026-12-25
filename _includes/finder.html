@@ -1,0 +1,25 @@
+{%- comment -%}
+  Search over the whole site: assets/js/parts/finder.js, _sass/_finder.scss, index in finder.json.
+  Usage: {% include finder.html %}               the window behind the search button and the / key (default.html)
+         {% include finder.html inline=true %}   the same open in a page (404.md); without a script it is a Google search
+{%- endcomment -%}
+{%- assign fi = include.inline | default: false -%}
+{%- if fi -%}{%- assign fid = "finder-in" -%}{%- else -%}{%- assign fid = "finder" -%}{%- endif -%}
+<{% if fi %}div class="finder finder--in" data-guess{% else %}dialog class="finder" aria-label="搜尋全站 Search the site"{% endif %} id="{{ fid }}" lang="zh-Hant" data-ui data-index="{{ "/finder.json" | relative_url }}?v={{ site.time | date: "%s" }}">
+  <form class="finder-box" role="search" action="https://www.google.com/search" method="get">
+    <label for="{{ fid }}-q" class="finder-icon">{% include icon.html icon="magnifying-glass" %}<span class="sr">搜尋全站 Search the site</span></label>
+    <input type="hidden" name="sitesearch" value="{{ site.url | remove: "https://" }}">
+    <input type="text" name="q" id="{{ fid }}-q" class="finder-q" placeholder="搜尋全站 Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"{% unless fi %} autofocus{% endunless %}>
+    <button type="button" class="tool js-only" data-clear aria-label="清除 Clear" hidden>{% include icon.html icon="xmark" %}</button>
+    {% if fi %}<noscript><button class="btn s">搜尋 Search</button></noscript>{% else %}<button type="button" class="finder-close" data-close>關閉 <span lang="en">Close</span></button>{% endif %}
+  </form>
+  <div class="finder-rule js-only" aria-hidden="true"><i></i></div>
+  <div class="finder-kinds js-only" role="group" aria-label="種類 Kind"></div>
+  <div class="finder-body js-only"><div class="finder-hits" id="{{ fid }}-hits" role="listbox" aria-label="結果 Results"></div><div class="finder-view" aria-hidden="true"></div></div>
+  <div class="finder-foot js-only">
+    <span role="status"></span>
+    <span class="finder-keys" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> 選擇 Select <kbd>Enter</kbd> 開啟 Open{% unless fi %} <kbd>Esc</kbd> 關閉 Close{% endunless %}</span>
+    <a class="finder-google" href="https://www.google.com/" rel="noopener">用 Google 搜尋 <span lang="en">Search site with Google</span> {% include icon.html icon="arrow-up-right" %}</a>
+  </div>
+  <template>{% assign fi_icons = "page:globe,paper:scroll,project:satellite,person:user,news:newspaper,course:graduation-cap" | split: "," %}{% for i in fi_icons %}{% assign pair = i | split: ":" %}<span data-for="{{ pair.first }}">{% include icon.html icon=pair.last %}</span>{% endfor %}</template>
+</{% if fi %}div{% else %}dialog{% endif %}>

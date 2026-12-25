@@ -1,0 +1,10 @@
+{%- comment -%}
+  Address of the smallest copy of a picture (made by _tools/pictures.py, listed in _data/pictures.yaml), or of the picture itself.
+  Usage: {% include thumb.html src=post.image %}
+{%- endcomment -%}
+{%- assign th_src = include.src | remove_first: "/images/" | remove_first: "images/" | prepend: "/images/" -%}
+{%- assign th_pic = site.data.pictures[th_src] -%}
+{%- if th_pic and th_pic.sizes.size > 0 -%}
+  {%- assign th_ext = th_src | split: "." | last | prepend: "." -%}
+  {{ th_src | replace_first: "/images/", "/assets/img/w/" | split: th_ext | first | append: "-" | append: th_pic.sizes.first | append: ".webp" | relative_url }}
+{%- else -%}{{ th_src | relative_url }}{%- endif -%}

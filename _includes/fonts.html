@@ -1,40 +1,18 @@
-<!-- Google Fonts -->
+{%- comment -%}
+  Hanken Grotesk from Google Fonts. The first visit does not wait for the list (media="print" until it has arrived); a local font
+  of the same width stands in (_sass/_fonts.scss). Later pages have it in the cache and take it at once, so that no text changes
+  its face after a page change.
+  The Chinese font is our own small file. Only a page with a character that is not in it asks Google for the rest.
+{%- endcomment -%}
+{%- assign font_rest = content | characters_beyond: site.data.font.characters -%}
+{%- capture font_url -%}https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600{% if font_rest != "" %}&family=Noto+Sans+TC:wght@200..500{% endif %}&display=swap{%- endcapture -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<!-- latin fonts: url is generated automatically from the theme file -->
-{% assign googlefonts = "_styles/-theme.scss" | file_read | google_fonts %}
-<link href="{{ googlefonts }}" rel="stylesheet">
-
-<!--
-  CJK face for the site's Chinese copy. Linked by hand rather than via the
-  theme file, because the auto-generated url always asks for italics and
-  Noto Sans TC has no italic (which would 400 the whole request).
-  Google serves this split by unicode-range, so browsers only fetch the
-  subsets a page actually uses.
--->
-<link
-  href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap"
-  rel="stylesheet"
->
-
-<!--
-  Display face for headings and the hero. Linked by hand for the same reason
-  as the CJK face: it has no italic, so it cannot go through the theme file.
--->
-<link
-  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
->
-
-<!-- Font Awesome icons (load asynchronously due to size) -->
-{% assign fontawesome = "https://use.fontawesome.com/releases/v6.5.0/css/all.css" %}
-<link
-  href="{{ fontawesome }}"
-  rel="stylesheet"
-  media="none"
-  onload="this.removeAttribute('media'); this.onload = null;"
-/>
-<noscript>
-  <link href="{{ fontawesome }}" rel="stylesheet">
-</noscript>
+<script>
+  {
+    let seen = false;
+    try { seen = sessionStorage.fonts === "1"; } catch {}
+    document.write(`<link rel="stylesheet" href="{{ font_url }}" ${seen ? "" : `media="print" onload="this.media='all';try{sessionStorage.fonts=1}catch{}"`}>`);
+  }
+</script>
+<noscript><link rel="stylesheet" href="{{ font_url }}"></noscript>

@@ -1,0 +1,26 @@
+{%- comment -%}
+  All courses, each with its drawing (course-drawing.html), else the picture named in its file, else words only.
+  ?search= filters them (assets/js/parts/filters.js); the words of the drawings are not searched.
+{%- endcomment -%}
+<section class="band" id="all"><div class="wrap">
+<div class="band-head">
+<h2 class="duo"><span lang="zh-Hant">全部課程</span> <span lang="en">All courses</span></h2>
+<div class="course-note"><p lang="zh-Hant">每張圖都能動手操作，在瀏覽器裡即時計算；內容為教學示意。</p><p lang="en">Every drawing works: take hold of it. Teaching illustrations, computed live in the browser.</p></div>
+</div>
+{% include search-info.html %}
+<div class="course-cards">
+{%- for course in site.courses -%}
+{%- assign zh = course.title | split: " " | first -%}{%- assign en = course.title | remove_first: zh | strip -%}
+{%- capture drawing -%}{% include course-drawing.html id=course.slug %}{%- endcapture -%}{%- assign drawing = drawing | strip -%}
+<article class="course-card{% if drawing == "" and course.image == nil %} course-card--words{% endif %}" id="{{ course.slug }}">
+{% if drawing != "" %}{{ drawing }}{% elsif course.image %}<a class="course-pic" href="{{ course.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include pic.html src=course.image alt=course.title sizes="(max-width: 700px) 100vw, 50vw" hero=course.url %}</a>{% endif %}
+<div class="course-card-text" data-item>
+<h3 class="duo duo--zh"><a href="{{ course.url | relative_url }}"><span lang="zh-Hant">{{ zh | keep_words }}</span> <span lang="en">{{ en }}</span></a></h3>
+<p lang="{{ course.description | lang_of }}" data-ui>{{ course.description }}</p>
+{% if course.playlist %}<a class="more" href="https://www.youtube.com/playlist?list={{ course.playlist }}" target="_blank" rel="noopener">{% include icon.html icon="youtube" %}<span>Watch the {{ course.videos }}-lecture series on YouTube</span></a>{% endif %}
+</div>
+</article>
+{%- endfor -%}
+</div>
+<div class="course-credit"><p lang="zh-Hant">衛星影像取自 Copernicus Sentinel-2；小型神經網路是教學範例，不是本實驗室的方法。</p><p lang="en">The satellite pictures contain modified Copernicus Sentinel data [2026]. The small neural network is a teaching example, not the lab's method.</p></div>
+</div></section>

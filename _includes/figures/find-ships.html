@@ -1,0 +1,39 @@
+{%- comment -%}
+  Figure "find-ships": the visitor marks what looks like a ship in a radar picture, then a textbook detector does the same at a threshold the visitor sets.
+  Usage: {% include figures/find-ships.html n="3" %}
+  Script assets/js/figures/find-ships.js, styles _sass/figures/_find-ships.scss.
+  Pictures in assets/img/figures/find-ships/ (1200 x 800 pixels of 10 m), numbers of the detector in assets/data/find-ships-<place>.bin; the script says how they are packed.
+  Nobody has checked these ships and the detector is not the lab's: both sentences of the caption have to stay.
+{%- endcomment -%}
+{%- assign fs = "/assets/img/figures/find-ships/" | relative_url -%}
+<figure class="fig fig-ships" data-figure="find-ships" data-path="{{ fs }}" data-numbers="{{ "/assets/data/find-ships-" | relative_url }}" lang="zh-Hant" data-ui>
+<div class="fig-stage" role="application" aria-label="雷達影像。方向鍵移動十字，Enter 標記或取消。 Radar picture. Arrow keys move the cross, Enter sets or removes a mark.">
+<div class="ships-layer"><picture><source type="image/avif" srcset="{{ fs }}taichung-radar.avif"><img src="{{ fs }}taichung-radar.webp" width="1200" height="800" alt="臺中港外，雷達影像。海面上的亮點多半是船，未經查證。 Approach to the port of Taichung, radar. The bright points on the sea are most likely ships; none has been verified." loading="lazy" decoding="async"></picture></div>
+<canvas aria-hidden="true"></canvas>
+<span class="fig-tag fig-tag--corner"><span data-in="radar">雷達 <span lang="en">Radar</span> 2026-10-11 05:52</span><span data-in="optical" hidden>光學，5 小時後 <span lang="en">Optical, 5 hours later</span> 10:41</span></span>
+<span class="fig-km fig-km--left" style="width:16.667%">2 km</span>
+</div>
+<div class="fig-bar ships-tell">
+<p class="ships-ask" data-when="ask">點出你認為是船的亮點。 <span lang="en">Tap the points you take for ships.</span></p>
+<p class="ships-sum" data-when="marks" aria-live="polite" hidden><i class="mark-you"></i>你標了 <b data-out="marks">0</b> 處 <span lang="en">marked by you</span></p>
+<ul class="ships-sum plain" data-when="both" hidden><li><i class="mark-both"></i>都有 <span lang="en">Both</span> <b data-out="both"></b></li><li><i class="mark-you"></i>只有你 <span lang="en">Only you</span> <b data-out="you"></b></li><li><i class="mark-box"></i>只有偵測器 <span lang="en">Only detector</span> <b data-out="box"></b></li></ul>
+<span class="fig-end"><button class="fig-act" type="button" data-undo disabled>復原 <span lang="en">Undo</span></button><button class="btn s ships-go" type="button" aria-pressed="false"><span data-when="off">換偵測器找 <span lang="en">Let the detector look</span></span><span data-when="on" hidden>收起方框 <span lang="en">Hide</span></span></button></span>
+</div>
+<div class="ships-desk">
+<div class="ships-loupe"><canvas aria-hidden="true"></canvas><span data-out="here"></span></div>
+<div class="ships-scope">
+<p><label for="ships-t{{ include.n }}">門檻 <span lang="en">Threshold</span></label> <b data-out="t"></b> <span data-out="times"></span><span class="ships-n">找到 <span lang="en">Found</span> <b data-out="n"></b></span></p>
+<div class="ships-curve"><canvas aria-hidden="true"></canvas><input id="ships-t{{ include.n }}" type="range" min="5" max="35" step="0.5" value="13"></div>
+</div>
+</div>
+<div class="fig-bar">
+<fieldset class="seg"><legend class="sr">地點 Place</legend>
+<label><input type="radio" name="ships-place{{ include.n }}" value="taichung" checked data-zh="臺中港外" data-en="Approach to the port of Taichung"><span>臺中港外 <span lang="en">Taichung</span></span></label><label><input type="radio" name="ships-place{{ include.n }}" value="kaohsiung" data-zh="高雄左營外海" data-en="Sea off Zuoying, Kaohsiung"><span>高雄外海 <span lang="en">Kaohsiung</span></span></label></fieldset>
+<fieldset class="seg" data-only="taichung"><legend class="sr">影像 Picture</legend>
+<label><input type="radio" name="ships-in{{ include.n }}" value="radar" checked><span>雷達 <span lang="en">Radar</span></span></label><label><input type="radio" name="ships-in{{ include.n }}" value="optical"><span>5 小時後，光學 <span lang="en">Optical, 5 h later</span></span></label></fieldset>
+<span class="fig-end"><button class="fig-act" type="button" data-reset disabled>{% include icon.html icon="rotate" %}<span>重設 <span lang="en">Reset</span></span></button></span>
+</div>
+{% capture fs_zh %}<span data-name="zh">臺中港外</span>，<span data-in="radar">雷達影像</span><span data-in="optical" hidden>約 5 小時後的光學影像</span>。海面上的亮點多半是船，未經查證。<span data-in="radar"><span class="nb">Sentinel-1</span>，2026 年 10 月 11 日 05:52</span><span data-in="optical" hidden><span class="nb">Sentinel-2</span>，2026 年 10 月 11 日 10:41</span>。偵測器採用教科書中的恆定虛警率（CFAR）法：像素比周圍海面亮，且差距超過門檻，就會被框起來；只處理海面。{% endcapture %}
+{% capture fs_en %}<span data-name="en">Approach to the port of Taichung</span>, <span data-in="radar">radar</span><span data-in="optical" hidden>optical, about 5 hours later</span>. The bright points on the sea are most likely ships; none has been verified. <span data-in="radar"><span class="nb">Sentinel-1</span>, 11 October 2026, 05:52</span><span data-in="optical" hidden><span class="nb">Sentinel-2</span>, 11 October 2026, 10:41</span> Taiwan time. The detector is the textbook constant-false-alarm-rate method: it boxes pixels that are brighter than the ring of sea around them by more than the threshold, on water only.{% endcapture %}
+{% include figures/caption.html n=include.n zh=fs_zh en=fs_en kind="example" source="sentinel-1" %}
+</figure>

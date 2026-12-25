@@ -1,0 +1,77 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Everything the finder (assets/js/parts/finder.js) can find. Fetched only when somebody opens it.
+    kind   page, paper, project, person, news or course        title  "中文 | English", or one of them
+    note   second line        side  right column               date   "2026", "2026-07" or "2026-07-01"
+    url    exact place        image small picture              words  other words it is found by, never shown
+    text   full text; a hit in it is shown with the words around it
+  Papers are found at /research/#paper-..., grants at /projects/#grant-<program>-<year> (see research/paper.html, grant.html).
+{%- endcomment -%}
+{%- assign nav_pages = site.pages | where_exp: "p", "p.nav" | sort: "nav.order" -%}
+[
+{"kind":"page","title":{{ site.title | jsonify }},"note":{{ site.subtitle | jsonify }},"url":"{{ "/" | relative_url }}","image":"{{ "/assets/img/still/home-dark.webp" | relative_url }}","words":"首頁 home 實驗室 lab","text":{{ site.description | jsonify }}}
+{%- for p in nav_pages -%}
+{%- case p.dir -%}
+  {%- when "/research/" -%}{%- assign words = "論文 著作 發表 出版 期刊 研討會 papers publications journal conference" -%}
+  {%- when "/projects/" -%}{%- assign words = "研究計畫 補助 經費 funding grants" -%}
+  {%- when "/team/" -%}{%- assign words = "研究團隊 人員 老師 教授 學生 校友 people members professor students alumni" -%}
+  {%- when "/news/" -%}{%- assign words = "最新消息 新聞 活動 演講 blog events talks" -%}
+  {%- when "/courses/" -%}{%- assign words = "上課 教學 影片 teaching lectures video" -%}
+  {%- when "/contact/" -%}{%- assign words = "聯絡我們 地址 位置 交通 地圖 電話 信箱 email address map phone location visit 國立臺北科技大學 北科大 NTUT Taipei Tech" -%}
+  {%- else -%}{%- assign words = "" -%}
+{%- endcase -%}
+{%- capture title -%}{{ p.nav.zh }} | {{ p.title }}{%- endcapture -%}
+{%- assign view = p.dir | remove: "/" | prepend: "assets/img/still/" | append: "-dark.webp" | file_exists -%}
+,{"kind":"page","title":{{ title | jsonify }},"note":{{ p.nav.tooltip | default: "" | jsonify }},"url":"{{ p.dir | relative_url }}","image":"{% if view %}{{ view | relative_url }}{% endif %}","words":{{ words | jsonify }}}
+{%- for s in p.sections -%}
+{%- capture part -%}{{ s.zh }} | {{ s.en }}{%- endcapture -%}{%- capture note -%}{{ p.nav.zh }} {{ p.title }}{%- endcapture -%}
+,{"kind":"page","part":true,"title":{{ part | jsonify }},"note":{{ note | jsonify }},"url":"{{ p.dir | relative_url }}#{{ s.id }}"}
+{%- endfor -%}
+{%- endfor -%}
+,{"kind":"page","part":true,"title":"加入我們 | Join Us","note":"首頁 Home","url":"{{ "/" | relative_url }}#join","words":"招生 招募 徵才 職缺 碩士班 博士班 研究助理 student admission apply open positions PhD MS research assistant"}
+{%- for k in site.data.project-kinds -%}
+{%- capture title -%}{{ k.label }} | {{ k.label-en }}{%- endcapture -%}
+{%- assign view = k.id | prepend: "assets/img/still/" | append: "-dark.webp" | file_exists -%}
+,{"kind":"page","part":true,"title":{{ title | jsonify }},"note":"研究主題 Research theme","url":"{{ "/research/" | relative_url }}#{{ k.id }}","image":"{% if view %}{{ view | relative_url }}{% endif %}","text":{{ k.blurb | plain_words | jsonify }}}
+{%- endfor -%}
+
+{%- for c in site.data.citations -%}{%- if c.publisher or c.date -%}
+{%- capture kind -%}{% include venue-kind.html venue=c.publisher %}{%- endcapture -%}
+{%- capture image -%}{% if c.image %}{% include thumb.html src=c.image %}{% endif %}{%- endcapture -%}
+{%- capture words -%}{{ c.id }} {{ c.link }} {{ kind }} {% if kind == "Journal" %}期刊論文{% elsif kind == "Conference" %}研討會論文{% endif %}{% for b in c.buttons %} {{ b.text }}{% endfor %}{%- endcapture -%}
+,{"kind":"paper","title":{{ c.title | jsonify }},"note":{{ c.authors | join: ", " | jsonify }},"side":{{ c.publisher | jsonify }},"date":"{{ c.date | date: "%Y-%m" }}","url":"{{ "/research/" | relative_url }}#paper-{{ c.id | remove_first: "doi:" | slugify }}","image":"{{ image }}","words":{{ words | jsonify }}}
+{%- endif -%}{%- endfor -%}
+
+{%- for g in site.data.grants -%}
+{%- capture title -%}{{ g.title }} | {{ g.title-en }}{%- endcapture -%}
+{%- capture side -%}{{ g.agency }} · {{ g.period | default: g.ad-year }}{%- endcapture -%}
+{%- capture note -%}{% if g.grant-no %}{{ g.grant-no }} · {% endif %}{{ g.scheme }} {{ g.scheme-en }}{%- endcapture -%}
+{%- capture words -%}民國 {{ g.year }} {{ g.ad-year }} {{ g.program }} {{ g.discipline }} {{ g.discipline-en }} {{ g.agency }} {{ g.agency-full }} {% case g.agency %}{% when "NSTC" %}國科會 科技部{% when "MOE" %}教育部{% when "TASA" %}國家太空中心{% endcase %} {% if g.role == "pi" %}計畫主持人 PI{% else %}共同主持人 Co-PI{% endif %} {% if g.status == "active" %}執行中 active{% else %}已結案 completed{% endif %}{%- endcapture -%}
+,{"kind":"project","title":{{ title | jsonify }},"note":{{ note | strip | jsonify }},"side":{{ side | jsonify }},"date":"{{ g.period | default: g.ad-year | slice: 0, 7 }}","url":"{{ "/projects/" | relative_url }}#grant-{{ g.program }}-{{ g.year }}","words":{{ words | jsonify }}}
+{%- endfor -%}
+{%- for p in site.projects -%}
+{%- capture image -%}{% if p.image %}{% include thumb.html src=p.image %}{% endif %}{%- endcapture -%}
+{%- capture words -%}專案紀錄 write-up {{ p.tags | join: " " }}{%- endcapture -%}
+,{"kind":"project","title":{{ p.title | jsonify }},"note":{{ p.subtitle | jsonify }},"side":"專案紀錄 Write-up","date":"{{ p.date | date: "%Y-%m" }}","url":"{{ p.url | relative_url }}","image":"{{ image }}","words":{{ words | jsonify }},"text":{{ p.content | prepend: " " | prepend: p.description | plain_words | jsonify }}}
+{%- endfor -%}
+
+{%- for m in site.members -%}
+{%- assign role = site.data.types[m.role].description -%}
+{%- capture image -%}{% if m.image %}{% include thumb.html src=m.image %}{% endif %}{%- endcapture -%}
+{%- capture words -%}{{ m.aliases | join: " " }}{% if m.role == "pi" %} Prof. 裴老師 裴教授 指導教授 老師 主持人{% endif %}{%- endcapture -%}
+,{"kind":"person","title":{{ m.name | jsonify }},"note":{{ role | jsonify }},"side":{{ m.affiliation | jsonify }},"url":"{{ m.url | relative_url }}","image":"{{ image }}","words":{{ words | jsonify }},"text":{{ m.content | plain_words | jsonify }}}
+{%- endfor -%}
+
+{%- for p in site.posts -%}
+{%- assign cat = site.data.news-categories | where: "id", p.news_category | first -%}
+{%- capture image -%}{% if p.image %}{% include thumb.html src=p.image %}{% endif %}{%- endcapture -%}
+,{"kind":"news","title":{{ p.title | jsonify }},"note":{{ p.description | plain_words | jsonify }},"side":"{{ cat.label }} {{ cat.label-en }}","date":"{{ p.date | date: "%Y-%m-%d" }}","url":"{{ p.url | relative_url }}","image":"{{ image }}","words":{{ p.tags | join: " " | jsonify }},"text":{{ p.content | plain_words | jsonify }}}
+{%- endfor -%}
+
+{%- for c in site.courses -%}
+,{"kind":"course","title":{{ c.title | jsonify }},"note":{{ c.description | plain_words | jsonify }},"side":"{% if c.playlist %}課程錄影 {{ c.videos }} lectures{% endif %}","url":"{{ c.url | relative_url }}","text":{{ c.content | plain_words | jsonify }}}
+{%- endfor %}
+]

@@ -12,5 +12,5 @@
   class="tag news-cat news-cat-{{ nb.id }}"
   data-tag="{{ nb.id }}"
   data-tooltip="All {{ nb.label-en }} news"
->{% include icon.html icon=nb.icon %}<span>{{ nb.label }}</span><span class="news-cat-en">{{ nb.label-en }}</span></a>
+>{% include icon.html icon=nb.icon %}<span lang="zh-Hant">{{ nb.label }}</span><span class="news-cat-en" lang="en">{{ nb.label-en }}</span></a>
 {%- endif -%}

@@ -1,0 +1,27 @@
+{%- comment -%}
+  實驗室簡介 Introduction, with the four figures as ways into the pages that count the same things in the same way:
+  records with a venue (Research), distinct programs without teaching (Projects), everybody who is not an alumnus (Team), courses.
+{%- endcomment -%}
+{%- assign m_pubs = site.data.citations | where_exp: "c", "c.publisher != blank" -%}
+{%- assign m_grants = site.data.grants | where_exp: "g", "g.category != 'teaching'" -%}
+{%- assign m_programs = m_grants | map: "program" | uniq -%}
+{%- assign m_members = site.members | where_exp: "m", "m.role != 'alumni'" -%}
+<section class="band intro" id="intro"><div class="wrap">
+<div class="intro-side">
+<h2 class="duo"><span lang="zh-Hant">實驗室簡介</span> <span lang="en">Introduction</span></h2>
+<ul class="figures plain tex2jax_ignore">
+<li><a href="{{ "/research/" | relative_url }}#papers"><b>{{ m_pubs.size }}</b> <span>Publications <span lang="zh-Hant">學術著作</span></span>{% include icon.html icon="arrow-right" %}</a></li>
+<li><a href="{{ "/projects/" | relative_url }}#programs"><b>{{ m_programs.size }}</b> <span>Research programs <span lang="zh-Hant">研究計畫</span></span>{% include icon.html icon="arrow-right" %}</a></li>
+<li><a href="{{ "/team/" | relative_url }}#members"><b>{{ m_members.size }}</b> <span>Lab members <span lang="zh-Hant">實驗室成員</span></span>{% include icon.html icon="arrow-right" %}</a></li>
+<li><a href="{{ "/courses/" | relative_url }}"><b>{{ site.courses.size }}</b> <span>Courses <span lang="zh-Hant">開設課程</span></span>{% include icon.html icon="arrow-right" %}</a></li>
+</ul>
+</div>
+<div class="intro-zh" lang="zh-Hant">
+<p>歡迎來到 AeroSat Vision Lab，這裡是航空航太、人工智慧與衛星科技交會的創新基地。在裴重恩老師的領導下，我們專注於神經網路、電腦視覺與遙測技術的研究，推動衛星系統的智慧化與自主化。</p>
+<p>我們與國內外大學與業界夥伴緊密合作，開發如OrbitAI等嵌入式 AI 系統，應用於衛星酬載中的資料壓縮、目標追蹤與多感測器融合等功能。研究計畫獲得國家科學及技術委員會等單位支持，致力於將創新研究轉化為實際應用，拓展智慧太空技術的新可能。</p>
+</div>
+<div class="intro-en" lang="en">
+<p>Welcome to the AeroSat Vision Lab, where aerospace engineering, artificial intelligence, and satellite technology converge. Led by Prof. Trong-An Bui, our lab advances research in neural networks, computer vision, and remote sensing to enable smarter, more autonomous satellite systems.</p>
+<p>We collaborate with academic and industry partners worldwide to develop embedded AI platforms like OrbitAI, supporting key functions such as data compression, object tracking, and multi-sensor fusion for satellite payloads. Supported by the National Science and Technology Council, our work transforms cutting-edge research into real-world innovation—shaping the future of intelligent space systems.</p>
+</div>
+</div></section>

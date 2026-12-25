@@ -1,10 +1,13 @@
+{%- comment -%}
+  One of the site's line icons (_data/icons.yaml), as inline SVG in the colour of the text.
+  Usage: {% include icon.html icon="arrow-right" %} ; "fa-solid fa-arrow-right" works as well.
+{%- endcomment -%}
 {%- if include.icon contains ".svg" -%}
-  {%- capture inline -%}
-    {%- include {{ include.icon }} -%}
-  {%- endcapture -%}
-  <span class="icon">
-    {{- inline | strip_newlines -}}
-  </span>
+  {%- capture inline -%}{%- include {{ include.icon }} -%}{%- endcapture -%}
+  <span class="icon">{{- inline | strip_newlines -}}</span>
 {%- elsif include.icon and include.icon != "" -%}
-  <i class="icon {{ include.icon }}"></i>
+  {%- assign ic_name = include.icon | split: " " | last | remove_first: "fa-" -%}
+  {%- if site.data.icons[ic_name] -%}
+    <svg class="icon icon-{{ ic_name }}" viewBox="0 0 20 20" aria-hidden="true">{{ site.data.icons[ic_name] }}</svg>
+  {%- endif -%}
 {%- endif -%}

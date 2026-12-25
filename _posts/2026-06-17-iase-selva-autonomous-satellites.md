@@ -9,17 +9,17 @@ date: 2026-06-17
 layout: post
 ---
 
-# 🛰 專題演講｜Seminar
+# 專題演講｜Seminar
 
 ## **Towards Autonomous Design and Operations of Satellites and Constellations**
 
-**主講人 Speaker** 🎤：**Dr. Daniel Selva**  
+**主講人 Speaker**：**Dr. Daniel Selva**  
 Associate Professor of Aerospace Engineering, Texas A&M University  
 Director, Systems Engineering, Autonomy, and Knowledge representation（SEAK）Lab
 
-**日期 Date** 📅：2026 年 7 月 29 日（星期三｜Wednesday）  
-**時間 Time** 🕜：13:30–16:00  
-**地點 Venue** 📍：億光大樓 集思北科大會議中心 2F 西特廳(204會議室)  
+**日期 Date**：2026 年 7 月 29 日（星期三｜Wednesday）  
+**時間 Time**：13:30–16:00  
+**地點 Venue**：億光大樓 集思北科大會議中心 2F 西特廳(204會議室)  
 106 台北市大安區忠孝東路三段 1 號 2F  
 2F, Xite Hall (Room 204), GIS NTUT Convention Center  
 Everlight Building, National Taipei University of Technology  
@@ -47,7 +47,7 @@ No. 1, Sec. 3, Zhongxiao E. Rd., Da’an Dist., Taipei City 106, Taiwan
 
 ---
 
-## 🛰 活動簡介｜About the Seminar
+## 活動簡介｜About the Seminar
 
 本次專題演講將探討地球觀測太空系統在資料數量、品質與時效性需求提高後，衛星與衛星星系任務在設計與運行上所面臨的複雜度挑戰。
 
@@ -59,7 +59,7 @@ Dr. Daniel Selva will present recent progress toward increasing autonomy in spac
 
 ---
 
-## 🧠 專題演講摘要｜Abstract
+## 專題演講摘要｜Abstract
 
 隨著地球觀測任務對資料數量、品質與時效性的要求日益嚴格，太空系統的複雜度已快速增加。單一太空載具的複雜度持續提升，而現行與規劃中的系統也愈發依賴大型衛星星系系統及其他分散式架構。這在兩個層面上帶來挑戰：一是如何設計此類複雜系統，二是如何有效運行與管理這些系統。
 
@@ -79,7 +79,7 @@ Ultimately, these capabilities could transform how space missions are conceived 
 
 ---
 
-## 🗓 活動流程｜Schedule
+## 活動流程｜Schedule
 
 | Time        | Activity                     | Speaker                | Affiliation                                                        |
 | ----------- | ---------------------------- | ---------------------- | ------------------------------------------------------------------ |
@@ -92,7 +92,7 @@ The event includes a two-hour seminar followed by a 30-minute discussion and net
 
 ---
 
-## 👨‍🏫 講者簡介｜Speaker Bio
+## 講者簡介｜Speaker Bio
 
 **Dr. Daniel Selva** 現任美國德州農工大學（Texas A&M University）航太工程系副教授，並主持 Systems Engineering, Autonomy, and Knowledge representation（SEAK）Lab。他的研究聚焦於複雜系統設計與運行中的演算法決策制定與決策支援系統，並特別著重於太空系統相關應用。
 
@@ -108,24 +108,24 @@ Dr. Selva has co-authored over 100 peer-reviewed publications and received multi
 
 ---
 
-## 📩 報名與聯絡｜Registration & Contact
+## 報名與聯絡｜Registration & Contact
 
 國立臺北科技大學太空系統工程研究所誠摯歡迎對航太科技、太空系統、人工智慧、自主系統與地球觀測任務有興趣的師生及產業界夥伴踴躍參加，共同學習與交流。
 
 We warmly welcome students, faculty members, and professionals interested in aerospace technology, space systems, artificial intelligence, autonomous systems, and Earth observation missions to join this engaging and informative event.
 
-🔗 **報名連結 Registration Link**：  
+**報名連結 Registration Link**：  
 [https://forms.gle/6RwEvhxJxgewCP7W6](https://forms.gle/6RwEvhxJxgewCP7W6)
 
-📅 **加入 Google Calendar｜Add to Google Calendar**：  
+**加入 Google Calendar｜Add to Google Calendar**：  
 [https://tinyurl.com/3dja5uek](https://tinyurl.com/3dja5uek)
 
-👉 **本活動免費參加，名額有限；若座位額滿，將提前截止報名。**  
-👉 **This event is free of charge, with limited seats available. Registration will close early once all seats are fully booked.**
+**本活動免費參加，名額有限；若座位額滿，將提前截止報名。**  
+**This event is free of charge, with limited seats available. Registration will close early once all seats are fully booked.**
 
-⏰ **報名截止 Registration Deadline**：2026 年 7 月 27 日 23:59
+**報名截止 Registration Deadline**：2026 年 7 月 27 日 23:59
 
-📧 **聯絡人 Contact**：裴重恩助理教授 Assistant Professor Trong-An Bui  
+**聯絡人 Contact**：裴重恩助理教授 Assistant Professor Trong-An Bui  
 Email: [trongan93@ntut.edu.tw](mailto:trongan93@ntut.edu.tw)
 
 ---

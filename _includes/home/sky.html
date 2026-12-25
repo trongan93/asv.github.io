@@ -1,0 +1,21 @@
+{%- comment -%} Names, lines and handles over the sky of the opening. home.js lays them over the picture as long as the live scene is there. {%- endcomment -%}
+{%- assign port = "/assets/img/figures/find-ships/taichung-" | relative_url %}
+<template id="sky"><div class="sky" data-nodrag>
+<svg class="sky-lines" aria-hidden="true"><path class="line"/><path class="beam"/><path class="flow"/><path class="edge"/></svg>
+<p class="sky-name" data-part="optical.bay.fpga"><span lang="zh-Hant">機載電腦</span> <span lang="en">On-board computer</span></p>
+<p class="sky-name" data-part="optical.bay.memory"><span lang="zh-Hant">記憶體</span> <span lang="en">Memory</span></p>
+<p class="sky-name sky-name--craft"></p>
+<p class="border-name" data-side="left"><span lang="zh-Hant">光學</span> <span lang="en">Optical</span></p>
+<p class="border-name" data-side="right"><span lang="zh-Hant">雷達</span> <span lang="en">Radar</span></p>
+<button class="border-grip" type="button" tabindex="-1" aria-hidden="true"><svg class="icon" viewBox="0 0 20 20"><path d="M7 5.5 2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg></button>
+<button class="port" type="button" aria-expanded="false" aria-controls="port-inset" aria-label="臺中港外 Approach to the port of Taichung"></button>
+<figure class="inset" id="port-inset" hidden>
+<div class="inset-pic"><img src="{{ port }}radar.webp" data-in="radar" width="1200" height="800" alt="臺中港外，雷達影像 Approach to the port of Taichung, radar" loading="lazy"><img src="{{ port }}optical.webp" data-in="optical" width="1200" height="800" alt="臺中港外，光學影像 Approach to the port of Taichung, optical" loading="lazy" hidden><button type="button" data-close aria-label="關閉 Close">{% include icon.html icon="xmark" %}</button></div>
+<figcaption>
+<p data-in="radar"><span lang="zh-Hant">臺中港外，雷達影像。海面上的亮點多半是船，未經查證。Sentinel-1，2026 年 10 月 11 日 05:52。</span> <span lang="en">Approach to the port of Taichung, radar. The bright points on the sea are most likely ships; none has been verified. Sentinel-1, 11 October 2026, 05:52 Taiwan time.</span></p>
+<p data-in="optical" hidden><span lang="zh-Hant">臺中港外，光學影像，攝於雷達影像約 5 小時後。Sentinel-2，2026 年 10 月 11 日 10:41。</span> <span lang="en">Approach to the port of Taichung, optical, about 5 hours after the radar. Sentinel-2, 11 October 2026, 10:41 Taiwan time.</span></p>
+</figcaption>
+</figure>
+<p class="sky-name sky-name--place"><span lang="zh-Hant">臺北</span> <span lang="en">Taipei</span></p>
+<p class="link-read"><span data-up><span class="link-row"><span lang="zh-Hant">距離</span> <span lang="en">Range</span> <b data-out="range"></b></span> <span class="link-row"><span lang="zh-Hant">仰角</span> <span lang="en">Elevation</span> <b data-out="el"></b></span></span><span data-down hidden><span class="link-row" lang="zh-Hant">在臺北的地平線下</span> <span class="link-row" lang="en">Below the horizon of Taipei</span></span> <span class="link-row link-note"><span lang="zh-Hant">示意</span> <span lang="en">Illustration</span></span></p>
+</div></template>

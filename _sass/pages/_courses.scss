@@ -1,0 +1,182 @@
+// Page of the courses: every rule starts with [data-page="courses"].
+// Below that the drawings (.machine, _includes/course-drawing.html), which stand on the course pages too.
+
+[data-page="courses"] {
+  // ---- opening: the Moon, low; the player comes up into it
+  --top: clamp(272px, 31vh, 350px); --rise: 260px;      // where the player begins; how much of the picture it covers
+  .opening { min-height: calc(var(--top) + var(--rise)); padding-top: calc(var(--head-top) + 10px); }
+  .opening > .stage::after { background: linear-gradient(transparent 60%, var(--bg) 84%); }      // clear before the texts beside the player begin
+  .stage-tools { bottom: auto; top: calc(var(--top) + 22px); }
+  .opening-in { align-content: start; align-items: end; }
+  .display { font-size: clamp(40px, 5vw, 72px); }
+
+  // these boxes lie over the picture: what is empty in them lets the hand through to the Moon and its buttons
+  .lectures { position: relative; z-index: 1; margin-top: calc(-1 * var(--rise)); &, .lecture-set { pointer-events: none; } .lecture-set > * { pointer-events: auto; } }
+  .lecture-set { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .lecture-set + .lecture-set { margin-top: calc(var(--band) * .7); }
+  .player { grid-column: span 8; position: relative; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--p1); box-shadow: 0 0 0 1px var(--hl2), 0 40px 80px -40px rgba(0, 0, 0, .8); iframe, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } img { transform: scale(1.01); } }
+  .player-start { position: absolute; inset: 0; display: grid; place-items: center; color: #101418; img { transition: transform var(--scene) var(--ease); } &:hover { .player-play { background: #101418; color: #fff; } }
+    // the ring above the picture, on a dark line, as the picture may be white
+    &:focus-visible { outline: none; &::after { content: ""; position: absolute; z-index: 2; inset: 6px; border-radius: 1px; outline: 2px solid var(--ac); box-shadow: 0 0 0 4px var(--bg); } } }
+  .player-play { position: relative; z-index: 1; width: 76px; height: 76px; border-radius: 50%; background: rgba(255, 255, 255, .9); transition: background-color var(--fast), color var(--fast); svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; } }
+  .player:not(:has(img)) .player-start { color: var(--ink); }
+
+  .lecture-text { grid-column: span 4; align-self: end; display: grid; justify-items: start; gap: 12px; font-size: var(--t-second); line-height: 1.75; color: var(--mid); }
+  .lecture-kicker { font-size: var(--t-small); font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--mid); }
+  .lecture-title { margin-bottom: 4px; font-size: clamp(22px, 1.9vw, 27px); color: var(--ink); a { transition: color var(--fast); } a:hover { color: var(--ac); } > a > [lang] { display: block; } [lang="en"] { margin-top: 6px; font-size: var(--t-second); line-height: 1.45; color: var(--mid); } }
+  .lecture-by [lang="en"] { line-height: 1.6; }
+
+  // ---- the lectures on one ruler: a lecture is as wide as it is long, a tick is ten minutes
+  .lecture-scale {
+    grid-column: 1 / -1; position: relative; display: flex; margin-top: 24px; font-size: var(--t-small); line-height: 1.3; font-variant-numeric: tabular-nums;
+    li { flex: var(--m) 1 0; min-width: 0; margin: 0; position: relative; }
+    li::before { content: ""; position: absolute; inset: 0 0 auto; height: 7px; background: repeating-linear-gradient(90deg, var(--low) 0 1px, transparent 1px calc(100% / var(--m) * 10)); opacity: .8; }
+    li::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 18px; background: var(--ink); }
+    &::after { content: ""; position: absolute; right: 0; top: 0; width: 1px; height: 18px; background: var(--ink); }
+    a { display: flex; flex-wrap: wrap; gap: 2px 10px; height: 100%; padding: 25px 12px 4px 0; color: var(--ink); transition: color var(--fast); cursor: pointer; }
+    .lecture-length { color: var(--mid); transition: color var(--fast); }
+    // where it plays, and where a click would start
+    .lecture-now, .lecture-aim { position: absolute; left: 0; top: 0; z-index: 1; width: 0; pointer-events: none; }
+    .lecture-now::before { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 18px; background: var(--ac); }
+    .lecture-now::after { content: ""; position: absolute; left: -5px; top: -1px; border: 5px solid transparent; border-top: 6px solid var(--ac); }
+    .lecture-aim { opacity: 0; transition: opacity var(--fast); &::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 18px; background: var(--ac); } &::after { content: attr(data-time); position: absolute; left: 0; bottom: 5px; padding: 5px 8px; border-radius: 2px; background: var(--ink); color: var(--bg); font-size: var(--t-note); line-height: 1.2; transform: translateX(-50%); } }
+    &[data-aim] .lecture-aim { opacity: 1; }
+    a:hover, a:hover .lecture-length, a[aria-current], a[aria-current] .lecture-length { color: var(--ac); }
+  }
+
+  // ---- all courses: two large cards, then three in a row; what is left over shares the last rows
+  .band { padding-top: clamp(56px, 7.2vh, 88px); }
+  main > .band:last-child { padding-bottom: 0; }
+  .course-note { font-size: var(--t-second); line-height: 1.7; [lang|="zh"] { color: color-mix(in srgb, var(--ink) 80%, var(--mid)); } }
+  .course-credit { font-size: var(--t-small); line-height: 1.6; color: var(--mid); }
+  .search-info { min-height: 0; &:has([role="status"]:not(:empty)) { min-height: 48px; } }
+  .course-cards {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gap);
+    > * { grid-column: span 4; margin-bottom: var(--gap); }
+    > :nth-child(1) { grid-column: span 7; }
+    > :nth-child(2) { grid-column: span 5; }
+    &:has(> :last-child:nth-child(3n + 6)) > :nth-last-child(-n + 4), &:has(> :last-child:nth-child(3n + 7)) > :nth-last-child(-n + 2) { grid-column: span 6; }
+    &:has([data-item][hidden]) > * { grid-column: span 6; }
+  }
+  .course-card {
+    position: relative; grid-row: span 2; display: grid; grid-template-rows: subgrid; gap: 0; min-width: 0; border-radius: var(--r); background: linear-gradient(180deg, var(--p2), var(--p1)); box-shadow: 0 0 0 1px var(--hl), inset 0 1px 0 var(--edge), var(--drop); transition: box-shadow var(--fast);
+    &:has(> [data-item][hidden]) { display: none; }
+    &:has(h3 a:hover) { box-shadow: 0 0 0 1px var(--hl2), inset 0 1px 0 var(--edge), var(--drop); }
+    .machine { border-radius: var(--r) var(--r) 0 0; box-shadow: none; border-bottom: 1px solid var(--hl); }
+    .machine-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  .course-pic { position: relative; min-height: 240px; overflow: hidden; border-radius: var(--r) var(--r) 0 0; img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } }
+  .course-card-text { display: grid; justify-items: start; align-content: start; gap: 10px; padding: 20px 22px 22px; font-size: var(--t-second); line-height: 1.7; color: var(--mid); }
+  .course-card h3 { font-size: clamp(19px, 1.5vw, 22px); color: var(--ink); a { transition: color var(--fast); } a:hover { color: var(--ac); } a > [lang] { display: block; } [lang|="zh"] { font-weight: 400; letter-spacing: 0; } [lang="en"] { margin-top: 5px; font-size: var(--t-small); line-height: 1.45; color: var(--mid); } }
+  // a course without a picture: an empty sheet with a ruler, and its name in large type
+  .course-card--words { background: repeating-linear-gradient(90deg, var(--hl2) 0 1px, transparent 1px 10px) 22px 0 / calc(100% - 44px) 5px no-repeat, repeating-linear-gradient(90deg, var(--low) 0 1px, transparent 1px 100px) 22px 0 / calc(100% - 44px) 12px no-repeat, linear-gradient(180deg, var(--p2), var(--p1)); }
+  .course-card--words .course-card-text { grid-row: span 2; align-content: end; padding-top: 72px; h3 { font-size: clamp(24px, 2.4vw, 34px); [lang|="zh"] { font-weight: 300; } [lang="en"] { font-size: var(--t-row); } } }
+
+  // less room: the tools stand on the sky above the player; the words beside it begin on the Moon and get ground of their own
+  @media (min-width: 1001px) and (max-width: 1400px) { .lecture-text { --ground: 50%; position: relative; &::before { content: ""; position: absolute; z-index: -1; inset: -16px calc(-1 * var(--gutter)) 0 calc(-1 * var(--gap)); background: linear-gradient(transparent, color-mix(in srgb, var(--bg) var(--ground), transparent) 20px); } } }
+  @media (max-width: 1240px) { .stage-tools { top: auto; bottom: calc(var(--rise) + 14px); } .lecture-text { --ground: 88%; } }
+  @media (max-width: 1000px) {
+    .lecture-scale a { flex-flow: column; }
+    .player { grid-column: 1 / -1; }
+    .lecture-text { grid-column: 1 / -1; margin-top: 28px; }
+    .course-cards > *, .course-cards > :nth-child(n) { grid-column: span 6; }
+    .course-cards > :first-child, .course-cards > :last-child:nth-child(even) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 700px) {
+    --top: 340px; --rise: 170px;
+    .player-start { padding-top: 5%; }
+    .player-play { width: 58px; height: 58px; }
+    .course-cards > :nth-child(n) { grid-column: 1 / -1; }
+    .lecture-scale {
+      flex-direction: column; margin-top: 26px;
+      li { flex: none; }
+      li::before { right: auto; width: calc(var(--m) / var(--longest) * 100%); }
+      &::after { content: none; }
+      .lecture-aim { display: none; }
+      a { flex-flow: row; justify-content: space-between; min-height: 52px; align-items: center; padding: 14px 0 2px; }
+    }
+  }
+}
+
+// a drawing brings its own panel
+.course-drawing:has(> .machine) { padding: 0; background: none; box-shadow: none; }
+
+// ---- the drawings. Lines are 1.25 px at every size; ink for what there is, the accent for what a hand moves and what follows from it
+.machine {
+  --pad: 22px;
+  position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r); background: var(--p1); box-shadow: 0 0 0 1px var(--hl2), inset 0 1px 0 var(--edge); color: var(--ink);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.machine-area { flex: 1; display: grid; align-content: center; gap: 18px; padding: var(--pad) var(--pad) 14px; }
+.machine-draw {
+  position: relative; width: 100%; aspect-ratio: var(--w) / var(--h);
+  svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round;
+    * { vector-effect: non-scaling-stroke; }
+    .quiet { stroke: color-mix(in srgb, var(--ink) 36%, transparent); }
+    .thin { stroke: color-mix(in srgb, var(--ink) 18%, transparent); }
+    .dash { stroke-dasharray: 3 4; }
+    .ac { stroke: var(--ac); }
+    .ac-fill { stroke: none; fill: var(--ac); }
+    .ray { stroke: color-mix(in srgb, var(--ac) 46%, transparent); stroke-width: 1; }
+    .pane { fill: color-mix(in srgb, var(--ac) 12%, transparent); }
+    .solid { fill: var(--p1); }
+    .glass { fill: color-mix(in srgb, var(--ac) 12%, var(--p1)); }
+    .node { fill: var(--p1); }
+    .dot { stroke: none; fill: var(--ink); }
+    .cell { stroke: none; }
+    .bar { stroke-width: 2; }
+    .job { fill: color-mix(in srgb, var(--ink) 7%, var(--p1)); stroke: color-mix(in srgb, var(--ink) 62%, transparent); }
+    .is-taken { fill: color-mix(in srgb, var(--ac) 20%, var(--p1)); stroke: var(--ac); }
+    .is-late { fill: color-mix(in srgb, var(--warn) 16%, var(--p1)); stroke: var(--warn); }
+    .trace { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-dasharray: 2 5; &.is-good { stroke: color-mix(in srgb, var(--ac) 80%, transparent); stroke-dasharray: none; } &.is-on { stroke-width: 2; } }
+    .is-good { stroke: var(--ac); } .is-bad { stroke: var(--warn); } .is-on { fill: color-mix(in srgb, var(--ink) 22%, var(--p1)); }
+    .mark { stroke: var(--ac); &.bad { stroke: var(--warn); } }
+  }
+}
+.pixels { position: absolute; }
+.word {
+  position: absolute; z-index: 1; font-size: var(--t-note); line-height: 1.25; white-space: nowrap; pointer-events: none; transform: translate(var(--tx, 0), var(--ty, 0));
+  [lang="en"] { color: var(--mid); } b { font-weight: 450; font-variant-numeric: tabular-nums; }
+  &.num { font-variant-numeric: tabular-nums; }
+}
+.word--mid { --ty: -50%; } .word--low { --ty: -100%; } .word--end { --tx: -100%; text-align: right; } .word--centre { --tx: -50%; }
+.word--pile [lang="en"] { display: block; }
+.step b { display: block; margin-top: 3px; color: var(--ink); } .step[data-on] [lang="en"] { color: var(--ink); } .step[data-bad] b { color: var(--warn); }
+.ac-word { color: var(--ac); }
+.on-sheet { padding-inline: 5px; background: var(--p1); }
+.answer { color: var(--mid); &[data-on] { color: var(--ink); b { color: var(--ac); } } }
+
+.grip { position: absolute; z-index: 2; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); cursor: grab; touch-action: none; &[data-axis="x"] { cursor: ew-resize; touch-action: pan-y; } &[data-held] { cursor: grabbing; } &:focus-visible { outline-offset: -4px; } }
+.vee-step { position: absolute; left: 0; width: 100%; &:focus-visible { outline-offset: 0; } }
+
+.machine-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px 18px; min-height: 52px; padding: 4px var(--pad); border-top: 1px solid var(--hl); font-size: var(--t-small); line-height: 1.35; color: var(--ink); [lang="en"] { color: var(--mid); } b { font-weight: 450; font-variant-numeric: tabular-nums; } }
+.machine-hint { color: var(--mid); }
+.machine-out { white-space: nowrap; &[data-bad] b { color: var(--warn); } }
+.machine-range { flex: 1; display: flex; align-items: center; gap: 14px; white-space: nowrap; .range { flex: 1; min-width: 70px; margin: 6px 0 -4px; } b { display: inline-block; min-width: 2.2em; } }
+.machine-act { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; white-space: nowrap; transition: color var(--fast); &:hover, &:hover [lang="en"] { color: var(--ac); } }
+.machine-tools { position: absolute; z-index: 3; inset: -10px 0 auto; display: flex; justify-content: space-between; font-size: var(--t-note); pointer-events: none; > * { pointer-events: auto; } [lang="en"] { color: var(--mid); } }
+.machine-switch i { position: relative; width: 26px; height: 14px; border-radius: 7px; box-shadow: inset 0 0 0 1.25px var(--low); transition: box-shadow var(--fast); &::after { content: ""; position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--low); transition: transform var(--fast), background-color var(--fast); } }
+.machine-switch[aria-checked="true"] i { box-shadow: inset 0 0 0 1.25px var(--ac); &::after { transform: translateX(12px); background: var(--ac); } }
+
+.kernels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kernel { display: flex; align-items: center; gap: 12px; padding: 7px; border-radius: 2px; color: var(--mid); transition: color var(--fast), box-shadow var(--fast); box-shadow: inset 0 0 0 1px var(--hl); &:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--hl2); } &[aria-pressed="true"], &[data-on] { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ac); } }
+.kernel-grid { display: grid; grid-template-columns: repeat(3, 19px); grid-auto-rows: 17px; font-size: var(--t-note); line-height: 17px; text-align: center; font-variant-numeric: tabular-nums; i { font-style: normal; } }
+.kernel-name { font-size: var(--t-small); line-height: 1.35; white-space: nowrap; [lang="en"] { display: block; } }
+
+.machine-note { padding: 12px var(--pad) 16px; border-top: 1px solid var(--hl); font-size: var(--t-small); line-height: 1.6; color: var(--mid); user-select: text; -webkit-user-select: text; p + p { margin-top: 4px; } }
+// the first state, before the script: two drawings have a taller shape for a narrow box (widths as in their scripts), a third shows its lines only
+.machine-draw--narrow { display: none; }
+@container fig (max-width: 519px) { .machine--network .machine-draw:has(+ .machine-draw--narrow) { display: none; } .machine--network .machine-draw--narrow { display: block; } }
+@container fig (max-width: 359px) { .machine--schedule .machine-draw:has(+ .machine-draw--narrow) { display: none; } .machine--schedule .machine-draw--narrow { display: block; } }
+@container fig (max-width: 420px) { .machine--kernel:not([data-live]) .machine-draw .word { display: none; } }
+// words keep their size while the drawing shrinks: the longest name at the right end stays clear of the border
+@container fig (min-width: 520px) and (max-width: 700px) { .machine--network .machine-draw { width: 96%; } }
+@container fig (max-width: 360px) { .machine--vee .machine-draw { width: 94%; } }
+@container fig (max-width: 380px) {
+  .machine-hint [lang="en"], .machine-out [lang="en"] { display: block; }
+  .machine--schedule .machine-out [lang="en"], .machine--kernel .machine-out [lang="en"] { display: inline; } }
+// three filters side by side: the name under the matrix
+@container fig (max-width: 480px) { .kernel { flex-direction: column; gap: 5px; padding: 8px 4px; text-align: center; } }
+[data-dark="false"] [data-page="courses"] .opening > .stage::after { background: linear-gradient(transparent 56%, var(--bg) 84%); }
+[data-dark="false"] [data-page="courses"] .player { box-shadow: 0 0 0 1px var(--hl2), 0 34px 60px -44px rgba(16, 24, 34, .55); }

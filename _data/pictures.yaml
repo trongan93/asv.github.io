@@ -1,0 +1,162 @@
+# Written by _tools/pictures.py: size of each picture and the widths of its small copies in assets/img/w/
+"/images/RoIDE.jpeg": { w: 1600, h: 1314, sizes: [640, 1320] }
+"/images/apple-touch-icon.png": { w: 180, h: 180, sizes: [] }
+"/images/bio_trong_an_bui.jpg": { w: 800, h: 800, sizes: [640] }
+"/images/blogs/2025-02-24-ntut-ee-lab414-1.jpg": { w: 1280, h: 802, sizes: [640, 1280] }
+"/images/blogs/2025-02-24-ntut-ee-lab414-2.jpg": { w: 1280, h: 831, sizes: [640, 1280] }
+"/images/blogs/2025-02-24-ntut-ee-lab414-3.jpg": { w: 1280, h: 831, sizes: [640, 1280] }
+"/images/blogs/2025-02-24-ntut-ee-lab414-4.jpg": { w: 1280, h: 831, sizes: [640, 1280] }
+"/images/blogs/2025-12-01-tamu-visit-1.jpg": { w: 1024, h: 768, sizes: [640] }
+"/images/blogs/2025-12-01-tamu-visit-2.jpg": { w: 800, h: 600, sizes: [640] }
+"/images/blogs/2025-12-01-tamu-visit-3.jpg": { w: 1024, h: 768, sizes: [640] }
+"/images/blogs/2025-12-01-tamu-visit-4.jpg": { w: 1024, h: 768, sizes: [640] }
+"/images/blogs/2025-12-01-tamu-visit-5.jpg": { w: 768, h: 1024, sizes: [640] }
+"/images/blogs/2026-05-27-esa-nasa-aifm-workshop-1.jpg": { w: 800, h: 345, sizes: [640] }
+"/images/blogs/2026-05-27-esa-nasa-aifm-workshop-2.jpg": { w: 800, h: 600, sizes: [640] }
+"/images/blogs/2026-05-27-esa-nasa-aifm-workshop-3.jpg": { w: 800, h: 600, sizes: [640] }
+"/images/blogs/2026-05-27-esa-nasa-aifm-workshop-4.jpg": { w: 800, h: 450, sizes: [640] }
+"/images/blogs/2026-05-27-esa-nasa-aifm-workshop-5.jpg": { w: 800, h: 580, sizes: [640] }
+"/images/blogs/2026-07-29-iase-selva-autonomous-satellites-2.jpg": { w: 1131, h: 1600, sizes: [640] }
+"/images/blogs/2026-09-08-metroaerospace-ngram-mose-banner.jpg": { w: 1800, h: 346, sizes: [640, 1320, 1800] }
+"/images/blogs/2026-09-08-metroaerospace-ngram-mose-poster.jpg": { w: 1800, h: 2544, sizes: [640, 1320] }
+"/images/blogs/2026-09-30-new-semester-team-1.jpg": { w: 1477, h: 1108, sizes: [640, 1320, 1477] }
+"/images/blogs/2026-09-30-new-semester-team-2.jpg": { w: 1108, h: 1477, sizes: [640, 1108] }
+"/images/blogs/2026-10-05-tamu-visit-2026-aero-faculty.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-10-05-tamu-visit-2026-kyle-field.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg": { w: 1280, h: 720, sizes: [640] }
+"/images/blogs/2026-11-12-tasti-2026-announcement.jpg": { w: 800, h: 1000, sizes: [640, 800] }
+"/images/blogs/2026-11-12-tasti-2026-group.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-12-tasti-2026-poster-discussion-1.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-12-tasti-2026-poster-discussion-2.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-12-tasti-2026-tasa-pavilion.jpg": { w: 1707, h: 1280, sizes: [640, 1320] }
+"/images/blogs/2026-11-12-tasti-2026-tien-yu-chang-qa.jpg": { w: 1707, h: 1280, sizes: [640, 1320, 1707] }
+"/images/blogs/2026-11-12-tasti-2026-tien-yu-chang-talk.jpg": { w: 1200, h: 1600, sizes: [640] }
+"/images/blogs/2026-11-17-aggies-in-taipei-poster.png": { w: 2160, h: 2700, sizes: [640, 1320, 2160] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-airport-waiting.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-airport.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-anping.jpg": { w: 1200, h: 1600, sizes: [640] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-campus.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-class-guide.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-class-lecture-2.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-class-lecture.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-class-room.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-class-team.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-exchange-group.jpg": { w: 1600, h: 1200, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-exchange-ntut-talk.jpg": { w: 1600, h: 1200, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-exchange-pizza.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-exchange-priyank-talk.jpg": { w: 1600, h: 1200, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-exchange-tamu-talk.jpg": { w: 1600, h: 1200, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-exchange-tanay-talk.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-expo-booths.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-expo-floor.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-farewell-hugs.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-farewell-party.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-farewell-van.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-farewell.jpg": { w: 1108, h: 1477, sizes: [640] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-first-meal.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ground-station-2.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ground-station.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-gs-control-console.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-gs-control-group.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-gs-control-map.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-hsr.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-lab-office.jpg": { w: 1600, h: 1200, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-lab-tour.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-group.jpg": { w: 640, h: 480, sizes: [] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-group.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-intro.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-lin-spaceweather.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-pizza-2.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-pizza.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-sat-ops.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-ncu-talk.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-night-market.jpg": { w: 1200, h: 1600, sizes: [640] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-pizza-chat.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-sicao-boat.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-sicao-mangrove.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-tainan-dinner.jpg": { w: 1600, h: 1200, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-tasa-lunch.jpg": { w: 1108, h: 1477, sizes: [640] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-tasa.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-tasti-david-oral.jpg": { w: 1200, h: 1600, sizes: [640, 1200] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-tasti-david-poster.jpg": { w: 1200, h: 1600, sizes: [640] }
+"/images/blogs/2026-11-17-aggies-in-taiwan-temple.jpg": { w: 2000, h: 1500, sizes: [640, 1320] }
+"/images/blogs/2026-11-27-iceeis-2026-foyer-discussion.jpg": { w: 1600, h: 900, sizes: [640, 1320] }
+"/images/blogs/2026-11-27-iceeis-2026-gala-dinner.jpg": { w: 1125, h: 1500, sizes: [640] }
+"/images/blogs/2026-11-27-iceeis-2026-gala-group.jpg": { w: 1600, h: 1066, sizes: [640, 1320] }
+"/images/blogs/2026-11-27-iceeis-2026-networking.jpg": { w: 1600, h: 1066, sizes: [640, 1320] }
+"/images/blogs/2026-11-27-iceeis-2026-opening-ceremony.jpg": { w: 1600, h: 1066, sizes: [640, 1320] }
+"/images/blogs/2026-11-27-iceeis-2026-registration-foyer.jpg": { w: 1600, h: 1069, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-11-27-iceeis-2026-session-chairs.jpg": { w: 1600, h: 1200, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-11-27-iceeis-2026-talk.jpg": { w: 1600, h: 1200, sizes: [640, 1320, 1600] }
+"/images/blogs/2026-12-05-tsu-2026-booth-poster.jpg": { w: 2000, h: 1333, sizes: [640, 1320, 2000] }
+"/images/blogs/2026-12-05-tsu-2026-booth-visitors.jpg": { w: 2000, h: 1333, sizes: [640, 1320, 2000] }
+"/images/blogs/2026-12-05-tsu-2026-booth.jpg": { w: 1119, h: 1492, sizes: [640, 1119] }
+"/images/blogs/2026-12-05-tsu-2026-lab-card.jpg": { w: 940, h: 788, sizes: [640, 940] }
+"/images/blogs/2026-12-05-tsu-2026-poster.jpg": { w: 940, h: 788, sizes: [640, 940] }
+"/images/blogs/2026-12-05-tsu-2026-short-talk-2.jpg": { w: 2000, h: 1333, sizes: [640, 1320, 2000] }
+"/images/blogs/2026-12-05-tsu-2026-short-talk-3.jpg": { w: 2000, h: 1333, sizes: [640, 1320, 2000] }
+"/images/blogs/2026-12-05-tsu-2026-short-talk.jpg": { w: 2000, h: 1333, sizes: [640, 1320, 2000] }
+"/images/blogs/2026-12-06-gtsd-2026-architecture.jpg": { w: 1800, h: 680, sizes: [640, 1320, 1800] }
+"/images/blogs/2026-12-06-gtsd-2026-detection-results.jpg": { w: 1600, h: 592, sizes: [640, 1320] }
+"/images/blogs/2026-12-06-gtsd-2026-uav-cover.jpg": { w: 1280, h: 720, sizes: [640, 1280] }
+"/images/blogs/2026-12-06-gtsd-2026-uav-prototype.jpg": { w: 1082, h: 524, sizes: [640] }
+"/images/blogs/DSC07080_compressed.jpg": { w: 1600, h: 1067, sizes: [640, 1320] }
+"/images/blogs/b5g-logo.png": { w: 420, h: 328, sizes: [] }
+"/images/blogs/moe-logo.png": { w: 316, h: 316, sizes: [] }
+"/images/blogs/now-hiring.jpg": { w: 921, h: 921, sizes: [640] }
+"/images/blogs/nstc-short-logo.png": { w: 1118, h: 968, sizes: [640] }
+"/images/blogs/ntut-iase-logo.png": { w: 289, h: 289, sizes: [] }
+"/images/blogs/poster-openworkshop-ntut-2.jpg": { w: 1131, h: 1600, sizes: [640] }
+"/images/blogs/poster-openworkshop-ntut.jpg": { w: 1131, h: 1600, sizes: [640] }
+"/images/blogs/tacc-logo.jpg": { w: 743, h: 265, sizes: [] }
+"/images/blogs/taipeitech-logo.jpg": { w: 1600, h: 1076, sizes: [640, 1320] }
+"/images/blogs/taiwantech-logo.png": { w: 888, h: 313, sizes: [640] }
+"/images/blogs/tam-logo.jpg": { w: 540, h: 122, sizes: [] }
+"/images/blogs/tamus-logo.png": { w: 360, h: 360, sizes: [] }
+"/images/blogs/uaat-logo.png": { w: 678, h: 294, sizes: [] }
+"/images/icon-lab.png": { w: 256, h: 256, sizes: [] }
+"/images/lab-research.webp": { w: 1200, h: 800, sizes: [640] }
+"/images/lab-team.webp": { w: 1200, h: 800, sizes: [640] }
+"/images/logo.png": { w: 500, h: 200, sizes: [] }
+"/images/members/CHIH-HUNG_CHUANG.jpg": { w: 725, h: 900, sizes: [] }
+"/images/members/Fang-Hao_Hsu.jpg": { w: 552, h: 688, sizes: [] }
+"/images/members/HSI-KAI_WANG.jpg": { w: 250, h: 346, sizes: [] }
+"/images/members/LE-EN_CHEN.jpg": { w: 680, h: 900, sizes: [] }
+"/images/members/Ming-Chieh_Chang.jpg": { w: 769, h: 900, sizes: [640] }
+"/images/members/SHENG-WEI_LU.jpg": { w: 670, h: 900, sizes: [] }
+"/images/members/SHU-HUNG_CHOU.jpg": { w: 484, h: 602, sizes: [] }
+"/images/members/TIEN-YU_CHANG.jpg": { w: 600, h: 900, sizes: [] }
+"/images/members/Wei-Ming_Chen.png": { w: 402, h: 481, sizes: [] }
+"/images/members/YUNG-CHUN_HSU.jpg": { w: 700, h: 900, sizes: [] }
+"/images/members/Yun-Hsuan_Huang.png": { w: 155, h: 181, sizes: [] }
+"/images/members/tai-ho.jpg": { w: 900, h: 900, sizes: [640] }
+"/images/members/thanh-thoai_le.jpg": { w: 900, h: 900, sizes: [640] }
+"/images/papers/doi_10.1109_GCCE.2018.8574800.png": { w: 549, h: 460, sizes: [] }
+"/images/papers/doi_10.1109_ICCE-TW46550.2019.8991751.png": { w: 922, h: 325, sizes: [640] }
+"/images/papers/doi_10.1109_ICSSE.2017.8030845.png": { w: 620, h: 618, sizes: [] }
+"/images/papers/doi_10.1109_ICSSE.2019.8823128.png": { w: 541, h: 487, sizes: [541] }
+"/images/papers/doi_10.1109_JSTARS.2023.3328118.png": { w: 911, h: 568, sizes: [640] }
+"/images/papers/doi_10.1109_JSTARS.2024.3357093.png": { w: 627, h: 512, sizes: [] }
+"/images/papers/doi_10_1109_ESTREAM61684_2024_10542578.gif": { w: 820, h: 475, sizes: [640, 820] }
+"/images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.jpg": { w: 1100, h: 416, sizes: [640] }
+"/images/papers/icce-tw-2025-1.png": { w: 1052, h: 363, sizes: [640, 1052] }
+"/images/papers/icce-tw-2025-2.png": { w: 1054, h: 700, sizes: [640] }
+"/images/papers/metroaerospace-2026-ngram-mose.jpg": { w: 1212, h: 372, sizes: [640] }
+"/images/projects/1-main-flowchart.png": { w: 1392, h: 1038, sizes: [640] }
+"/images/projects/2-AFFM-flowchart.png": { w: 1600, h: 911, sizes: [640, 1320] }
+"/images/projects/6-reconstruction-flowchart.png": { w: 1600, h: 421, sizes: [640, 1320] }
+"/images/projects/Result-water.png": { w: 1600, h: 1035, sizes: [640, 1320, 1600] }
+"/images/projects/Results-100.png": { w: 1600, h: 1021, sizes: [640, 1320, 1600] }
+"/images/projects/Results-50.png": { w: 1600, h: 1023, sizes: [640, 1320, 1600] }
+"/images/projects/SAR_Optical_reg.png": { w: 1600, h: 1250, sizes: [640, 1320, 1600] }
+"/images/projects/data-cloud-mask.png": { w: 1508, h: 1600, sizes: [640, 1320, 1508] }
+"/images/projects/edge-computing-platform.jpg": { w: 1600, h: 576, sizes: [640, 1320] }
+"/images/projects/edge-perform.png": { w: 844, h: 273, sizes: [640] }
+"/images/projects/nstc-2024.png": { w: 508, h: 265, sizes: [] }
+"/images/projects/proposed-tracking.png": { w: 390, h: 161, sizes: [] }
+"/images/projects/s12-footprints.png": { w: 1189, h: 952, sizes: [640] }
+"/images/projects/uaat-tamus.png": { w: 1193, h: 673, sizes: [640] }
+"/images/projects/uav-ground-station-architecture.png": { w: 1600, h: 1412, sizes: [640, 1320] }
+"/images/projects/uav-hardware-setup.png": { w: 1082, h: 524, sizes: [640, 1082] }
+"/images/projects/yolo-tracking.png": { w: 394, h: 161, sizes: [] }
+"/images/share.jpg": { w: 1200, h: 630, sizes: [640] }

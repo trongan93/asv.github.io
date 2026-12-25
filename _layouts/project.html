@@ -1,21 +1,59 @@
 ---
 layout: default
+bands: true
 ---
-
-<article>
-  <h1>{{ page.title }}</h1>
-
-  <p><strong>Date:</strong> {{ page.date | date: "%B %d, %Y" }}</p>
-
-  {% if page.image %}
-    <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" style="max-width: 100%; height: auto;">
-  {% endif %}
-
-  <p><strong>Tags:</strong> {{ page.tags | join: ", " }}</p>
-
-  <p>{{ page.description }}</p>
-
-  <div>
-    {{ content }}
+{%- comment -%}
+  A project write-up. Front matter: title, subtitle, description, image, tags, date; mat: true gives a figure without a margin white room.
+  The facts beside the text come from the grant in _data/grants.yaml whose `page:` is this page.
+{%- endcomment -%}
+{%- assign body = content | article: page.title -%}
+{%- assign list = body | headings -%}
+{%- assign grant = site.data.grants | where: "page", page.url | first -%}
+<article class="article article--project{% if page.mat %} article--mat{% endif %}">
+  <header class="article-head">
+    <div class="wrap article-top">
+      <div class="article-title">
+        <a class="more" href="{{ "projects/" | relative_url }}">{% include icon.html icon="arrow-left" %}<span lang="zh-Hant">計畫</span> <span lang="en">Projects</span></a>
+        <h1 lang="en">{{ page.title }}</h1>
+        {% if page.subtitle %}<p class="article-sub" lang="{{ page.subtitle | lang_of }}" data-ui>{{ page.subtitle }}</p>{% endif %}
+      </div>
+      {% assign alt = content | picture_alt: page.image, page.title %}{% include cover.html of=page hero=true main=true alt=alt %}
+    </div>
+    <div class="wrap article-bar">
+      <div class="post-info">
+        <p><span class="low"><span lang="zh-Hant">日期</span> <span lang="en">Date</span></span> <time class="ink" datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+        {% if page.tags %}<p><span class="low"><span lang="zh-Hant">標籤</span> <span lang="en">Tags</span></span> <span class="ink">{{ page.tags | join: ", " }}</span></p>{% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="wrap article-body">
+    <div class="rail">
+      {% if grant %}
+      <dl class="facts tex2jax_ignore" lang="zh-Hant" data-ui>
+        <div><dt><span lang="zh-Hant">角色</span> <span lang="en">Role</span></dt><dd>{% if grant.role == "pi" %}計畫主持人 · PI{% else %}共同主持人 · Co-PI{% endif %}</dd></div>
+        <div><dt><span lang="zh-Hant">期間</span> <span lang="en">Period</span></dt><dd>{{ grant.period | default: grant.ad-year }}</dd></div>
+        <div><dt><span lang="zh-Hant">類別</span> <span lang="en">Scheme</span></dt><dd>{{ grant.scheme }}<br><span lang="en">{{ grant.scheme-en }}</span></dd></div>
+        {% if grant.grant-no %}<div><dt><span lang="zh-Hant">計畫編號</span> <span lang="en">No.</span></dt><dd>{{ grant.agency }} {{ grant.grant-no }}</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+      <div class="rail-stick">{% if list.size > 1 %}{% include article-contents.html headings=list %}{% endif %}{% include article-pictures.html body=body headings=list %}</div>
+    </div>
+    <div class="prose text">
+      <div class="abstract" id="description"{% if page.description.size > 1200 %} data-closed{% endif %}>{{ page.description | replace: "<br/>", "</p><p>" | prepend: "<p>" | append: "</p>" | article }}</div>
+      {% if page.description.size > 1200 -%}
+      <button class="btn s fold-button js-only" type="button" aria-controls="description" aria-expanded="false"><span class="fold-more"><span lang="zh-Hant">展開全部說明</span> <span lang="en">Show all</span></span><span class="fold-less"><span lang="zh-Hant">收合</span> <span lang="en">Show less</span></span>{% include icon.html icon="angle-down" %}</button>
+      {%- endif %}
+      {{ body }}
+    </div>
   </div>
 </article>
+{%- assign others = site.projects | where_exp: "p", "p.url != page.url" -%}
+{%- if others.size > 0 %}
+<nav class="band after" aria-label="其他專案 Other projects"><div class="wrap">
+  <div class="after-head">
+    <h2 class="duo duo--zh"><span lang="zh-Hant">其他專案</span> <span lang="en">Other projects</span></h2>
+    <a class="more" href="{{ "projects/" | relative_url }}"><span lang="zh-Hant">全部</span> <span lang="en">All</span>{% include icon.html icon="arrow-right" %}</a>
+  </div>
+  <div class="after-more">{% for p in others limit: 3 %}{% include post-card.html post=p %}{% endfor %}</div>
+</div></nav>
+{%- endif %}

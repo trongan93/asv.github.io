@@ -1,0 +1,140 @@
+{%- comment -%}
+  The only script that runs before the first paint. It has four jobs.
+
+  1. Day or night. window.sky knows where the Sun is over Taipei and which version the site shows:
+       auto   follows the real Sun in Taipei; every visit starts here
+       light, dark   the visitor's choice, kept for as long as the tab is open
+     It writes data-dark and data-mode on <html> and sends a "sky" event on document after each change.
+       sky.now()        the time the page believes in (a Date)
+       sky.sun(date)    { altitude, azimuth } in degrees    sky.day(date)  { noon, rise, set } in ms
+       sky.mode         read or set: "auto" | "light" | "dark"
+       sky.preview(ms)  show the site at another time; sky.preview(null) goes back to now
+     To try it out: ?sky=18:30 (Taipei time, today), ?sky=2026-06-21T05:00, ?sky=demo (a day in 90 s).
+
+  2. What this visit has already said, kept as long: data-motion="off" on <html> when the scenes shall not move by themselves
+     (motion-switch.html, "motion" event on document), data-turned once a scene has been turned by hand: then no page shows the hint.
+
+  3. Page to page. A picture marked data-hero="<address of the page it stands for>" on both pages
+     travels from one page to the next (styles in _sass/_base.scss). This has to be a classic script.
+
+  4. On the home page: does the opening flight play (assets/js/scene/intro.js)? For somebody who comes in from outside and arrives at the top, once in a
+     visit and not again within 12 hours (AGAIN), with a fast line. Never with reduced motion, without a graphics chip that can do WebGL2, or on a phone that lies on its side. Then html[data-intro]
+     is set, and the first paint is the poster of the flight. ?intro plays it in any case but the last three.
+{%- endcomment -%}
+<script>
+(() => {
+  const root = document.documentElement, KEY = "dark-mode", DAY = 864e5, RAD = Math.PI / 180, LAT = 25.04 * RAD, LON = 121.54;
+  const { sin, cos, asin, acos, atan2, round } = Math;
+  root.dataset.js = "";
+  const visit = () => { try { for (const [name, value] of [["motion", "off"], ["turned", ""]]) sessionStorage.getItem(name) === null ? delete root.dataset[name] : (root.dataset[name] = value); } catch {} };
+  visit();
+  addEventListener("pageshow", (e) => { if (e.persisted) { visit(); document.dispatchEvent(new Event("motion")); } });      // Back shows a page as it was left
+
+  // the clock
+  const start = Date.now(), ask = new URLSearchParams(location.search).get("sky");
+  let base = start, rate = 1, shown = null;
+  if (ask === "demo") rate = DAY / 9e4;
+  else if (ask) {
+    const today = new Date(start + 8 * 36e5).toISOString().slice(0, 11);
+    const t = Date.parse((/^\d{1,2}:\d\d$/.test(ask) ? today + ask.padStart(5, "0") : ask).replace(/(T\d\d:\d\d(:\d\d)?)$/, "$1+08:00"));
+    if (t) base = t;
+  }
+  const real = () => base + (Date.now() - start) * rate;
+
+  // the Sun: low-precision formulas of the Astronomical Almanac, good to a minute or so.
+  // dec = declination, hour = hour angle at Taipei; both in radians
+  const place = (ms) => {
+    const d = (ms - 946728e6) / DAY, g = (357.529 + .98560028 * d) * RAD, q = 280.459 + .98564736 * d;
+    const l = (q + 1.915 * sin(g) + .02 * sin(2 * g)) * RAD, e = (23.439 - 36e-8 * d) * RAD;
+    const h = (280.46062 + 360.98564737 * d + LON) * RAD - atan2(cos(e) * sin(l), cos(l));
+    return { dec: asin(sin(e) * sin(l)), hour: h - 2 * Math.PI * round(h / 2 / Math.PI) };
+  };
+  const sun = (date) => {
+    const { dec, hour } = place(+date);
+    return {
+      altitude: asin(sin(LAT) * sin(dec) + cos(LAT) * cos(dec) * cos(hour)) / RAD,
+      azimuth: (atan2(-cos(dec) * sin(hour), sin(dec) * cos(LAT) - cos(dec) * cos(hour) * sin(LAT)) / RAD + 360) % 360,
+    };
+  };
+  const EDGE = -.833;                                   // the upper rim of the Sun touches the horizon
+  const day = (date) => {
+    const midday = Math.floor((+date + 8 * 36e5) / DAY) * DAY + 4 * 36e5;      // 12:00 in Taipei
+    const at = (side) => {
+      let t = midday;
+      for (let i = 0; i < 4; i++) {
+        const { dec, hour } = place(t), half = acos((sin(EDGE * RAD) - sin(LAT) * sin(dec)) / (cos(LAT) * cos(dec)));
+        t -= (hour - side * half) / (2 * Math.PI) * DAY;
+      }
+      return t;
+    };
+    return { rise: at(-1), noon: at(0), set: at(1) };
+  };
+
+  // the version of the site
+  let mode = "auto";
+  try { mode = { light: "light", dark: "dark" }[sessionStorage.getItem(KEY)] || mode; } catch {}
+  const now = () => new Date(shown ?? real());
+  const apply = (force) => {
+    const dark = shown === null && mode !== "auto" ? mode === "dark" : sun(now()).altitude < EDGE;
+    const changed = root.dataset.dark !== String(dark) || root.dataset.mode !== mode;
+    if (changed) {
+      if (document.body) root.dataset.fade = "";           // a change while the page is open: the pictures fade too
+      root.dataset.dark = dark; root.dataset.mode = mode;
+      document.querySelector("meta[name=theme-color]")?.setAttribute("content", dark ? "#050608" : "#eef0f2");
+    }
+    if (changed || force) document.dispatchEvent(new CustomEvent("sky", { detail: { dark, mode, date: now(), preview: shown !== null } }));
+  };
+  window.sky = {
+    now, sun, day, fast: rate > 1,
+    get dark() { return root.dataset.dark === "true"; },
+    get previewing() { return shown !== null; },
+    get mode() { return mode; },
+    set mode(m) {
+      mode = m; shown = null;
+      try { m === "auto" ? sessionStorage.removeItem(KEY) : sessionStorage.setItem(KEY, m); } catch {}
+      apply(true);
+    },
+    preview(ms) { shown = ms; apply(true); },
+  };
+  apply();
+  setInterval(() => shown === null && mode === "auto" && apply(rate > 1), rate > 1 ? 100 : 2e4);
+  document.addEventListener("visibilitychange", () => document.hidden || apply());
+{% if page.url == "/" %}
+  // the opening flight
+  try {
+    const q = new URLSearchParams(location.search), net = navigator.connection, from = performance.getEntriesByType("navigation")[0]?.type;
+    const may = !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "off" && !matchMedia("(max-height: 479px) and (orientation: landscape)").matches, AGAIN = 12 * 36e5;
+    const inside = !!document.referrer && new URL(document.referrer).origin === location.origin;
+    // is a real chip there? Asked only when everything else speaks for the flight; the answer is kept for canRender() in stage.js
+    const chip = () => { if (sessionStorage.getItem("gl")) return true; const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!g) return false; g.getExtension("WEBGL_lose_context")?.loseContext(); sessionStorage.setItem("gl", "yes"); return true; };
+    const first = !location.hash && !q.has("theme") && !q.has("explore") && from !== "back_forward" && !inside && !sessionStorage.getItem("intro") && !(Date.now() - localStorage.getItem("intro") < AGAIN) && !net?.saveData && !/2g|3g/.test(net?.effectiveType ?? "");
+    if (may && (first || q.has("intro")) && chip()) {
+      root.dataset.intro = "wait"; sessionStorage.setItem("intro", "seen");
+      // intro.js has not even taken over (then it cancels this event) five seconds after the page was there: the ordinary page. A hidden tab waits
+      const late = () => { if (document.hidden) return document.addEventListener("visibilitychange", () => setTimeout(late, 5000), { once: true }); if (root.dataset.intro === "wait" && document.dispatchEvent(new Event("intro:late", { cancelable: true }))) delete root.dataset.intro; };
+      addEventListener("load", () => setTimeout(late, 5000));
+    }
+  } catch {}
+{% endif %}
+{% if include.still %}
+  // the right one of the two opening pictures starts loading at once
+  {%- assign st_mid = include.still | prepend: "assets/img/still/" | append: "-dark-m.webp" | file_exists %}
+  const still = Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: {% if page.url == "/" %}root.dataset.intro ? `{{ "/assets/img/still/intro-" | relative_url }}${root.dataset.dark === "true" ? "dark" : "light"}${matchMedia("(max-aspect-ratio: 1/1)").matches ? "-p" : ""}.webp` : {% endif %}`{{ "/assets/img/still/" | relative_url }}{{ include.still }}-${root.dataset.dark === "true" ? "dark" : "light"}{% unless include.still == "limb" %}${matchMedia("(max-width: 900px)").matches ? "-p" : {% if st_mid %}matchMedia("(max-width: 1250px)").matches ? "-m" : {% endif %}""}{% endunless %}.webp`, fetchPriority: "high" });
+  document.head.append(still);
+{% endif %}
+  // the travelling picture
+  const mark = (path) => {
+    const el = [...document.querySelectorAll("[data-hero]")].find((x) => new URL(x.dataset.hero, location).pathname === path);
+    if (el) el.style.viewTransitionName = "hero-picture";
+    return el;
+  };
+  const swap = async (e, other) => {
+    if (!e.viewTransition) return;
+    e.viewTransition.ready.catch(() => {});                 // a skipped transition is no error
+    const el = mark(location.pathname) || (other && mark(new URL(other).pathname));
+    try { await e.viewTransition.finished; } catch {} finally { if (el) el.style.viewTransitionName = ""; }
+  };
+  addEventListener("pageswap", (e) => swap(e, e.activation?.entry?.url));
+  addEventListener("pagereveal", (e) => swap(e, window.navigation?.activation?.from?.url));
+})();
+</script>
