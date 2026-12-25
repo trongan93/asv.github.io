@@ -3,13 +3,12 @@
   to the first view; what this page adds; and on the home page, and only there, the way to the whole screen.
   Usage, inside .opening after .stage:  {% include explore.html tools=tools object="optical" %}
     tools   HTML of the page's own controls (buttons .tool-btn)
-    object  gives the button 「自由把玩」 and says what it starts with: earth, moon, optical, sar. Without it there is no button. Before it stands 「重播開場 Replay」 (home.js)
+    object  gives the button 「自由把玩」 and says what it starts with: earth, moon, optical, sar. Without it there is no button. Only the sign: the first screen of the home page stays quiet, the words are its tooltip
   Any link to "?explore=sar" opens it as well, and so does this address on every page.
 {%- endcomment -%}
 <div class="stage-tools js-only">
   <p class="stage-hint" aria-hidden="true">{% include icon.html icon="rotate" %}<span lang="zh-Hant">拖曳轉動</span> <span lang="en">Drag to turn</span></p>
   <button class="tool-btn stage-reset" type="button">{% include icon.html icon="rotate" %}<span lang="zh-Hant">重設</span> <span lang="en">Reset</span></button>
   {{ include.tools }}
-  {% if include.object %}<button class="tool-btn stage-replay" type="button" aria-label="重播開場動畫 Replay the opening animation">{% include icon.html icon="clock-rotate-left" %}<span lang="zh-Hant">重播開場</span> <span lang="en">Replay</span></button>{% endif %}
-  {% if include.object %}<a class="tool-btn stage-explore" href="?explore={{ include.object }}">{% include icon.html icon="expand" %}<span lang="zh-Hant">自由把玩</span> <span lang="en">Explore</span></a>{% endif %}
+  {% if include.object %}<a class="tool-btn stage-explore" href="?explore={{ include.object }}" aria-label="自由把玩 Explore" data-tooltip="自由把玩 Explore">{% include icon.html icon="expand" %}</a>{% endif %}
 </div>

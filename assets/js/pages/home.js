@@ -227,12 +227,12 @@ for (const a of $$("[data-go]")) a.addEventListener("click", () => {
   }, 100);
 });
 
-// ---------------------------------------------------------------- 「重播開場 Replay」: the flight from the Everlight Building once more
-const replay = $(".stage-replay", opening);
+// ---------------------------------------------------------------- 「重播開場 Replay」, in the footer beside the switch for motion: the flight from the Everlight Building once more
+const replay = $(".stage-replay");
 replay?.addEventListener("click", async () => {
   const key = replay.matches(":focus-visible"); if (now) await choose("", { ms: 0 });
   if (scrollY > 2) { scrollTo({ top: 0, behavior: "smooth" }); for (let i = 0; i < 40 && scrollY > 1; i++) await new Promise((r) => setTimeout(r, 25)); if (scrollY > 1) scrollTo({ top: 0, behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); }
-  await (await import("../scene/intro.js")).play({ replay: true }); if (key) replay.focus({ preventScroll: true });
+  await (await import("../scene/intro.js")).play({ replay: true }); if (key) explore.focus({ preventScroll: true });
 });
 
 // ---------------------------------------------------------------- start

@@ -75,8 +75,8 @@
   .film-ground { transition: opacity 700ms; } .film-ring, .film-ui { opacity: 0; transition: opacity 300ms; }
 }
 
-// once more, from the row of tools
-.stage-replay { @media (max-height: 479px) and (orientation: landscape) { display: none; } @media (max-width: 600px) { padding-inline: 12px; [lang] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } @media (prefers-reduced-motion: reduce) { display: none; } [data-motion="off"] & { display: none; } .icon { width: 18px; height: 18px; } }
+// once more, from the footer
+.stage-replay { @media (max-height: 479px) and (orientation: landscape) { display: none; } @media (prefers-reduced-motion: reduce) { display: none; } :is([data-motion="off"], [data-no3d]) & { display: none; } }
 @media print {
   .film, .film-ui { display: none !important; }
   [data-intro] :is(.site-header *, .opening-text > *, .opening .stage-tools, main > *, .opening > .stage) { opacity: 1 !important; transition: none !important; }

@@ -6,7 +6,21 @@
 --side: max(var(--gutter), (100vw - var(--wrap)) / 2);
 
 // ---------------------------------------------------------------- opening
+// The first screen says one thing: who we are, two ways on, the satellites over the Earth, and at its foot the names of the four themes (--names is their room). The texts of the themes begin under
+// the fold, and the ruler comes when one scrolls, as the bar under the header. In a window that is nearly square the picture follows the width: otherwise the satellites would be cut
+--names: 106px;
 .opening { padding-top: calc(var(--head-top) + 2vh); }
+@media (min-width: 901px) {
+  @media (max-width: 1240px) { --names: 132px; }
+  .opening.opening--object { min-height: clamp(520px, min(100svh - var(--names), 56vw), 1400px); padding-bottom: 64px; .stage-tools { bottom: 26px; } }
+}
+[data-js] & .scale:not([data-stuck]) { visibility: hidden; }
+.scale[data-stuck] { animation: ruler-in var(--move) ease-out; }
+@keyframes ruler-in { from { opacity: 0; } }
+.stage-explore { padding: 6px; .icon { width: 20px; height: 20px; } }
+// the hint stands for a moment when the scene has come to rest, then the picture is free
+@media (prefers-reduced-motion: no-preference) { html:not([data-intro]) & .opening:has(> .stage[data-live]):not([data-touched]) .stage-hint { animation: hint 7s both; } }
+@keyframes hint { 0%, 100% { opacity: 0; } 10%, 88% { opacity: 1; } }
 // over land the words need a firmer ground than over the sky
 @media (min-width: 901px) {
   .opening:is([data-at="sar-fusion"], [data-at="detection-tracking"]) > .stage::after { background: linear-gradient(transparent 80%, var(--bg) 99%), linear-gradient(90deg, color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 70%, transparent) 34%, transparent 62%); }
@@ -172,7 +186,7 @@ html:not([data-js]) & .theme-name .icon, .theme:not([data-now]) .icon-xmark, .th
   // words on plain ground, the picture under them, and the open text of a theme directly under the picture: one screen
   .opening { padding-top: calc(var(--head-top) + 18px); --stage-h: clamp(330px, 44svh, 560px); > .stage { margin-top: 22px; } }
   @media (min-width: 601px) { .opening { --stage-h: clamp(420px, min(80vw, 60svh), 720px); } }
-  .stage-tools { left: var(--gutter); right: var(--gutter); justify-content: flex-end; }
+  .stage-tools { left: var(--gutter); right: var(--gutter); justify-content: flex-end; } .opening.opening--object .stage-tools { bottom: 16px; }
   .tool-set { flex: 1; } .tool-set .tool-range { flex: 1; gap: 10px; padding: 0 12px; .range { flex: 1; width: 0; min-width: 0; } } .tool-seg { flex: 1; }
   .sky-name, .border-name { font-size: 13.5px; }
   // the way back stands in the upper corner of the picture: above the tools it would cover names and satellites. --f from home.js
@@ -225,7 +239,5 @@ html:not([data-js]) & .theme-name .icon, .theme:not([data-now]) .icon-xmark, .th
   .display { font-size: min(44px, 11.8vw); }
   .opening-tools { gap: 10px; .btn { flex: 1 1 auto; gap: 8px; padding-inline: 10px; white-space: nowrap; } }
   @media (max-width: 375px) { .opening-tools .btn { font-size: 14px; } }
-  // the way to the whole screen keeps its sign, the tool its room
-  .opening[data-themed] .stage-explore > span { display: none; } .opening[data-themed] .stage-explore { padding: 6px; }
 }
 }
