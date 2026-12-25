@@ -152,12 +152,12 @@ export function stage(host, name, opts = {}) {
 
   // ---- composition: the view, the hand on it, and the place of its frame on the canvas -> space.js and craft.js
   const DRAPE = here("../../sentinel/");
-  let drapes = "", drapeList = [], warming = [];
+  let drapes = "", drapeList = [], warming = [], kept = false;
   // the pictures that a view of this page will lay on the ground are fetched beforehand, and drawn once without being seen
   async function warm(names) {
     if (!names || pilot || warm.done || navigator.connection?.saveData) return; warm.done = true; await new Promise((r) => setTimeout(r, 2500)); await idle(3000); if (dead || exploring) return;
     warming = names.flatMap((n) => resolve(data, [n], false, false).drape).map((d) => ({ ...d, opacity: 0.002 })); compose(); wake();
-    let left = warming.length + 1; const seen = () => { wake(); if (--left) return; canvases?.[0].removeEventListener("space:changed", seen); warming = []; compose(); }; canvases[0].addEventListener("space:changed", seen);
+    let left = warming.length + 1; const seen = () => { wake(); if (--left) return; canvases?.[0].removeEventListener("space:changed", seen); if (!kept) { warming = []; compose(); } }; canvases[0].addEventListener("space:changed", seen);
   }
   function compose() {
     if (!space || !W) return;
@@ -378,6 +378,8 @@ export function stage(host, name, opts = {}) {
       if (x) { tween?.done(); tween = null; swaps++; ctl?.stop?.(); if (ctl) ctl.state = null; settle(); pilot = x; area = x.area; unsized = true; return; }
       pilot = null; area = box; data && (target = resolve(data, list, shape(), !dark())); if (!space) return; setTo(target); day = dayTo = dark() ? 0 : 1; held = 0; stirred = performance.now(); space.calm = calm = false; resize(); space.render(true); craft?.render(true); warm(data[api.name]?.next); wake();
     },
+    /** for the round of the themes (home.js): the pictures that the next view lays on the ground go on the chip now, unseen, while nothing moves; else the first pictures of the flight to it would wait for them */
+    soon(name) { if (!data || !space || pilot || dead) return; kept = true; warming = resolve(data, [name || "home"], false, false).drape.map((d) => ({ ...d, opacity: 0.002 })); compose(); wake(); },
     /** the same for the Earth and the satellites */
     ease() { if (level < 2) { level++; craft?.quality(level === 1 ? 2 : 1); unsized = true; } },
     fly(v, place, dt, alive) {
