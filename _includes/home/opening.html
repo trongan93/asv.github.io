@@ -1,13 +1,21 @@
 {%- comment -%}
   The top of the home page: who we are, and the sky with the Earth, the Moon and a constellation of satellites.
   The tools (.tool-set) belong to one theme each and come with it; the names and lines over the picture are in home/sky.html.
+  Up to 900 px wide the first screen is the name, the picture and the next launch; the two sentences and the two buttons follow (.opening-more), and what the constellation does is written
+  in the picture only, not as a list.
 {%- endcomment -%}
 {%- capture over -%}<p class="school"><span lang="en">National Taipei University of Technology</span> <span lang="zh-Hant">國立臺北科技大學</span></p>{%- endcapture -%}
-{%- capture lead -%}
-<p class="tagline" lang="en">{{ site.subtitle }}</p>
+{%- capture about -%}
 <p class="focus" lang="en">Next-generation Earth observation: a constellation led by optical satellites, with thermal and radar, that works as one.</p>
 <p lang="zh-Hant">專注於神經網路、電腦視覺與遙測技術，以多衛星協同及光學、雷達、熱紅外與無人機的多感測器融合，推動衛星系統的智慧化與自主化。</p>
+{%- endcapture -%}
+{%- capture launch -%}
 <p class="launch"><a href="https://arxiv.org/abs/2612.40572"><span lang="en">Our institute’s next CubeSat is planned for launch in <b>February 2028</b></span> <span lang="zh-Hant">本所下一顆立方衛星，預計 <b>2028 年 2 月</b>發射</span></a></p>
+{%- endcapture -%}
+{%- capture lead -%}
+<p class="tagline" lang="en">{{ site.subtitle }}</p>
+{{ about }}
+{{ launch }}
 <ul class="tasks" aria-label="星系的任務 What the constellation does">
 {%- for t in site.data.home-tasks %}<li><a href="#theme-{{ t.theme }}" data-theme="{{ t.theme }}" data-task="{{ t.id }}" data-by="{{ t.by }}" data-at="{{ t.at }}" data-km="{{ t.km | default: 330 }}" data-tone="{{ t.tone }}" data-say-zh="{{ t.say-zh }}" data-say-en="{{ t.say-en }}"><span lang="zh-Hant">{{ t.zh }}</span> <span lang="en">{{ t.en }}</span></a></li>{% endfor -%}
 </ul>
@@ -24,3 +32,4 @@
 <div class="tool-set" id="tool-comms-security" data-for="comms-security" hidden><label class="tool-range"><span><span lang="zh-Hant">衛星位置</span> <span lang="en">Satellite position</span></span><input class="range" type="range" min="0" max="1000" step="5" value="350" data-orbit aria-label="衛星位置 Satellite position"></label></div>
 {%- endcapture -%}
 {% include opening.html kind="object" scene=page.scene over=over en=site.title lead=lead tools=tools scene_tools=scene_tools object="optical" %}
+<div class="opening-more"><div class="wrap opening-lead">{{ launch }}{{ about }}<div class="opening-tools">{{ tools }}</div></div></div>

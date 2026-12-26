@@ -45,9 +45,10 @@ function measure() { W = box.clientWidth; H = box.clientHeight; F = explore.pare
 function draw() {
   if (document.documentElement.dataset.exploring !== undefined) return;
   const live = s.live && there; w.begin(W, H);
-  for (const n in lines) if (n !== tools[now]?.line) lines[n].setAttribute("d", "");
+  for (const n in lines) if (!live || n !== tools[now]?.line) lines[n].setAttribute("d", "");      // on the way to another view there are none
   if (live) for (const e of $$(".sky-name--tag[data-shown], .not-scale[data-shown], .height-name[data-shown]", sky)) if (!tools[now]?.tags || (now !== "constellation" && e.dataset.band)) show(e, false);
-  if (live) tools[now]?.draw?.(); else $$("[data-shown]", sky).forEach((e) => show(e, false));
+  if (live) return void tools[now]?.draw?.(); $$("[data-shown]", sky).forEach((e) => show(e, false));
+  if (!s.live) for (const g of hits) g.toggleAttribute("data-on", true);      // the still picture of the port, with all that was found in it
 }
 s.on("frame", draw); s.on("live", () => { if (now === "" || there) sky.dataset.on = now || "home"; draw(); });
 { const sized = new ResizeObserver(measure); sized.observe(box); sized.observe($(".opening-text", opening)); }      // the words over the picture grow when the letters of the page arrive
@@ -89,7 +90,7 @@ tools[""] = {
       if (s.place(a).on) w.beam(lensOf(a), q, a === "sar" ? "radar" : a === "f1" ? "heat" : "beam", one * 0.85); if (s.place(b).on) w.beam(lensOf(b), q, b === "sar" ? "radar" : "beam", two * 0.85);
       // the first one calls the second
       const c = s.place(a), d = s.place(b), v = ease(0.4, 0.55, u); if (v > 0 && v < 1 && c.on && d.on) { w.path(c, d, "result", 0.9); w.spark(mix(c.x, d.x, v), mix(c.y, d.y, v), "result", 1, 3); }
-      const edge = card(q, u), low = Math.max(...q.map((p) => p.y)), top = Math.min(...q.map((p) => p.y)); w.label(m.x, W > 900 && (low + 34 > F - 14 || (edge && low + 34 > edge.y && Math.max(m.x + 120, q[2].x) > edge.x)) ? top - 18 : low + 20, t.name[0], W > 900 ? t.name[1] : "", t.tone, here, "middle");
+      const edge = card(q, u), low = Math.max(...q.map((p) => p.y)), top = Math.min(...q.map((p) => p.y)); w.label(m.x, low + 34 > F - (W > 900 ? 14 : 50) || (edge && low + 34 > edge.y && Math.max(m.x + 120, q[2].x) > edge.x) ? top - 18 : low + 20, ...t.name, t.tone, here, "middle");
     });
   },
 };
@@ -426,8 +427,8 @@ const stride = () => marks[1].offsetTop - marks[0].offsetTop;
 /** the theme that belongs to the place of the page */
 function told() {
   if (!pocket()) return names[Math.round(-story.getBoundingClientRect().top / stride()) - 1] ?? (story.getBoundingClientRect().top > -stride() ? "" : names.at(-1));
-  const foot = box.getBoundingClientRect().bottom, line = foot + (innerHeight - foot) * 0.55; let id = "";      // the last text whose head has come up to a little over the middle of the room under the picture
-  for (const c of cells) if (c.getBoundingClientRect().top < (c === cells[0] ? Math.min(line, innerHeight * 0.78) : line)) id = c.dataset.theme;      // the first one waits until its name is there: so the first picture is seen whole
+  const foot = box.getBoundingClientRect().bottom, high = root.clientHeight, line = foot + (high - foot) * 0.55; let id = "";      // the last text whose head has come up to a little over the middle of the room under the picture
+  for (const c of cells) if (c.getBoundingClientRect().top < (c === cells[0] ? Math.min(line, high * 0.78) : line)) id = c.dataset.theme;      // the first one waits until its name is there: so the first picture is seen whole
   return id;
 }
 const lead = (id) => scrollTo({ top: story.getBoundingClientRect().top + scrollY + (names.indexOf(id) + 1) * stride(), behavior: "smooth" });
@@ -447,6 +448,7 @@ $(".opening-text", opening).addEventListener("focusin", (e) => {
   const top = e.target.getBoundingClientRect().top; if (pocket() && top < menu.offsetHeight && e.target.matches(":focus-visible")) scrollTo({ top: Math.max(0, top - opening.getBoundingClientRect().top - 120), behavior: "instant" });
 });
 function mode() {
+  if (root.dataset.exploring !== undefined) return;      // the picture belongs to Explore now; afterwards the observer below comes here again
   for (const t of tasks) t.el.setAttribute("href", `#${STORY.matches ? "show" : "theme"}-${t.el.dataset.theme}`);
   for (const a of inPicture) telling() ? a.setAttribute("href", `#${STORY.matches ? "show" : "theme"}-${a.dataset.for}`) : a.removeAttribute("href");
   // on a phone what the picture of the port shows is said in the text, from the start: a text must not grow while one reads
@@ -454,8 +456,10 @@ function mode() {
   story.toggleAttribute("data-told", telling()); measure(); const id = telling() ? told() : ""; if (id !== now) choose(id, { ms: 0 });
 }
 STORY.addEventListener("change", mode); POCKET.addEventListener("change", mode);
-// no 3D after all: the list with its pictures
-new MutationObserver(() => { if (POCKET.matches && root.dataset.no3d !== undefined && now) mode(); }).observe(root, { attributes: true, attributeFilter: ["data-no3d"] });
+// no 3D after all: the list with its pictures. After Explore, in which the phone may have been turned. And when the opening flight has given the picture back: the lines over it were still those of the film
+new MutationObserver(() => { if (root.dataset.intro === undefined) mode(); }).observe(root, { attributes: true, attributeFilter: ["data-no3d", "data-exploring", "data-intro"] });
+// an address copied from a computer
+{ const id = location.hash.slice(6); if (!STORY.matches && location.hash.startsWith("#show-") && names.includes(id)) location.replace(`#theme-${id}`); }
 
 // ---------------------------------------------------------------- start
 there = true; mode();

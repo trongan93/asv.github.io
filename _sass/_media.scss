@@ -79,6 +79,7 @@
   .logos { gap: 16px 24px; padding: 20px; img { height: 38px; max-width: 120px; } }
   // from edge to edge
   .text > .shot:not(.shot--plate) .shot-row { margin-inline: calc(-1 * var(--gutter)); & + .shot-row { margin-top: 4px; } gap: 4px; > *, img { border-radius: 0; } }
+  .text > .shot:not(.shot--plate) .shot-row:has(.shot-missing) { margin-inline: 0; }      // words, no picture: they stay in the column
 }
 
 // ---- all pictures of a page, large: assets/js/parts/lightbox.js

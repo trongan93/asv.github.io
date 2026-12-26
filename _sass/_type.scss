@@ -92,3 +92,6 @@ kbd { padding: .1em .45em; border-radius: 2px; box-shadow: inset 0 0 0 1px var(-
 
 // wide formulas move sideways inside their own line
 mjx-container[display="true"] { max-width: 100%; padding-block: 2px; overflow: auto hidden; }
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 900px) { mjx-container[display="true"] { mask-image: linear-gradient(90deg, #000 calc(100% - var(--cut)), transparent); animation: table-cut 1ms linear both; animation-timeline: scroll(self inline); } }      // like a wide table: it shows that it goes on
+}

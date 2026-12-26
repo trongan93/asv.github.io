@@ -168,7 +168,7 @@
       .post--third + .post--row { margin-top: 0; }
       :not(.post--third) + .post--third { margin-top: 32px; border-color: var(--hl2); }
       // date and category on one line
-      .post:is(.post--lead, .post--side, .post--half, .post--wide) { grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; .post-head { display: contents; } > *, .post-head > * { grid-column: 1 / -1; } .post-date { grid-column: 1; align-items: center; height: 28px; } .post-kicker { grid-column: 2; } .post-places { margin-left: calc(-112px - 18px); } .post-date { width: 112px; } }
+      .post:is(.post--lead, .post--side, .post--half, .post--wide) { grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; .post-head { display: contents; } > *, .post-head > * { grid-column: 1 / -1; } .post-date { grid-column: 1; align-items: center; height: 28px; } .post-kicker { grid-column: 2; } .post-places { flex: 0 0 calc(100% + 112px + 18px); margin-left: calc(-112px - 18px); } .post-date { width: 112px; } }
     }
     .tools-more { grid-template-columns: 1fr; }
     .post--row, .news:not([data-rows]) .post.post--third, .news[data-rows] .post { grid-template: auto 1fr auto / 116px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0;

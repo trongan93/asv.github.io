@@ -152,7 +152,8 @@ export function stage(host, name, opts = {}) {
     const next = old.cloneNode(true); next.dataset.scene = view; next.dataset.new = "";
     const swap = (s) => s?.replace(/([^/]+?)-(dark|light)(-[pm])?\.webp/g, (_, a, b, c = "") => `${view}-${b}${c}.webp`);
     next.querySelectorAll("source[data-mid]").forEach((x) => x.remove());
-    next.querySelectorAll("img, source").forEach((x) => { if (x.src) x.src = swap(x.getAttribute("src")); if (x.srcset) x.srcset = swap(x.getAttribute("srcset")); x.loading = "eager"; });
+    next.querySelectorAll("img, source").forEach((x) => { if (x.src) x.src = swap(x.getAttribute("src")); if (x.srcset) x.srcset = swap(x.getAttribute("srcset")); });
+    next.querySelectorAll(dark() ? ".still-dark" : ".still-light").forEach((x) => { x.loading = "eager"; });      // the other version is not fetched
     if (data[view].mid) next.querySelectorAll("picture").forEach((p) => p.prepend(Object.assign(document.createElement("source"), { media: MID.media, srcset: p.querySelector("img").getAttribute("src").replace(".webp", "-m.webp") })));
     next.querySelectorAll("source").forEach((x) => { if (x.media === MID.media) x.dataset.mid = ""; });
     const pic = [...next.querySelectorAll("img")].find((i) => i.classList.contains(dark() ? "still-dark" : "still-light"));
