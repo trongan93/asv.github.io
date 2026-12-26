@@ -18,6 +18,10 @@
 <div class="theme-text">
 <p lang="en">{{ idea.blurb | default: kind.blurb }}</p>
 {%- if idea.result %}<a class="theme-result" href="https://arxiv.org/abs/{{ idea.result.paper }}"><span class="result-pics{% if idea.result.pics.size == 1 %} result-pics--one{% endif %}">{% for p in idea.result.pics %}<span><img src="{{ "/assets/img/results/" | append: p | append: ".webp" | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% endfor %}</span><span class="result-name"><span lang="zh-Hant">本實驗室成果：{{ idea.result.zh }}</span> <span lang="en">Our result: {{ idea.result.en }}</span> <b>arXiv:{{ idea.result.paper }}</b></span></a>{% endif %}
+{%- assign m = idea.measured %}{% if m %}<div class="theme-measured"><img src="{{ "/assets/img/results/" | append: m.photo | append: ".webp" | relative_url }}" width="340" height="540" alt="立方衛星酬載工程樣機 Engineering model of the CubeSat payload" loading="lazy" decoding="async"><div>
+<p class="measured-head"><span lang="zh-Hant">{{ m.zh }}</span> <span lang="en">{{ m.en }}</span></p>
+<ul class="plain">{% for i in m.numbers %}<li><b>{{ i.n }}</b> <span lang="zh-Hant">{{ i.zh }}</span> <span lang="en">{{ i.en }}</span></li>{% endfor %}</ul>
+<p class="measured-from"><a href="https://arxiv.org/abs/{{ m.paper }}">arXiv:{{ m.paper }}</a> <a href="{{ m.news | relative_url }}">IEEE Aerospace 2027</a></p></div></div>{% endif %}
 <p class="theme-links">
 {%- if th_programs.size > 0 -%}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ idea.kind }}">{{ th_programs.size }} funded program{% if th_programs.size != 1 %}s{% endif %} {% include icon.html icon="arrow-right" %}</a>{%- endif -%}
 {%- if kind -%}<a class="more" href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> {% include icon.html icon="arrow-right" %}</a>

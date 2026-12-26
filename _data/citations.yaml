@@ -534,7 +534,7 @@
   - Yang-Lang Chang
   - Shih-Hsuan Yang
   publisher: arXiv
-  date: '2026-01-01'
+  date: '2026-12-24'
   link: https://doi.org/hczv68
   image: images/papers/aerospace-2027-onboard-dual-dpu-cubesat.jpg
   buttons:
@@ -542,6 +542,10 @@
     icon: fa-solid fa-file-pdf
     text: Preprint (PDF)
     link: https://arxiv.org/pdf/2612.40572
+  - type: link
+    icon: fa-regular fa-newspaper
+    text: Lab News
+    link: 2026/12/26/ieee-aerospace-2027-onboard-processing-chain.html
   plugin: sources.py
   file: sources.yaml
 - id: doi:10.1109/ICSSE.2017.8030845

@@ -3,6 +3,7 @@
 # These are the ideas the lab works on; the taxonomy of the funded programs is _data/project-kinds.yaml. `kind` points to an entry there:
 # the number of programs, the link and everything not written here (label, blurb) come from it.
 # `result`: a result of the lab from a paper on arXiv, shown where the story is a list (phones, reduced motion); see _data/home-tasks.yaml for the pictures.
+# `measured`: numbers from a paper with a photograph of the hardware, and the news about it; shown on every screen.
 # `id` is also the name of the view in assets/js/scene/scenes.json and of the still pictures.
 
 - id: constellation
@@ -36,6 +37,18 @@
 
 - id: onboard-ai
   kind: onboard-ai
+  measured:
+    paper: "2612.40572"
+    news: 2026/12/26/ieee-aerospace-2027-onboard-processing-chain.html
+    photo: payload
+    zh: 在立方衛星處理模組上實測
+    en: Measured on a CubeSat processing module
+    # Table 1 of the paper; the restoration is 28.38 dB against 20.22 dB of the cloudy input
+    numbers:
+      - { n: "101 ms", zh: 衛星影片偵測，每幀, en: satellite-video detection per frame }
+      - { n: "5.18 ms", zh: 影像壓縮，每 256² 區塊, en: "compression per 256² patch" }
+      - { n: "+8.2 dB", zh: 雲下影像重建, en: image restored under cloud }
+      - { n: "≥ 98.7%", zh: 兩個模型同時執行仍保有的速度, en: of the speed kept with two models at once }
 
 - id: comms-security
   kind: comms-security

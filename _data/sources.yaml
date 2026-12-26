@@ -6,12 +6,17 @@
 # Accepted for the 2027 IEEE Aerospace Conference. When IEEE has published it, ORCID brings a second record with the DOI of IEEE:
 # then replace the id below by that DOI, and keep arXiv as a button.
 - id: doi:10.48550/arXiv.2612.40572
+  date: '2026-12-24' # Manubot only knows the year
   image: images/papers/aerospace-2027-onboard-dual-dpu-cubesat.jpg
   buttons:
     - type: link
       icon: fa-solid fa-file-pdf
       text: Preprint (PDF)
       link: https://arxiv.org/pdf/2612.40572
+    - type: link
+      icon: fa-regular fa-newspaper
+      text: Lab News
+      link: 2026/12/26/ieee-aerospace-2027-onboard-processing-chain.html
 
 - id: doi:10.1109/gtsd70918.2026.11722514
   image: images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.jpg
