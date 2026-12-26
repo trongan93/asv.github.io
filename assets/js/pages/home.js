@@ -40,8 +40,13 @@ async function choose(id, { ms = 1300 } = {}) {
 const at = (el, x, y) => { el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; };
 const show = (el, yes) => el.toggleAttribute("data-shown", !!yes);
 const tools = {};
-let W = 0, H = 0, F = 0;                                       // width and height of the picture, and where the line of tools begins in it
-function measure() { W = box.clientWidth; H = box.clientHeight; F = explore.parentNode.offsetTop - box.offsetTop; sky.style.top = `${box.offsetTop}px`; sky.style.height = `${H}px`; explore.parentNode.style.setProperty("--f", `${F}px`); opening.style.setProperty("--above", `${box.offsetTop}px`); draw(); }
+let W = 0, H = 0, F = 0, gone = 0;                             // width and height of the picture, where the line of tools begins in it, and how much of it goes away under the header on a phone
+function measure() {
+  W = box.clientWidth; H = box.clientHeight; F = explore.parentNode.offsetTop - box.offsetTop; sky.style.top = `${box.offsetTop}px`; sky.style.height = `${H}px`; opening.style.setProperty("--above", `${box.offsetTop}px`);
+  gone = pocket() ? Math.max(0, parseFloat(getComputedStyle(root).getPropertyValue("--head")) - parseFloat(getComputedStyle(opening).top) - box.offsetTop) : 0; explore.parentNode.style.setProperty("--f", `${F - gone}px`); roomy(true); draw();
+}
+/** on a phone the picture is as high as the first screen allows, and lower while the texts go by: the view stands in the middle of what is left of it */
+function roomy(now) { s.room(gone ? clamp(menu.offsetHeight - box.getBoundingClientRect().top, 0, gone) : 0, W > 900 ? Infinity : 1, now); }
 function draw() {
   if (document.documentElement.dataset.exploring !== undefined) return;
   const live = s.live && there; w.begin(W, H);
@@ -434,6 +439,7 @@ function told() {
 const lead = (id) => scrollTo({ top: story.getBoundingClientRect().top + scrollY + (names.indexOf(id) + 1) * stride(), behavior: "smooth" });
 let soonest = 0, next = null;
 function follow() {
+  if (gone) roomy();
   const id = telling() && root.dataset.exploring === undefined ? told() : now; if (id === now) { next = null; return void clearTimeout(soonest); }
   // a moment later: whoever passes a theme quickly, or glides to another one, does not send the sky there. A finger does not stop between two themes as a wheel does: there the picture goes as soon as the
   // same theme has been under it for a moment
