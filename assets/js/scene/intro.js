@@ -134,8 +134,8 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
 
   // ---- measures
   function measure() {
-    W = film.clientWidth; H = film.clientHeight; const f = film.getBoundingClientRect(), b = s.box.getBoundingClientRect(), h = b.height, w = b.width;
-    at = flight({ home, W, H, day, end: { cx: b.left - f.left + w / 2, cy: b.top - f.top + h / 2, h: Math.max(h, w / home.frame) } }); me.at = at;
+    W = film.clientWidth; H = film.clientHeight; const f = film.getBoundingClientRect(), b = s.box.getBoundingClientRect(), h = b.height, q = s.fit(home.frame, b.width, h);
+    at = flight({ home, W, H, day, end: { cx: b.left - f.left + q.cx, cy: b.top - f.top + q.cy, h: q.h } }); me.at = at;
     film.style.setProperty("--top", `${Math.round(b.top - f.top)}px`); film.style.setProperty("--foot", `${Math.round(b.top - f.top + h)}px`);
     city?.resize(W, H, devicePixelRatio); s.resize();
     if (H < 480 && W > H) end();      // a phone on its side: the frame of the page's picture lies under the fold

@@ -120,7 +120,7 @@ export function stage(host, name, opts = {}) {
   let data = null, list = [name || host.dataset.scene || "home"], target = null, tween = null, day = 0, dayTo = 0;
   let space = null, craft = null, ctl = null, canvases = null, making = null, isLive = false, dead = false, area = box, exploring = null, pilot = null;
   let seen = false, raf = 0, last = 0, idleFrames = 0, W = 0, H = 0, sizes = 0, ratio = 1, level = 0, slow = 0, unsized = true, tinted = "", swaps = 0, veil = null;
-  const frame = { cx: 0, cy: 0, h: 1 };
+  const frame = { cx: 0, cy: 0, h: 1 }, room = { top: 0, to: 0, most: Infinity };      // room: see api.room; top glides to `to`
 
   // ---- alive: while the scene is in view and no hand is on it, the ground goes by, a globe turns and the satellites sway. These are small offsets that are added
   // when the picture is composed, so the views, the moves and the hand know nothing of them. `life` of a view (scenes.json):
@@ -188,7 +188,9 @@ export function stage(host, name, opts = {}) {
     craft.set({ ...f, exposure: Math.min(f.exposure, 1.45), items: out, fleet: flock });
     if (f.filter !== tinted) canvases[1].style.filter = tinted = f.filter;       // by day their blacks belong to the pale world
   }
-  function cover() { const h = Math.max(H, W / cur.frame); frame.cx = W / 2; frame.cy = H / 2; frame.h = h; }
+  /** where a view of this shape lies in a box of w x h: it fills it like object-fit: cover, in the middle of the room that there is */
+  function fit(shape, w = W, h = H) { const high = h - room.top, least = w / shape; return { cx: w / 2, cy: room.top + high / 2, h: clamp(high, least, least * room.most) }; }
+  function cover() { Object.assign(frame, fit(cur.frame)); }
   function resize() {
     if (!space) return;
     const w = area.clientWidth, h = area.clientHeight; if (!w || !h) return;
@@ -266,6 +268,8 @@ export function stage(host, name, opts = {}) {
     const dt = last ? Math.min(50, now - last) : 16, gap = last ? now - last : 0; last = now;
     if (unsized) resize();
     let busy = false, alive = false;
+    // the view glides after the part of the box that is seen: the page is scrolled a picture ahead of us, and a view tied to it would tremble
+    const glides = room.top !== room.to && !exploring; if (glides) { const d = room.to - room.top; room.top = Math.abs(d) < 0.4 ? room.to : room.top + d * (1 - Math.exp(-dt / 170)); cover(); }
     if (tween) {
       const w = tween; busy = true; w.t = Math.min(w.ms, w.t + dt); const e = w.ease(w.t / w.ms); w.run(e); sync(); if (w.hand) release(w.hand, e);
       if (!exploring) { cover(); frame.h = lerp(w.from, frame.h, e); }
@@ -279,18 +283,18 @@ export function stage(host, name, opts = {}) {
     const free = isLive && cur.life && !exploring && opts.auto !== false && !opts.still && !still() && !hush && (!tween || tween.same) && !ctl?.holding && now - held > (tween ? -1 : 900) && now - stirred < REST;
     if (isLive && cur.life && (free || pace > 0.003)) {
       pace += ((free ? 1 : 0) - pace) * (1 - Math.exp(-dt / (free ? 1500 : 260))); rest += dt; odd = !odd;
-      if (busy || !odd) { age += (rest / 1000) * pace; breathe((rest / 1000) * pace); rest = 0; space.calm = calm = !busy; compose(); }
+      if (busy || !odd) { age += (rest / 1000) * pace; breathe((rest / 1000) * pace); rest = 0; space.calm = calm = !busy && !glides; compose(); }
       alive = true;
     } else { calm = false; if (space) space.calm = false; }
     if ((cur.uav.on || cur.fleet.some((x) => x.as === "uav" || x.as === "plane")) && !still() && !opts.still) rotor = (rotor + dt * 0.0031) % 1;      // it is drawn at the next picture; alone it asks for none
-    if (busy) compose();
+    if (busy || glides) compose();
     const drew = space.render(), drewCraft = craft && needsCraft(cur) ? craft.render() : false;
     if (drew || drewCraft) { idleFrames = 0; tell("frame", api); }
     // slow for a while: fewer pixels, less anti-aliasing
     if (gap > 0 && gap < 200 && (drew || drewCraft || calm) && isLive && opts.auto !== false) { slow = gap > 25 ? slow + 1 : Math.max(0, slow - 0.6); if (slow > 45 && level < 2) { level++; slow = 0; craft?.quality(level === 1 ? 2 : 1); resize(); } }
     // the slow life begins only 0.9 s after a move: the clock must not stop in between
     const about = isLive && cur.life && !exploring && opts.auto !== false && !opts.still && !still() && !hush && !ctl?.holding && now - held <= 1000;
-    if (busy || alive || about || drew || drewCraft || ++idleFrames < 40 || !isLive) raf = requestAnimationFrame(tick); else raf = 0;
+    if (busy || glides || alive || about || drew || drewCraft || ++idleFrames < 40 || !isLive) raf = requestAnimationFrame(tick); else raf = 0;
   }
 
   // ---- making it, late
@@ -408,6 +412,12 @@ export function stage(host, name, opts = {}) {
       if (alive) { pace += (1 - pace) * (1 - Math.exp(-dt / 1500)); age += (dt / 1000) * pace; breathe((dt / 1000) * pace); }
       compose(); const a = space.render(), b = craft && needsCraft(cur) && craft.render(); if (a || b) tell("frame", api); return a;
     },
+    /** home.js, on a phone: the uppermost `top` px of the box are out of sight, the view stands in the rest; and it never gets higher than `most` times what its shape asks for in this width: in a high box
+        there is more sky and more ground then, instead of satellites that are cut at the sides. now: at once, else it glides there */
+    room(top, most = Infinity, now = false) {
+      if (room.to === top && room.most === most && (!now || room.top === top)) return; now ||= !isLive || !seen || room.most !== most; room.to = top; room.most = most; if (now) room.top = top;
+      if (space && W && !exploring && !pilot) { if (now) { cover(); compose(); } wake(); }
+    }, fit,
     /** true: it holds its breath, as long as the page wants it */
     set hush(b) { if (hush !== !!b) { hush = !!b; wake(); } }, get hush() { return hush; },
     frame, view, compose, wake, resize, resolvePage: async () => { data ??= await scenes(); return resolve(data, list, shape(), document.documentElement.dataset.dark !== "true"); }, resolve: async (l) => { data ??= await scenes(); return resolve(data, [l].flat(), false, false); }, move, craftWanted: () => craftWanted(), setDay(d) { dayTo = d; wake(); },
