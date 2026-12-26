@@ -11,11 +11,17 @@ partners:
   - name: The Texas A&M University System (TAMUS)
     link: https://www.tamus.edu/
     logo: tamus-logo.png
+  - name: Texas A&M University
+    link: https://www.tamu.edu/index.html
+    logo: tamu-logo.png
   - name: National Taiwan University of Science and Technology (Taiwan Tech)
     link: https://www.ntust.edu.tw/
     logo: taiwantech-logo.png
   - name: University Academic Alliance in Taiwan (UAAT)
     logo: uaat-logo.png
+  - name: Liscotech
+    link: https://www.liscotech.com/
+    logo: liscotech-logo.png
 
 funding:
   - name: National Science and Technology Council (NSTC)
@@ -25,6 +31,7 @@ funding:
     link: https://www.edu.tw/
     logo: moe-logo.png
   - name: Taiwan Academic Cybersecurity Center (TACC)
+    link: https://www.tacc.tw/teams/center?id=8
     logo: tacc-logo.jpg
   - name: B5G Low-Earth-Orbit Satellite Communication Talent Program
     logo: b5g-logo.png
