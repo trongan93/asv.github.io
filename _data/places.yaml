@@ -118,6 +118,15 @@
   name: 美國
   name-en: United States
   places:
+    - id: big-sky          # the conference is on March 6–13, 2027: zh and en say that it is still to come
+      name: 蒙大拿州
+      name-en: Big Sky
+      lat: 45.2618
+      lon: -111.3080
+      posts:
+        - post: 2026-12-26-ieee-aerospace-2027-onboard-processing-chain
+          zh: 會議將於 2027 年 3 月 6 日至 13 日 在美國蒙大拿州 Big Sky 舉行，我們將在會中發表這項研究。
+          en: Our paper has been accepted for the 2027 IEEE Aerospace Conference, held on March 6–13, 2027 in Big Sky, Montana, USA, where we will present the work.
     - id: huntsville
       name: 亨茨維爾
       name-en: Huntsville
