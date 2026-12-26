@@ -1,4 +1,4 @@
-// The live scene of a page: Earth, Moon and the two satellites behind the text (space.js, craft.js), turned by hand (controls.js).
+// The live scene of a page: Earth, Moon, satellites and a drone behind the text (space.js, craft.js), turned by hand (controls.js).
 //
 //   import { stage } from "../scene/stage.js";
 //   const s = stage(document.querySelector(".opening"), "home");    // the same element gives the same stage; site.js starts every .opening[data-scene]
@@ -9,12 +9,15 @@
 //   s.on("frame" | "part" | "craft" | "ground" | "go" | "live" | "hold" | "wait", fn)      returns a function that ends it
 //        part: { name } tapped, craft: { name: "optical" | "sar" } tapped (without a listener its door or antenna moves), ground: { lat, lon }, hold: a hand took it,
 //        wait: the maps of "moon" or "earth" are on their way, null: they are here
+//   s.place("sar") s.place("f1")   -> where the middle of a satellite, of the drone ("uav") or of one of the fleet is, { x, y, ppm (pixels a metre), on }
 //   s.explore("optical")   s.live   s.ready (promise)   s.name   s.state (as it is now)   s.dispose()
 //
 // All measures of a view are in half heights of its frame, 0,0 = middle. `frame` is the shape (width / height) the view was
 // composed for; the stage shows it like object-fit: cover. The still picture is a frame of the same view, rendered with a script that is
 // not part of this repository, so the live scene lies exactly on it: a view that changes needs new stills in assets/img/still/. Up to 900 px, and on .stage[data-frame="narrow"], the "narrow" version
 // of a view is used; from 901 to 1250 px, where the stage is less wide for its height, its "mid" version, if it has one.
+// `fleet` of a view: more of them, [{ id, as: "optical" | "sar" | "cube" | "uav" | "plane" | "balloon", x, y, dist }]. They fly in the attitude that the view gives to `as`; a list replaces the list it inherits.
+// The models are in true metres: things at the same `dist` are shown at one scale. The CubeSat, the drone, the aircraft and the balloon are made only on the home page.
 // `reach` of a satellite: how far it goes to the right of its middle; it is moved in as far as the window needs it.
 // Without WebGL2, with data saver on, or while loading, go() changes the still picture instead.
 
@@ -29,6 +32,7 @@ const dip = (alt, r) => Math.acos(r / (r + alt)) / D;
 // under 0.4 the engine leaves only the thickest clouds, in full white: on the mountains of Taiwan they look like snow. So they go out below that, and 0.15 is a clear sky
 const clear = (c) => (c >= 0.4 ? c : 0.4 * clamp((c - 0.15) / 0.25));
 
+const KEYS = ["optical", "sar", "uav", "cube", "plane", "balloon"], each = (f) => Object.fromEntries(KEYS.map((k) => [k, f(k)])), NOHAND = { y: 0, p: 0, zoom: 0 };
 let views;
 export const scenes = () => (views ??= fetch(here("./scenes.json") + version).then((r) => r.json()));
 
@@ -37,6 +41,7 @@ const EMPTY = {
   body: "earth", cam: { lat: 23.7, lon: 121, alt: 700, heading: 0, tilt: 0, roll: 0 }, fov: 28, sx: 0, sy: 0, sun: { az: 140, el: 45 }, exposure: 1,
   clouds: 1, cloudDrift: 0, lights: 1, stars: 1, starFade: 80, moonlight: 1, glint: 1, airglow: 1, moon: { on: false, az: 0, el: 20, size: 1 }, drape: [],
   optical: { on: false, x: 0, y: 0, dist: 16, yaw: 28, pitch: 4, roll: 0, bay: 0, wings: 1, bayLight: 1, reach: -9 }, sar: { on: false, x: 0, y: 0, dist: 46, yaw: 34, pitch: 6, roll: 0, deploy: 1, reach: -9 },
+  uav: { on: false, x: 0, y: 0, dist: 6, yaw: 0, pitch: 0, roll: 0, reach: -9 }, ...Object.fromEntries(["cube", "plane", "balloon"].map((k) => [k, { on: false, x: 0, y: 0, dist: 40, yaw: 30, pitch: 4, roll: 0, reach: -9 }])), fleet: [],
   frame: 2.4, hand: "limb", limits: {}, life: null, overland: false,
 };
 function merge(a, b) {
@@ -69,7 +74,8 @@ function between(a, b, out, f) {
   const far = Math.hypot(b.cam.lat - a.cam.lat, wrap(b.cam.lon - a.cam.lon)), hop = a.body === b.body ? Math.min(0.9, far / 60) : 0;
   // a satellite that is only in one of the two views comes from above, or leaves that way
   const both = {};
-  for (const k of ["optical", "sar"]) { const p = a[k], q = b[k], up = (s) => ({ ...s, on: true, y: s.y + 2.2, x: s.x * 1.15, dist: s.dist * 1.25 }); both[k] = p.on && q.on ? [f && p.yawRef !== q.yawRef ? rebase(p, q.yawRef, f) : p, q] : q.on ? [up(q), q] : p.on ? [p, up(p)] : null; if (both[k]) out[k].yawRef = both[k][1].yawRef; }
+  for (const k of KEYS) { const p = a[k], q = b[k], up = (s) => ({ ...s, on: true, y: s.y + (k === "uav" ? -2 : 2.2), x: s.x * 1.15, dist: s.dist * 1.25 }); both[k] = p.on && q.on ? [f && p.yawRef !== q.yawRef ? rebase(p, q.yawRef, f) : p, q] : q.on ? [up(q), q] : p.on ? [p, up(p)] : null; if (both[k]) out[k].yawRef = both[k][1].yawRef; }
+  const high = (s) => ({ ...s, y: s.y + 2.2, x: s.x * 1.15 }), fleet = [...new Set([...a.fleet, ...b.fleet].map((s) => s.id))].map((id) => { const p = a.fleet.find((s) => s.id === id), q = b.fleet.find((s) => s.id === id); return [p || high(q), q || high(p)]; });
   const ids = [...new Set([...a.drape, ...b.drape].map((d) => d.id))].map((id) => [a.drape.find((d) => d.id === id), b.drape.find((d) => d.id === id)]);
   return (t) => {
     if (t >= 1) { Object.assign(out, structuredClone(b)); return out; }
@@ -80,7 +86,8 @@ function between(a, b, out, f) {
     out.exposure = Math.exp(lerp(Math.log(a.exposure), Math.log(b.exposure), t));
     out.sun = { az: a.sun.az + wrap(b.sun.az - a.sun.az) * t, el: lerp(a.sun.el, b.sun.el, t) };
     out.moon = a.moon.on && b.moon.on ? { on: true, az: a.moon.az + wrap(b.moon.az - a.moon.az) * t, el: lerp(a.moon.el, b.moon.el, t), size: lerp(a.moon.size, b.moon.size, t) } : t < 0.5 ? a.moon : b.moon;
-    for (const k in both) { const w = both[k]; if (!w) { out[k].on = false; continue; } out[k].on = true; for (const n of CRAFT) if (w[0][n] !== undefined) out[k][n] = n === "yaw" ? w[0].yaw + wrap(w[1].yaw - w[0].yaw) * t : n === "dist" ? Math.exp(lerp(Math.log(w[0].dist), Math.log(w[1].dist), t)) : lerp(w[0][n], w[1][n], t); }
+    for (const k in both) { const w = both[k]; if (!w) { out[k].on = false; const m = a[k], n = b[k]; out[k].yaw = m.yaw + wrap(n.yaw - m.yaw) * t; out[k].pitch = lerp(m.pitch, n.pitch, t); out[k].roll = lerp(m.roll, n.roll, t); continue; } out[k].on = true; for (const n of CRAFT) if (w[0][n] !== undefined) out[k][n] = n === "yaw" ? w[0].yaw + wrap(w[1].yaw - w[0].yaw) * t : n === "dist" ? Math.exp(lerp(Math.log(w[0].dist), Math.log(w[1].dist), t)) : lerp(w[0][n], w[1][n], t); }
+    out.fleet = fleet.map(([p, q]) => ({ ...q, x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t), dist: Math.exp(lerp(Math.log(p.dist), Math.log(q.dist), t)), reach: lerp(p.reach ?? -9, q.reach ?? -9, t) }));
     out.drape = ids.map(([m, n]) => ({ ...(n || m), opacity: lerp(m ? m.opacity ?? 1 : 0, n ? n.opacity ?? 1 : 0, clamp(n && !m ? t * 2 - 1 : t * (m && !n ? 2 : 1))), ...(m && n && { from: lerp(m.from ?? 0, n.from ?? 0, t), to: lerp(m.to ?? 1, n.to ?? 1, t) }) }));
     return out;
   };
@@ -108,7 +115,8 @@ export function stage(host, name, opts = {}) {
   const box = host.matches(".stage") ? host : host.querySelector(".stage"), live = box?.querySelector(".stage-live") || box?.appendChild(Object.assign(document.createElement("div"), { className: "stage-live" }));
   if (!box) throw new Error("stage: no .stage in here");
   const ear = {}, tell = (t, v) => ear[t]?.forEach((f) => { try { f(v); } catch (e) { console.error("stage", t, e); } });
-  const cur = structuredClone(EMPTY), view = { cam: cur.cam, sun: cur.sun, items: { optical: cur.optical, sar: cur.sar } }, cam = {}, out = { optical: {}, sar: {} };
+  const cur = structuredClone(EMPTY), view = { cam: cur.cam, sun: cur.sun, items: each((k) => cur[k]) }, cam = {}, out = each(() => ({}));
+  let flock = [], rotor = 0;
   let data = null, list = [name || host.dataset.scene || "home"], target = null, tween = null, day = 0, dayTo = 0;
   let space = null, craft = null, ctl = null, canvases = null, making = null, isLive = false, dead = false, area = box, exploring = null, pilot = null;
   let seen = false, raf = 0, last = 0, idleFrames = 0, W = 0, H = 0, sizes = 0, ratio = 1, level = 0, slow = 0, unsized = true, tinted = "", swaps = 0, veil = null;
@@ -118,20 +126,21 @@ export function stage(host, name, opts = {}) {
   // when the picture is composed, so the views, the moves and the hand know nothing of them. `life` of a view (scenes.json):
   //   go    degrees of flight along the heading, to and fro      turn   degrees of looking to the side, to and fro      every   seconds for both
   //   spin  degrees a second, a globe that turns to the east     sat    how much the satellites sway, 1 as on Home
-  const none = () => ({ yaw: 0, pitch: 0, x: 0, y: 0 }), life = { lat: 0, lon: 0, heading: 0, spin: 0, optical: none(), sar: none() };
+  const none = () => ({ yaw: 0, pitch: 0, roll: 0, x: 0, y: 0 }), life = { lat: 0, lon: 0, heading: 0, spin: 0, ...each(none) };
   let age = 0, pace = 0, rest = 0, held = 0, stirred = 0, calm = false, hush = false, odd = false;
   const REST = 240000;                                                      // four minutes without a visitor: it comes to rest, for the battery
   const wave = (seconds) => Math.sin((age / seconds) * 2 * Math.PI), swell = (seconds) => (1 - Math.cos((age / seconds) * 2 * Math.PI)) / 2;      // to both sides of the start; to one side and back
   function breathe(dt) {
-    const L = cur.life, c = cur.cam, h = c.heading * D, T = L.every || 70, go = (L.go || 0) * wave(T), k = L.sat ?? 1, o = life.optical, r = life.sar;
+    const L = cur.life, c = cur.cam, h = c.heading * D, T = L.every || 70, go = (L.go || 0) * wave(T), k = L.sat ?? 1, o = life.optical, r = life.sar, u = life.uav, q = life.cube;
     life.spin -= (L.spin || 0) * dt; life.lat = Math.cos(h) * go; life.lon = (Math.sin(h) * go) / Math.max(0.2, Math.cos(c.lat * D)) + life.spin; life.heading = (L.turn || 0) * wave(T * 1.37);
     // they turn their wings away from the words, never towards them
     o.yaw = 26 * k * swell(26); o.pitch = 2.5 * k * wave(19); o.x = 0.008 * k * wave(29); o.y = 0.018 * k * wave(13);
     r.yaw = 18 * k * swell(34); r.pitch = 2 * k * wave(21); r.x = 0.014 * k * wave(37); r.y = 0.014 * k * wave(16);
+    u.yaw = 7 * wave(31); u.pitch = 1.6 * wave(7); u.x = 0.02 * wave(17); u.y = 0.016 * wave(9); q.yaw = 20 * k * swell(22); q.pitch = 3 * k * wave(15); life.plane.roll = 3 * wave(11); life.plane.yaw = 4 * wave(23); life.balloon.yaw = 9 * wave(40);
   }
   function settle(keep) { // another view: the move begins from what one sees
-    if (keep) { cur.cam.lat += life.lat; cur.cam.lon += life.lon; cur.cam.heading += life.heading; for (const n of ["optical", "sar"]) for (const k in life[n]) cur[n][k] += life[n][k]; }
-    life.lat = life.lon = life.heading = life.spin = age = pace = 0; life.optical = none(); life.sar = none();
+    if (keep) { cur.cam.lat += life.lat; cur.cam.lon += life.lon; cur.cam.heading += life.heading; for (const n of KEYS) for (const k in life[n]) cur[n][k] += life[n][k]; }
+    life.lat = life.lon = life.heading = life.spin = age = pace = 0; Object.assign(life, each(none));
   }
   let readyDone; const ready = new Promise((r) => (readyDone = r));
   const shape = () => (box.dataset.frame ? box.dataset.frame : NARROW.matches ? "narrow" : MID.matches ? "mid" : ""), dark = () => exploring || document.documentElement.dataset.dark === "true";
@@ -169,9 +178,12 @@ export function stage(host, name, opts = {}) {
       lights: cur.lights, stars: cur.stars, starFade: exploring ? 0 : cur.starFade, moonlight: cur.moonlight, glint: cur.glint, airglow: cur.airglow, moonInSky: cur.moon, drape: drapeList,
     });
     if (!craft) return;
-    const any = cur.optical.on || cur.sar.on; canvases[1].style.visibility = any ? "" : "hidden"; if (!any) return;
-    const f = space.frame(); for (const n of ["optical", "sar"]) { const i = composeCraft(cur[n], ctl ? ctl.state[n] : noHand()[n], f, out[n]); i.yawRef = cur[n].yawRef || "orbit"; const m = life[n]; i.yaw += m.yaw; i.pitch += m.pitch; i.x = ox + (Math.min(cur[n].x, W / frame.h - cur[n].reach) + m.x) * w; i.y = oy + (cur[n].y + m.y) * k; }
-    craft.set({ ...f, exposure: Math.min(f.exposure, 1.45), items: out });
+    const any = needsCraft(cur); canvases[1].style.visibility = any ? "" : "hidden"; if (!any) return;
+    const f = space.frame(); for (const n of KEYS) { const i = composeCraft(cur[n], ctl?.state[n] || NOHAND, f, out[n]); i.yawRef = cur[n].yawRef || "orbit"; const m = life[n]; i.yaw += m.yaw; i.pitch += m.pitch; if (m.roll) i.roll = (i.roll || 0) + m.roll; i.x = ox + (Math.min(cur[n].x, W / frame.h - cur[n].reach) + m.x) * w; i.y = oy + (cur[n].y + m.y) * k; }
+    out.uav.spin = out.plane.spin = rotor;
+    // the others of the constellation: each sways a little in its own time, all in the attitude of their kind
+    flock = cur.fleet.map((s, i) => ({ ...out[s.as], id: s.id, as: s.as, dist: s.dist, x: ox + (Math.min(s.x, W / frame.h - (s.reach ?? -9)) + (pace > 0 ? 0.01 * wave(33 + 5 * i) : 0)) * w, y: oy + (s.y + (pace > 0 ? 0.012 * wave(17 + 4 * i) : 0)) * k }));
+    craft.set({ ...f, exposure: Math.min(f.exposure, 1.45), items: out, fleet: flock });
     if (f.filter !== tinted) canvases[1].style.filter = tinted = f.filter;       // by day their blacks belong to the pale world
   }
   function cover() { const h = Math.max(H, W / cur.frame); frame.cx = W / 2; frame.cy = H / 2; frame.h = h; }
@@ -185,8 +197,8 @@ export function stage(host, name, opts = {}) {
   }
 
   // ---- moving
-  function setTo(s) { tween = null; Object.assign(cur, structuredClone(s)); view.cam = cur.cam; view.sun = cur.sun; view.items.optical = cur.optical; view.items.sar = cur.sar; }
-  const sync = () => { view.cam = cur.cam; view.sun = cur.sun; view.items.optical = cur.optical; view.items.sar = cur.sar; };
+  function setTo(s) { tween = null; Object.assign(cur, structuredClone(s)); view.cam = cur.cam; view.sun = cur.sun; for (const n of KEYS) view.items[n] = cur[n]; }
+  const sync = () => { view.cam = cur.cam; view.sun = cur.sun; for (const n of KEYS) view.items[n] = cur[n]; };
   // keep: only a part of the view changes, so what the hand has done stays. same: the same view in another light, or a part of it: it goes on living as it was
   function move(next, ms, ease, keep = false, same = keep) {
     ease ??= tween && keep ? (t) => 1 - (1 - t) ** 3 : inOut;               // one small change after the other, as from a slider: no new start each time
@@ -204,7 +216,7 @@ export function stage(host, name, opts = {}) {
     try { await space.preload(next.body); if (needsCraft(next)) await craftWanted(); } catch (e) { if (!old()) tell("wait", null); return void console.warn("stage:", e.message); }
     if (old()) return;
     const [a, b] = canvases, c = document.createElement("canvas"), x = c.getContext("2d"); c.width = a.width; c.height = a.height; space.render(true); x.drawImage(a, 0, 0);
-    if (craft && (cur.optical.on || cur.sar.on)) { craft.render(true); x.filter = tinted || "none"; x.drawImage(b, 0, 0, c.width, c.height); }
+    if (craft && needsCraft(cur)) { craft.render(true); x.filter = tinted || "none"; x.drawImage(b, 0, 0, c.width, c.height); }
     veil?.remove(); veil = c; live.append(c);
     setTo(next); if (ctl) ctl.state = null; if (!exploring) cover(); compose(); wake();
     const t0 = performance.now(); while (space.shown !== next.body && performance.now() - t0 < 8000 && !old()) await new Promise((r) => setTimeout(r, 30));
@@ -268,20 +280,23 @@ export function stage(host, name, opts = {}) {
       if (busy || !odd) { age += (rest / 1000) * pace; breathe((rest / 1000) * pace); rest = 0; space.calm = calm = !busy; compose(); }
       alive = true;
     } else { calm = false; if (space) space.calm = false; }
+    if ((cur.uav.on || cur.fleet.some((x) => x.as === "uav" || x.as === "plane")) && !still() && !opts.still) rotor = (rotor + dt * 0.0031) % 1;      // it is drawn at the next picture; alone it asks for none
     if (busy) compose();
-    const drew = space.render(), drewCraft = craft && (cur.optical.on || cur.sar.on) ? craft.render() : false;
+    const drew = space.render(), drewCraft = craft && needsCraft(cur) ? craft.render() : false;
     if (drew || drewCraft) { idleFrames = 0; tell("frame", api); }
     // slow for a while: fewer pixels, less anti-aliasing
     if (gap > 0 && gap < 200 && (drew || drewCraft || calm) && isLive && opts.auto !== false) { slow = gap > 25 ? slow + 1 : Math.max(0, slow - 0.6); if (slow > 45 && level < 2) { level++; slow = 0; craft?.quality(level === 1 ? 2 : 1); resize(); } }
-    if (busy || alive || drew || drewCraft || ++idleFrames < 40 || !isLive) raf = requestAnimationFrame(tick); else raf = 0;
+    // the slow life begins only 0.9 s after a move: the clock must not stop in between
+    const about = isLive && cur.life && !exploring && opts.auto !== false && !opts.still && !still() && !hush && !ctl?.holding && now - held <= 1000;
+    if (busy || alive || about || drew || drewCraft || ++idleFrames < 40 || !isLive) raf = requestAnimationFrame(tick); else raf = 0;
   }
 
   // ---- making it, late
-  const needsCraft = (s) => s.optical.on || s.sar.on;
+  const needsCraft = (s) => KEYS.some((k) => s[k].on) || s.fleet.length > 0;
   let craftJob = null;
   function craftWanted() {
     if (craftJob || !space) return craftJob;
-    return (craftJob = import(here("../../craft/craft.js") + version).then((m) => m.createCraft(canvases[1], { base: here("../../craft/"), tier: opts.tier || (phone() ? "phone" : "auto"), preserve: opts.preserve })).then((c) => {
+    return (craftJob = import(here("../../craft/craft.js") + version).then((m) => m.createCraft(canvases[1], { base: here("../../craft/"), tier: opts.tier || (phone() ? "phone" : "auto"), items: host.closest(".telling") ? KEYS : KEYS.slice(0, 2), preserve: opts.preserve })).then((c) => {
       if (dead) return c.dispose(); craft = c; if (ctl) ctl.craft = c; if (W) c.resize(W, H, ratio); compose(); wake(); return c;
     }).catch((e) => { console.warn("stage: satellites", e.message); }));
   }
@@ -366,6 +381,10 @@ export function stage(host, name, opts = {}) {
     get name() { return [...list].reverse().find((x) => typeof x === "string"); }, get live() { return isLive; }, get state() { return cur; }, get target() { return target; }, get hand() { return ctl; }, get space() { return space; }, get craft() { return craft; },
     project: (lat, lon, km) => (space && W ? space.project(lat, lon, km) : { x: 0, y: 0, visible: false }),
     unproject: (x, y) => (space && W ? space.unproject(x, y) : null),
+    place(n) {
+      const i = KEYS.includes(n) ? cur[n].on && out[n] : flock.find((s) => s.id === n); if (!i || !craft || !W || i.x === undefined) return { x: 0, y: 0, ppm: 0, on: false };
+      return { x: (i.x * 0.5 + 0.5) * W, y: (0.5 - i.y * 0.5) * H, ppm: H / (2 * Math.tan((space.frame().fov * D) / 2) * i.dist), on: true };
+    },
     anchor: (n) => (craft && cur[n.split(".")[0]]?.on ? craft.anchor(n) : { x: 0, y: 0, visible: false, facing: false }),
     on(t, f) { (ear[t] ??= new Set()).add(f); if (t === "live" && isLive) f(api); return () => ear[t].delete(f); },
     explore: (what) => openExplore(what, api),
@@ -385,7 +404,7 @@ export function stage(host, name, opts = {}) {
     fly(v, place, dt, alive) {
       Object.assign(cur, v); sync(); Object.assign(frame, place); day = v.day; if (!space) return false; if (unsized) resize();
       if (alive) { pace += (1 - pace) * (1 - Math.exp(-dt / 1500)); age += (dt / 1000) * pace; breathe((dt / 1000) * pace); }
-      compose(); const a = space.render(), b = craft && (cur.optical.on || cur.sar.on) && craft.render(); if (a || b) tell("frame", api); return a;
+      compose(); const a = space.render(), b = craft && needsCraft(cur) && craft.render(); if (a || b) tell("frame", api); return a;
     },
     /** true: it holds its breath, as long as the page wants it */
     set hush(b) { if (hush !== !!b) { hush = !!b; wake(); } }, get hush() { return hush; },

@@ -182,16 +182,12 @@
   setInterval(() => shown === null && mode === "auto" && apply(rate > 1), rate > 1 ? 100 : 2e4);
   document.addEventListener("visibilitychange", () => document.hidden || apply());
 
-  // the opening flight
+  // the opening flight, when the address asks for it
   try {
-    const q = new URLSearchParams(location.search), from = performance.getEntriesByType("navigation")[0]?.type;
-    const may = !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "off" && !matchMedia("(max-height: 479px) and (orientation: landscape)").matches;
-    const inside = !!document.referrer && new URL(document.referrer).origin === location.origin;
-    // is a real chip there? Asked only when everything else speaks for the flight; the answer is kept for canRender() in stage.js
+    const may = new URLSearchParams(location.search).has("intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "off" && !matchMedia("(max-height: 479px) and (orientation: landscape)").matches;
+    // is a real chip there? The answer is kept for canRender() in stage.js
     const chip = () => { if (sessionStorage.getItem("gl")) return true; const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!g) return false; g.getExtension("WEBGL_lose_context")?.loseContext(); sessionStorage.setItem("gl", "yes"); return true; };
-    // whoever loads the page again wants the page, not sixteen seconds of film
-    const arrives = from !== "reload" && from !== "back_forward" && !(inside && sessionStorage.getItem("flown"));
-    if (may && ((arrives && !location.hash && !q.has("theme") && !q.has("explore")) || q.has("intro")) && chip()) {
+    if (may && chip()) {
       root.dataset.intro = "wait";
       // intro.js has not even taken over (then it cancels this event) eight seconds after the page was there: the ordinary page. A hidden tab waits
       const late = () => { if (document.hidden) return document.addEventListener("visibilitychange", () => setTimeout(late, 8000), { once: true }); if (root.dataset.intro === "wait" && document.dispatchEvent(new Event("intro:late", { cancelable: true }))) delete root.dataset.intro; };
@@ -227,23 +223,23 @@
   {
     let seen = false;
     try { seen = sessionStorage.fonts === "1"; } catch {}
-    document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap" ${seen ? "" : `media="print" onload="this.media='all';try{sessionStorage.fonts=1}catch{}"`}>`);
+    document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&family=Noto+Sans+TC:wght@200..500&display=swap" ${seen ? "" : `media="print" onload="this.media='all';try{sessionStorage.fonts=1}catch{}"`}>`);
   }
 </script>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap"></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&family=Noto+Sans+TC:wght@200..500&display=swap"></noscript>
 
-  <link rel="stylesheet" href="/_styles/site.css?v=1798219621">
+  <link rel="stylesheet" href="/_styles/site.css?v=1798266254">
 
-  <script type="importmap">{"imports":{"/assets/js/figures/course-attitude.js":"/assets/js/figures/course-attitude.js?v=1798219621","/assets/js/figures/course-kernel.js":"/assets/js/figures/course-kernel.js?v=1798219621","/assets/js/figures/course-network.js":"/assets/js/figures/course-network.js?v=1798219621","/assets/js/figures/course-parts.js":"/assets/js/figures/course-parts.js?v=1798219621","/assets/js/figures/course-schedule.js":"/assets/js/figures/course-schedule.js?v=1798219621","/assets/js/figures/course-vee.js":"/assets/js/figures/course-vee.js?v=1798219621","/assets/js/figures/find-ships.js":"/assets/js/figures/find-ships.js?v=1798219621","/assets/js/figures/map.js":"/assets/js/figures/map.js?v=1798219621","/assets/js/figures/one-pass.js":"/assets/js/figures/one-pass.js?v=1798219621","/assets/js/figures/quantise.js":"/assets/js/figures/quantise.js?v=1798219621","/assets/js/figures/through-cloud.js":"/assets/js/figures/through-cloud.js?v=1798219621","/assets/js/pages/contact.js":"/assets/js/pages/contact.js?v=1798219621","/assets/js/pages/courses.js":"/assets/js/pages/courses.js?v=1798219621","/assets/js/pages/home.js":"/assets/js/pages/home.js?v=1798219621","/assets/js/pages/news.js":"/assets/js/pages/news.js?v=1798219621","/assets/js/pages/projects.js":"/assets/js/pages/projects.js?v=1798219621","/assets/js/pages/research.js":"/assets/js/pages/research.js?v=1798219621","/assets/js/pages/team.js":"/assets/js/pages/team.js?v=1798219621","/assets/js/parts/article.js":"/assets/js/parts/article.js?v=1798219621","/assets/js/parts/clock.js":"/assets/js/parts/clock.js?v=1798219621","/assets/js/parts/compare.js":"/assets/js/parts/compare.js?v=1798219621","/assets/js/parts/copy.js":"/assets/js/parts/copy.js?v=1798219621","/assets/js/parts/figure.js":"/assets/js/parts/figure.js?v=1798219621","/assets/js/parts/filters.js":"/assets/js/parts/filters.js?v=1798219621","/assets/js/parts/finder.js":"/assets/js/parts/finder.js?v=1798219621","/assets/js/parts/lightbox.js":"/assets/js/parts/lightbox.js?v=1798219621","/assets/js/parts/rows.js":"/assets/js/parts/rows.js?v=1798219621","/assets/js/parts/scale.js":"/assets/js/parts/scale.js?v=1798219621","/assets/js/parts/strip.js":"/assets/js/parts/strip.js?v=1798219621","/assets/js/parts/words.js":"/assets/js/parts/words.js?v=1798219621","/assets/js/scene/city-glsl.js":"/assets/js/scene/city-glsl.js?v=1798219621","/assets/js/scene/city-mesh.js":"/assets/js/scene/city-mesh.js?v=1798219621","/assets/js/scene/city.js":"/assets/js/scene/city.js?v=1798219621","/assets/js/scene/controls.js":"/assets/js/scene/controls.js?v=1798219621","/assets/js/scene/explore.js":"/assets/js/scene/explore.js?v=1798219621","/assets/js/scene/glsl.js":"/assets/js/scene/glsl.js?v=1798219621","/assets/js/scene/intro.js":"/assets/js/scene/intro.js?v=1798219621","/assets/js/scene/space.js":"/assets/js/scene/space.js?v=1798219621","/assets/js/scene/stage.js":"/assets/js/scene/stage.js?v=1798219621","/assets/js/site.js":"/assets/js/site.js?v=1798219621"}}</script>
+  <script type="importmap">{"imports":{"/assets/js/figures/course-attitude.js":"/assets/js/figures/course-attitude.js?v=1798266254","/assets/js/figures/course-kernel.js":"/assets/js/figures/course-kernel.js?v=1798266254","/assets/js/figures/course-network.js":"/assets/js/figures/course-network.js?v=1798266254","/assets/js/figures/course-parts.js":"/assets/js/figures/course-parts.js?v=1798266254","/assets/js/figures/course-schedule.js":"/assets/js/figures/course-schedule.js?v=1798266254","/assets/js/figures/course-vee.js":"/assets/js/figures/course-vee.js?v=1798266254","/assets/js/figures/find-ships.js":"/assets/js/figures/find-ships.js?v=1798266254","/assets/js/figures/map.js":"/assets/js/figures/map.js?v=1798266254","/assets/js/figures/one-pass.js":"/assets/js/figures/one-pass.js?v=1798266254","/assets/js/figures/quantise.js":"/assets/js/figures/quantise.js?v=1798266254","/assets/js/figures/through-cloud.js":"/assets/js/figures/through-cloud.js?v=1798266254","/assets/js/pages/contact.js":"/assets/js/pages/contact.js?v=1798266254","/assets/js/pages/courses.js":"/assets/js/pages/courses.js?v=1798266254","/assets/js/pages/home.js":"/assets/js/pages/home.js?v=1798266254","/assets/js/pages/news.js":"/assets/js/pages/news.js?v=1798266254","/assets/js/pages/projects.js":"/assets/js/pages/projects.js?v=1798266254","/assets/js/pages/research.js":"/assets/js/pages/research.js?v=1798266254","/assets/js/pages/team.js":"/assets/js/pages/team.js?v=1798266254","/assets/js/parts/article.js":"/assets/js/parts/article.js?v=1798266254","/assets/js/parts/clock.js":"/assets/js/parts/clock.js?v=1798266254","/assets/js/parts/compare.js":"/assets/js/parts/compare.js?v=1798266254","/assets/js/parts/copy.js":"/assets/js/parts/copy.js?v=1798266254","/assets/js/parts/figure.js":"/assets/js/parts/figure.js?v=1798266254","/assets/js/parts/filters.js":"/assets/js/parts/filters.js?v=1798266254","/assets/js/parts/finder.js":"/assets/js/parts/finder.js?v=1798266254","/assets/js/parts/lightbox.js":"/assets/js/parts/lightbox.js?v=1798266254","/assets/js/parts/rows.js":"/assets/js/parts/rows.js?v=1798266254","/assets/js/parts/scale.js":"/assets/js/parts/scale.js?v=1798266254","/assets/js/parts/strip.js":"/assets/js/parts/strip.js?v=1798266254","/assets/js/parts/words.js":"/assets/js/parts/words.js?v=1798266254","/assets/js/scene/city-glsl.js":"/assets/js/scene/city-glsl.js?v=1798266254","/assets/js/scene/city-mesh.js":"/assets/js/scene/city-mesh.js?v=1798266254","/assets/js/scene/city.js":"/assets/js/scene/city.js?v=1798266254","/assets/js/scene/controls.js":"/assets/js/scene/controls.js?v=1798266254","/assets/js/scene/explore.js":"/assets/js/scene/explore.js?v=1798266254","/assets/js/scene/glsl.js":"/assets/js/scene/glsl.js?v=1798266254","/assets/js/scene/intro.js":"/assets/js/scene/intro.js?v=1798266254","/assets/js/scene/space.js":"/assets/js/scene/space.js?v=1798266254","/assets/js/scene/stage.js":"/assets/js/scene/stage.js?v=1798266254","/assets/js/scene/tasks.js":"/assets/js/scene/tasks.js?v=1798266254","/assets/js/scene/work.js":"/assets/js/scene/work.js?v=1798266254","/assets/js/site.js":"/assets/js/site.js?v=1798266254"}}</script>
 <script>
 // the opening flight plays: its modules come at once, not one after the other. It has to stand after the import map
-if (document.documentElement.dataset.intro !== undefined) for (const m of ["scene/intro", "scene/stage", "scene/controls", "scene/city", "scene/city-glsl", "scene/city-mesh", "scene/glsl", "scene/space"]) document.head.append(Object.assign(document.createElement("link"), { rel: "modulepreload", href: `/assets/js/${m}.js?v=1798219621` }));
+if (document.documentElement.dataset.intro !== undefined) for (const m of ["scene/intro", "scene/stage", "scene/controls", "scene/city", "scene/city-glsl", "scene/city-mesh", "scene/glsl", "scene/space"]) document.head.append(Object.assign(document.createElement("link"), { rel: "modulepreload", href: `/assets/js/${m}.js?v=1798266254` }));
 // and with them what the first picture is made of: the houses, the building, the ground. city.js takes them from here
 if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new Map(["city.bin", matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700 ? "everlight-p.bin" : "everlight.bin", "near.webp", "taipei.avif", "north.avif", "taipei_lights.webp", "north_lights.avif"].map((f) => { const r = fetch("/assets/city/" + f); r.catch(() => {}); return [f, r]; }));
 </script>
-<script type="module" src="/assets/js/site.js?v=1798219621"></script>
-<link rel="modulepreload" href="/assets/js/parts/scale.js?v=1798219621">
-<script type="module" src="/assets/js/pages/home.js?v=1798219621"></script>
+<script type="module" src="/assets/js/site.js?v=1798266254"></script>
+<link rel="modulepreload" href="/assets/js/parts/scale.js?v=1798266254">
+<script type="module" src="/assets/js/pages/home.js?v=1798266254"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/images/*","/*.pdf","/feed.xml"]}}]},"eagerness":"moderate"}]}</script>
 
 </head>
@@ -310,6 +306,8 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
   <button class="tool-btn film-skip" type="button" aria-label="略過開場動畫 Skip the opening animation"><span lang="zh-Hant">略過</span> <span lang="en">Skip</span></button>
 </div>
 
+<div class="telling" style="--steps: 5">
+<div class="story-pin">
 <section class="opening opening--object opening--8" data-scene="home">
   <div class="stage"><div class="still" data-scene="home">
   <picture><source media="(max-width: 900px)" srcset="/assets/img/still/home-dark-p.webp" /><source data-mid="" media="(min-width: 901px) and (max-width: 1250px)" srcset="/assets/img/still/home-dark-m.webp" /><img class="still-dark" src="/assets/img/still/home-dark.webp" alt="" loading="lazy" decoding="async" />
@@ -323,7 +321,10 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
     <p class="school"><span lang="en">National Taipei University of Technology</span> <span lang="zh-Hant">國立臺北科技大學</span></p>
     <h1 class="display"><span lang="en">AeroSat Vision Lab</span></h1>
     <div class="opening-lead"><p class="tagline" lang="en">Pioneering AI and Satellite Innovation</p>
-<p lang="zh-Hant">專注於神經網路、電腦視覺與遙測技術的研究，推動衛星系統的智慧化與自主化。</p><div class="opening-tools"><a class="btn f" href="/research/">研究方向 Research <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a>
+<p class="focus" lang="en">Next-generation Earth observation: a constellation led by optical satellites, with thermal and radar, that works as one.</p>
+<p lang="zh-Hant">專注於神經網路、電腦視覺與遙測技術，以多衛星協同及光學、雷達、熱紅外與無人機的多感測器融合，推動衛星系統的智慧化與自主化。</p>
+<p class="launch"><a href="https://arxiv.org/abs/2612.40572"><span lang="en">Our institute’s next CubeSat is planned for launch in <b>February 2028</b></span> <span lang="zh-Hant">本所下一顆立方衛星，預計 <b>2028 年 2 月</b>發射</span></a></p>
+<ul class="tasks" aria-label="星系的任務 What the constellation does"><li><a href="#theme-sar-fusion" data-theme="sar-fusion" data-task="removal" data-by="optical sar" data-at="22.6 112.6" data-km="330" data-tone="beam" data-say-zh="光學影像有雲，由雷達協助去雲" data-say-en="Cloud in the optical image is removed, with help from radar"><span lang="zh-Hant">雲霧去除</span> <span lang="en">Cloud removal</span></a></li><li><a href="#theme-sar-fusion" data-theme="sar-fusion" data-task="rebuild" data-by="optical o2" data-at="26 118.6" data-km="330" data-tone="result" data-say-zh="雲遮住的部分，在光學影像中重建" data-say-en="What the cloud hides is rebuilt in the optical image"><span lang="zh-Hant">雲下重建</span> <span lang="en">Cloud reconstruction</span></a></li><li><a href="#theme-detection-tracking" data-theme="detection-tracking" data-task="objects" data-by="o2 c4" data-at="30.5 119" data-km="330" data-tone="target" data-say-zh="光學找出目標，立方衛星再確認" data-say-en="Optical finds the objects, a CubeSat confirms them"><span lang="zh-Hant">目標偵測</span> <span lang="en">Object detection</span></a></li><li><a href="#theme-detection-tracking" data-theme="detection-tracking" data-task="vehicles" data-by="c2 c3" data-at="28 115.6" data-km="330" data-tone="target" data-say-zh="立方衛星一顆接一顆，追蹤不中斷" data-say-en="One CubeSat hands the track to the next"><span lang="zh-Hant">移動車輛追蹤</span> <span lang="en">Moving vehicle tracking</span></a></li><li><a href="#theme-sar-fusion" data-theme="sar-fusion" data-task="flood" data-by="o2 sar" data-at="23.6 120.9" data-km="330" data-tone="beam" data-say-zh="光學判讀災區，天候不佳時由雷達接手" data-say-en="Optical maps the damage, radar takes over in bad weather"><span lang="zh-Hant">淹水與山崩</span> <span lang="en">Flood and landslide</span></a></li><li><a href="#theme-sar-fusion" data-theme="sar-fusion" data-task="disaster" data-by="f1 optical" data-at="20.95 110.9" data-km="380" data-tone="heat" data-say-zh="熱紅外監看颱風，光學再找出災區" data-say-en="Thermal watches the storm, optical finds the damage"><span lang="zh-Hant">天然災害</span> <span lang="en">Natural disaster</span></a></li></ul><div class="opening-tools"><a class="btn f" href="/research/">研究方向 Research <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a>
 <a class="btn" href="#join">加入我們 Join us</a></div></div>
     </div>
   </div>
@@ -331,68 +332,163 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
   <p class="stage-hint" aria-hidden="true"><svg class="icon icon-rotate" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 7.5A7 7 0 1 0 17 10M17 3.75V7.5h-3.75" /></svg><span lang="zh-Hant">拖曳轉動</span> <span lang="en">Drag to turn</span></p>
   <button class="tool-btn stage-reset" type="button"><svg class="icon icon-rotate" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 7.5A7 7 0 1 0 17 10M17 3.75V7.5h-3.75" /></svg><span lang="zh-Hant">重設</span> <span lang="en">Reset</span></button>
   <div class="tool-set" id="tool-onboard-ai" data-for="onboard-ai" hidden=""><button class="tool-btn" type="button" data-door=""><span data-when="open"><span lang="zh-Hant">關上側板</span> <span lang="en">Close the side door</span></span><span data-when="shut" hidden=""><span lang="zh-Hant">打開側板</span> <span lang="en">Open the side door</span></span></button></div>
-<div class="tool-set" id="tool-sar-fusion" data-for="sar-fusion" hidden=""><label class="tool-range"><span><span lang="zh-Hant">光學</span> <span lang="en">Optical</span></span><input class="range" type="range" min="0" max="100" step="1" value="50" data-border="" aria-label="光學與雷達的分界 Border between optical and radar" /><span><span lang="zh-Hant">雷達</span> <span lang="en">Radar</span></span></label></div>
-<div class="tool-set" id="tool-detection-tracking" data-for="detection-tracking" hidden=""><fieldset class="seg tool-seg"><legend class="sr">影像 Picture</legend><label><input type="radio" name="port" value="radar" checked="" /><span>雷達 <span lang="en">Radar</span></span></label><label><input type="radio" name="port" value="optical" /><span>光學 <span lang="en">Optical</span></span></label></fieldset></div>
+<div class="tool-set" id="tool-constellation" data-for="constellation" hidden=""><fieldset class="seg tool-seg"><legend class="sr">協同的隊伍 The team</legend><label><input type="radio" name="flock" value="2" /><span>2 顆 <span lang="en">satellites</span></span></label><label><input type="radio" name="flock" value="6" /><span>6 顆 <span lang="en">+ CubeSats</span></span></label><label><input type="radio" name="flock" value="air" checked="" /><span>天空地 <span lang="en">+ air</span></span></label></fieldset></div>
+<div class="tool-set" id="tool-sar-fusion" data-for="sar-fusion" hidden=""><fieldset class="seg tool-seg"><legend class="sr">感測器 Sensor</legend><label><input type="radio" name="sensor" value="all" checked="" /><span>三種 <span lang="en">All three</span></span></label><label><input type="radio" name="sensor" value="optical" /><span>光學 <span lang="en">Optical</span></span></label><label><input type="radio" name="sensor" value="radar" /><span>雷達 <span lang="en">Radar</span></span></label><label><input type="radio" name="sensor" value="thermal" /><span>熱紅外 <span lang="en">Thermal</span></span></label></fieldset></div>
+<div class="tool-set" id="tool-detection-tracking" data-for="detection-tracking" hidden=""><fieldset class="seg tool-seg"><legend class="sr">影像 Picture</legend><label><input type="radio" name="port" value="video" checked="" /><span>車輛 <span lang="en">Vehicles</span></span></label><label><input type="radio" name="port" value="optical" /><span>船隻 <span lang="en">Ships, optical</span></span></label><label><input type="radio" name="port" value="radar" /><span>船隻 <span lang="en">Ships, radar</span></span></label></fieldset></div>
 <div class="tool-set" id="tool-comms-security" data-for="comms-security" hidden=""><label class="tool-range"><span><span lang="zh-Hant">衛星位置</span> <span lang="en">Satellite position</span></span><input class="range" type="range" min="0" max="1000" step="5" value="350" data-orbit="" aria-label="衛星位置 Satellite position" /></label></div>
   <a class="tool-btn stage-explore" href="?explore=optical" aria-label="自由把玩 Explore" data-tooltip="自由把玩 Explore"><svg class="icon icon-expand" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.5 3.5 11.5 8.5M3.5 16.5l5-5" /></svg></a>
 </div>
 
 </section>
 
-<nav class="scale" aria-label="本頁內容 On this page"><div class="wrap scale-in"><div class="scale-body"><ol><li><a href="#themes"><span lang="zh-Hant">研究主題</span>&#32;<span lang="en">Themes</span></a></li><li><a href="#news"><span lang="zh-Hant">最新消息</span>&#32;<span lang="en">Lab News</span></a></li><li><a href="#intro"><span lang="zh-Hant">實驗室簡介</span>&#32;<span lang="en">Introduction</span></a></li><li><a href="#highlights"><span lang="zh-Hant">實驗室亮點</span>&#32;<span lang="en">Highlights</span></a></li><li><a href="#join"><span lang="zh-Hant">加入我們</span>&#32;<span lang="en">Join Us</span></a></li></ol></div></div></nav>
-<section class="themes" id="themes" aria-label="研究主題 Themes"><div class="wrap">
-<article class="theme" data-theme="onboard-ai" data-kind="onboard-ai" data-open="">
-<h2 class="theme-name"><button type="button" aria-pressed="false" aria-controls="theme-onboard-ai tool-onboard-ai"><span lang="en">Onboard &amp; Embedded AI</span> <span lang="zh-Hant">星載人工智慧</span><svg class="icon icon-arrow-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.5M5 8.5l5-5 5 5" /></svg><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></h2>
-<div class="theme-text" id="theme-onboard-ai">
+
+<section class="themes" aria-label="研究主題 Themes"><div class="wrap">
+<article class="theme" id="theme-constellation" data-theme="constellation" data-kind="constellation">
+<div class="theme-pic" aria-hidden="true"><div class="still" data-scene="constellation">
+  <picture><source media="all" srcset="/assets/img/still/constellation-dark-p.webp" /><img class="still-dark" src="/assets/img/still/constellation-dark.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+  <picture><source media="all" srcset="/assets/img/still/constellation-light-p.webp" /><img class="still-light" src="/assets/img/still/constellation-light.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+</div>
+<svg class="still-marks" viewBox="-1 -1 2 2" preserveAspectRatio="xMidYMid slice">
+<path class="aim" d="M-.62-.38.36.24M-.2-.44.36.24M.46-.4.36.24M.06-.18.36.24M.68.06.36.24M-.1.16.36.24M.22.42.36.24" /><path class="goal" d="M.26.14h.2v.2h-.2z" />
+<text x="-.62" y="-.58">705 km</text><text x="-.2" y="-.62">720 km</text><text x=".77" y="-.4">693 km</text><text x="-.42" y="-.17">6U CubeSats 500 km</text><text x=".68" y=".2">25 km</text><text x="-.12" y=".32">3 km</text><text x=".12" y=".54">UAVs 120 m</text>
+</svg></div>
+<p class="theme-count" aria-hidden="true">1 / 5</p>
+<h2 class="theme-name"><span lang="en">Multi-Satellite Constellation</span> <span lang="zh-Hant">多衛星星系協同</span></h2>
+<div class="theme-text">
+<p lang="en">Large satellites and <strong>6U CubeSats</strong> on orbits of different altitude turn to the same target, each with its own sensor, and teams of <strong>UAVs</strong> look from close by. We study how they divide the work of looking, processing, and sending.
+</p>
+<p class="theme-links"><a class="more" href="/research/"><span><span lang="zh-Hant">研究方向</span> <span lang="en">Research</span></span> <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></p>
+</div>
+</article>
+<article class="theme" id="theme-sar-fusion" data-theme="sar-fusion" data-kind="sar-fusion">
+<div class="theme-pic" aria-hidden="true"><div class="still" data-scene="sar-fusion">
+  <picture><source media="all" srcset="/assets/img/still/sar-fusion-dark-p.webp" /><img class="still-dark" src="/assets/img/still/sar-fusion-dark.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+  <picture><source media="all" srcset="/assets/img/still/sar-fusion-light-p.webp" /><img class="still-light" src="/assets/img/still/sar-fusion-light.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+</div>
+</div>
+<p class="theme-count" aria-hidden="true">2 / 5</p>
+<h2 class="theme-name"><span lang="en">Multi-Sensor Fusion</span> <span lang="zh-Hant">多感測器融合</span></h2>
+<div class="theme-text">
+<p lang="en">No single sensor sees everything. Optical images show colour and detail, synthetic aperture radar sees through cloud and at night, and thermal infrared shows heat. We register and fuse them, from satellites and from UAVs, for disaster response and carbon stock verification.
+</p><a class="theme-result" href="https://arxiv.org/abs/2612.40572"><span class="result-pics"><span><img src="/assets/img/results/rebuild-in.webp" alt="" loading="lazy" decoding="async" /></span><span><img src="/assets/img/results/rebuild-out.webp" alt="" loading="lazy" decoding="async" /></span></span><span class="result-name"><span lang="zh-Hant">本實驗室成果：雲下影像重建</span> <span lang="en">Our result: an image restored under cloud</span> <b>arXiv:2612.40572</b></span></a>
+<p class="theme-links"><a class="more" href="/projects#kind-sar-fusion">1 funded program <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a><a class="more" href="/research/#sar-fusion"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></p>
+</div>
+</article>
+<article class="theme" id="theme-detection-tracking" data-theme="detection-tracking" data-kind="detection-tracking">
+<div class="theme-pic" aria-hidden="true"><div class="still" data-scene="detection-tracking">
+  <picture><source media="all" srcset="/assets/img/still/detection-tracking-dark-p.webp" /><img class="still-dark" src="/assets/img/still/detection-tracking-dark.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+  <picture><source media="all" srcset="/assets/img/still/detection-tracking-light-p.webp" /><img class="still-light" src="/assets/img/still/detection-tracking-light.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+</div>
+<svg class="still-marks" viewBox="-1 -1 2 2" preserveAspectRatio="xMidYMid slice">
+<path class="aim" d="M.44-.44.02.18M-.48-.11.02.18M-.26.1.02.18M-.53.24.02.18" /><path class="goal" d="M-.07.1h.18v.16h-.18z" />
+<text x=".72" y="-.3">720 km</text><text x="-.55" y=".4">UAVs 120 m</text>
+</svg></div>
+<p class="theme-count" aria-hidden="true">3 / 5</p>
+<h2 class="theme-name"><span lang="en">Detection &amp; Tracking</span> <span lang="zh-Hant">目標偵測與追蹤</span></h2>
+<div class="theme-text">
+<p lang="en">Finding and following ships and vehicles from orbit and from the air. Satellites search a wide area and UAVs look closely, with deep reinforcement learning for UAV trajectory design across integrated space–air–sea networks.
+</p><a class="theme-result" href="https://arxiv.org/abs/2612.40572"><span class="result-pics result-pics--one"><span><img src="/assets/img/results/vehicles.webp" alt="" loading="lazy" decoding="async" /></span></span><span class="result-name"><span lang="zh-Hant">本實驗室成果：衛星影片中的車輛追蹤</span> <span lang="en">Our result: vehicles tracked in satellite video</span> <b>arXiv:2612.40572</b></span></a>
+<p class="theme-links"><a class="more" href="/projects#kind-detection-tracking">2 funded programs <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a><a class="more" href="/research/#detection-tracking"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></p>
+</div>
+</article>
+<article class="theme" id="theme-onboard-ai" data-theme="onboard-ai" data-kind="onboard-ai">
+<div class="theme-pic" aria-hidden="true"><div class="still" data-scene="onboard-ai">
+  <picture><source media="all" srcset="/assets/img/still/onboard-ai-dark-p.webp" /><img class="still-dark" src="/assets/img/still/onboard-ai-dark.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+  <picture><source media="all" srcset="/assets/img/still/onboard-ai-light-p.webp" /><img class="still-light" src="/assets/img/still/onboard-ai-light.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+</div>
+</div>
+<p class="theme-count" aria-hidden="true">4 / 5</p>
+<h2 class="theme-name"><span lang="en">Onboard &amp; Embedded AI</span> <span lang="zh-Hant">星載人工智慧</span></h2>
+<div class="theme-text">
 <p lang="en">Real-time inference within the power, memory, and radiation budgets of a satellite payload — quantised models deployed to FPGA, MCU, and DPU targets. This is the core of the <strong>OrbitAI</strong> platform.
 </p>
 <p class="theme-links"><a class="more" href="/projects#kind-onboard-ai">2 funded programs <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a><a class="more" href="/research/#onboard-ai"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></p>
 </div>
 </article>
-<article class="theme" data-theme="sar-fusion" data-kind="sar-fusion">
-<h2 class="theme-name"><button type="button" aria-pressed="false" aria-controls="theme-sar-fusion tool-sar-fusion"><span lang="en">SAR &amp; Optical Fusion</span> <span lang="zh-Hant">SAR 與光學影像融合</span><svg class="icon icon-arrow-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.5M5 8.5l5-5 5 5" /></svg><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></h2>
-<div class="theme-text" id="theme-sar-fusion">
-<p lang="en">Using all-weather synthetic aperture radar to restore optical imagery obscured by cloud, with cross-modality co-registration and attention-guided reconstruction — applied to disaster response and carbon stock verification.
-</p>
-<p class="theme-links"><a class="more" href="/projects#kind-sar-fusion">1 funded program <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a><a class="more" href="/research/#sar-fusion"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></p>
+<article class="theme" id="theme-comms-security" data-theme="comms-security" data-kind="comms-security">
+<div class="theme-pic" aria-hidden="true"><div class="still" data-scene="comms-security">
+  <picture><source media="all" srcset="/assets/img/still/comms-security-dark-p.webp" /><img class="still-dark" src="/assets/img/still/comms-security-dark.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
+  <picture><source media="all" srcset="/assets/img/still/comms-security-light-p.webp" /><img class="still-light" src="/assets/img/still/comms-security-light.webp" alt="" loading="lazy" decoding="async" />
+  </picture>
 </div>
-</article>
-<article class="theme" data-theme="detection-tracking" data-kind="detection-tracking">
-<h2 class="theme-name"><button type="button" aria-pressed="false" aria-controls="theme-detection-tracking tool-detection-tracking"><span lang="en">Detection &amp; Tracking</span> <span lang="zh-Hant">目標偵測與追蹤</span><svg class="icon icon-arrow-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.5M5 8.5l5-5 5 5" /></svg><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></h2>
-<div class="theme-text" id="theme-detection-tracking">
-<p lang="en">Maritime and ground target surveillance from orbit, including deep reinforcement learning for UAV trajectory design across integrated space–air–sea networks.
-</p>
-<p class="theme-links"><a class="more" href="/projects#kind-detection-tracking">2 funded programs <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a><a class="more" href="/research/#detection-tracking"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></p>
 </div>
-</article>
-<article class="theme" data-theme="comms-security" data-kind="comms-security">
-<h2 class="theme-name"><button type="button" aria-pressed="false" aria-controls="theme-comms-security tool-comms-security"><span lang="en">LEO Communications &amp; Security</span> <span lang="zh-Hant">低軌通訊與資安</span><svg class="icon icon-arrow-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.5M5 8.5l5-5 5 5" /></svg><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></h2>
-<div class="theme-text" id="theme-comms-security">
+<p class="theme-count" aria-hidden="true">5 / 5</p>
+<h2 class="theme-name"><span lang="en">LEO Communications &amp; Security</span> <span lang="zh-Hant">低軌通訊與資安</span></h2>
+<div class="theme-text">
 <p lang="en">Compression and downlink efficiency for constrained links, alongside anomaly detection, disinformation detection, and resilience for low-Earth-orbit satellite communication systems.
 </p>
 <p class="theme-links"><a class="more" href="/projects#kind-comms-security">2 funded programs <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a><a class="more" href="/research/#comms-security"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> <svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></p>
 </div>
 </article>
 </div></section>
+<nav class="story-nav" aria-label="研究主題 Research themes"><div class="wrap">
+<a href="#show-constellation" data-for="constellation" data-kind="constellation"><span lang="en">Multi-Satellite Constellation</span> <span lang="zh-Hant">多衛星星系協同</span></a>
+<a href="#show-sar-fusion" data-for="sar-fusion" data-kind="sar-fusion"><span lang="en">Multi-Sensor Fusion</span> <span lang="zh-Hant">多感測器融合</span></a>
+<a href="#show-detection-tracking" data-for="detection-tracking" data-kind="detection-tracking"><span lang="en">Detection &amp; Tracking</span> <span lang="zh-Hant">目標偵測與追蹤</span></a>
+<a href="#show-onboard-ai" data-for="onboard-ai" data-kind="onboard-ai"><span lang="en">Onboard &amp; Embedded AI</span> <span lang="zh-Hant">星載人工智慧</span></a>
+<a href="#show-comms-security" data-for="comms-security" data-kind="comms-security"><span lang="en">LEO Communications &amp; Security</span> <span lang="zh-Hant">低軌通訊與資安</span></a>
+<a class="story-skip" href="#news"><span><span lang="zh-Hant">略過</span> <span lang="en">Skip to Lab News</span></span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a>
+</div></nav>
+
+</div>
+<i class="story-mark" id="themes" style="--n: 1"></i><i class="story-mark" id="show-constellation" style="--n: 1"></i><i class="story-mark" id="show-sar-fusion" style="--n: 2"></i><i class="story-mark" id="show-detection-tracking" style="--n: 3"></i><i class="story-mark" id="show-onboard-ai" style="--n: 4"></i><i class="story-mark" id="show-comms-security" style="--n: 5"></i>
+</div>
+<nav class="scale" aria-label="本頁內容 On this page"><div class="wrap scale-in"><div class="scale-body"><ol><li><a href="#themes"><span lang="zh-Hant">研究主題</span>&#32;<span lang="en">Themes</span></a></li><li><a href="#news"><span lang="zh-Hant">最新消息</span>&#32;<span lang="en">Lab News</span></a></li><li><a href="#intro"><span lang="zh-Hant">實驗室簡介</span>&#32;<span lang="en">Introduction</span></a></li><li><a href="#highlights"><span lang="zh-Hant">實驗室亮點</span>&#32;<span lang="en">Highlights</span></a></li><li><a href="#join"><span lang="zh-Hant">加入我們</span>&#32;<span lang="en">Join Us</span></a></li></ol></div></div></nav>
 
 <template id="sky"><div class="sky" data-nodrag="">
-<svg class="sky-lines" aria-hidden="true"><path class="line" /><path class="beam" /><path class="flow" /><path class="edge" /></svg>
+<canvas class="work" aria-hidden="true"></canvas>
+<svg class="sky-lines" aria-hidden="true"><path class="line" /><path class="beam" /><path class="flow" /><path class="edge" /><path class="rule" /></svg>
 <p class="sky-name" data-part="optical.bay.fpga"><span lang="zh-Hant">機載電腦</span> <span lang="en">On-board computer</span></p>
 <p class="sky-name" data-part="optical.bay.memory"><span lang="zh-Hant">記憶體</span> <span lang="en">Memory</span></p>
-<p class="sky-name sky-name--craft"></p>
-<p class="border-name" data-side="left"><span lang="zh-Hant">光學</span> <span lang="en">Optical</span></p>
-<p class="border-name" data-side="right"><span lang="zh-Hant">雷達</span> <span lang="en">Radar</span></p>
+<p class="sky-name sky-name--tag" data-at="optical"><span lang="zh-Hant">光學</span> <span lang="en">Optical</span> <b>720 km</b> <i>6.6 m</i></p>
+<p class="sky-name sky-name--tag" data-at="f1"><span lang="zh-Hant">熱紅外</span> <span lang="en">Thermal</span> <b>705 km</b> <i>6.6 m</i></p>
+<p class="sky-name sky-name--tag" data-at="sar"><span lang="zh-Hant">雷達</span> <span lang="en">SAR</span> <b>693 km</b> <i>21 m</i></p>
+<p class="sky-name sky-name--tag" data-at="c2"><span lang="zh-Hant">立方衛星 ×3</span> <span lang="en">6U CubeSats</span> <b>500 km</b> <i>1.1 m</i></p>
+<p class="sky-name sky-name--tag" data-at="o2"><span lang="zh-Hant">光學 ×2</span> <span lang="en">Optical</span> <b>720 km</b> <i>6.6 m</i></p>
+<p class="sky-name sky-name--tag" data-at="c4"><span lang="zh-Hant">立方衛星 ×6</span> <span lang="en">6U CubeSats</span> <b>500 km</b> <i>1.1 m</i></p>
+<p class="sky-name sky-name--tag" data-at="b1"><span lang="zh-Hant">高空氣球</span> <span lang="en">Balloon</span> <b>25 km</b> <i>3 m</i></p>
+<p class="sky-name sky-name--tag" data-at="p1"><span lang="zh-Hant">測量飛機</span> <span lang="en">Aircraft</span> <b>3 km</b> <i>13 m</i></p>
+<p class="sky-name sky-name--tag" data-at="u2"><span lang="zh-Hant">無人機 ×3</span> <span lang="en">Drones</span> <b>120 m</b> <i>1.3 m</i></p>
+<p class="height-name">800 km</p>
+<p class="height-name">600 km</p>
+<p class="height-name">400 km</p>
+<p class="height-name">25 km</p>
+<p class="height-name">3 km</p>
+<p class="height-name">0.12 km</p>
+<p class="height-name">0 km</p>
+<p class="link-read not-scale"><span class="link-row link-note"><span lang="zh-Hant">示意。載具依實際大小同比例繪製，高度為典型值</span> <span class="link-row" lang="en">Illustration. Craft in true proportion, typical altitudes</span></span></p>
+<p class="link-read work-note"></p>
+<a class="result" data-of-task="removal" href="https://arxiv.org/abs/2506.17885" hidden=""><span class="result-pics"><span><img src="/assets/img/results/removal-in.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">有雲</span> <span lang="en">Cloudy</span></i></span><span><img src="/assets/img/results/removal-out.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">去雲後</span> <span lang="en">Cloud removed</span></i></span></span><span class="result-name"><span lang="zh-Hant">本實驗室成果</span> <span lang="en">Our result</span> <b>arXiv:2506.17885</b></span></a>
+<a class="result" data-of-task="rebuild" href="https://arxiv.org/abs/2612.40572" hidden=""><span class="result-pics"><span><img src="/assets/img/results/rebuild-in.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">有雲</span> <span lang="en">Cloudy</span></i></span><span><img src="/assets/img/results/rebuild-out.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">重建後</span> <span lang="en">Restored</span></i></span></span><span class="result-name"><span lang="zh-Hant">本實驗室成果</span> <span lang="en">Our result</span> <b>arXiv:2612.40572</b></span></a>
+<a class="result" data-of-task="objects" href="https://arxiv.org/abs/2612.40572" hidden=""><span class="result-pics result-pics--one"><span><img src="/assets/img/results/objects.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">衛星影片中的車輛</span> <span lang="en">Vehicles in satellite video</span></i></span></span><span class="result-name"><span lang="zh-Hant">本實驗室成果</span> <span lang="en">Our result</span> <b>arXiv:2612.40572</b></span></a>
+<a class="result" data-of-task="vehicles" href="https://arxiv.org/abs/2612.40572" hidden=""><span class="result-pics result-pics--one"><span><img src="/assets/img/results/vehicles.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">追蹤軌跡</span> <span lang="en">Tracks</span></i></span></span><span class="result-name"><span lang="zh-Hant">本實驗室成果</span> <span lang="en">Our result</span> <b>arXiv:2612.40572</b></span></a>
+<a class="result" data-of-task="flood" href="https://arxiv.org/abs/2606.08535" hidden=""><span class="result-pics"><span><img src="/assets/img/results/landslide-in.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">低解析</span> <span lang="en">Coarse</span></i></span><span><img src="/assets/img/results/landslide-out.webp" alt="" loading="lazy" decoding="async" /><i><span lang="zh-Hant">超解析後找到山崩</span> <span lang="en">Sharpened: landslides found</span></i></span></span><span class="result-name"><span lang="zh-Hant">本實驗室成果</span> <span lang="en">Our result</span> <b>arXiv:2606.08535</b></span></a>
+<p class="border-name" data-of="optical"><span lang="zh-Hant">光學</span> <span lang="en">Optical</span></p>
+<p class="border-name" data-of="radar"><span lang="zh-Hant">雷達</span> <span lang="en">Radar</span></p>
+<p class="border-name" data-of="thermal"><span lang="zh-Hant">熱紅外</span> <span lang="en">Thermal</span></p>
 <button class="border-grip" type="button" tabindex="-1" aria-hidden="true"><svg class="icon" viewBox="0 0 20 20"><path d="M7 5.5 2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5" /></svg></button>
+<button class="border-grip" type="button" tabindex="-1" aria-hidden="true"><svg class="icon" viewBox="0 0 20 20"><path d="M7 5.5 2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5" /></svg></button>
+<p class="link-read source"><span class="link-row" lang="zh-Hant">同一天的三種感測器，2026 年 10 月 11 日</span> <span class="link-row" lang="en">Three sensors, one day: 11 October 2026</span> <span class="link-row link-note" lang="en">Sentinel-2, Sentinel-1, VIIRS on NOAA-21</span></p>
 <button class="port" type="button" aria-expanded="false" aria-controls="port-inset" aria-label="臺中港外 Approach to the port of Taichung"></button>
 <figure class="inset" id="port-inset" hidden="">
-<div class="inset-pic"><img src="/assets/img/figures/find-ships/taichung-radar.webp" data-in="radar" width="1200" height="800" alt="臺中港外，雷達影像 Approach to the port of Taichung, radar" loading="lazy" /><img src="/assets/img/figures/find-ships/taichung-optical.webp" data-in="optical" width="1200" height="800" alt="臺中港外，光學影像 Approach to the port of Taichung, optical" loading="lazy" hidden="" /><button type="button" data-close="" aria-label="關閉 Close"><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></div>
+<div class="inset-pic"><img src="/assets/img/results/video.webp" data-in="video" width="1200" height="800" alt="衛星影片中的車輛 Vehicles in satellite video" loading="lazy" /><img src="/assets/img/figures/find-ships/taichung-radar.webp" data-in="radar" width="1200" height="800" alt="臺中港外，雷達影像 Approach to the port of Taichung, radar" loading="lazy" hidden="" /><img src="/assets/img/figures/find-ships/taichung-optical.webp" data-in="optical" width="1200" height="800" alt="臺中港外，光學影像 Approach to the port of Taichung, optical" loading="lazy" hidden="" /><svg class="found" viewBox="0 0 800 533" preserveAspectRatio="none" aria-hidden="true"></svg><button type="button" data-close="" aria-label="關閉 Close"><svg class="icon icon-xmark" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></div>
 <figcaption>
-<p data-in="radar"><span lang="zh-Hant">臺中港外，雷達影像。海面上的亮點多半是船，未經查證。Sentinel-1，2026 年 10 月 11 日 05:52。</span> <span lang="en">Approach to the port of Taichung, radar. The bright points on the sea are most likely ships; none has been verified. Sentinel-1, 11 October 2026, 05:52 Taiwan time.</span></p>
-<p data-in="optical" hidden=""><span lang="zh-Hant">臺中港外，光學影像，攝於雷達影像約 5 小時後。Sentinel-2，2026 年 10 月 11 日 10:41。</span> <span lang="en">Approach to the port of Taichung, optical, about 5 hours after the radar. Sentinel-2, 11 October 2026, 10:41 Taiwan time.</span></p>
+<p data-in="radar" hidden=""><span lang="zh-Hant">臺中港外，雷達影像，攝於光學影像約 5 小時前。方框是自動找出的 12 處亮點，多半是船，未經查證。Sentinel-1，2026 年 10 月 11 日 05:52。</span> <span lang="en">Approach to the port of Taichung, radar, about 5 hours before the optical image. The frames mark 12 bright points that a detector found by itself. Most are likely ships; none has been verified. Sentinel-1, 11 October 2026, 05:52 Taiwan time.</span></p>
+<p data-in="video"><span lang="zh-Hant">本實驗室成果：在立方衛星處理模組上執行的偵測模型，找出衛星影片中的車輛，這一幀共 98 條軌跡。影像與地圖不是同一地點。</span> <span lang="en">Our result: vehicles in satellite video, found by a detector that runs on a CubeSat processing module; 98 tracks in this frame. The picture is from another place than the map. VISO benchmark, Jilin-1 video. <a href="https://arxiv.org/abs/2612.40572">arXiv:2612.40572</a></span></p>
+<p data-in="optical" hidden=""><span lang="zh-Hant">臺中港外，光學影像。方框是自動找出的 8 個目標，多半是船，未經查證。Sentinel-2，2026 年 10 月 11 日 10:41。</span> <span lang="en">Approach to the port of Taichung, optical. The frames mark 8 objects that a detector found by itself. Most are likely ships; none has been verified. Sentinel-2, 11 October 2026, 10:41 Taiwan time.</span></p>
 </figcaption>
 </figure>
 <p class="sky-name sky-name--place"><span lang="zh-Hant">臺北</span> <span lang="en">Taipei</span></p>
-<p class="link-read"><span data-up=""><span class="link-row"><span lang="zh-Hant">距離</span> <span lang="en">Range</span> <b data-out="range"></b></span> <span class="link-row"><span lang="zh-Hant">仰角</span> <span lang="en">Elevation</span> <b data-out="el"></b></span></span><span data-down="" hidden=""><span class="link-row" lang="zh-Hant">在臺北的地平線下</span> <span class="link-row" lang="en">Below the horizon of Taipei</span></span> <span class="link-row link-note"><span lang="zh-Hant">示意</span> <span lang="en">Illustration</span></span></p>
+<p class="link-read link-read--range"><span data-up=""><span class="link-row"><span lang="zh-Hant">距離</span> <span lang="en">Range</span> <b data-out="range"></b></span> <span class="link-row"><span lang="zh-Hant">仰角</span> <span lang="en">Elevation</span> <b data-out="el"></b></span></span><span data-down="" hidden=""><span class="link-row" lang="zh-Hant">在臺北的地平線下</span> <span class="link-row" lang="en">Below the horizon of Taipei</span></span> <span class="link-row link-note"><span lang="zh-Hant">示意</span> <span lang="en">Illustration</span></span></p>
 </div></template>
 
 <section class="band band--tight stories" id="news"><div class="wrap">
@@ -466,7 +562,7 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
 <div class="intro-side">
 <h2 class="duo"><span lang="zh-Hant">實驗室簡介</span> <span lang="en">Introduction</span></h2>
 <ul class="figures plain tex2jax_ignore">
-<li><a href="/research/#papers"><b>38</b> <span>Publications <span lang="zh-Hant">學術著作</span></span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></li>
+<li><a href="/research/#papers"><b>39</b> <span>Publications <span lang="zh-Hant">學術著作</span></span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></li>
 <li><a href="/projects/#programs"><b>7</b> <span>Research programs <span lang="zh-Hant">研究計畫</span></span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></li>
 <li><a href="/team/#members"><b>9</b> <span>Lab members <span lang="zh-Hant">實驗室成員</span></span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></li>
 <li><a href="/courses/"><b>5</b> <span>Courses <span lang="zh-Hant">開設課程</span></span><svg class="icon icon-arrow-right" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5" /></svg></a></li>
@@ -584,7 +680,7 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
   <label><input type="radio" name="theme-foot" value="dark"><span>深色 Dark</span></label>
 </fieldset>
 <label class="switch"><input type="checkbox" role="switch" data-motion-switch checked><span>背景動態 <span lang="en">Motion</span></span><i aria-hidden="true"></i><span class="switch-on" aria-hidden="true">開 <span lang="en">On</span></span><span class="switch-off" aria-hidden="true">關 <span lang="en">Off</span></span><small>依裝置設定 <span lang="en">Set by your device</span></small></label>
-<button type="button" class="btn s stage-replay" aria-label="重播開場動畫 Replay the opening animation"><svg class="icon icon-clock-rotate-left" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 6.75A7.25 7.25 0 1 1 2.75 10M3.25 3.25V7h3.75M10 6v4l2.75 1.75"/></svg> <span lang="zh-Hant">重播開場</span> <span lang="en">Replay</span></button></div>
+<button type="button" class="btn s stage-replay" aria-label="播放開場動畫 Play the opening flight"><svg class="icon icon-clock-rotate-left" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 6.75A7.25 7.25 0 1 1 2.75 10M3.25 3.25V7h3.75M10 6v4l2.75 1.75"/></svg> <span lang="zh-Hant">開場動畫</span> <span lang="en">Opening flight</span></button></div>
   </div>
   <div class="clock-plot"><svg role="presentation"></svg><button type="button" class="clock-sun" role="slider" aria-label="拖曳太陽，看另一個時刻的網站 Drag the Sun to see the site at another hour" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"></button></div>
   <button type="button" class="btn s clock-now">現在 Now</button>
@@ -610,7 +706,7 @@ if (document.documentElement.dataset.intro !== undefined) window.cityFiles = new
   </div>
 </footer>
 
-    <dialog class="finder" aria-label="搜尋全站 Search the site" id="finder" lang="zh-Hant" data-ui data-index="/finder.json?v=1798219621">
+    <dialog class="finder" aria-label="搜尋全站 Search the site" id="finder" lang="zh-Hant" data-ui data-index="/finder.json?v=1798266254">
   <form class="finder-box" role="search" action="https://www.google.com/search" method="get">
     <label for="finder-q" class="finder-icon"><svg class="icon icon-magnifying-glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4.25 4.25"/></svg><span class="sr">搜尋全站 Search the site</span></label>
     <input type="hidden" name="sitesearch" value="asvlab.com">

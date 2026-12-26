@@ -74,7 +74,8 @@ export function flight({ home, W, H, end, day }) {
       const p = home[n], sar = n === "sar", gap = edge - foot, hx = Math.min(p.x, W / end.h - p.reach), y = p.y + gap * (sar ? 2.4 : 1.9) * (tall ? 1.3 : 1), x = hx + gap * (sar ? 0.95 : -0.1);
       view[n] = { ...p, on: p.on && t > 9.8 && y < 3.2, x: x * cr + y * sr, y: y * cr - x * sr, reach: -9, dist: p.dist * (1 + 0.14 * rest), yaw: p.yaw - (sar ? 16 : 36) * rest, roll: (p.roll || 0) - cam.roll };
     }
-    if (t >= END) { view.optical = { ...home.optical }; view.sar = { ...home.sar }; }
+    view.fleet = t > 9.8 ? home.fleet.map((p, i) => { const gap = edge - foot, y = p.y + gap * (2 + 0.2 * i) * (tall ? 1.3 : 1), x = Math.min(p.x, W / end.h - (p.reach ?? -9)) + gap * 0.5; return { ...p, x: x * cr + y * sr, y: y * cr - x * sr, reach: -9 }; }).filter((p) => p.y < 3.2) : [];
+    if (t >= END) { view.optical = { ...home.optical }; view.sar = { ...home.sar }; view.fleet = home.fleet; }
     return { view, place, km: alt, e, city: t > 9.6 ? 0 : 1 - s5(Math.log(HAND[0]), Math.log(HAND[1]), lk), ring: s5(Math.log(1.1), Math.log(2.6), lk) * (1 - s5(Math.log(900), Math.log(1500), lk)) * (t < 10 ? 1 : 0) };
   };
 }
@@ -227,7 +228,7 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
     await city.ready; if (state !== "wait") return; standing = true; draw(0, 0);      // until now the poster: an empty canvas would be black
     await Promise.race([fast ? both : earthly, sleep(fast ? 2600 : 900)]); await sleep(40); if (state !== "wait") return;      // what makes the picture stand still for a moment is over before it moves
     while (document.hidden) await sleep(200); if (scrollY > SWIPE) return end();
-    state = "on"; root.dataset.intro = "on"; begun = performance.now(); try { sessionStorage.setItem("flown", "yes"); } catch { /* private window */ }
+    state = "on"; root.dataset.intro = "on"; begun = performance.now();
     if (!hold) raf = requestAnimationFrame(frame);
   } catch (e) { if (e.message !== "no") console.warn("intro:", e.message); if (state === "wait") end(); }
 }
