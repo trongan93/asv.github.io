@@ -10,13 +10,13 @@
 .foot ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; padding: 0; list-style: none; }
 .foot li { margin: 0; }
 .foot :is(h2, li, .foot-top) [lang|="zh"] { color: var(--ink); } .foot li [lang="en"] { color: var(--mid); transition: color var(--fast); } .foot li a:hover [lang="en"] { color: inherit; }
-.foot li a { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; color: var(--ink); }
+.foot li a { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; white-space: nowrap; color: var(--ink); }
 .foot li .icon { width: 18px; height: 18px; color: var(--mid); }
 .foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-block: 16px 20px; border-top: 1px solid var(--hl); font-size: var(--t-small); }
 .foot-data { flex: 1 0 100%; font-size: var(--t-note); line-height: 1.6; color: var(--low); }
 @media (pointer: coarse) { .foot-top { position: relative; &::after { content: ""; position: absolute; inset: -10px 0; } } }
 .foot-top { display: inline-flex; align-items: center; gap: 8px; .icon { width: 16px; height: 16px; transition: transform var(--move) var(--ease); } &:hover .icon { transform: translateY(-3px); } }
-@media (max-width: 900px) { .foot { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 1200px) { .foot { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }      // narrower than this the two lists have no room beside the text
 @media (max-width: 600px) { .foot { grid-template-columns: minmax(0, 1fr); gap: 24px; } .foot li a { min-height: 44px; } }
 
 // ---- the clock: why the page is in its day or its night version (assets/js/parts/clock.js)

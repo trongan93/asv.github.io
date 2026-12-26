@@ -4,6 +4,10 @@
 
 // The story: the opening stays while one scrolls through the themes. The same query stands in assets/js/pages/home.js
 $story: "(min-width: 901px) and (min-height: 600px) and (min-aspect-ratio: 4/3) and (prefers-reduced-motion: no-preference)";
+// and all the other windows, where the themes are a list
+$list: "(max-width: 900px), (max-height: 599px), (max-aspect-ratio: 1333/1000), (prefers-reduced-motion: reduce)";
+// a phone held upright: the list goes by under the picture, which stays and goes to the view of each theme. The same query stands in assets/js/pages/home.js
+$pocket: "(max-width: 900px) and (min-height: 520px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)";
 
 [data-page="home"] {
 --side: max(var(--gutter), (100vw - var(--wrap)) / 2);
@@ -46,7 +50,7 @@ $story: "(min-width: 901px) and (min-height: 600px) and (min-aspect-ratio: 4/3) 
 // what the constellation does: the one that is on the picture now is marked, each leads to its theme
 .tasks li { margin: 0; padding: 0; &::before { content: none; } }
 .tasks { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 28px; margin: clamp(12px, 2vh, 20px) 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35;
-  a { position: relative; display: block; padding: 5px 0 5px 14px; color: var(--ink); transition: color var(--fast); [lang="en"] { color: color-mix(in srgb, var(--ink) 58%, var(--mid)); } &::before { content: ""; position: absolute; left: 0; top: calc(5px + .675em - 3px); width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--mid); } &[data-now]::before { background: var(--ac); border-color: var(--ac); } &:is([data-now], :hover), &:is([data-now], :hover) [lang] { color: var(--ac); } } }
+  a { position: relative; display: block; padding: 5px 0 5px 14px; color: var(--ink); transition: color var(--fast); [lang="en"] { color: color-mix(in srgb, var(--ink) 58%, var(--mid)); } &::before { content: ""; position: absolute; left: 0; top: calc(5px + .675em - 3px); width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--mid); } &[data-now]::before { background: var(--ac); border-color: var(--ac); } &[data-now], &[data-now] [lang] { color: var(--ac); } @media (hover: hover) { &:hover, &:hover [lang] { color: var(--ac); } } } }
 .opening-tools { margin-top: clamp(20px, 3.2vh, 34px) !important; }
 // the name stands large in the opening: the bar takes it over when that has gone
 html[data-js] & .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
@@ -129,6 +133,11 @@ html[data-js] & .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
   ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 10px 0; } li { margin: 0; font-size: 12.5px; line-height: 1.35; color: color-mix(in srgb, var(--ink) 70%, var(--mid)); b { display: block; font-size: 20px; font-weight: 400; line-height: 1.2; color: var(--k); font-variant-numeric: tabular-nums; } [lang] { display: block; } }
   .measured-from { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13.5px; a { color: var(--ac); } }
 }
+// in the list a theme is narrow: the title and the links stand beside the photograph, the numbers under it over the whole width
+@media #{$list} {
+  .theme-measured { gap: 0 16px; > div { display: contents; } img { grid-row: 1 / span 2; }
+    .measured-head { align-self: end; } .measured-from { grid-column: 2; grid-row: 2; align-self: start; display: grid; margin-top: 8px; } ul { grid-column: 1 / -1; grid-row: 3; gap: 16px 18px; margin: 18px 0 4px; } }
+}
 .theme-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: auto; padding-top: 14px; .more { font-size: 14.5px; white-space: nowrap; } [lang="en"] { color: var(--mid); } .more:hover [lang="en"] { color: inherit; } }
 
 // ---------------------------------------------------------------- the themes, told as one scrolls
@@ -170,11 +179,30 @@ html[data-js] & .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
     .story-nav .story-skip { display: flex; align-items: start; gap: 10px; padding-left: 4px; white-space: nowrap; font-size: 14px; .icon { width: 18px; height: 18px; transform: rotate(90deg); } }
   }
 }
+// ---------------------------------------------------------------- the themes on a phone: the picture stays under the header, the texts go by below it
+@media #{$pocket} {
+  // the texts go away behind the picture. The opening flight lies behind it too: so no ground while that plays
+  html[data-js]:not([data-no3d], [data-intro]) & { .opening.opening--object { background: var(--bg); } }
+  html[data-js]:not([data-no3d]) & {
+    // --above, from home.js: the height of the words over the picture; they have gone when it stays
+    .opening.opening--object { position: sticky; top: calc(var(--head) - var(--above, 100vh)); z-index: 2; }
+    .themes { position: relative; z-index: 1; padding-top: 0; > .wrap { display: block; } }
+    .theme-pic { display: none; }
+    .theme { min-height: calc(100svh - var(--head) - var(--stage-h)); padding: 26px 0 40px; scroll-margin-top: calc(var(--stage-h) - var(--scale) - 20px); transition: opacity var(--move); }
+    .telling[data-told] .theme[data-now] ~ .theme { opacity: .85; }      // what is still to come stands back a little, but can be read
+    .theme :is(a, button) { scroll-margin-top: calc(var(--stage-h) - var(--scale)); }      // the keyboard: not behind the picture
+    .theme-count { display: block; margin: 0 0 10px; font-size: 13.5px; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--mid); }
+    .theme-links { margin-top: 0; } @media (min-width: 601px) { .theme-result { max-width: 460px; } .theme-text > :is(p, figcaption, .theme-measured) { max-width: 40em; } }
+    .theme-text > figcaption { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--mid); p { margin: 0; } [lang] { display: block; } }
+    // nothing on the picture that has no room: the choices are words in the text (.in-picture) and handles on the picture
+    .opening.opening--object { overflow-x: clip; } .tool-set:has(.tool-seg) { display: none; }
+  }
+}
 // words of a theme that are also things in the picture: links only while the picture is there
 .in-picture[href] { display: inline; font-weight: inherit; line-height: inherit; background: linear-gradient(90deg, var(--k) 50%, transparent 0) 0 100% / 4px 1px repeat-x; transition: color var(--fast); &:hover { color: var(--ink); } }
 
 // ---------------------------------------------------------------- Lab News
-.stories-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: clamp(22px, 2.2vw, 32px); }
+.stories-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 20px; margin-bottom: clamp(22px, 2.2vw, 32px); h2, .more { white-space: nowrap; } }
 .stories-in { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 3.4vw, 52px); }
 .stories-pics { display: grid; min-height: 0; &:not([data-ready]) .story-large:not([data-on]) { display: none; } }
 .story-large { grid-area: 1 / 1; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; opacity: 0; visibility: hidden; transition: opacity var(--fast), visibility var(--fast); &[data-on] { opacity: 1; visibility: visible; } .cover { min-height: 0; border-radius: var(--r); img { position: absolute; inset: 0; width: 100%; height: 100%; } } .cover--plate { padding: 0; img { inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); } } }
@@ -264,8 +292,8 @@ html[data-js] & .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
 }
 @media (max-width: 900px) {
   // words on plain ground, the picture under them, and the open text of a theme directly under the picture: one screen
-  .opening { padding-top: calc(var(--head-top) + 18px); --stage-h: clamp(330px, 44svh, 560px); > .stage { margin-top: 22px; } }
-  @media (min-width: 601px) { .opening { --stage-h: clamp(420px, min(80vw, 60svh), 720px); } }
+  .opening { padding-top: calc(var(--head-top) + 18px); > .stage { margin-top: 22px; } }
+  .telling { --stage-h: clamp(330px, 44svh, 560px); @media (min-width: 601px) { --stage-h: clamp(420px, min(80vw, 60svh), 720px); } }      // the texts of the themes need it too
   .stage-tools { left: var(--gutter); right: var(--gutter); justify-content: flex-end; } .opening.opening--object .stage-tools { bottom: 16px; }
   .tool-set { flex: 1; } .tool-set .tool-range { flex: 1; gap: 10px; padding: 0 12px; .range { flex: 1; width: 0; min-width: 0; } } .tool-seg { flex: 1; }
   .sky-name, .border-name { font-size: 13.5px; }
@@ -299,7 +327,15 @@ html[data-js] & .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
   .crew-text { display: flex; flex-direction: column; align-items: flex-start; padding: 26px 0 0; .ways { order: 1; width: 100%; margin-top: 22px; } > [lang="en"] { order: 2; margin-top: 22px; } > .more { order: 3; } }
   .joining-in { grid-template-columns: 1fr; .twin { grid-template-columns: 1fr; } }
 }
+@media (max-width: 900px) {
+  // an upright photograph fills the width of the phone, instead of standing small between two empty sides
+  .story-large .cover--tall { height: min(100vw, 60svh); background: none; box-shadow: none; img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; } }
+}
 @media (max-width: 600px) {
+  // short names on the small picture: of the large ones the height says enough
+  .sky-name--tag { padding: 0 5px; font-size: 12px; background: color-mix(in srgb, var(--bg) 84%, transparent); :is([lang], i) { display: none; } &:is([data-at="c2"], [data-at="u2"], [data-at="o2"], [data-at="c4"]) [lang="en"] { display: inline; } } .border-name { padding: 3px 8px; text-align: center; line-height: 1.25; [lang="en"] { display: block; font-size: 12px; } }
+  // large letters, narrow page: the name of the part in one language
+  @media (max-width: 345px) { .part--computer [lang="en"] { display: none; } }
   .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; [lang] { display: block; } }
   .theme-pic { aspect-ratio: 16 / 10; &:has(.still-marks) { aspect-ratio: 4 / 3; } }
   .intro .wrap { grid-template-columns: 1fr; gap: 20px; .intro-side { display: contents; } .figures { order: 1; margin: 4px 0; } .intro-en { order: 2; } } .figures { grid-template-columns: 1fr 1fr; column-gap: 20px; a { grid-template-columns: 38px 1fr; .icon { display: none; } } }

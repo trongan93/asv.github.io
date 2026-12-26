@@ -16,7 +16,8 @@
 {%- if kind == "plate" and p.keep_cover != true %}{% assign tags = p.content | split: "<img" %}{% for t in tags offset: 1 %}{% assign src = t | split: 'src="' | last | split: '"' | first %}{% assign size = src | image_size %}{% if size %}{% assign ratio = size[0] | times: 100 | divided_by: size[1] %}{% if ratio > 125 and ratio < 170 and size[0] > 1000 and src != p.image %}{% assign pic = src %}{% assign kind = "photo" %}{% break %}{% endif %}{% endif %}{% endfor %}{% endif %}
 {%- assign note = p.description | split: "。 " %}
 <a class="story-large" href="{{ p.url | relative_url }}" tabindex="-1" data-n="{{ forloop.index0 }}"{% if forloop.first %} data-on{% endif %}>
-{%- if pic %}<span class="cover cover--{{ kind }}">{% if pic == p.image %}{% include pic.html src=pic sizes="(min-width: 900px) 720px, 100vw" hero=p.url %}{% else %}{% include pic.html src=pic sizes="(min-width: 900px) 720px, 100vw" %}{% endif %}</span>{% endif %}
+{%- comment %} an upright photograph, not a poster (`cover: plate` in the post) and not a drawing (.png) {% endcomment %}
+{%- if pic %}<span class="cover cover--{{ kind }}{% if kind == "plate" and pic == p.image and p.cover == nil %}{% unless pic contains ".png" %} cover--tall{% endunless %}{% endif %}">{% if pic == p.image %}{% include pic.html src=pic sizes="(min-width: 900px) 720px, 100vw" hero=p.url %}{% else %}{% include pic.html src=pic sizes="(min-width: 900px) 720px, 100vw" %}{% endif %}</span>{% endif %}
 <span class="story-note">{% if note.size == 2 %}<span lang="zh-Hant">{{ note[0] }}。</span> <span lang="en">{{ note[1] }}</span>{% else %}<span>{{ p.description }}</span>{% endif %}</span>
 </a>
 {%- endfor %}

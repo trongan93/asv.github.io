@@ -23,7 +23,7 @@ async function choose(id, { ms = 1300 } = {}) {
   if (!names.includes(id)) id = "";
   const mine = ++asked;
   opening.dataset.scene = id || "home";                      // site.js asks for this one when it starts the stage, before or after us
-  now = id; there = false; sky.removeAttribute("data-on"); opening.toggleAttribute("data-themed", !!id);
+  now = id; there = false; sky.removeAttribute("data-on"); opening.toggleAttribute("data-themed", !!id); delete opening.dataset.touched;      // another view: nothing to put back
   for (const c of cells) c.toggleAttribute("data-now", c.dataset.theme === id);
   for (const a of ways) a.dataset.for === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
   for (const t of sets) t.hidden = t.dataset.for !== id;
@@ -33,7 +33,7 @@ async function choose(id, { ms = 1300 } = {}) {
   await s.go(id || "home", { ms });
   if (mine !== asked) return;
   there = true; sky.dataset.on = id || "home"; tools[id]?.arrive?.(); draw();
-  const next = names[names.indexOf(id) + 1]; if (next && STORY.matches && s.live) s.soon(next);      // its pictures of the ground go on the chip while nothing moves
+  const next = names[names.indexOf(id) + 1]; if (next && telling() && s.live) s.soon(next);      // its pictures of the ground go on the chip while nothing moves
 }
 
 // ---------------------------------------------------------------- lines and names over the picture
@@ -41,7 +41,7 @@ const at = (el, x, y) => { el.style.transform = `translate(${x.toFixed(1)}px, ${
 const show = (el, yes) => el.toggleAttribute("data-shown", !!yes);
 const tools = {};
 let W = 0, H = 0, F = 0;                                       // width and height of the picture, and where the line of tools begins in it
-function measure() { W = box.clientWidth; H = box.clientHeight; F = explore.parentNode.offsetTop - box.offsetTop; sky.style.top = `${box.offsetTop}px`; sky.style.height = `${H}px`; explore.parentNode.style.setProperty("--f", `${F}px`); draw(); }
+function measure() { W = box.clientWidth; H = box.clientHeight; F = explore.parentNode.offsetTop - box.offsetTop; sky.style.top = `${box.offsetTop}px`; sky.style.height = `${H}px`; explore.parentNode.style.setProperty("--f", `${F}px`); opening.style.setProperty("--above", `${box.offsetTop}px`); draw(); }
 function draw() {
   if (document.documentElement.dataset.exploring !== undefined) return;
   const live = s.live && there; w.begin(W, H);
@@ -50,7 +50,7 @@ function draw() {
   if (live) tools[now]?.draw?.(); else $$("[data-shown]", sky).forEach((e) => show(e, false));
 }
 s.on("frame", draw); s.on("live", () => { if (now === "" || there) sky.dataset.on = now || "home"; draw(); });
-new ResizeObserver(measure).observe(box);
+{ const sized = new ResizeObserver(measure); sized.observe(box); sized.observe($(".opening-text", opening)); }      // the words over the picture grow when the letters of the page arrive
 
 // ---- the first picture: the constellation at work. All satellites are shown at one scale, that of the constellation view. One finds something and calls the next, of another kind, to look at the same
 // place; so it goes through what the lab works on (_data/home-tasks.yaml), and the name that the pointer rests on comes at once
@@ -107,7 +107,8 @@ tools["onboard-ai"] = {
     parts.forEach((el, i) => {
       const p = s.anchor(el.dataset.part), ok = p.visible && p.facing !== false && s.state.optical.bay > 0.6; show(el, ok); if (!ok) return;
       const y = ly + i * (wide ? 34 : 28), w = el.offsetWidth; at(el, wide ? lx - w : lx, y); const x0 = wide ? lx + 4 : lx + w + 4;
-      d += `M${x0} ${y + el.offsetHeight / 2}H${(x0 + (p.x - x0) * 0.42).toFixed(1)}L${p.x.toFixed(1)} ${p.y.toFixed(1)}m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`;
+      // on a phone the lines bend after the longer name: else that of the lower one would run through it
+      d += `M${x0} ${y + el.offsetHeight / 2}H${(wide ? x0 + (p.x - x0) * 0.42 : lx + Math.max(...parts.map((e) => e.offsetWidth)) + 8).toFixed(1)}L${p.x.toFixed(1)} ${p.y.toFixed(1)}m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`;
     });
     lines.line.setAttribute("d", d);
     // much goes up, little comes down: the pictures are worked out on board
@@ -179,7 +180,7 @@ tools.constellation = {
   leave() { noted = -1; },
   over() {},
   draw() {
-    ties(); label(["optical", "sar", "f1", "c2", "b1", "p1", "u2"]); heights();
+    ties(); label(["optical", "sar", "f1", "c2", "b1", "p1", "u2"]); if (W > 900) heights(); else lines.rule.setAttribute("d", "");      // a phone has the heights in the names
     // the lenses
     const looks = LOOKS.filter((l) => s.place(l.by[0]).on), g = s.project(GOAL.lat, GOAL.lon); if (!g.visible || !looks.length) return;
     const time = w.moving ? w.t - begun : STEP * (looks.length - 0.5), run = (time / STEP) % (looks.length + 0.6), k = Math.floor(run), u = run - k; tell(Math.min(k, looks.length - 1), looks); show(note, W > 900);
@@ -224,7 +225,7 @@ tools["sar-fusion"] = {
     if (from.on && cuts[i + 1] - cuts[i] > 0.03) { const lat = mix(BOX.n - 0.35, BOX.s + 0.35, w.moving ? u : 0.5), a = lonOf(cuts[i]), b = lonOf(cuts[i + 1]); w.beam(lensOf(who), [[lat + 0.3, a], [lat + 0.3, b], [lat - 0.3, b], [lat - 0.3, a]].map((p) => s.project(...p)), tone, k); }
     // each name in the middle of its strip: over the northern edge, that of the radar under the southern one, for the strips are narrower than the words
     const cut = [0, ...border, 1];
-    sides.forEach((e, i) => { const lat = i === 1 ? BOX.s - 0.12 : high, a = s.project(lat, lonOf(cut[i])), b = s.project(lat, lonOf(cut[i + 1])), w = e.offsetWidth; show(e, a.visible && b.visible && b.x - a.x > 24); at(e, (a.x + b.x - w) / 2, (a.y + b.y) / 2 + (i === 1 ? 6 : -34)); });
+    sides.forEach((e, i) => { const lat = i === 1 ? BOX.s - 0.12 : high, a = s.project(lat, lonOf(cut[i])), b = s.project(lat, lonOf(cut[i + 1])), w = e.offsetWidth; show(e, a.visible && b.visible && b.x - a.x > 24); at(e, (a.x + b.x - w) / 2, (a.y + b.y) / 2 + (i === 1 ? 6 : W > 600 ? -34 : -10 - e.offsetHeight)); });
     show(source, W > 900); if (W > 900) at(source, cells[0].getBoundingClientRect().left, F - 14);
   },
 };
@@ -263,7 +264,8 @@ function openPort(yes) { inset.hidden = !yes; port.setAttribute("aria-expanded",
 tools["detection-tracking"] = {
   line: "line",
   tags: true,
-  start() { sensor("video"); openPort(false); },
+  // on a phone the picture of the port itself: there is no room to say that the other one is from another place, and it stands in the text below. What the picture shows is said there too
+  start() { sensor(pocket() ? "optical" : "video"); openPort(false); },
   leave() { openPort(false); },
   arrive() { from0 = w.t; inset.style.left = inset.style.width = ""; if (!shut) openPort(true); },
   over() {},
@@ -290,7 +292,7 @@ $("[data-close]", inset).addEventListener("click", () => { shut = true; openPort
 /** the picture of one of the two sensors, and the satellite that takes it */
 function sensor(name) {
   shot = PICTURES[name]; frames(); from0 = w.t; for (const r of radios) r.checked = r.value === name;
-  for (const e of [...$$("[data-in]", inset)]) { e.toggleAttribute("hidden", e.dataset.in !== name); if (e.loading) e.loading = "eager"; }
+  for (const e of new Set([...$$("[data-in]", inset), ...$$("[data-in]", words)])) { e.toggleAttribute("hidden", e.dataset.in !== name); if (e.loading) e.loading = "eager"; }
 }
 for (const r of radios) r.addEventListener("change", () => { sensor(r.value); s.go({ optical: { on: r.value !== "radar" }, sar: { on: r.value === "radar" } }, { ms: 500 }); if (inset.hidden) openPort(true); });
 
@@ -326,9 +328,10 @@ tools["comms-security"] = {
     // its neighbours on the orbit pass data on; every few seconds a bad packet comes and is stopped at the satellite
     const me = s.place("optical"), prev = s.place("n1"), other = s.place("n2"); if (!me.on) return; const guard = me.ppm * 2.1, cut = (p) => { const l = Math.hypot(p.x - me.x, p.y - me.y), k = guard / l; return { x: mix(me.x, p.x, k), y: mix(me.y, p.y, k) }; };
     const u = pen.moving ? (pen.t / 6.5) % 1 : 0.65, stopped = ease(0.5, 0.55, u) * (1 - ease(0.8, 0.92, u));
+    const ring = () => pen.ring(me.x, me.y, guard, stopped > 0.1 ? "bad" : "beam", 0.45 + 0.5 * stopped, [4, 7], 1.1 + stopped); if (W <= 900) ring();      // on a small picture the words lie over the ring
     if (prev.on) { const g = cut(prev); pen.path(prev, g, "beam", 0.6); pen.packets(prev, g, "beam", 1); }
-    if (other.on) { const g = cut(other), t = ease(0.1, 0.5, u); pen.path(other, g, "beam", 0.6); pen.packets(g, other, "beam", 1, 1); if (u > 0.08 && u < 0.56) pen.spark(mix(other.x, g.x, t), mix(other.y, g.y, t), "bad", 1, 3.2); if (stopped) { pen.sight(g.x, g.y, "bad", stopped, 5); pen.label(g.x + 14, g.y + 30, "異常已攔截", "Anomaly blocked", "bad", stopped, "middle"); } }
-    pen.ring(me.x, me.y, guard, stopped > 0.1 ? "bad" : "beam", 0.45 + 0.5 * stopped, [4, 7], 1.1 + stopped);
+    if (other.on) { const g = cut(other), t = ease(0.1, 0.5, u); pen.path(other, g, "beam", 0.6); pen.packets(g, other, "beam", 1, 1); if (u > 0.08 && u < 0.56) pen.spark(mix(other.x, g.x, t), mix(other.y, g.y, t), "bad", 1, 3.2); if (stopped) { pen.sight(g.x, g.y, "bad", stopped, 5); W > 600 ? pen.label(g.x + 14, g.y + 30, "異常已攔截", "Anomaly blocked", "bad", stopped, "middle") : pen.label(W - 6, g.y + 30, "異常已攔截", "", "bad", stopped, "right"); } }
+    if (W > 900) ring();
   },
 };
 let step = null;
@@ -385,27 +388,44 @@ replay?.addEventListener("click", async () => {
 // ---------------------------------------------------------------- the story: the opening stays on the screen for as many steps as there are themes (.telling in _home.scss), and the step one is in says which
 // theme is shown. The same query stands in _home.scss; where it does not hold, the themes are a list under the opening and the sky keeps its first view
 const STORY = matchMedia("(min-width: 901px) and (min-height: 600px) and (min-aspect-ratio: 4/3) and (prefers-reduced-motion: no-preference)");
+// on a phone held upright the picture stays under the header while the texts go by below it, and it goes to the view of the text that is being read. The same query stands in _home.scss ($pocket)
+const POCKET = matchMedia("(max-width: 900px) and (min-height: 520px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)");
+const pocket = () => POCKET.matches && root.dataset.no3d === undefined, telling = () => STORY.matches || pocket();
 const story = $(".telling"), marks = names.map((id) => document.getElementById(`show-${id}`));
 const stride = () => marks[1].offsetTop - marks[0].offsetTop;
 /** the theme that belongs to the place of the page */
-const told = () => names[Math.round(-story.getBoundingClientRect().top / stride()) - 1] ?? (story.getBoundingClientRect().top > -stride() ? "" : names.at(-1));
+function told() {
+  if (!pocket()) return names[Math.round(-story.getBoundingClientRect().top / stride()) - 1] ?? (story.getBoundingClientRect().top > -stride() ? "" : names.at(-1));
+  const foot = box.getBoundingClientRect().bottom, line = foot + (innerHeight - foot) * 0.55; let id = "";      // the last text whose head has come up to a little over the middle of the room under the picture
+  for (const c of cells) if (c.getBoundingClientRect().top < (c === cells[0] ? Math.min(line, innerHeight * 0.78) : line)) id = c.dataset.theme;      // the first one waits until its name is there: so the first picture is seen whole
+  return id;
+}
 const lead = (id) => scrollTo({ top: story.getBoundingClientRect().top + scrollY + (names.indexOf(id) + 1) * stride(), behavior: "smooth" });
-let soonest = 0;
+let soonest = 0, next = null;
 function follow() {
-  if (!STORY.matches || root.dataset.exploring !== undefined || told() === now) return void clearTimeout(soonest);
-  // a moment later: whoever passes a theme quickly, or glides to another one, does not send the sky there
-  clearTimeout(soonest); soonest = setTimeout(() => { const id = told(); if (STORY.matches && id !== now) choose(id); }, 110);
+  const id = telling() && root.dataset.exploring === undefined ? told() : now; if (id === now) { next = null; return void clearTimeout(soonest); }
+  // a moment later: whoever passes a theme quickly, or glides to another one, does not send the sky there. A finger does not stop between two themes as a wheel does: there the picture goes as soon as the
+  // same theme has been under it for a moment
+  if (pocket() && id === next) return;
+  next = id; clearTimeout(soonest); soonest = setTimeout(() => { next = null; const id = told(); if (telling() && id !== now) choose(id); }, pocket() ? 160 : 110);
 }
 addEventListener("scroll", follow, { passive: true });
 // the keyboard: what has the focus is on the screen
 for (const c of cells) c.addEventListener("focusin", () => { if (STORY.matches && now !== c.dataset.theme) lead(c.dataset.theme); });
-$(".opening-text", opening).addEventListener("focusin", () => { if (STORY.matches && now) lead(""); });
+$(".opening-text", opening).addEventListener("focusin", (e) => {
+  if (STORY.matches && now) return lead("");
+  const top = e.target.getBoundingClientRect().top; if (pocket() && top < menu.offsetHeight && e.target.matches(":focus-visible")) scrollTo({ top: Math.max(0, top - opening.getBoundingClientRect().top - 120), behavior: "instant" });
+});
 function mode() {
   for (const t of tasks) t.el.setAttribute("href", `#${STORY.matches ? "show" : "theme"}-${t.el.dataset.theme}`);
-  for (const a of inPicture) STORY.matches ? a.setAttribute("href", `#show-${a.dataset.for}`) : a.removeAttribute("href");
-  measure(); const id = STORY.matches ? told() : ""; if (id !== now) choose(id, { ms: 0 });
+  for (const a of inPicture) telling() ? a.setAttribute("href", `#${STORY.matches ? "show" : "theme"}-${a.dataset.for}`) : a.removeAttribute("href");
+  // on a phone what the picture of the port shows is said in the text, from the start: a text must not grow while one reads
+  if (pocket()) { $(".theme-text p", cells[names.indexOf("detection-tracking")]).after(words); for (const e of $$("[data-in]", words)) e.hidden = e.dataset.in !== "optical"; } else inset.append(words);
+  story.toggleAttribute("data-told", telling()); measure(); const id = telling() ? told() : ""; if (id !== now) choose(id, { ms: 0 });
 }
-STORY.addEventListener("change", mode);
+STORY.addEventListener("change", mode); POCKET.addEventListener("change", mode);
+// no 3D after all: the list with its pictures
+new MutationObserver(() => { if (POCKET.matches && root.dataset.no3d !== undefined && now) mode(); }).observe(root, { attributes: true, attributeFilter: ["data-no3d"] });
 
 // ---------------------------------------------------------------- start
 there = true; mode();

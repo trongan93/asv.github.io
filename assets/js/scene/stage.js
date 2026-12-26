@@ -146,8 +146,9 @@ export function stage(host, name, opts = {}) {
   const shape = () => (box.dataset.frame ? box.dataset.frame : NARROW.matches ? "narrow" : MID.matches ? "mid" : ""), dark = () => exploring || document.documentElement.dataset.dark === "true";
 
   // ---- the still picture
+  let stills = 0;                                                // only the picture that was asked for last comes: on a slow line several may be on their way
   function showStill() {
-    const view = [...list].reverse().find((x) => typeof x === "string"), old = box.querySelector(":scope > .still"); if (!view || !data[view] || !old || old.dataset.scene === view) return;
+    const view = [...list].reverse().find((x) => typeof x === "string"), old = [...box.querySelectorAll(":scope > .still")].at(-1); if (!view || !data[view] || !old) return; const mine = ++stills; if (old.dataset.scene === view) return;
     const next = old.cloneNode(true); next.dataset.scene = view; next.dataset.new = "";
     const swap = (s) => s?.replace(/([^/]+?)-(dark|light)(-[pm])?\.webp/g, (_, a, b, c = "") => `${view}-${b}${c}.webp`);
     next.querySelectorAll("source[data-mid]").forEach((x) => x.remove());
@@ -155,7 +156,7 @@ export function stage(host, name, opts = {}) {
     if (data[view].mid) next.querySelectorAll("picture").forEach((p) => p.prepend(Object.assign(document.createElement("source"), { media: MID.media, srcset: p.querySelector("img").getAttribute("src").replace(".webp", "-m.webp") })));
     next.querySelectorAll("source").forEach((x) => { if (x.media === MID.media) x.dataset.mid = ""; });
     const pic = [...next.querySelectorAll("img")].find((i) => i.classList.contains(dark() ? "still-dark" : "still-light"));
-    const put = () => { if (!box.contains(old)) return; old.after(next); requestAnimationFrame(() => requestAnimationFrame(() => delete next.dataset.new)); setTimeout(() => old.remove(), 900); };
+    const put = () => { if (mine !== stills) return; const before = [...box.querySelectorAll(":scope > .still")]; before.at(-1).after(next); requestAnimationFrame(() => requestAnimationFrame(() => delete next.dataset.new)); setTimeout(() => before.forEach((e) => e.remove()), 900); };
     if (pic?.decode) pic.decode().then(put, () => {}); else put();
   }
 
