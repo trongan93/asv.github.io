@@ -46,12 +46,35 @@
   // above the scene, whose canvases are taken out and put back by Explore
   .map { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; max-width: none; }
   .stage[data-mapped] .stage-live { visibility: hidden; }
-  .way-stick::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 124px; background: linear-gradient(color-mix(in srgb, var(--bg) 74%, transparent) 30%, transparent); pointer-events: none; }
-  .way-stick::after { content: ""; position: absolute; inset: auto 0 0; height: 128px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 62%, transparent) 55%, var(--bg)); pointer-events: none; }
+  .way-stick::before { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 124px; background: linear-gradient(color-mix(in srgb, var(--bg) 74%, transparent) 30%, transparent); pointer-events: none; }
+  .way-stick::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 128px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 62%, transparent) 55%, var(--bg)); pointer-events: none; }
   // the ring of the map when it has the keyboard, above the picture and the shades on it
   .way-ring { position: absolute; z-index: 2; inset: calc(var(--head-top) + 2px) 8px 10px -14px; border-radius: 2px; pointer-events: none; }
   .stage:focus-visible ~ .way-ring { outline: 2px solid var(--ac); }
   .way-flat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  // ---- the building in 3D, over the map (assets/js/figures/building.js). .way-stick[data-house]: "load" it is on its way, "on" it is shown
+  .house { position: absolute; z-index: 1; inset: 0; overflow: clip; opacity: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: opacity 420ms linear;
+    &[data-on] { opacity: 1; } &[data-holding] { cursor: grabbing; } &:focus-visible { outline: none; }
+    @media (min-width: 1000px) { mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .5) 60px, #000 170px); }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; } }
+  // the map goes when the city lies over it: at the left, where both fade out, it would be seen through it
+  .stage { transition: opacity 200ms linear; } .way-stick:has(.house[data-on]) .stage { opacity: 0; transition: opacity 260ms linear 440ms; }
+  .house:focus-visible ~ .way-ring { outline: 2px solid var(--ac); }
+  .house-name { position: absolute; left: 0; top: 0; margin: 0; width: max-content; white-space: nowrap; font-size: var(--t-small); line-height: 1.35; pointer-events: none; opacity: 0;
+    > * { position: relative; } b { display: block; font-weight: 450; }
+    text-align: center; translate: -50% calc(-100% - 20px); padding: 5px 12px 6px; border-radius: 2px; background: color-mix(in srgb, var(--bg) 82%, transparent);
+    &::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 18px; background: var(--ink); } }
+  .on-house, .on-load, .way-from > .house-note { display: none; }
+  .way-stick[data-house="on"] { .on-map, .way-km, .way-north { display: none; } .on-house { display: inline; } .way-from > .house-note { display: block; }
+    // the names lie on houses and streets now: they bring their own ground
+    .way-from, .way-hint { padding: 5px 9px; border-radius: 2px; background: color-mix(in srgb, var(--bg) 78%, transparent); text-shadow: none; a, > span { color: var(--ink); } } .way-hint { right: 0; }
+    @media (min-width: 1000px) { .fall-stops button { min-height: 28px; padding-block: 2px; border-radius: 2px; background: color-mix(in srgb, var(--bg) 78%, transparent); text-shadow: none; opacity: 1; [lang="en"] { color: inherit; } } .way-from { bottom: auto; top: auto; bottom: -8px; } }
+    .tool-btn { background: color-mix(in srgb, var(--bg) 88%, transparent); } }
+  .way-stick[data-house="load"] .house-btn { .on-map { display: none; } .on-load { display: inline; } }
+  @media (min-width: 1000px) and (max-width: 1200px) { .way-stick[data-house="on"] .way-hint { display: none; } }
+  @media (min-width: 1000px) and (max-width: 1100px) { .way-stick .way-hint { display: none; } }
+  .house-btn { white-space: nowrap; &[hidden] { display: none; } }
 
   // ---- the ruler of heights
   .fall { position: absolute; z-index: 2; left: 0; top: calc(var(--head-top) + 26px); bottom: 74px; width: 44px; svg { position: absolute; inset: 0; width: 20px; height: 100%; max-width: none; overflow: visible; path { fill: none; stroke: currentColor; opacity: .46; } } }
@@ -65,6 +88,7 @@
     &:hover, &[aria-pressed="true"] { opacity: 1; [lang="en"] { color: inherit; } }
     &[aria-pressed="true"] { font-weight: 500; }        // the accent is on the mark beside it
   }
+  .fall-stops button[hidden] { display: none; }
   .fall-mark {
     position: absolute; left: 0; top: calc(var(--p, .3) * 100%); width: 0; height: 0; pointer-events: none;
     i { position: absolute; left: 0; top: -1px; width: 20px; height: 2px; background: var(--ac); transition: width var(--fast); &::after { content: ""; position: absolute; left: -7px; top: -4px; border: 5px solid transparent; border-left: 6px solid var(--ac); } }
@@ -79,9 +103,9 @@
   .way-km { display: block; box-sizing: border-box; padding-bottom: 4px; border: solid currentColor; border-width: 0 1.25px 1.25px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
   // not enough room beside the tools: the source stands above the scale
   .way-from > span { display: block; color: color-mix(in srgb, var(--ink) 45%, var(--mid)); }
-  @media (min-width: 1000px) { .way-from { position: absolute; left: 0; bottom: calc(100% + 8px); white-space: nowrap; } }
+  @media (min-width: 1000px) { .way-foot { left: 137px; } .way-from { position: absolute; left: 0; bottom: calc(100% + 8px); width: 232px; } }
   // clear of the lowest name on the ruler
-  @media (min-width: 1000px) and (max-width: 1280px) { .way-from { left: 100px; width: 230px; white-space: normal; } }
+  @media (min-width: 1000px) and (max-width: 1280px) { .way-from { width: 214px; } }
   @media (min-width: 1000px) and (max-width: 1200px) { .way-foot { bottom: 76px; } }
   .way-tools { position: absolute; z-index: 2; right: max(24px, min(var(--gutter), 40px)); bottom: 22px; display: flex; align-items: center; gap: 8px; }
   // until the map has been moved once
@@ -118,6 +142,9 @@
     .way-view { margin-top: 28px; }
     .way-stick { position: relative; height: auto; overflow: visible; &::before, &::after { content: none; } }
     .stage { position: relative; inset: auto; height: clamp(340px, 62svh, 640px); overflow: clip; }
+    .house { inset: 0 0 auto; height: clamp(340px, 62svh, 640px); }
+    .fall-stops [data-stop="building"] { display: none; }      // no room for a fifth name: the button on the picture leads there
+    .way-stick[data-house="on"] { .way-from { max-width: 214px; font-size: 11px; line-height: 1.3; padding: 4px 7px; } .fall-mark output { padding: 1px 7px; border-radius: 2px; background: color-mix(in srgb, var(--bg) 82%, transparent); text-shadow: none; } }
     .way-ring { inset: 4px 4px auto; height: calc(clamp(340px, 62svh, 640px) - 8px); }
     .way-tools { right: 12px; bottom: auto; top: 12px; }
     .way-hint { display: none; }

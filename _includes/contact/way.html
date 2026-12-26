@@ -1,5 +1,6 @@
 {%- comment -%}
   How to reach the lab: texts, mail, telephone and addresses at the left; at the right the way down from the Earth to the campus.
+  Under the campus lies one more stop, the building of the lab in 3D (assets/js/figures/building.js).
   Script assets/js/pages/contact.js and assets/js/figures/map.js, styles _sass/pages/_contact.scss.
   The mail address is written as plain text and as a mailto link only: Cloudflare scrambles both on the live domain and a
   script of theirs puts them right. Do not put it into another attribute.
@@ -25,6 +26,8 @@
 <div class="stage-live"></div>
 <noscript><img class="way-flat" src="{{ "/assets/img/figures/map-light.webp" | relative_url }}" alt="校園地圖 Map of the campus"></noscript>
 </div>
+<div class="house" tabindex="0" role="group" aria-label="億光大樓的立體模型：拖曳或方向鍵轉動，+ 與 − 縮放 3D model of the Everlight Building: drag or arrow keys to turn, + and − to zoom" hidden><canvas aria-hidden="true"></canvas>
+<p class="house-name"><span lang="zh-Hant">億光大樓</span> <span lang="en">Everlight Building</span> <b>AeroSat Vision Lab</b></p></div>
 <div class="way-ring" aria-hidden="true"></div>
 <div class="spot panel" role="status" hidden>
 <p class="spot-name"><b data-zh lang="zh-Hant"></b> <span data-en lang="en"></span></p>
@@ -40,6 +43,7 @@
 <button type="button" data-stop="taiwan" aria-pressed="true"><span lang="zh-Hant">臺灣</span> <span lang="en">Taiwan</span></button>
 <button type="button" data-stop="taipei" aria-pressed="false"><span lang="zh-Hant">臺北</span> <span lang="en">Taipei</span></button>
 <button type="button" data-stop="campus" aria-pressed="false"><span lang="zh-Hant">校園</span> <span lang="en">Campus</span></button>
+<button type="button" data-stop="building" aria-pressed="false" hidden><span lang="zh-Hant">大樓</span> <span lang="en">Building</span></button>
 </div>
 <input type="range" min="0" max="1000" step="1" value="700" aria-label="高度 Height">
 <div class="fall-mark" aria-hidden="true"><i></i><output></output></div>
@@ -47,10 +51,11 @@
 <div class="way-foot">
 <span class="way-km js-only" aria-hidden="true"></span>
 <span class="way-north" aria-hidden="true"><svg viewBox="0 0 7 20"><path d="M3.5 20V1M.5 6l3-5 3 5"/></svg>N</span>
-<p class="way-from" lang="en"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> <span>Contains modified Copernicus Sentinel data 2024&ndash;2026</span></p>
+<p class="way-from" lang="en"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> <span>Contains modified Copernicus Sentinel data 2024&ndash;2026</span> <span class="house-note"><span lang="zh-Hant">立體模型，示意</span> 3D model, illustration</span></p>
 </div>
 <div class="way-tools js-only">
-<p class="way-hint" aria-hidden="true">{% include icon.html icon="hand-pointer" %}<span lang="zh-Hant">拖曳移動</span> <span lang="en">Drag to move</span></p>
+<p class="way-hint" aria-hidden="true">{% include icon.html icon="hand-pointer" %}<span class="on-map"><span lang="zh-Hant">拖曳移動</span> <span lang="en">Drag to move</span></span><span class="on-house"><span lang="zh-Hant">拖曳轉動</span> <span lang="en">Drag to turn</span></span></p>
+<button class="tool-btn house-btn" type="button" data-to-house hidden><span class="on-map"><span lang="zh-Hant">大樓</span> <span lang="en">3D</span></span><span class="on-house"><span lang="zh-Hant">地圖</span> <span lang="en">Map</span></span><span class="on-load"><span lang="zh-Hant">載入中</span> <span lang="en">Loading</span></span></button>
 <button class="tool-btn" type="button" data-zoom="out" aria-label="拉遠 Zoom out">{% include icon.html icon="minus" %}</button>
 <button class="tool-btn" type="button" data-zoom="in" aria-label="拉近 Zoom in">{% include icon.html icon="plus" %}</button>
 </div>
