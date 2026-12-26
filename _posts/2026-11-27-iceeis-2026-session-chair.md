@@ -69,11 +69,11 @@ Results on the **UAVDT** benchmark (best among the compared trackers on all thre
 
 | 項目 Metric | 結果 Result |
 | --- | --- |
-| MOTA | **28.33** |
-| HOTA | **31.16** |
-| IDF1 | **38.18** |
-| 速度 Speed | **82.59 FPS** |
-| 身分錯置 ID switches | 較 DeepSORT **減少 58.4%** / **58.4% fewer** than DeepSORT |
+| MOTA | **21.56** |
+| HOTA | **31.00** |
+| IDF1 | **37.87** |
+| 速度 Speed | **78.11 FPS** |
+| 身分錯置 ID switches | 較 DeepSORT **減少 58.7%** / **58.7% fewer** than DeepSORT |
 
 <p align="center">
   <img src="/images/blogs/2026-11-27-iceeis-2026-talk.jpg" alt="裴重恩老師於 ICEEIS 2026 議程 BS2-B 發表無人機多目標追蹤論文 / Prof. Trong-An Bui presenting the lab's UAV multi-object tracking paper in session BS2-B at ICEEIS 2026" style="max-width:100%; height:auto;">

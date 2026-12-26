@@ -84,8 +84,8 @@
         - { src: bridge, zh: 橋前、橋下、橋後, en: "Before, under and after the bridge", ours: true }
       zh: 車輛穿過橋下，編號不變
       en: Three vehicles keep their numbers under a bridge
-      say-zh: 無人機視角；編號錯換比 DeepSORT 少一半以上。
-      say-en: "Seen from a drone; less than half as many switched numbers as DeepSORT."
+      say-zh: 無人機視角，每秒 78 幀；編號錯換比 DeepSORT 少 58.7%。
+      say-en: Seen from a drone, 78 frames per second, 58.7% fewer switched numbers than DeepSORT.
     - paper: "2611.00105"
       ratio: 2.05
       pics:
