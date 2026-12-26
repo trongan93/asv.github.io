@@ -2,7 +2,7 @@
 #
 # These are the ideas the lab works on; the taxonomy of the funded programs is _data/project-kinds.yaml. `kind` points to an entry there:
 # the number of programs, the link and everything not written here (label, blurb) come from it.
-# `result`: a result of the lab from a paper on arXiv, shown where the story is a list (phones, reduced motion); see _data/home-tasks.yaml for the pictures.
+# `result`: a result of the lab from a paper on arXiv, shown with the theme; see _data/home-tasks.yaml for the pictures.
 # `measured`: numbers from a paper with a photograph of the hardware, and the news about it; shown on every screen.
 # `id` is also the name of the view in assets/js/scene/scenes.json and of the still pictures.
 
@@ -52,3 +52,4 @@
 
 - id: comms-security
   kind: comms-security
+  result: { paper: "2612.40572", pics: [codec1-in, codec1-out], zh: 影像壓縮後重建, en: "an image compressed, then rebuilt" }

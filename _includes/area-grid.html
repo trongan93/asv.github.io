@@ -1,31 +1,42 @@
 {%- comment -%}
-  The research themes, each beside the figure that explains it.
-  Themes come from _data/project-kinds.yaml, the same file that groups the funded programs on the
-  projects page, so every page that shows them stays consistent. The figures are in
-  _includes/figures/; a theme without one shows its words alone.
+  The research themes on a dark desk: first, and largest, what the lab itself has reached; then a demonstration to try the idea with.
+  Order, names and words are those of the opening of the home page (_data/home-story.yaml), from where "Results" leads here;
+  what is not written there comes from _data/project-kinds.yaml, which also groups the funded programs on the projects page.
+  The demonstrations are in _includes/figures/, the results in _data/theme-results.yaml.
 
   The program count is of distinct `program` ids, not entries: a multi-year program holds one entry
   per annual phase. Teaching grants are excluded. See the rules at the top of _data/grants.yaml.
 {%- endcomment -%}
 {%- assign ag_grants = site.data.grants | where_exp: "g", "g.category != 'teaching'" -%}
-{%- for kind in site.data.project-kinds -%}
+{%- assign ag_ideas = site.data.home-story | where_exp: "i", "i.kind" -%}
+<nav class="try-nav wrap" aria-label="研究方向 Research areas">
+{%- for idea in ag_ideas %}{% assign kind = site.data.project-kinds | where: "id", idea.kind | first %}
+<a href="#{{ kind.id }}" data-kind="{{ kind.id }}"><span lang="en">{{ idea.label-en | default: kind.label-en }}</span> <span lang="zh-Hant">{{ idea.label | default: kind.label }}</span></a>
+{%- endfor %}
+</nav>
+{%- for idea in ag_ideas -%}
+{%- assign kind = site.data.project-kinds | where: "id", idea.kind | first -%}
 {%- assign ag_programs = ag_grants | where: "kind", kind.id | map: "program" | uniq -%}
+{%- assign ag_zh = idea.label | default: kind.label -%}{%- assign ag_en = idea.label-en | default: kind.label-en -%}
+{%- assign ag_bleed = nil -%}
 {%- case kind.id -%}
   {%- when "onboard-ai" -%}{%- assign ag_figure = "quantise" -%}
-  {%- when "sar-fusion" -%}{%- assign ag_figure = "through-cloud" -%}
+  {%- when "sar-fusion" -%}{%- assign ag_figure = "through-cloud" -%}{%- assign ag_bleed = true -%}
   {%- when "detection-tracking" -%}{%- assign ag_figure = "find-ships" -%}
   {%- when "comms-security" -%}{%- assign ag_figure = "one-pass" -%}
   {%- else -%}{%- assign ag_figure = "" -%}
 {%- endcase -%}
 {%- assign ag_file = ag_figure | prepend: "figures/" | append: ".html" -%}
-{%- if kind.id == "sar-fusion" -%}{%- assign ag_bleed = true -%}{%- else -%}{%- assign ag_bleed = nil -%}{%- endif -%}
 {%- assign ag_there = ag_file | prepend: "_includes/" | file_exists %}
-<article class="theme{% if ag_bleed and ag_there %} theme--bleed{% else %} wrap{% endif %}" id="{{ kind.id }}" data-kind="{{ kind.id }}" data-mark="{{ kind.label }} {{ kind.label-en }}">
-<div class="theme-text{% if ag_bleed and ag_there %} wrap{% endif %}">
-<h3>{{ kind.label-en }}<span class="theme-zh" lang="zh-Hant">{{ kind.label }}</span></h3>
-<p lang="en">{{ kind.blurb }}</p>
-{% if ag_programs.size > 0 %}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}"><span>{{ ag_programs.size }} funded program{% if ag_programs.size != 1 %}s{% endif %}</span>{% include icon.html icon="arrow-right" %}</a>{% endif %}
+<article class="theme" id="{{ kind.id }}" data-kind="{{ kind.id }}" data-mark="{{ ag_zh }} {{ ag_en }}">
+<div class="theme-text wrap">
+<div><p class="theme-n" aria-hidden="true">{{ forloop.index }} / {{ ag_ideas.size }}</p>
+<h3>{{ ag_en }}<span class="theme-zh" lang="zh-Hant">{{ ag_zh }}</span></h3></div>
+<div><p lang="en">{{ idea.blurb | default: kind.blurb }}</p>
+{% if ag_programs.size > 0 %}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}"><span>{{ ag_programs.size }} funded program{% if ag_programs.size != 1 %}s{% endif %}</span>{% include icon.html icon="arrow-right" %}</a>{% endif %}</div>
 </div>
-{% if ag_there %}<div class="theme-figure">{% include {{ ag_file }} n=forloop.index bleed=ag_bleed %}</div>{% endif %}
+<div class="wrap">{% include research/ours.html id=kind.id %}</div>
+{% if ag_there %}<div class="theme-try wrap"><h4><span lang="en">Try the idea</span> <span lang="zh-Hant">動手試</span></h4></div>
+<div class="theme-figure{% unless ag_bleed %} wrap{% endunless %}">{% include {{ ag_file }} n=forloop.index bleed=ag_bleed %}</div>{% endif %}
 </article>
 {% endfor %}

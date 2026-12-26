@@ -145,6 +145,7 @@
 "/images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.jpg": { w: 1100, h: 416, sizes: [640] }
 "/images/papers/icce-tw-2025-1.png": { w: 1052, h: 363, sizes: [640, 1052] }
 "/images/papers/icce-tw-2025-2.png": { w: 1054, h: 700, sizes: [640] }
+"/images/papers/iceeis-2026-occlusion-aware-uav-tracking.jpg": { w: 1600, h: 804, sizes: [640, 1320, 1600] }
 "/images/papers/metroaerospace-2026-ngram-mose.jpg": { w: 1212, h: 372, sizes: [640] }
 "/images/projects/1-main-flowchart.png": { w: 1392, h: 1038, sizes: [640] }
 "/images/projects/2-AFFM-flowchart.png": { w: 1600, h: 911, sizes: [640, 1320] }

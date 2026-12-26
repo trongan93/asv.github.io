@@ -1,0 +1,20 @@
+{%- comment -%} What the lab has reached in a theme, from _data/theme-results.yaml: one result in large, further ones as cards. Usage: {% include research/ours.html id="sar-fusion" %} {%- endcomment -%}
+{%- assign o = site.data.theme-results | where: "id", include.id | first -%}
+{%- if o %}<section class="ours{% if o.shape %} ours--{{ o.shape }}{% endif %}" aria-label="本實驗室成果 Our results">
+<div class="ours-first">
+{% include research/pics.html of=o %}
+<div class="ours-text">
+<p class="ours-head"><span lang="zh-Hant">本實驗室成果</span> <span lang="en">Our result</span></p>
+<h4><span lang="en">{{ o.en }}</span> <span lang="zh-Hant">{{ o.zh }}</span></h4>
+<p class="ours-from"><a class="more" href="https://arxiv.org/abs/{{ o.paper }}"><span>arXiv:{{ o.paper }}</span>{% include icon.html icon="arrow-up-right" %}</a></p>
+</div>
+<div class="ours-numbers"><dl>{% for i in o.numbers %}<div><dt><span lang="zh-Hant">{{ i.zh }}</span> <span lang="en">{{ i.en }}</span></dt><dd>{{ i.n }}</dd></div>{% endfor %}</dl>
+<p class="ours-note"><span lang="zh-Hant">{{ o.note-zh }}</span> <span lang="en">{{ o.note-en }}</span></p></div>
+</div>
+{% if o.more %}<ul class="ours-more plain">{% for m in o.more %}
+<li style="--w:{{ m.ratio | default: 1 }}">{% include research/pics.html of=m %}
+<h4><span lang="en">{{ m.en }}</span> <span lang="zh-Hant">{{ m.zh }}</span></h4>
+<p class="ours-say"><span lang="en">{{ m.say-en }}</span> <span lang="zh-Hant">{{ m.say-zh }}</span></p>
+<p class="ours-from">{% if m.paper %}<a class="more" href="https://arxiv.org/abs/{{ m.paper }}"><span>arXiv:{{ m.paper }}</span>{% include icon.html icon="arrow-up-right" %}</a>{% else %}<a class="more" href="{{ m.href | relative_url }}"><span>{{ m.from }}</span>{% include icon.html icon="arrow-right" %}</a>{% endif %}</p></li>
+{% endfor %}</ul>{% endif %}
+</section>{% endif %}

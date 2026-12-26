@@ -18,6 +18,20 @@
       text: Lab News
       link: 2026/12/26/ieee-aerospace-2027-onboard-processing-chain.html
 
+# Presented at ICEEIS 2026. When IEEE has published it, replace the id by the DOI of IEEE, as above.
+- id: doi:10.48550/arXiv.2611.00105
+  date: '2026-10-27' # Manubot only knows the year
+  image: images/papers/iceeis-2026-occlusion-aware-uav-tracking.jpg
+  buttons:
+    - type: link
+      icon: fa-solid fa-file-pdf
+      text: Preprint (PDF)
+      link: https://arxiv.org/pdf/2611.00105
+    - type: link
+      icon: fa-regular fa-newspaper
+      text: Lab News
+      link: 2026/11/27/iceeis-2026-session-chair.html
+
 - id: doi:10.1109/gtsd70918.2026.11722514
   image: images/papers/gtsd-2026-bandwidth-aware-edge-ai-uav.jpg
   buttons:

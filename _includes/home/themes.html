@@ -24,7 +24,7 @@
 <p class="measured-from"><a href="https://arxiv.org/abs/{{ m.paper }}">arXiv:{{ m.paper }}</a> <a href="{{ m.news | relative_url }}">IEEE Aerospace 2027</a></p></div></div>{% endif %}
 <p class="theme-links">
 {%- if th_programs.size > 0 -%}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ idea.kind }}">{{ th_programs.size }} funded program{% if th_programs.size != 1 %}s{% endif %} {% include icon.html icon="arrow-right" %}</a>{%- endif -%}
-{%- if kind -%}<a class="more" href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> {% include icon.html icon="arrow-right" %}</a>
+{%- if kind -%}<a class="more" href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span><span lang="zh-Hant">研究成果</span> <span lang="en">Results</span></span> {% include icon.html icon="arrow-right" %}</a>
 {%- else -%}<a class="more" href="{{ "/research/" | relative_url }}"><span><span lang="zh-Hant">研究方向</span> <span lang="en">Research</span></span> {% include icon.html icon="arrow-right" %}</a>{%- endif -%}</p>
 </div>
 </article>

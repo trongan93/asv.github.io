@@ -7,7 +7,7 @@
 {%- assign op_img = "/assets/img/figures/one-pass" | relative_url -%}
 <figure class="fig fig-pass" data-figure="one-pass" data-coast="{{ "/assets/data/one-pass-coast.bin" | relative_url }}" lang="zh-Hant" data-ui>
 <div class="pass-desk">
-<div class="pass-still"><img class="only-dark" src="{{ op_img }}-dark.webp" width="1240" height="696" alt="衛星經過臺北上空的軌道、天空圖和時間軸。 The orbit over Taipei, the sky chart and the time axis." loading="lazy" decoding="async"><img class="only-light" src="{{ op_img }}-light.webp" width="1240" height="696" alt="衛星經過臺北上空的軌道、天空圖和時間軸。 The orbit over Taipei, the sky chart and the time axis." loading="lazy" decoding="async"></div>
+<div class="pass-still"><img class="only-dark" src="{{ op_img }}-dark.webp" width="1240" height="646" alt="衛星經過臺北上空的軌道、天空圖和時間軸。 The orbit over Taipei, the sky chart and the time axis." loading="lazy" decoding="async"><img class="only-light" src="{{ op_img }}-light.webp" width="1240" height="696" alt="衛星經過臺北上空的軌道、天空圖和時間軸。 The orbit over Taipei, the sky chart and the time axis." loading="lazy" decoding="async"></div>
 <div class="fig-stage pass-globe" tabindex="0" role="application" aria-label="地球上的一次衛星經過。方向鍵轉動；衛星的位置用下面的時間軸移動。 One pass drawn on the globe. Arrow keys turn it; move the satellite with the time axis below.">
 <canvas aria-hidden="true"></canvas>
 <p class="pass-hint">拖曳衛星，或轉動地球 <span lang="en">Drag the satellite, or turn the globe</span></p>
@@ -43,5 +43,5 @@
 </div>
 {% capture op_zh %}衛星沿圓形軌道由南往北通過臺北一次，時間與距離由幾何關係算出。空中的線是軌道，每半分鐘有一條細線連到地面軌跡；仰角 10° 以上才能通聯。資料率、壓縮比和影像大小（10,000 × 10,000 像素、三個波段、每波段 8 位元，未壓縮 300 MB）都是假設值，並非特定衛星的規格。{% endcapture %}
 {% capture op_en %}A satellite on a circular orbit passes Taipei once, from south to north; times and distances are computed from the geometry. The line in space is the orbit, a fine line drops to its ground track every half minute; the link counts above 10° only. Data rate, compression and the size of a picture (10,000 × 10,000 pixels, three bands of 8 bits, 300 MB before compression) are assumptions, not the data of any satellite.{% endcapture %}
-{% include figures/caption.html n=include.n zh=op_zh en=op_en kind="illustration" more="Coast lines from the MODIS water mask, NASA GIBS." %}
+{% include figures/caption.html n=include.n zh=op_zh en=op_en kind="illustration" short-zh="資料率、壓縮比與影像大小為假設值。" short-en="Data rate, compression and picture size are assumed values." more="Coast lines from the MODIS water mask, NASA GIBS." %}
 </figure>

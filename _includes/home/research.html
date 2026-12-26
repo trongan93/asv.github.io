@@ -1,19 +1,14 @@
 {%- comment -%}
-  實驗室亮點 Highlights, first part: 研究方向 Our Research. At the left Taiwan on one morning, seen by eye and by radar; the two
-  pictures cover the same ground pixel for pixel, their edges are the edges of the two swaths (assets/img/home/, made from Sentinel-1 and Sentinel-2 data with scripts that are not part of this repository).
+  實驗室亮點 Highlights, first part: 研究方向 Our Research. At the left the lab's own results, from its papers; each leads to its theme on the research page,
+  where the same pictures stand with their numbers and notes (_data/theme-results.yaml).
 {%- endcomment -%}
-{%- assign tw = "/assets/img/home/taiwan-" | relative_url -%}
+{%- assign rs = "/assets/img/results/" | relative_url -%}{%- assign rp = "/research/" | relative_url -%}
 <section class="band highlights" id="highlights"><div class="wrap study">
-<figure class="compare taiwan" data-start="optical,radar">
-<div class="compare-view">
-<img src="{{ tw }}optical-700.webp" srcset="{{ tw }}optical-700.webp 700w, {{ tw }}optical-1050.webp 1050w" sizes="(min-width: 900px) 510px, 92vw" width="1050" height="1300" data-key="optical" data-zh="光學" data-en="Optical" alt="臺灣，光學影像 Taiwan in visible light" loading="lazy">
-<img src="{{ tw }}radar-700.webp" srcset="{{ tw }}radar-700.webp 700w, {{ tw }}radar-1050.webp 1050w" sizes="(min-width: 900px) 510px, 92vw" width="1050" height="1300" data-key="radar" data-zh="雷達" data-en="Radar" alt="同一天清晨的臺灣，雷達影像 Taiwan by radar on the same morning" loading="lazy">
-</div>
-<figcaption>
-<span lang="zh-Hant">臺灣，光學影像，保留雲層，未做去雲處理。Sentinel-2，2026 年 10 月 11 日。<br>同一天清晨的臺灣，雷達影像。Sentinel-1，2026 年 10 月 11 日 05:52（臺灣時間），比光學影像早約 5 小時。</span>
-<span lang="en">Taiwan in visible light, clouds left as they were. Sentinel-2, 11 October 2026.<br>Taiwan by radar on the same morning. Sentinel-1, 11 October 2026, 05:52 Taiwan time, about 5 hours before the optical picture.</span>
-<span class="source" lang="en">Contains modified Copernicus Sentinel data [2026]. Sentinel-1 RTC by Microsoft Planetary Computer, CC BY 4.0.</span>
-</figcaption>
+<figure class="wall">
+<a href="{{ rp }}#detection-tracking" data-kind="detection-tracking"><img src="{{ rs }}tracks.webp" width="1930" height="800" alt="" loading="lazy" decoding="async"><span><span lang="zh-Hant">衛星影片車輛追蹤</span> <span lang="en">Vehicles tracked in satellite video</span></span></a>
+<a class="wall-row" href="{{ rp }}#sar-fusion" data-kind="sar-fusion"><img src="{{ rs }}restore1-cloudy.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><img src="{{ rs }}restore1-radar.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><img src="{{ rs }}restore1-ours.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span><span lang="zh-Hant">有雲、雷達、重建</span> <span lang="en">Cloudy, radar, restored</span></span></a>
+<a href="{{ rp }}#detection-tracking" data-kind="detection-tracking"><img src="{{ rs }}bridge.webp" width="562" height="265" alt="" loading="lazy" decoding="async"><span><span lang="zh-Hant">穿過橋下仍能追蹤</span> <span lang="en">Tracked under a bridge, from a UAV</span></span></a>
+<figcaption><span lang="zh-Hant">本實驗室論文中的成果影像。</span> <span lang="en">Results of our lab, from our papers:</span> <a href="https://arxiv.org/abs/2612.40572">arXiv:2612.40572</a>, <a href="https://arxiv.org/abs/2611.00105">arXiv:2611.00105</a></figcaption>
 </figure>
 <div class="study-text">
 <h2 class="duo"><span lang="zh-Hant">實驗室亮點</span> <span lang="en">Highlights</span></h2>

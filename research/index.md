@@ -9,7 +9,7 @@ scene: research
 script: research
 sections:
   - { id: profiles, zh: 學術檔案, en: Profiles }
-  - { id: themes, zh: 研究方向, en: Research areas }
+  - { id: themes, zh: 研究成果, en: Results }
   - { id: selected, zh: 代表著作, en: Selected }
   - { id: papers, zh: 全部著作, en: All publications }
 ---
@@ -31,8 +31,8 @@ sections:
 </div>
 </div></section>
 
-<section class="band" id="themes">
-<div class="wrap"><h2 class="duo"><span lang="zh-Hant">研究方向</span> <span lang="en">Research Areas</span></h2></div>
+<section class="band" id="themes" data-dark="true">
+<div class="wrap themes-head"><h2 class="duo"><span lang="zh-Hant">研究成果</span> <span lang="en">Research Results</span></h2><p><span lang="zh-Hant">四個研究方向，先看本實驗室論文與計畫的成果影像，再以可操作的示範親自試試背後的概念。</span> <span lang="en">Four research areas: first what our lab has reached, in pictures from our own papers and projects, then a demonstration to try the idea behind it.</span></p></div>
 {% include area-grid.html %}
 </section>
 

@@ -1,5 +1,6 @@
 {%- comment -%}
   Caption of an interactive figure: number, what one sees in Chinese and English, where the data come from.
+  One short line always shows; the rest is folded. `short-zh`, `short-en`: more for that line, for what nobody should overlook.
   Usage: {% include figures/caption.html n="2" zh="..." en="..." kind="example" source="sentinel" more="..." %}
     kind     "example"       a teaching example, not the lab's method
              "illustration"  an illustration
@@ -7,7 +8,10 @@
     more     HTML at the end of the last line
 {%- endcomment -%}
 <figcaption class="fig-cap">
-<p lang="zh-Hant">{% if include.n %}<b>圖 {{ include.n }}</b>{% endif %}{{ include.zh }}{% if include.kind == "example" %}教學範例，不是本實驗室的方法。{% elsif include.kind == "illustration" %}示意。{% endif %}</p>
-<p lang="en">{% if include.n %}<b>Fig. {{ include.n }}</b>{% endif %}{{ include.en }}{% if include.kind == "example" %} A teaching example, not the lab's method.{% elsif include.kind == "illustration" %} Illustration.{% endif %}</p>
+<p class="fig-short"><span lang="zh-Hant">{% if include.kind == "example" %}教學範例，不是本實驗室的方法。{% elsif include.kind == "illustration" %}示意。{% endif %}{{ include.short-zh }}</span> <span lang="en">{% if include.kind == "example" %}A teaching example, not the lab's method. {% elsif include.kind == "illustration" %}Illustration. {% endif %}{{ include.short-en }}</span></p>
+<details class="fig-about"><summary><span lang="zh-Hant">關於這個示範</span> <span lang="en">About this demonstration</span></summary><div>
+<p lang="zh-Hant">{% if include.n %}<b>圖 {{ include.n }}</b>{% endif %}{{ include.zh }}</p>
+<p lang="en">{% if include.n %}<b>Fig. {{ include.n }}</b>{% endif %}{{ include.en }}</p>
 {% if include.source or include.more %}<p class="fig-source" lang="en">{% if include.source %}Contains modified Copernicus Sentinel data [2026].{% endif %}{% if include.source == "sentinel-1" %} <span class="nb">Sentinel-1</span> RTC by Microsoft Planetary Computer, CC BY 4.0.{% endif %}{{ include.more }}</p>{% endif %}
+</div></details>
 </figcaption>

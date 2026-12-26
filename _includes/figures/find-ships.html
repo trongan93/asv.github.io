@@ -35,5 +35,5 @@
 </div>
 {% capture fs_zh %}<span data-name="zh">臺中港外</span>，<span data-in="radar">雷達影像</span><span data-in="optical" hidden>約 5 小時後的光學影像</span>。海面上的亮點多半是船，未經查證。<span data-in="radar"><span class="nb">Sentinel-1</span>，2026 年 10 月 11 日 05:52</span><span data-in="optical" hidden><span class="nb">Sentinel-2</span>，2026 年 10 月 11 日 10:41</span>。偵測器採用教科書中的恆定虛警率（CFAR）法：像素比周圍海面亮，且差距超過門檻，就會被框起來；只處理海面。{% endcapture %}
 {% capture fs_en %}<span data-name="en">Approach to the port of Taichung</span>, <span data-in="radar">radar</span><span data-in="optical" hidden>optical, about 5 hours later</span>. The bright points on the sea are most likely ships; none has been verified. <span data-in="radar"><span class="nb">Sentinel-1</span>, 11 October 2026, 05:52</span><span data-in="optical" hidden><span class="nb">Sentinel-2</span>, 11 October 2026, 10:41</span> Taiwan time. The detector is the textbook constant-false-alarm-rate method: it boxes pixels that are brighter than the ring of sea around them by more than the threshold, on water only.{% endcapture %}
-{% include figures/caption.html n=include.n zh=fs_zh en=fs_en kind="example" source="sentinel-1" %}
+{% include figures/caption.html n=include.n zh=fs_zh en=fs_en kind="example" short-zh="亮點多半是船，未經查證。" short-en="The bright points are most likely ships; none has been verified." source="sentinel-1" %}
 </figure>

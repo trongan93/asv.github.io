@@ -33,5 +33,5 @@
 </div>
 {% capture qn_zh %}關渡與社子島，臺北。一個小型網路在瀏覽器裡判斷每個像素是不是水，每次改變位元數都會重新計算；亮起來的像素，表示答案和 32 位元時不同。這是為本頁訓練的教學用網路，不是實驗室的模型：六千八百多個權重，訓練標籤由水體指數 NDWI 產生，取自臺灣另外四個地點；這張影像未用於訓練，判斷也會有錯。<span class="nb">Sentinel-2</span>，2026 年 11 月 5 日。{% endcapture %}
 {% capture qn_en %}Guandu and Shezi island, Taipei. A small network in your browser decides for every pixel whether it is water, again after every change of the bits; bright pixels differ from its answer with 32 bits. It is a teaching network made for this page, not the lab's model: some 6,900 weights, taught by the water index NDWI at four other places in Taiwan. It has never seen this picture, and it makes mistakes. <span class="nb">Sentinel-2</span>, 5 November 2026.{% endcapture %}
-{% include figures/caption.html n=include.n zh=qn_zh en=qn_en source="sentinel" %}
+{% include figures/caption.html n=include.n zh=qn_zh en=qn_en kind="example" short-zh="判斷會有錯。" short-en="It makes mistakes." source="sentinel" %}
 </figure>

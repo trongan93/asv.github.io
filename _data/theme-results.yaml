@@ -1,0 +1,176 @@
+# What the lab itself has reached in each research theme: the first and largest pictures of that theme on the research page (_includes/research/ours.html).
+# Every number stands in the source it names; the pictures are the lab's own, in assets/img/results/, cut from the figures of these papers and pages:
+#   2612.40572 Fig. 4, 5, 6 - 2506.17885 Fig. 6 (first row; the column of the proposed method) - 2606.08535 Fig. 5 - 2611.00105 Fig. 3, 4, 5a (all CC BY 4.0 on arXiv)
+#   GTSD 2026: the lab news of 14 October 2026 - project pages: CanSat, UAAT
+#
+#   shape    wide: picture over the whole width, words under it; tall: an upright photograph; else pictures at the left, words at the right
+#   columns  how many pictures stand side by side       ratio  width : height of one picture, 1 if left out
+#   numbers  n = value, zh/en = what it is              note   what one has to know to read the numbers rightly
+#   more     further results, all of one height, the wider picture gets the wider place: pics as above, zh/en, say-zh/say-en, and either paper (arXiv number) or href with from
+
+- id: sar-fusion
+  paper: "2612.40572"
+  zh: 雷達輔助的雲下影像重建，在立方衛星處理模組上執行
+  en: Radar-guided restoration under cloud, running on a CubeSat processing module
+  columns: 4
+  pics:
+    - { src: restore1-cloudy, zh: 有雲, en: Cloudy }
+    - { src: restore1-radar, zh: 雷達, en: Radar }
+    - { src: restore1-ours, zh: 本實驗室重建, en: Restored by us, ours: true }
+    - { src: restore1-clear, zh: 無雲參考, en: Reference }
+    - { src: restore2-cloudy, zh: 有雲, en: Cloudy }
+    - { src: restore2-radar, zh: 雷達, en: Radar }
+    - { src: restore2-ours, zh: 本實驗室重建, en: Restored by us, ours: true }
+    - { src: restore2-clear, zh: 無雲參考, en: Reference }
+  numbers:
+    - { n: "20.22 → 28.38 dB", zh: 與無雲影像的接近程度（PSNR），100 個影像塊平均, en: "closeness to the cloud-free image (PSNR), mean of 100 tiles" }
+    - { n: "151.5 ms", zh: 每個 256 × 256 影像塊, en: per tile of 256 × 256 pixels }
+  note-zh: 圖為增益較大的兩個例子。資料：SEN12MS-CR。
+  note-en: "The pictures are two of the tiles with the largest gain. Data: SEN12MS-CR."
+  more:
+    - paper: "2506.17885"
+      columns: 2
+      pics:
+        - { src: lakes-cloudy, zh: 有雲, en: Cloudy }
+        - { src: lakes-radar, zh: 雷達, en: Radar }
+        - { src: lakes-ours, zh: 重建, en: Restored, ours: true }
+        - { src: lakes-clear, zh: 參考, en: Reference }
+      zh: 雲量超過 90% 時，重現湖泊輪廓
+      en: Lakes brought back from under more than 90% cloud
+      say-zh: 形狀恢復，顏色仍與參考影像不同。整體 PSNR 31.01 dB。
+      say-en: The shapes return, the colours still differ from the reference. PSNR 31.01 dB over the test set.
+    - href: /projects/cansat-disaster-reconstruction/
+      from: CanSat
+      columns: 2
+      pics:
+        - { src: water-optical, zh: 有雲, en: Cloudy }
+        - { src: water-radar, zh: 雷達, en: Radar }
+        - { src: water-ours, zh: 重建, en: Restored, ours: true }
+        - { src: water-water, zh: 找出水體, en: Water found, ours: true }
+      zh: 去雲之後，找出水體範圍
+      en: Cloud removed, then the water outlined
+      say-zh: 用於災後快速製圖。
+      say-en: For rapid mapping after a disaster.
+    - paper: "2606.08535"
+      columns: 2
+      pics:
+        - { src: slide-coarse, zh: 低解析, en: Coarse }
+        - { src: slide-bicubic, zh: 一般放大, en: Bicubic }
+        - { src: slide-ours, zh: 本實驗室, en: Ours, ours: true }
+        - { src: slide-native, zh: 原解析度, en: Native }
+      zh: 影像變清晰，找到更多山崩
+      en: Sharper images, more landslides found
+      say-zh: 偵測 mAP@50：一般放大 25.64%，本實驗室方法 30.11%。
+      say-en: "Detection mAP@50: 25.64% after bicubic enlargement, 30.11% with our method."
+
+- id: detection-tracking
+  paper: "2612.40572"
+  zh: 衛星影片中的車輛，由立方衛星處理模組偵測
+  en: Vehicles in satellite video, detected on a CubeSat processing module
+  shape: wide
+  columns: 1
+  ratio: 2.41
+  pics:
+    - { src: tracks, zh: 53 條軌跡與最近 30 幀的路徑, en: 53 tracks with their last 30 frames, ours: true }
+  numbers:
+    - { n: "101.3 ms", zh: 每幀偵測時間, en: detection per frame }
+    - { n: "74.07", zh: 追蹤準確度 MOTA，另一段空拍影片, en: "tracking accuracy (MOTA), on a separate aerial sequence" }
+  note-zh: 軌跡在模組外計算。影像：VISO 資料集，吉林一號。
+  note-en: "Tracks were formed off the module. Image: VISO benchmark, Jilin-1."
+  more:
+    - paper: "2611.00105"
+      ratio: 2.05
+      pics:
+        - { src: bridge, zh: 橋前、橋下、橋後, en: "Before, under and after the bridge", ours: true }
+      zh: 車輛穿過橋下，編號不變
+      en: Three vehicles keep their numbers under a bridge
+      say-zh: 無人機視角；編號錯換比 DeepSORT 少一半以上。
+      say-en: "Seen from a drone; less than half as many switched numbers as DeepSORT."
+    - paper: "2611.00105"
+      ratio: 2.05
+      pics:
+        - { src: junction, zh: 路口, en: Junction, ours: true }
+      zh: 繁忙路口的多車追蹤
+      en: Many vehicles at one junction
+      say-zh: 紅框車輛曾被路燈遮住，之後仍是 18 號。資料：UAVDT。
+      say-en: "The car in the red frame was hidden by a street lamp and is still number 18. Data: UAVDT."
+    - paper: "2611.00105"
+      ratio: 2.05
+      pics:
+        - { src: hidden, zh: 遮蔽前、中、後, en: "Before, while and after hidden", ours: true }
+      zh: 被樹、廂型車與號誌擋住也不混淆
+      en: Hidden by a tree, a van and a signal board
+      say-zh: 遮蔽過久仍會失敗：論文中有一例在 50 幀後換了編號。
+      say-en: "Long gaps still fail: one example in the paper gets a new number after 50 hidden frames."
+
+- id: onboard-ai
+  paper: "2612.40572"
+  zh: 我們的模型以 8 位元在立方衛星處理模組上執行
+  en: Our own models at 8 bits on a CubeSat processing module
+  shape: tall
+  columns: 1
+  ratio: .8
+  pics:
+    - { src: payload, zh: 酬載工程樣機, en: Engineering model }
+  numbers:
+    - { n: "−0.34 dB", zh: 雲下重建模型由 32 位元改為 8 位元的損失, en: lost by the restoration network from 32 to 8 bits }
+    - { n: "≥ 98.7%", zh: 兩個模型同時執行時保有的速度, en: of the speed kept with two models at once }
+    - { n: "101.3 ms", zh: 衛星影片偵測，每幀, en: satellite-video detection per frame }
+    - { n: "5.18 ms", zh: 影像壓縮，每 256 × 256 區塊, en: compression per patch of 256 × 256 pixels }
+  note-zh: 地面測試，並非在軌結果。
+  note-en: Bench tests on the ground, not in orbit.
+  more:
+    - href: /projects/cansat-disaster-reconstruction/
+      from: CanSat
+      ratio: 2.78
+      pics:
+        - { src: edge-board, zh: FPGA 板與去雲結果, en: FPGA board and its cloud removal }
+      zh: 去雲模型在 FPGA 板上執行
+      en: Cloud removal running on an FPGA board
+      say-zh: 每張影像 84.5 ms，PSNR 34.15 dB。
+      say-en: 84.5 ms per image, PSNR 34.15 dB.
+    - href: /2026/10/14/gtsd-2026-wei-ming-chen.html
+      from: GTSD 2026
+      ratio: 1.34
+      pics:
+        - { src: road-onboard, zh: 機上偵測畫面, en: Frame detected on board, ours: true }
+      zh: 無人機酬載上的車輛偵測
+      en: Vehicles detected on a drone payload
+      say-zh: AI 加速器 14.5 ms，端到端每秒 10.6 幀。
+      say-en: 14.5 ms on the AI accelerator, 10.6 frames per second end to end.
+
+- id: comms-security
+  paper: "2612.40572"
+  zh: 以神經網路壓縮影像，減少下傳的資料
+  en: Learned image compression, so that less has to come down
+  shape: wide
+  columns: 4
+  pics:
+    - { src: codec1-in, zh: 原圖, en: Original }
+    - { src: codec1-out, zh: 8 位元重建, en: Rebuilt at 8 bits, ours: true }
+    - { src: codec2-in, zh: 原圖, en: Original }
+    - { src: codec2-out, zh: 8 位元重建, en: Rebuilt at 8 bits, ours: true }
+  numbers:
+    - { n: "5.18 ms", zh: 每個 256 × 256 區塊的四個轉換, en: four transforms per patch of 256 × 256 pixels }
+    - { n: "32.9 dB", zh: 重建品質（PSNR），8 個區塊平均；32 位元為 40.2 dB, en: "quality after rebuilding (PSNR), mean of 8 patches; 40.2 dB at 32 bits" }
+  note-zh: 時間與品質來自同一編碼器的兩種大小。壓縮率尚未量測。
+  note-en: Time and quality are from two sizes of the codec. The compression ratio is not measured yet.
+  more:
+    - href: /2026/10/14/gtsd-2026-wei-ming-chen.html
+      from: GTSD 2026
+      ratio: 1.34
+      pics:
+        - { src: road-received, zh: 地面站收到的畫面, en: As received on the ground, ours: true }
+      zh: 只傳結果，不傳整段影片
+      en: Sending the result, not the whole video
+      say-zh: 900 MHz 鏈路，0.810 Mbps（模擬 68 km）；灰階使資料量減少 66.7%。
+      say-en: 900 MHz link at 0.810 Mbps over an emulated 68 km; greyscale cuts the data by 66.7%.
+    - href: /projects/enhancing-maritime-tracking/
+      from: UAAT
+      ratio: 2.06
+      pics:
+        - { src: drone, zh: 無人機原型, en: UAV prototype }
+      zh: 搭載 AI 與通訊酬載的無人機
+      en: The drone with its AI and communication payloads
+      say-zh: 相機、FPGA、L 頻段通訊與功率放大器。
+      say-en: Camera, FPGA, L-band radio and power amplifier.

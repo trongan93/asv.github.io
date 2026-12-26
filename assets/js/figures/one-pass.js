@@ -119,8 +119,12 @@ export async function mount(el, { reduced, state, save }) {
       };
       const ex = cx, ey = cy + k * R * dot(UP, high);
 
-      // the body of the Earth, land, coast, a net every five degrees, the upper edge of the air
-      c.beginPath(); c.arc(ex, ey, R * k, 0, 2 * PI); c.fillStyle = ink.bg; c.fill();
+      // stars, the air as a glow, the body of the Earth lit from the upper left, land, coast, a net every five degrees
+      for (let i = 0; i < 70; i++) { c.fillStyle = "#dfe9f5"; c.globalAlpha = .12 + (i * 37 % 11) / 22; c.fillRect((i * 7919 % 1009) / 1009 * w, (i * 6101 % 997) / 997 * h, i % 9 ? 1 : 1.6, i % 9 ? 1 : 1.6); } c.globalAlpha = 1;
+      const air = c.createRadialGradient(ex, ey, R * k, ex, ey, (R + 260) * k); air.addColorStop(0, "rgba(120, 186, 244, .62)"); air.addColorStop(.22, "rgba(84, 150, 220, .28)"); air.addColorStop(1, "rgba(60, 120, 200, 0)");
+      c.beginPath(); c.arc(ex, ey, (R + 260) * k, 0, 2 * PI); c.fillStyle = air; c.fill();
+      const sea = c.createRadialGradient(cx - w * .16, cy - h * .12, 0, cx, cy + h * .1, max(w, h) * .78); sea.addColorStop(0, "#2a5f8e"); sea.addColorStop(.42, "#17395c"); sea.addColorStop(1, "#081526");
+      c.beginPath(); c.arc(ex, ey, R * k, 0, 2 * PI); c.fillStyle = sea; c.fill();
       c.save(); c.clip();
       const Rk = R * k, land = new Path2D(), shore = new Path2D(), net = new Path2D();
       const trace = (list, path, body) => {
@@ -137,12 +141,11 @@ export async function mount(el, { reduced, state, save }) {
         }
       };
       trace(rings, shore, land); trace(NET, net);
-      c.fillStyle = ink.ink; c.globalAlpha = .075; c.fill(land, "evenodd"); c.globalAlpha = 1;
+      c.fillStyle = "#7f9b78"; c.globalAlpha = .62; c.fill(land, "evenodd"); c.globalAlpha = 1;
       c.strokeStyle = ink.hl; c.lineWidth = 1; c.stroke(net);
-      c.strokeStyle = ink.mid; c.globalAlpha = .8; c.lineJoin = "round"; c.stroke(shore); c.globalAlpha = 1;
+      c.strokeStyle = "#cfe0dc"; c.globalAlpha = .5; c.lineJoin = "round"; c.stroke(shore); c.globalAlpha = 1;
       c.restore();
-      c.beginPath(); c.arc(ex, ey, R * k, 0, 2 * PI); stroke(ink.mid, 1.25, .75);
-      c.beginPath(); c.arc(ex, ey, (R + 100) * k, 0, 2 * PI); stroke(ink.hl2, 1, .8);
+      c.beginPath(); c.arc(ex, ey, R * k, 0, 2 * PI); stroke("#bfe0ff", 1.25, .6);
 
       // from inside these rings the satellite stands higher than 60, 30, 10 degrees over Taipei
       for (const e of [60, 30]) { line(ring(e * D)); stroke(ink.hl2, 1); }
@@ -263,11 +266,11 @@ export async function mount(el, { reduced, state, save }) {
     const face = (list, fill, edge = ink.ink) => { c.beginPath(); list.forEach((q, i) => c[i ? "lineTo" : "moveTo"](...p(...q))); c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = edge; c.lineWidth = 1.1; c.stroke(); };
     c.lineJoin = "round";
     for (const s of [-1, 1]) {
-      face([[-.32, s * .5, 0], [.32, s * .5, 0], [.32, s * 1.65, 0], [-.32, s * 1.65, 0]], ink.bg, ink.ac);
+      face([[-.32, s * .5, 0], [.32, s * .5, 0], [.32, s * 1.65, 0], [-.32, s * 1.65, 0]], "#1d4a80", ink.ac);
       c.beginPath(); for (const v of [.88, 1.27]) { c.moveTo(...p(-.32, s * v, 0)); c.lineTo(...p(.32, s * v, 0)); } c.strokeStyle = ink.ac; c.lineWidth = .9; c.stroke();
     }
     const a = .34, box = (d) => [[-a, -a, d], [a, -a, d], [a, a, d], [-a, a, d]];
-    face(box(-a), ink.bg); for (const [u, v] of [[0, 1], [1, 2], [2, 3], [3, 0]]) { const l = box(-a), m = box(a); face([l[u], l[v], m[v], m[u]], ink.p2); } face(box(a), ink.p2);
+    face(box(-a), "#7d5c24"); for (const [u, v] of [[0, 1], [1, 2], [2, 3], [3, 0]]) { const l = box(-a), m = box(a); face([l[u], l[v], m[v], m[u]], "#b98a3e"); } face(box(a), "#dcb668");
   }
 
   const read = () => {

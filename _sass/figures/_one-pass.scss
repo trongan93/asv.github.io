@@ -1,7 +1,7 @@
 // Figure "one-pass": _includes/figures/one-pass.html, assets/js/figures/one-pass.js
 
 .pass-desk { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 29%, 372px); background: var(--p1); border-radius: var(--r); box-shadow: 0 0 0 1px var(--hl2); canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; } }
-.fig-pass .fig-stage { height: clamp(330px, 50svh, 520px); border-radius: 3px 0 0; background: none; box-shadow: none; cursor: grab; &[data-near] { cursor: ew-resize; } &[data-held] { cursor: grabbing; } &:focus-visible { outline: none; &::after { content: ""; position: absolute; z-index: 2; inset: 0; border: 2px solid var(--ac); border-radius: inherit; pointer-events: none; } } }
+.fig-pass .fig-stage { height: clamp(330px, 50svh, 520px); border-radius: 3px 0 0; background: #04070d; box-shadow: none; cursor: grab; &[data-near] { cursor: ew-resize; } &[data-held] { cursor: grabbing; } &:focus-visible { outline: none; &::after { content: ""; position: absolute; z-index: 2; inset: 0; border: 2px solid var(--ac); border-radius: inherit; pointer-events: none; } } }
 .pass-view { position: absolute; right: 16px; bottom: 16px; background: var(--p1); }
 .pass-hint { position: absolute; left: 14px; top: 12px; max-width: calc(100% - 28px); padding: 2px 8px 3px 6px; background: var(--p1); font-size: var(--t-small); line-height: 1.5; pointer-events: none; transition: opacity var(--panel); [lang="en"] { color: var(--mid); } }
 .fig-pass[data-used] .pass-hint { opacity: 0; }
@@ -24,7 +24,8 @@
 
 // before the script the picture stands in the same place; without it the picture is all there is
 .pass-still { position: absolute; inset: 0; z-index: 3; border-radius: var(--r); overflow: clip; visibility: visible; img { display: block; width: 100%; height: auto; } }
-[data-dark="false"] .pass-still .only-dark, [data-dark="true"] .pass-still .only-light { display: none; }
+// it always stands on the dark desk of the research page
+.pass-still .only-light { display: none; } .pass-still .only-dark { display: block !important; }
 .fig-pass[data-live] .pass-still { display: none; }
 .fig-pass:not([data-live]) .pass-desk { visibility: hidden; }
 :is(html:not([data-js]) .fig-pass, .fig-pass[data-failed]) { .pass-set, .pass-desk > :not(.pass-still) { display: none; } .pass-desk { display: block; } .pass-still { position: static; } }
