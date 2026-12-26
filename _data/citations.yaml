@@ -549,7 +549,8 @@
   plugin: sources.py
   file: sources.yaml
 - id: doi:10.48550/arXiv.2611.00105
-  title: Detector-Integrated Multi-Cue Association for Occlusion-Aware UAV Multi-Object Tracking
+  title: Detector-Integrated Multi-Cue Association for Occlusion-Aware UAV Multi-Object
+    Tracking
   authors:
   - Shu-Hung Chou
   - Trong-An Bui
@@ -557,7 +558,7 @@
   - Hsin-Piao Lin
   publisher: arXiv
   date: '2026-10-27'
-  link: https://doi.org/10.48550/arXiv.2611.00105
+  link: https://doi.org/hczwfb
   image: images/papers/iceeis-2026-occlusion-aware-uav-tracking.jpg
   buttons:
   - type: link
