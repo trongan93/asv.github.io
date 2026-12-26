@@ -18,6 +18,7 @@ partners:
     link: https://www.ntust.edu.tw/
     logo: taiwantech-logo.png
   - name: University Academic Alliance in Taiwan (UAAT)
+    link: https://uaat.ntu.edu.tw/Default.html
     logo: uaat-logo.png
   - name: Liscotech
     link: https://www.liscotech.com/
@@ -34,4 +35,5 @@ funding:
     link: https://www.tacc.tw/teams/center?id=8
     logo: tacc-logo.jpg
   - name: B5G Low-Earth-Orbit Satellite Communication Talent Program
+    link: https://eecs.ntut.edu.tw/p/412-1016-19312.php?Lang=zh-tw
     logo: b5g-logo.png
