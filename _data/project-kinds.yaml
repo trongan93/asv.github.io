@@ -13,8 +13,8 @@
   icon: fa-solid fa-microchip
   blurb: >
     Real-time inference within the power, memory, and radiation budgets of a
-    satellite payload — quantised models deployed to FPGA, MCU, and DPU
-    targets. This is the core of the <strong>OrbitAI</strong> platform.
+    satellite payload — quantised models deployed to FPGA, MCU, DPU,
+    and GPGPU targets. This is the core of the <strong>OrbitAI</strong> platform.
 
 - id: sar-fusion
   label: SAR 與光學影像融合

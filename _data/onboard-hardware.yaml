@@ -1,0 +1,36 @@
+# The kinds of processor that the lab puts its models on, shown at the open satellite of the home page (_includes/home/hardware.html):
+# on wide screens they stand beside the on-board computer and light up in turn (assets/js/pages/home.js), on phones they are a list with the theme.
+# Device names and numbers are those of arXiv:2612.40572 (section 2, tables 2 and 3; the Orin NX in section 6). The MCU has no measurement there, so it has no device name.
+# The first two belong together: the DPU cores are built in the programmable logic of the FPGA.
+
+- id: fpga
+  name: FPGA
+  zh: 可程式化邏輯
+  en: Programmable logic
+  device: Zynq UltraScale+
+  say-zh: 兩個 DPU 核心就建在 FPGA 之中
+  say-en: Both DPU cores are built inside the FPGA
+
+- id: dpu
+  name: DPU
+  zh: 深度學習處理器
+  en: Deep-learning cores
+  device: 2 × DPUCZDX8G
+  say-zh: 兩個核心，同時執行兩個模型
+  say-en: Two cores run two models at once
+
+- id: mcu
+  name: MCU
+  zh: 微控制器
+  en: Microcontroller
+  device: Low power
+  say-zh: 小型模型，低功耗
+  say-en: Small models at low power
+
+- id: gpgpu
+  name: GPGPU
+  zh: 通用 GPU
+  en: Embedded GPU
+  device: Jetson Orin NX
+  say-zh: 雲下影像重建，每區塊 19 ms
+  say-en: Restores an image tile under cloud in 19 ms

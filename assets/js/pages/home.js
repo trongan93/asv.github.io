@@ -95,25 +95,55 @@ tools[""] = {
 };
 
 // ---- on-board AI: the side door, and what lies behind it
-const door = $("[data-door]", opening), parts = $$("[data-part]", sky);
+// The board opens into the kinds of processor that the lab works with (_data/onboard-hardware.yaml), one after the other at work: pictures go in, results come out. Chips that stand
+// over the satellite are an idea of Ted-Hsu0630
+const door = $("[data-door]", opening), parts = $$("[data-part]", sky), memory = parts.at(-1), hw = $(".hw", sky), head = $(".hw-head", hw), chips = $$(".chip-card", hw), listed = $$(".hw--list .chip-card"), CHIP = 3.6;
+let chip = 0, chipSince = 0, chipHeld = 0;                      // which is at work, since when, and until when it stays
+function turnTo(k, hold = 0) { chipHeld = hold ? w.t + hold : 0; chip = k; chipSince = w.t; [...chips, ...listed].forEach((c, n) => { const i = n % chips.length; c.toggleAttribute("data-lit", i === k); c.toggleAttribute("data-with", i === 0 && k === 1); }); $$("[data-say]", hw).forEach((e, i) => (e.hidden = i !== k)); }
+chips.forEach((c, k) => { for (const e of ["pointerenter", "focus"]) c.addEventListener(e, () => { turnTo(k, Infinity); draw(); }); for (const e of ["pointerleave", "blur"]) c.addEventListener(e, () => { chipHeld = 0; chipSince = w.t; }); c.addEventListener("click", () => { turnTo(k, 12); draw(); }); });
+turnTo(0);
+/** a dot on its way along a line of several points; t from 0 to 1 */
+function along(points, t) { const l = points.slice(1).map((p, i) => Math.hypot(p.x - points[i].x, p.y - points[i].y)); let r = t * l.reduce((a, b) => a + b, 0), i = 0; while (i < l.length - 1 && r > l[i]) r -= l[i++]; const q = l[i] ? clamp(r / l[i], 0, 1) : 0; return { x: mix(points[i].x, points[i + 1].x, q), y: mix(points[i].y, points[i + 1].y, q) }; }
 tools["onboard-ai"] = {
   line: "line",
-  start() { this.label(true); },
+  start() { this.label(true); turnTo(0); memory.removeAttribute("data-lit"); },
+  /** the tracks between the board in the satellite and the chips, and what runs along them */
+  board(x, y, eye) {
+    const grid = hw.querySelector(".hw-chips"), mid = x + hw.offsetWidth / 2, top = y + head.offsetHeight, u = w.t - chipSince, on = w.moving ? ease(0, 0.35, u) : 1;
+    const box = chips.map((c) => ({ x: x + grid.offsetLeft + c.offsetLeft, y: y + grid.offsetTop + c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }));
+    const way = (b, o) => { const left = b.x < mid, y = b.y + b.h / 2 + o; return [{ x: mid + o, y: top }, { x: mid + o, y }, { x: left ? b.x + b.w : b.x, y }]; };
+    box.forEach((b, k) => { for (const o of [-3, 3]) w.line(way(b, o), k === chip ? (o < 0 ? "beam" : "result") : "ink", k === chip ? 0.35 + 0.6 * on : 0.28, k === chip ? 1.4 : 1); });
+    w.sight(eye.x, eye.y, "beam", 0.9, 4);
+    if (!w.moving) return;
+    const go = way(box[chip], -3), back = way(box[chip], 3).reverse(), entry = { x: x + head.offsetLeft + head.offsetWidth, y: y + head.offsetHeight / 2 }, elbow = { x: entry.x + (eye.x - entry.x) * 0.42, y: entry.y };
+    for (let i = 0; i < 3; i++) { const t = (w.t * 0.75 + i / 3) % 1, a = along(go, t); w.spark(a.x, a.y, "beam", on * ease(0, 0.1, t), 2); const b = along([eye, elbow, entry], t); w.spark(b.x, b.y, "beam", 0.9 * ease(0, 0.1, t) * (1 - ease(0.9, 1, t)), 1.8); }
+    if (u > 0.9) { const t = ((u - 0.9) * 0.75) % 1, a = along(back, t); w.spark(a.x, a.y, "result", 1 - ease(0.9, 1, t), 2.4); }
+  },
   over() {},
   label(isOpen) { $("[data-when=open]", door).hidden = !isOpen; $("[data-when=shut]", door).hidden = isOpen; },
   draw() {
     const isOpen = s.target.optical.bay > 0.5, wide = W > 900; this.label(isOpen); let d = "";
-    const base = s.anchor("optical.bay"), lx = wide ? clamp(base.x - 150, 480, W - 330) : 12, ly = wide ? Math.min(base.y + 104, H - 220) : Math.min(base.y + 78, F - 8 - 2 * 28);
+    if (w.moving && w.t > chipHeld && w.t - chipSince > CHIP) turnTo((chip + 1) % chips.length);
+    const base = s.anchor("optical.bay"), open = s.state.optical.bay > 0.6 && base.visible && wide, p = s.anchor("optical.bay.fpga"), m = s.anchor("optical.bay.memory");
+    const text = cells[names.indexOf("onboard-ai")].getBoundingClientRect().right - box.getBoundingClientRect().left + 18; let right = clamp(base.x - 150, 480, W - 330);
+    hw.toggleAttribute("data-small", right - text < 400); right = Math.max(right, text + hw.offsetWidth); show(hw, open); show(memory, open && m.visible && memory.hasAttribute("data-lit"));
+    if (open) {
+      const x = right - hw.offsetWidth, y = Math.min(base.y + 92, H - hw.offsetHeight - 4); at(hw, x, y); at(memory, right - memory.offsetWidth, y - 30);
+      const lead = (from, to) => `M${from.x} ${from.y}H${(from.x + (to.x - from.x) * 0.42).toFixed(1)}L${to.x.toFixed(1)} ${to.y.toFixed(1)}m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`;
+      if (memory.hasAttribute("data-shown")) d += lead({ x: right + 4, y: y - 30 + memory.offsetHeight / 2 }, m);
+      this.board(x, y, p); d += lead({ x: x + head.offsetLeft + head.offsetWidth, y: y + head.offsetHeight / 2 }, p);
+    }
+    // on a phone the two parts by name; the processors are the list in the text below, which takes its turns too
     parts.forEach((el, i) => {
-      const p = s.anchor(el.dataset.part), ok = p.visible && p.facing !== false && s.state.optical.bay > 0.6; show(el, ok); if (!ok) return;
-      const y = ly + i * (wide ? 34 : 28), w = el.offsetWidth; at(el, wide ? lx - w : lx, y); const x0 = wide ? lx + 4 : lx + w + 4;
-      // on a phone the lines bend after the longer name: else that of the lower one would run through it
-      d += `M${x0} ${y + el.offsetHeight / 2}H${(wide ? x0 + (p.x - x0) * 0.42 : lx + Math.max(...parts.map((e) => e.offsetWidth)) + 8).toFixed(1)}L${p.x.toFixed(1)} ${p.y.toFixed(1)}m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`;
+      if (wide) return void (el === memory || show(el, false)); const p = s.anchor(el.dataset.part), ok = p.visible && p.facing !== false && s.state.optical.bay > 0.6; show(el, ok); if (!ok) return;
+      const lx = 12, y = Math.min(base.y + 78, F - 8 - 2 * 28) + i * 28, x0 = lx + el.offsetWidth + 4; at(el, lx, y);
+      // the lines bend after the longer name: else that of the lower one would run through it
+      d += `M${x0} ${y + el.offsetHeight / 2}H${(lx + Math.max(...parts.map((e) => e.offsetWidth)) + 8).toFixed(1)}L${p.x.toFixed(1)} ${p.y.toFixed(1)}m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`;
     });
     lines.line.setAttribute("d", d);
     // much goes up, little comes down: the pictures are worked out on board
     const eye = s.anchor("optical.aperture"), low = { x: eye.x - 40, y: Math.min(H - 60, eye.y + 170) }, side = { x: low.x + 92, y: low.y }, out = { x: eye.x + 36, y: eye.y - 10 }; if (W <= 900 || !eye.x) return;
-    w.path(low, eye, "beam", 0.5); w.packets(low, eye, "beam", 1, 5, 0.5); w.path(out, side, "result", 0.5); w.packets(out, side, "result", 1, 1, 0.3); w.label(low.x - 10, low.y - 62, "影像", "Images", "beam", 1, "right"); w.label(side.x + 6, side.y - 62, "只傳結果", "Only results", "result", 1);
+    w.path(low, eye, "beam", 0.5); w.packets(low, eye, "beam", 1, 5, 0.5); w.path(out, side, "result", 0.5); w.packets(out, side, "result", 1, 1, 0.3); w.label(low.x - 10, low.y - 62, W > 1150 ? "影像" : "", "Images", "beam", 1, "right"); w.label(side.x + 6, side.y - 62, W > 1150 ? "只傳結果" : "", "Only results", "result", 1);
   },
 };
 door.addEventListener("click", () => { const isOpen = s.target.optical.bay > 0.5; s.go({ optical: { bay: isOpen ? 0 : 1 } }, { ms: 1500 }); draw(); });
@@ -345,12 +375,12 @@ orbit.addEventListener("input", () => { step ??= requestAnimationFrame(() => {
 
 // ---------------------------------------------------------------- words of the themes that are also things in the picture
 const LINKS = [
-  ["onboard-ai", "memory", () => lit("optical.bay.memory")], ["onboard-ai", "FPGA", () => lit("optical.bay.fpga")],
+  ["onboard-ai", "memory", () => lit("optical.bay.memory")], ...["FPGA", "MCU", "DPU", "GPGPU"].map((n) => ["onboard-ai", n, () => { lit(""); turnTo(chips.findIndex((c) => c.dataset.chip === n.toLowerCase()), 12); draw(); }]),
   ["sar-fusion", "Optical images", () => sense("optical")], ["sar-fusion", "synthetic aperture radar", () => sense("radar")], ["sar-fusion", "thermal infrared", () => sense("thermal")],
   ["detection-tracking", "ships", () => openPort(true)],
 ];
 const inPicture = [];
-function lit(name) { s.hand?.flyTo({ optical: { y: 0, p: 0, zoom: 0 } }, { ms: 700 }); if (s.target.optical.bay < 0.5) door.click(); parts.forEach((p) => p.toggleAttribute("data-lit", p.dataset.part === name)); }
+function lit(name) { s.hand?.flyTo({ optical: { y: 0, p: 0, zoom: 0 } }, { ms: 700 }); if (s.target.optical.bay < 0.5) door.click(); memory.toggleAttribute("data-lit", memory.dataset.part === name); draw(); }
 for (const [id, word, act] of LINKS) {
   const text = $(`.theme[data-theme="${id}"] .theme-text p`); if (!text) continue;
   const walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT); let node; const like = new RegExp(word.replace(/ /g, "\\s+"));

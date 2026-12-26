@@ -1,0 +1,26 @@
+{%- comment -%}
+  The processors of _data/onboard-hardware.yaml, each with a small drawing of its kind.
+  Usage: {% include home/hardware.html live=true %}   live: buttons over the scene, worked by home.js; else a list that lights up by itself
+{%- endcomment -%}
+{%- if include.live %}{% assign hw_tag = "button" %}{% else %}{% assign hw_tag = "div" %}{% endif -%}
+<div class="hw{% unless include.live %} hw--list{% endunless %}"{% if include.live %} role="group"{% endif %} aria-label="星載運算硬體 Onboard hardware">
+<p class="hw-head"><span lang="zh-Hant">機載電腦</span> <span lang="en">On-board computer</span></p>
+<div class="hw-chips">
+{%- for h in site.data.onboard-hardware %}
+<{{ hw_tag }} class="chip-card"{% if include.live %} type="button"{% endif %} data-chip="{{ h.id }}" style="--i:{{ forloop.index0 }}">
+<svg class="hw-icon" viewBox="0 0 40 40" aria-hidden="true"><path class="pins" d="M11 1v5M17 1v5M23 1v5M29 1v5M11 34v5M17 34v5M23 34v5M29 34v5M1 11h5M1 17h5M1 23h5M1 29h5M34 11h5M34 17h5M34 23h5M34 29h5"/><rect class="body" x="6" y="6" width="28" height="28" rx="2"/>
+{%- case h.id -%}
+{%- when "fpga" -%}<path class="wires" d="M10 14.5h20M10 20h20M10 25.5h20M14.5 10v20M20 10v20M25.5 10v20"/><path class="work-a" d="M10 10h3v3h-3zM21.5 10h3v3h-3zM16 16h3v3h-3zM27 21.5h3v3h-3zM10 27h3v3h-3z"/><path class="work-b" d="M27 10h3v3h-3zM10 16h3v3h-3zM21.5 21.5h3v3h-3zM16 27h3v3h-3zM27 27h3v3h-3z"/>
+{%- when "dpu" -%}<path class="work-a" d="M10 10h9v20h-9z"/><path class="work-b" d="M21 10h9v20h-9z"/><path class="cut" d="M10 15h20M10 20h20M10 25h20M14.5 10v20M25.5 10v20"/>
+{%- when "mcu" -%}<path class="wires" d="M14 14h12v12h-12z"/><path class="work-a" d="M17 17h6v6h-6z"/><circle class="work-b" cx="10.5" cy="10.5" r="1.5"/>
+{%- when "gpgpu" -%}<path class="work-a" d="M9.5 9.5h4v4h-4zM21 9.5h4v4h-4zM15.3 15.200h4v4h-4zM26.5 15.200h4v4h-4zM9.5 20.800h4v4h-4zM21 20.800h4v4h-4zM15.3 26.5h4v4h-4zM26.5 26.5h4v4h-4z"/><path class="work-b" d="M15.3 9.5h4v4h-4zM26.5 9.5h4v4h-4zM9.5 15.200h4v4h-4zM21 15.200h4v4h-4zM15.3 20.800h4v4h-4zM26.5 20.800h4v4h-4zM9.5 26.5h4v4h-4zM21 26.5h4v4h-4z"/>
+{%- endcase -%}</svg>
+<span class="chip-text"><b>{{ h.name }}</b> <span lang="zh-Hant">{{ h.zh }}</span> <span class="chip-en" lang="en">{{ h.en }}</span> <i lang="en">{{ h.device }}</i></span>
+</{{ hw_tag }}>
+{%- endfor %}
+</div>
+{%- if include.live %}
+<p class="hw-say">{% for h in site.data.onboard-hardware %}<span data-say="{{ h.id }}" hidden><span lang="zh-Hant">{{ h.say-zh }}</span> <span lang="en">{{ h.say-en }}</span></span>{% endfor %}</p>
+{%- endif %}
+<p class="hw-note"><span lang="zh-Hant">示意，並非都在同一顆衛星上</span> <span lang="en">Illustration; not all on one satellite</span></p>
+</div>

@@ -22,6 +22,7 @@
 <p class="measured-head"><span lang="zh-Hant">{{ m.zh }}</span> <span lang="en">{{ m.en }}</span></p>
 <ul class="plain">{% for i in m.numbers %}<li><b>{{ i.n }}</b> <span lang="zh-Hant">{{ i.zh }}</span> <span lang="en">{{ i.en }}</span></li>{% endfor %}</ul>
 <p class="measured-from"><a href="https://arxiv.org/abs/{{ m.paper }}">arXiv:{{ m.paper }}</a> <a href="{{ m.news | relative_url }}">IEEE Aerospace 2027</a></p></div></div>{% endif %}
+{% if idea.id == "onboard-ai" %}{% include home/hardware.html %}{% endif %}
 <p class="theme-links">
 {%- if th_programs.size > 0 -%}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ idea.kind }}">{{ th_programs.size }} funded program{% if th_programs.size != 1 %}s{% endif %} {% include icon.html icon="arrow-right" %}</a>{%- endif -%}
 {%- if kind -%}<a class="more" href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span><span lang="zh-Hant">研究成果</span> <span lang="en">Results</span></span> {% include icon.html icon="arrow-right" %}</a>
