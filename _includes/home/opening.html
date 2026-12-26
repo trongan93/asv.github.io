@@ -1,11 +1,16 @@
 {%- comment -%}
-  The top of the home page: who we are, and the sky with the Earth, the Moon and the two satellites.
+  The top of the home page: who we are, and the sky with the Earth, the Moon and a constellation of satellites.
   The tools (.tool-set) belong to one theme each and come with it; the names and lines over the picture are in home/sky.html.
 {%- endcomment -%}
 {%- capture over -%}<p class="school"><span lang="en">National Taipei University of Technology</span> <span lang="zh-Hant">國立臺北科技大學</span></p>{%- endcapture -%}
 {%- capture lead -%}
 <p class="tagline" lang="en">{{ site.subtitle }}</p>
-<p lang="zh-Hant">專注於神經網路、電腦視覺與遙測技術的研究，推動衛星系統的智慧化與自主化。</p>
+<p class="focus" lang="en">Next-generation Earth observation: a constellation led by optical satellites, with thermal and radar, that works as one.</p>
+<p lang="zh-Hant">專注於神經網路、電腦視覺與遙測技術，以多衛星協同及光學、雷達、熱紅外與無人機的多感測器融合，推動衛星系統的智慧化與自主化。</p>
+<p class="launch"><a href="https://arxiv.org/abs/2612.40572"><span lang="en">Our institute’s next CubeSat is planned for launch in <b>February 2028</b></span> <span lang="zh-Hant">本所下一顆立方衛星，預計 <b>2028 年 2 月</b>發射</span></a></p>
+<ul class="tasks" aria-label="星系的任務 What the constellation does">
+{%- for t in site.data.home-tasks %}<li><a href="#theme-{{ t.theme }}" data-theme="{{ t.theme }}" data-task="{{ t.id }}" data-by="{{ t.by }}" data-at="{{ t.at }}" data-km="{{ t.km | default: 330 }}" data-tone="{{ t.tone }}" data-say-zh="{{ t.say-zh }}" data-say-en="{{ t.say-en }}"><span lang="zh-Hant">{{ t.zh }}</span> <span lang="en">{{ t.en }}</span></a></li>{% endfor -%}
+</ul>
 {%- endcapture -%}
 {%- capture tools -%}
 <a class="btn f" href="{{ "/research/" | relative_url }}">研究方向 Research {% include icon.html icon="arrow-right" %}</a>
@@ -13,8 +18,9 @@
 {%- endcapture -%}
 {%- capture scene_tools -%}
 <div class="tool-set" id="tool-onboard-ai" data-for="onboard-ai" hidden><button class="tool-btn" type="button" data-door><span data-when="open"><span lang="zh-Hant">關上側板</span> <span lang="en">Close the side door</span></span><span data-when="shut" hidden><span lang="zh-Hant">打開側板</span> <span lang="en">Open the side door</span></span></button></div>
-<div class="tool-set" id="tool-sar-fusion" data-for="sar-fusion" hidden><label class="tool-range"><span><span lang="zh-Hant">光學</span> <span lang="en">Optical</span></span><input class="range" type="range" min="0" max="100" step="1" value="50" data-border aria-label="光學與雷達的分界 Border between optical and radar"><span><span lang="zh-Hant">雷達</span> <span lang="en">Radar</span></span></label></div>
-<div class="tool-set" id="tool-detection-tracking" data-for="detection-tracking" hidden><fieldset class="seg tool-seg"><legend class="sr">影像 Picture</legend><label><input type="radio" name="port" value="radar" checked><span>雷達 <span lang="en">Radar</span></span></label><label><input type="radio" name="port" value="optical"><span>光學 <span lang="en">Optical</span></span></label></fieldset></div>
+<div class="tool-set" id="tool-constellation" data-for="constellation" hidden><fieldset class="seg tool-seg"><legend class="sr">協同的隊伍 The team</legend><label><input type="radio" name="flock" value="2"><span>2 顆 <span lang="en">satellites</span></span></label><label><input type="radio" name="flock" value="6"><span>6 顆 <span lang="en">+ CubeSats</span></span></label><label><input type="radio" name="flock" value="air" checked><span>天空地 <span lang="en">+ air</span></span></label></fieldset></div>
+<div class="tool-set" id="tool-sar-fusion" data-for="sar-fusion" hidden><fieldset class="seg tool-seg"><legend class="sr">感測器 Sensor</legend><label><input type="radio" name="sensor" value="all" checked><span>三種 <span lang="en">All three</span></span></label><label><input type="radio" name="sensor" value="optical"><span>光學 <span lang="en">Optical</span></span></label><label><input type="radio" name="sensor" value="radar"><span>雷達 <span lang="en">Radar</span></span></label><label><input type="radio" name="sensor" value="thermal"><span>熱紅外 <span lang="en">Thermal</span></span></label></fieldset></div>
+<div class="tool-set" id="tool-detection-tracking" data-for="detection-tracking" hidden><fieldset class="seg tool-seg"><legend class="sr">影像 Picture</legend><label><input type="radio" name="port" value="video" checked><span>車輛 <span lang="en">Vehicles</span></span></label><label><input type="radio" name="port" value="optical"><span>船隻 <span lang="en">Ships, optical</span></span></label><label><input type="radio" name="port" value="radar"><span>船隻 <span lang="en">Ships, radar</span></span></label></fieldset></div>
 <div class="tool-set" id="tool-comms-security" data-for="comms-security" hidden><label class="tool-range"><span><span lang="zh-Hant">衛星位置</span> <span lang="en">Satellite position</span></span><input class="range" type="range" min="0" max="1000" step="5" value="350" data-orbit aria-label="衛星位置 Satellite position"></label></div>
 {%- endcapture -%}
 {% include opening.html kind="object" scene=page.scene over=over en=site.title lead=lead tools=tools scene_tools=scene_tools object="optical" %}

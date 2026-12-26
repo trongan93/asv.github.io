@@ -17,9 +17,8 @@
   3. Page to page. A picture marked data-hero="<address of the page it stands for>" on both pages
      travels from one page to the next (styles in _sass/_base.scss). This has to be a classic script.
 
-  4. On the home page: does the opening flight play (assets/js/scene/intro.js)? Every time somebody comes in: by a link, a typed address, a new tab, and the first time in a visit that one comes to the home page
-     from another page of the site. Not when the page is loaded again, on Back and Forward, or for links to #join, ?theme= and ?explore=. Never with reduced motion, without a graphics chip that can do WebGL2, or on a
-     phone that lies on its side. Then html[data-intro] is set, and the first paint is the poster of the flight. ?intro plays it in any case but the last three.
+  4. On the home page: the opening flight (assets/js/scene/intro.js) does not play by itself. The button in the footer plays it, and so does the address /?intro: then html[data-intro] is set here, and the
+     first paint is the poster of the flight. Never with reduced motion, without a graphics chip that can do WebGL2, or on a phone that lies on its side.
 {%- endcomment -%}
 <script>
 (() => {
@@ -100,16 +99,12 @@
   setInterval(() => shown === null && mode === "auto" && apply(rate > 1), rate > 1 ? 100 : 2e4);
   document.addEventListener("visibilitychange", () => document.hidden || apply());
 {% if page.url == "/" %}
-  // the opening flight
+  // the opening flight, when the address asks for it
   try {
-    const q = new URLSearchParams(location.search), from = performance.getEntriesByType("navigation")[0]?.type;
-    const may = !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "off" && !matchMedia("(max-height: 479px) and (orientation: landscape)").matches;
-    const inside = !!document.referrer && new URL(document.referrer).origin === location.origin;
-    // is a real chip there? Asked only when everything else speaks for the flight; the answer is kept for canRender() in stage.js
+    const may = new URLSearchParams(location.search).has("intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "off" && !matchMedia("(max-height: 479px) and (orientation: landscape)").matches;
+    // is a real chip there? The answer is kept for canRender() in stage.js
     const chip = () => { if (sessionStorage.getItem("gl")) return true; const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!g) return false; g.getExtension("WEBGL_lose_context")?.loseContext(); sessionStorage.setItem("gl", "yes"); return true; };
-    // whoever loads the page again wants the page, not sixteen seconds of film
-    const arrives = from !== "reload" && from !== "back_forward" && !(inside && sessionStorage.getItem("flown"));
-    if (may && ((arrives && !location.hash && !q.has("theme") && !q.has("explore")) || q.has("intro")) && chip()) {
+    if (may && chip()) {
       root.dataset.intro = "wait";
       // intro.js has not even taken over (then it cancels this event) eight seconds after the page was there: the ordinary page. A hidden tab waits
       const late = () => { if (document.hidden) return document.addEventListener("visibilitychange", () => setTimeout(late, 8000), { once: true }); if (root.dataset.intro === "wait" && document.dispatchEvent(new Event("intro:late", { cancelable: true }))) delete root.dataset.intro; };

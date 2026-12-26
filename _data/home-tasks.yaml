@@ -1,0 +1,17 @@
+# What the constellation does on the first screen of the home page, in this order (_includes/home/opening.html, assets/js/scene/tasks.js).
+# The idea is that of an observing system: one satellite finds something and calls the next one, of another kind, to look (NASA calls it "tip and cue").
+#   id       the drawing on the ground, in tasks.js       theme  where the name leads, an id of home-story.yaml
+#   by       who looks, in this order; the names are those of the view "home" in assets/js/scene/scenes.json
+#   km       width of the piece of ground, 330 if left out
+#   at       latitude, longitude; an example of a place, no real event       tone  colour, see work.js
+#   paper    arXiv number of the paper of the lab whose result is shown with it; pics: one picture or two (before, after) of assets/img/results/, pics-zh, pics-en: their names
+#            The pictures are cut from figures of these papers, which are under CC BY 4.0 on arXiv: 2506.17885 Fig. 5, 2606.08535 Fig. 5 (Landslide4Sense), 2612.40572 Fig. 4 (VISO, Jilin-1 video) and Fig. 6 (SEN12MS-CR)
+# Optical is the main sensor of the lab: it looks first or second in most of them, radar helps where there is cloud.
+# To leave one out, delete its entry.
+
+- { id: removal, zh: 雲霧去除, en: Cloud removal, theme: sar-fusion, by: "optical sar", at: "22.6 112.6", tone: beam, say-zh: 光學影像有雲，由雷達協助去雲, say-en: "Cloud in the optical image is removed, with help from radar", paper: "2506.17885", pics: removal-in removal-out, pics-zh: "有雲,去雲後", pics-en: "Cloudy,Cloud removed" }
+- { id: rebuild, zh: 雲下重建, en: Cloud reconstruction, theme: sar-fusion, by: "optical o2", at: "26 118.6", tone: result, say-zh: 雲遮住的部分，在光學影像中重建, say-en: "What the cloud hides is rebuilt in the optical image", paper: "2612.40572", pics: rebuild-in rebuild-out, pics-zh: "有雲,重建後", pics-en: "Cloudy,Restored" }
+- { id: objects, zh: 目標偵測, en: Object detection, theme: detection-tracking, by: "o2 c4", at: "30.5 119", tone: target, say-zh: 光學找出目標，立方衛星再確認, say-en: "Optical finds the objects, a CubeSat confirms them", paper: "2612.40572", pics: objects, pics-zh: "衛星影片中的車輛", pics-en: "Vehicles in satellite video" }
+- { id: vehicles, zh: 移動車輛追蹤, en: Moving vehicle tracking, theme: detection-tracking, by: "c2 c3", at: "28 115.6", tone: target, say-zh: 立方衛星一顆接一顆，追蹤不中斷, say-en: "One CubeSat hands the track to the next", paper: "2612.40572", pics: vehicles, pics-zh: "追蹤軌跡", pics-en: "Tracks" }
+- { id: flood, zh: 淹水與山崩, en: Flood and landslide, theme: sar-fusion, by: "o2 sar", at: "23.6 120.9", tone: beam, say-zh: 光學判讀災區，天候不佳時由雷達接手, say-en: "Optical maps the damage, radar takes over in bad weather", paper: "2606.08535", pics: landslide-in landslide-out, pics-zh: "低解析,超解析後找到山崩", pics-en: "Coarse,Sharpened: landslides found" }
+- { id: disaster, zh: 天然災害, en: Natural disaster, theme: sar-fusion, by: "f1 optical", at: "20.95 110.9", km: 380, tone: heat, say-zh: 熱紅外監看颱風，光學再找出災區, say-en: "Thermal watches the storm, optical finds the damage" }

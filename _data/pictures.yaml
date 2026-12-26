@@ -131,6 +131,7 @@
 "/images/members/Yun-Hsuan_Huang.png": { w: 155, h: 181, sizes: [] }
 "/images/members/tai-ho.jpg": { w: 900, h: 900, sizes: [640] }
 "/images/members/thanh-thoai_le.jpg": { w: 900, h: 900, sizes: [640] }
+"/images/papers/aerospace-2027-onboard-dual-dpu-cubesat.jpg": { w: 1442, h: 599, sizes: [640, 1442] }
 "/images/papers/doi_10.1109_GCCE.2018.8574800.png": { w: 549, h: 460, sizes: [] }
 "/images/papers/doi_10.1109_ICCE-TW46550.2019.8991751.png": { w: 922, h: 325, sizes: [640] }
 "/images/papers/doi_10.1109_ICSSE.2017.8030845.png": { w: 620, h: 618, sizes: [] }

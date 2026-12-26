@@ -1,0 +1,41 @@
+# What the opening of the home page tells as one scrolls, in this order (_includes/home/themes.html, assets/js/pages/home.js).
+#
+# These are the ideas the lab works on; the taxonomy of the funded programs is _data/project-kinds.yaml. `kind` points to an entry there:
+# the number of programs, the link and everything not written here (label, blurb) come from it.
+# `result`: a result of the lab from a paper on arXiv, shown where the story is a list (phones, reduced motion); see _data/home-tasks.yaml for the pictures.
+# `id` is also the name of the view in assets/js/scene/scenes.json and of the still pictures.
+
+- id: constellation
+  label: 多衛星星系協同
+  label-en: Multi-Satellite Constellation
+  blurb: >
+    Large satellites and <strong>6U CubeSats</strong> on orbits of different
+    altitude turn to the same target, each with its own sensor, and teams of
+    <strong>UAVs</strong> look from close by. We study how they divide the work of
+    looking, processing, and sending.
+
+- id: sar-fusion
+  kind: sar-fusion
+  result: { paper: "2612.40572", pics: [rebuild-in, rebuild-out], zh: 雲下影像重建, en: an image restored under cloud }
+  label: 多感測器融合
+  label-en: Multi-Sensor Fusion
+  blurb: >
+    No single sensor sees everything. Optical images show colour and detail,
+    synthetic aperture radar sees through cloud and at night, and thermal
+    infrared shows heat. We register and fuse them, from satellites and from
+    UAVs, for disaster response and carbon stock verification.
+
+- id: detection-tracking
+  kind: detection-tracking
+  result: { paper: "2612.40572", pics: [vehicles], zh: 衛星影片中的車輛追蹤, en: vehicles tracked in satellite video }
+  blurb: >
+    Finding and following ships and vehicles from orbit and from the air.
+    Satellites search a wide area and UAVs look closely, with deep
+    reinforcement learning for UAV trajectory design across integrated
+    space–air–sea networks.
+
+- id: onboard-ai
+  kind: onboard-ai
+
+- id: comms-security
+  kind: comms-security

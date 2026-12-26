@@ -27,7 +27,7 @@
   .film-ui { position: absolute; inset: 0 0 auto; z-index: 18; display: block; height: 100svh; pointer-events: none; transition: opacity 500ms; &[data-off] { opacity: 0; } }
 
   // the page: clear at first
-  .site-header :is(.site-nav, .head-tools, .brand-name), .opening-text > *, .opening .stage-tools, .opening .sky, main > :not(.film, .film-ui, .opening) { opacity: .002; transition: opacity 450ms; will-change: opacity; }      // not 0: so they are painted while the poster is up, and not in the middle of the flight
+  .site-header :is(.site-nav, .head-tools, .brand-name), .opening-text > *, .opening .stage-tools, .opening .sky, main > :not(.film, .film-ui, .telling), .story-pin > :not(.opening) { opacity: .002; transition: opacity 450ms; will-change: opacity; }      // not 0: so they are painted while the poster is up, and not in the middle of the flight
   .opening > .stage { opacity: .002; background: none; .still { visibility: hidden; } }
 }
 @keyframes film-air { from { transform: translateX(-3%); } to { transform: translateX(5%); } }
@@ -61,15 +61,15 @@
 
 // the words come in, line by line, while the satellites still settle
 [data-intro="text"] {
-  .site-header :is(.site-nav, .head-tools, .brand-name), .opening-text > *, .opening .stage-tools, main > :not(.film, .film-ui, .opening) { opacity: 1; will-change: opacity; transition: opacity 800ms var(--wait, 0ms) ease-out; }
+  .site-header :is(.site-nav, .head-tools, .brand-name), .opening-text > *, .opening .stage-tools, main > :not(.film, .film-ui, .telling), .story-pin > :not(.opening) { opacity: 1; will-change: opacity; transition: opacity 800ms var(--wait, 0ms) ease-out; }
   &:not([data-scrolled]) .site-header:not([data-scrolled]) .brand-name { opacity: 0; }
-  .display { --wait: 90ms; } .opening-lead { --wait: 220ms; } .site-nav, .head-tools { --wait: 340ms; } .scale { --wait: 800ms; } .themes { --wait: 900ms; } .stage-tools { --wait: 560ms; }
-  main > :not(.film, .film-ui, .opening, .scale, .themes) { --wait: 900ms; }
+  .display { --wait: 90ms; } .opening-lead { --wait: 220ms; } .site-nav, .head-tools { --wait: 340ms; } .scale { --wait: 800ms; } :is(.themes, .story-nav) { --wait: 900ms; } .stage-tools { --wait: 560ms; }
+  main > :not(.film, .film-ui, .telling, .scale) { --wait: 900ms; }
 }
-[data-intro-now] :is(.site-nav, .head-tools, .display, .opening-lead, .scale, .themes, .stage-tools, main > section) { --wait: 0ms !important; }
+[data-intro-now] :is(.site-nav, .head-tools, .display, .opening-lead, .scale, .themes, .story-nav, .stage-tools, main > section) { --wait: 0ms !important; }
 // ended by a visitor: the finished page comes in over the last picture
 [data-intro="out"] {
-  .site-header :is(.site-nav, .head-tools), .opening-text > *, .opening .stage-tools, main > :not(.film, .film-ui, .opening) { opacity: 1; transition: opacity 700ms; }
+  .site-header :is(.site-nav, .head-tools), .opening-text > *, .opening .stage-tools, main > :not(.film, .film-ui, .telling), .story-pin > :not(.opening) { opacity: 1; transition: opacity 700ms; }
   .opening > .stage { background: #050608; transition: opacity 700ms; .still { visibility: visible; } }
   &[data-dark="false"] .opening > .stage { background: #c4ced9; }
   .film-ground { transition: opacity 700ms; } .film-ring, .film-ui { opacity: 0; transition: opacity 300ms; }

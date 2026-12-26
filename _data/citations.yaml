@@ -1,5 +1,27 @@
 # DO NOT EDIT, GENERATED AUTOMATICALLY
 
+- id: doi:10.48550/arXiv.2612.40572
+  title: An Onboard Earth-Observation Processing Chain on a Dual-DPU CubeSat Module
+  authors:
+  - Trong-An Bui
+  - Wei-Ming Chen
+  - Shu-Hung Chou
+  - Fang-Hao Hsu
+  - Tien-Yu Chang
+  - Hsin-Piao Lin
+  - Yang-Lang Chang
+  - Shih-Hsuan Yang
+  publisher: arXiv
+  date: '2026-12-24'
+  link: https://doi.org/10.48550/arXiv.2612.40572
+  plugin: sources.py
+  file: sources.yaml
+  image: images/papers/aerospace-2027-onboard-dual-dpu-cubesat.jpg
+  buttons:
+  - type: link
+    icon: fa-solid fa-file-pdf
+    text: Preprint (PDF)
+    link: https://arxiv.org/pdf/2612.40572
 - id: doi:10.1109/gtsd70918.2026.11722514
   title: A Bandwidth-Aware Edge-AI Framework for UAV Vehicle Detection and 900 MHz
     Result Transmission

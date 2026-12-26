@@ -1,0 +1,17 @@
+{%- comment -%}
+  What the live sky draws over the constellation and the detection view, once more for their still pictures (phones, reduced motion, no script):
+  altitudes, and who looks at which target.
+  Coordinates are those of the "narrow" views in assets/js/scene/scenes.json with y turned round: 0,0 is the middle, 1 is half the height.
+{%- endcomment -%}
+{%- case include.scene -%}
+{%- when "constellation" -%}
+<svg class="still-marks" viewBox="-1 -1 2 2" preserveAspectRatio="xMidYMid slice">
+<path class="aim" d="M-.62-.38.36.24M-.2-.44.36.24M.46-.4.36.24M.06-.18.36.24M.68.06.36.24M-.1.16.36.24M.22.42.36.24"/><path class="goal" d="M.26.14h.2v.2h-.2z"/>
+<text x="-.62" y="-.58">705 km</text><text x="-.2" y="-.62">720 km</text><text x=".77" y="-.4">693 km</text><text x="-.42" y="-.17">6U CubeSats 500 km</text><text x=".68" y=".2">25 km</text><text x="-.12" y=".32">3 km</text><text x=".12" y=".54">UAVs 120 m</text>
+</svg>
+{%- when "detection-tracking" -%}
+<svg class="still-marks" viewBox="-1 -1 2 2" preserveAspectRatio="xMidYMid slice">
+<path class="aim" d="M.44-.44.02.18M-.48-.11.02.18M-.26.1.02.18M-.53.24.02.18"/><path class="goal" d="M-.07.1h.18v.16h-.18z"/>
+<text x=".72" y="-.3">720 km</text><text x="-.55" y=".4">UAVs 120 m</text>
+</svg>
+{%- endcase -%}

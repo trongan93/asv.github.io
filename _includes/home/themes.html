@@ -1,19 +1,35 @@
 {%- comment -%}
-  The four research themes (_data/project-kinds.yaml, also behind Research and Projects). The name of a theme is a button: it takes the
-  sky above to that theme, a second press brings it back; the address keeps it (?theme=sar-fusion). On phones one text is open at a time.
+  What the lab works on (_data/home-story.yaml), told as one scrolls: the opening stays on the screen,
+  the name of the lab gives way to one theme after the other, and the sky behind goes to the view of that theme (assets/js/pages/home.js).
+  The idea is that of the first opening of this site by Ted-Hsu0630.
+  On phones, in small windows, with reduced motion and without scripts nothing stays: the themes are a list with a still picture each.
+  Which of the two it is, is one media query, written in _sass/pages/_home.scss and in home.js. This file stands inside .story-pin, after the opening.
 {%- endcomment -%}
 {%- assign th_grants = site.data.grants | where_exp: "g", "g.category != 'teaching'" -%}
-<section class="themes" id="themes" aria-label="研究主題 Themes"><div class="wrap">
-{%- for kind in site.data.project-kinds %}
-{%- assign th_programs = th_grants | where: "kind", kind.id | map: "program" | uniq %}
-<article class="theme" data-theme="{{ kind.id }}" data-kind="{{ kind.id }}"{% if forloop.first %} data-open{% endif %}>
-<h2 class="theme-name"><button type="button" aria-pressed="false" aria-controls="theme-{{ kind.id }} tool-{{ kind.id }}"><span lang="en">{{ kind.label-en }}</span> <span lang="zh-Hant">{{ kind.label }}</span>{% include icon.html icon="arrow-up" %}{% include icon.html icon="xmark" %}</button></h2>
-<div class="theme-text" id="theme-{{ kind.id }}">
-<p lang="en">{{ kind.blurb }}</p>
+{%- assign th_total = site.data.home-story | size -%}
+<section class="themes" aria-label="研究主題 Themes"><div class="wrap">
+{%- for idea in site.data.home-story %}
+{%- assign kind = site.data.project-kinds | where: "id", idea.kind | first %}
+{%- assign th_programs = th_grants | where: "kind", idea.id | map: "program" | uniq %}
+<article class="theme" id="theme-{{ idea.id }}" data-theme="{{ idea.id }}" data-kind="{{ idea.id }}">
+<div class="theme-pic" aria-hidden="true">{% include still.html scene=idea.id frame="narrow" %}{% include home/still-marks.html scene=idea.id %}</div>
+<p class="theme-count" aria-hidden="true">{{ forloop.index }} / {{ th_total }}</p>
+<h2 class="theme-name"><span lang="en">{{ idea.label-en | default: kind.label-en }}</span> <span lang="zh-Hant">{{ idea.label | default: kind.label }}</span></h2>
+<div class="theme-text">
+<p lang="en">{{ idea.blurb | default: kind.blurb }}</p>
+{%- if idea.result %}<a class="theme-result" href="https://arxiv.org/abs/{{ idea.result.paper }}"><span class="result-pics{% if idea.result.pics.size == 1 %} result-pics--one{% endif %}">{% for p in idea.result.pics %}<span><img src="{{ "/assets/img/results/" | append: p | append: ".webp" | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% endfor %}</span><span class="result-name"><span lang="zh-Hant">本實驗室成果：{{ idea.result.zh }}</span> <span lang="en">Our result: {{ idea.result.en }}</span> <b>arXiv:{{ idea.result.paper }}</b></span></a>{% endif %}
 <p class="theme-links">
-{%- if th_programs.size > 0 -%}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ kind.id }}">{{ th_programs.size }} funded program{% if th_programs.size != 1 %}s{% endif %} {% include icon.html icon="arrow-right" %}</a>{%- endif -%}
-<a class="more" href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> {% include icon.html icon="arrow-right" %}</a></p>
+{%- if th_programs.size > 0 -%}<a class="more" href="{{ "projects" | relative_url }}#kind-{{ idea.kind }}">{{ th_programs.size }} funded program{% if th_programs.size != 1 %}s{% endif %} {% include icon.html icon="arrow-right" %}</a>{%- endif -%}
+{%- if kind -%}<a class="more" href="{{ "/research/" | relative_url }}#{{ kind.id }}"><span><span lang="zh-Hant">動手試</span> <span lang="en">Try it</span></span> {% include icon.html icon="arrow-right" %}</a>
+{%- else -%}<a class="more" href="{{ "/research/" | relative_url }}"><span><span lang="zh-Hant">研究方向</span> <span lang="en">Research</span></span> {% include icon.html icon="arrow-right" %}</a>{%- endif -%}</p>
 </div>
 </article>
 {%- endfor %}
 </div></section>
+<nav class="story-nav" aria-label="研究主題 Research themes"><div class="wrap">
+{%- for idea in site.data.home-story %}
+{%- assign kind = site.data.project-kinds | where: "id", idea.kind | first %}
+<a href="#show-{{ idea.id }}" data-for="{{ idea.id }}" data-kind="{{ idea.id }}"><span lang="en">{{ idea.label-en | default: kind.label-en }}</span> <span lang="zh-Hant">{{ idea.label | default: kind.label }}</span></a>
+{%- endfor %}
+<a class="story-skip" href="#news"><span><span lang="zh-Hant">略過</span> <span lang="en">Skip to Lab News</span></span>{% include icon.html icon="arrow-right" %}</a>
+</div></nav>
