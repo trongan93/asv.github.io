@@ -2,10 +2,14 @@
 "/images/RoIDE.jpeg": { w: 1600, h: 1314, sizes: [640, 1320] }
 "/images/apple-touch-icon.png": { w: 180, h: 180, sizes: [] }
 "/images/bio_trong_an_bui.jpg": { w: 800, h: 800, sizes: [640] }
+"/images/blogs/2024-11-22-ntut-eo-invited-talk.jpg": { w: 1477, h: 1108, sizes: [640, 1320] }
 "/images/blogs/2025-02-24-ntut-ee-lab414-1.jpg": { w: 1280, h: 802, sizes: [640, 1280] }
 "/images/blogs/2025-02-24-ntut-ee-lab414-2.jpg": { w: 1280, h: 831, sizes: [640, 1280] }
 "/images/blogs/2025-02-24-ntut-ee-lab414-3.jpg": { w: 1280, h: 831, sizes: [640, 1280] }
 "/images/blogs/2025-02-24-ntut-ee-lab414-4.jpg": { w: 1280, h: 831, sizes: [640, 1280] }
+"/images/blogs/2025-10-09-radarconf25-banner.jpg": { w: 849, h: 635, sizes: [640, 849] }
+"/images/blogs/2025-10-09-radarconf25-demo.jpg": { w: 315, h: 422, sizes: [] }
+"/images/blogs/2025-10-09-radarconf25-talk.jpg": { w: 849, h: 635, sizes: [640, 849] }
 "/images/blogs/2025-12-01-tamu-visit-1.jpg": { w: 1024, h: 768, sizes: [640] }
 "/images/blogs/2025-12-01-tamu-visit-2.jpg": { w: 800, h: 600, sizes: [640] }
 "/images/blogs/2025-12-01-tamu-visit-3.jpg": { w: 1024, h: 768, sizes: [640] }
