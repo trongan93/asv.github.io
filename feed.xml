@@ -1,4 +1,113 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.2">Jekyll</generator><link href="https://asvlab.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://asvlab.com/" rel="alternate" type="text/html" /><updated>2026-12-26T06:24:14+00:00</updated><id>https://asvlab.com/feed.xml</id><title type="html">AeroSat Vision Lab</title><subtitle>AeroSat Vision Lab at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui, advances neural networks, computer vision, and remote sensing for smarter, more autonomous satellite systems.</subtitle><entry><title type="html">實驗室參加 2026 臺灣太空科學聯盟 TSU 學生日 | Our Lab at the 2026 Taiwan Space Union (TSU) Students’ Day</title><link href="https://asvlab.com/2026/12/05/tsu-2026-students-day.html" rel="alternate" type="text/html" title="實驗室參加 2026 臺灣太空科學聯盟 TSU 學生日 | Our Lab at the 2026 Taiwan Space Union (TSU) Students’ Day" /><published>2026-12-05T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/12/05/tsu-2026-students-day</id><content type="html" xml:base="https://asvlab.com/2026/12/05/tsu-2026-students-day.html"><![CDATA[<h2 id="2026-tsu-學生日2026-tsu-students-day">2026 TSU 學生日｜2026 TSU Students’ Day</h2>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.2">Jekyll</generator><link href="https://asvlab.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://asvlab.com/" rel="alternate" type="text/html" /><updated>2026-12-26T06:34:56+00:00</updated><id>https://asvlab.com/feed.xml</id><title type="html">AeroSat Vision Lab</title><subtitle>AeroSat Vision Lab at National Taipei University of Technology (Taipei Tech), led by Prof. Trong-An Bui, advances neural networks, computer vision, and remote sensing for smarter, more autonomous satellite systems.</subtitle><entry><title type="html">論文獲 2027 IEEE Aerospace Conference 接受，預印本已公開 | Our Lab at the 2027 IEEE Aerospace Conference: Paper Accepted, Preprint Online</title><link href="https://asvlab.com/2026/12/26/ieee-aerospace-2027-onboard-processing-chain.html" rel="alternate" type="text/html" title="論文獲 2027 IEEE Aerospace Conference 接受，預印本已公開 | Our Lab at the 2027 IEEE Aerospace Conference: Paper Accepted, Preprint Online" /><published>2026-12-26T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/12/26/ieee-aerospace-2027-onboard-processing-chain</id><content type="html" xml:base="https://asvlab.com/2026/12/26/ieee-aerospace-2027-onboard-processing-chain.html"><![CDATA[<h2 id="2027-年-3-月big-sky-見see-you-in-big-sky-in-march-2027">2027 年 3 月，Big Sky 見｜See You in Big Sky in March 2027</h2>
+
+<p>實驗室的論文已獲 <strong>2027 IEEE Aerospace Conference</strong> 接受。會議將於 <strong>2027 年 3 月 6 日至 13 日</strong> 在美國蒙大拿州 Big Sky 舉行，我們將在會中發表這項研究。<strong>預印本已於 arXiv 公開</strong>，歡迎先行閱讀。</p>
+
+<p>Our paper has been accepted for the <strong>2027 IEEE Aerospace Conference</strong>, held on <strong>March 6–13, 2027</strong> in Big Sky, Montana, USA, where we will present the work. The <strong>preprint is already on arXiv</strong>, so you can read it now.</p>
+
+<hr />
+
+<h3 id="論文資訊paper-information">論文資訊｜Paper Information</h3>
+
+<blockquote>
+  <p><strong>An Onboard Earth-Observation Processing Chain on a Dual-DPU CubeSat Module</strong></p>
+
+  <p><strong>作者 Authors</strong>：Trong-An Bui、Wei-Ming Chen、Shu-Hung Chou、Fang-Hao Hsu、Tien-Yu Chang、Hsin-Piao Lin、Yang-Lang Chang、Shih-Hsuan Yang
+<strong>單位 Affiliation</strong>：國立臺北科技大學 National Taipei University of Technology</p>
+</blockquote>
+
+<p><strong>預印本 Preprint</strong>：<a href="https://arxiv.org/abs/2612.40572">arXiv:2612.40572</a>（<a href="https://arxiv.org/pdf/2612.40572">PDF</a>）</p>
+
+<hr />
+
+<h3 id="研究簡介about-the-research">研究簡介｜About the Research</h3>
+
+<p>立方衛星拍得多、傳得少：每次通過地面站只有幾分鐘，許多判斷必須在衛星上完成。但模型在基準測試上的準確率，並不能說明它能否在衛星的加速器上執行。這篇論文把一條五階段的處理鏈放到實際的立方衛星處理模組上，逐一量測：場景篩選、目標偵測與追蹤、影像壓縮、下傳決策，以及以雷達影像輔助的雲下影像重建。</p>
+
+<p>A CubeSat can take far more images than it can send down in the few minutes of each ground pass, so many decisions have to be made on board. A model’s benchmark accuracy does not tell whether it will run on the accelerator the satellite carries. This paper takes a five-stage chain onto a real CubeSat processing module and measures it: scene screening, detection and tracking, image compression, the downlink decision, and radar-guided restoration of images under cloud.</p>
+
+<p>這條處理鏈是為 <strong>本所下一顆立方衛星</strong> 設計的，該任務預計於 <strong>2028 年 2 月</strong> 發射。</p>
+
+<p>The chain is designed for the <strong>next CubeSat mission of our institute</strong>, planned for launch in <strong>February 2028</strong>.</p>
+
+<p align="center">
+  <img src="/images/blogs/2026-12-26-ieee-aerospace-2027-payload.jpg" alt="實驗桌上的立方衛星酬載工程樣機 / Engineering model of the CubeSat payload on the bench" style="max-width:min(100%, 420px); height:auto;" />
+</p>
+<p align="center"><em>酬載工程樣機：上方為相機，處理模組位於下方的堆疊中（論文圖 1）。<br />The engineering-model payload: the camera at the top, the processing module in the stack below it (Fig. 1 of the paper).</em></p>
+
+<hr />
+
+<h3 id="主要成果key-results">主要成果｜Key Results</h3>
+
+<p>以下皆為處理模組上的實測值。</p>
+
+<p>All values were measured on the processing module.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目 Measurement</th>
+      <th>結果 Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>衛星影片車輛偵測，加速器時間 Vehicle detection in satellite video, accelerator time</td>
+      <td><strong>101.3 ms</strong> / 幀 frame</td>
+    </tr>
+    <tr>
+      <td>影像壓縮的四個轉換 Image compression, four transforms</td>
+      <td><strong>5.18 ms</strong> / 256 × 256 區塊 patch</td>
+    </tr>
+    <tr>
+      <td>完整追蹤流程（UAVDT 單一序列）Complete tracking pipeline (one UAVDT sequence)</td>
+      <td>MOTA <strong>74.07</strong>，<strong>1.74</strong> 幀/秒 frames/s</td>
+    </tr>
+    <tr>
+      <td>雲下影像重建，100 個影像塊平均 PSNR Restoration under cloud, mean PSNR of 100 tiles</td>
+      <td><strong>20.22 → 28.38 dB</strong></td>
+    </tr>
+    <tr>
+      <td>兩個模型同時執行時保有的速度 Speed kept with two models running at once</td>
+      <td><strong>98.7–99.1%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center">
+  <img src="/images/blogs/2026-12-26-ieee-aerospace-2027-vehicles.jpg" alt="衛星影片中偵測到的車輛 / Vehicles detected in satellite video" style="max-width:100%; height:auto;" />
+</p>
+<p align="center"><em>由模組偵測出的衛星影片車輛，軌跡於模組外離線計算。影像：VISO 資料集，吉林一號衛星影片（論文圖 4）。<br />Vehicles in satellite video, detected on the module; the tracks were formed offline. Image: VISO benchmark, Jilin-1 video (Fig. 4 of the paper).</em></p>
+
+<p align="center">
+  <img src="/images/blogs/2026-12-26-ieee-aerospace-2027-restoration.jpg" alt="雲下影像重建：有雲影像、雷達影像、重建結果與無雲參考影像 / Restoration under cloud: cloudy input, radar input, restored image and cloud-free reference" style="max-width:100%; height:auto;" />
+</p>
+<p align="center"><em>由左至右：有雲的光學影像、雷達影像、模組重建的結果、無雲的參考影像。兩例選自增益最大的影像塊（論文圖 6）。<br />Left to right: cloudy optical image, radar image, the module's restoration, cloud-free reference. The two examples are among the tiles with the largest gain (Fig. 6 of the paper).</em></p>
+
+<p>論文也提出一項實用的檢驗方法：模型除了必須能完整編譯到加速器上，裝置的輸出還要與量化模擬一致。我們發現有一個模型通過了所有上游檢查，在裝置上卻算出錯誤的結果；找出原因並修正後，重建品質由 23.82 dB 回復到 28.38 dB。</p>
+
+<p>The paper also gives a practical test: a model must compile completely to the accelerator, and its output on the device must agree with the quantizer’s simulation. One model passed every earlier check and still computed wrong results on the device. Once the cause was found and worked around, restoration quality rose from 23.82 dB to 28.38 dB.</p>
+
+<p>這些都是地面測試，並非在軌結果。飛行前仍有工作要完成，包括以該儀器實際的地面解析度訓練與驗證模型，論文中已逐項列出。</p>
+
+<p>These are bench tests on the ground, not results from orbit. Work remains before flight, including training and testing the models at the instrument’s own ground resolution, and the paper lists the open items.</p>
+
+<hr />
+
+<h3 id="致謝acknowledgements">致謝｜Acknowledgements</h3>
+
+<p>本研究由 <strong>國家科學及技術委員會</strong> 支持（計畫編號 NSTC 114-2221-E-027-030-MY2、NSTC 115-2218-E-027-001）。</p>
+
+<p>This work was supported in part by the <strong>National Science and Technology Council, Taiwan</strong> (Grants NSTC 114-2221-E-027-030-MY2 and NSTC 115-2218-E-027-001).</p>
+
+<p>若您也會參加會議，或對星載 AI 有興趣，歡迎透過<a href="/contact/">聯絡頁面</a>與我們交流。</p>
+
+<p>If you will be at the conference, or are interested in onboard AI, please get in touch through our <a href="/contact/">contact page</a>.</p>
+
+<hr />
+
+<p><small>預印本為作者接受稿；正式版本將於會後由 IEEE 出版。圖片取自論文。© 2027 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</small></p>
+
+<p><small>The preprint is the authors’ accepted version; IEEE will publish the final version. The figures are from the paper.</small></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="Onboard AI" /><category term="Edge AI" /><category term="FPGA" /><category term="CubeSat" /><category term="Earth Observation" /><summary type="html"><![CDATA[實驗室在立方衛星處理模組上實測的五階段星載地球觀測處理鏈，獲 2027 IEEE Aerospace Conference 接受，預印本已於 arXiv 公開。 Our five-stage onboard Earth-observation chain, measured on a CubeSat processing module, is accepted for the 2027 IEEE Aerospace Conference, and the preprint is on arXiv.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-12-26-ieee-aerospace-2027-payload.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-12-26-ieee-aerospace-2027-payload.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">實驗室參加 2026 臺灣太空科學聯盟 TSU 學生日 | Our Lab at the 2026 Taiwan Space Union (TSU) Students’ Day</title><link href="https://asvlab.com/2026/12/05/tsu-2026-students-day.html" rel="alternate" type="text/html" title="實驗室參加 2026 臺灣太空科學聯盟 TSU 學生日 | Our Lab at the 2026 Taiwan Space Union (TSU) Students’ Day" /><published>2026-12-05T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/12/05/tsu-2026-students-day</id><content type="html" xml:base="https://asvlab.com/2026/12/05/tsu-2026-students-day.html"><![CDATA[<h2 id="2026-tsu-學生日2026-tsu-students-day">2026 TSU 學生日｜2026 TSU Students’ Day</h2>
 
 <p>12 月 5 日，<strong><a href="https://twspaceunion.org/tsu-2026-sd/">2026 臺灣太空科學聯盟 TSU 學生日</a></strong> 在 <strong>逢甲大學科學航太館</strong> 舉行。活動由臺灣太空科學聯盟（TSU）主辦、國家科學及技術委員會指導，國家太空中心與逢甲大學等單位協辦，內容包括專題演講、實驗室參訪、各校實驗室博覽會與太空產業圓桌交流。</p>
 
@@ -44,7 +153,7 @@
 
 <p>感謝臺灣太空科學聯盟學生日籌備團隊與逢甲大學的用心籌辦，讓各校對太空科技有興趣的同學有機會彼此交流。也謝謝天佑與智宏代表實驗室出席！</p>
 
-<p>Thank you to the TSU Students’ Day organizing team and Feng Chia University for a well-run day that brought together students from across Taiwan who share an interest in space. And thank you, Solomon and Chih-Hung, for representing the lab!</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Exhibition" /><category term="TSU" /><category term="Onboard AI" /><category term="Earth Observation" /><summary type="html"><![CDATA[張天佑與莊智宏代表實驗室參加於逢甲大學舉行的 2026 TSU 學生日，設攤展示並以短講介紹實驗室研究。 Solomon Chang and Chih-Hung Chuang represented our lab at the 2026 TSU Students' Day at Feng Chia University, with a booth and a short talk on our research.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-12-05-tsu-2026-lab-card.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-12-05-tsu-2026-lab-card.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">裴重恩老師擔任 ICEEIS 2026 議程主席並發表無人機多目標追蹤論文 | Prof. Trong-An Bui Chairs a Session and Presents UAV Tracking Research at ICEEIS 2026</title><link href="https://asvlab.com/2026/11/27/iceeis-2026-session-chair.html" rel="alternate" type="text/html" title="裴重恩老師擔任 ICEEIS 2026 議程主席並發表無人機多目標追蹤論文 | Prof. Trong-An Bui Chairs a Session and Presents UAV Tracking Research at ICEEIS 2026" /><published>2026-11-27T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/11/27/iceeis-2026-session-chair</id><content type="html" xml:base="https://asvlab.com/2026/11/27/iceeis-2026-session-chair.html"><![CDATA[<h2 id="iceeis-2026ho-chi-minh-city-vietnam">ICEEIS 2026｜Ho Chi Minh City, Vietnam</h2>
+<p>Thank you to the TSU Students’ Day organizing team and Feng Chia University for a well-run day that brought together students from across Taiwan who share an interest in space. And thank you, Solomon and Chih-Hung, for representing the lab!</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Exhibition" /><category term="TSU" /><category term="Onboard AI" /><category term="Earth Observation" /><summary type="html"><![CDATA[張天佑與莊智宏代表實驗室參加於逢甲大學舉行的 2026 TSU 學生日，設攤展示並以短講介紹實驗室研究。 Solomon Chang and Chih-Hung Chuang represented our lab at the 2026 TSU Students' Day at Feng Chia University, with a booth and a short talk on our research.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-12-05-tsu-2026-lab-card.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-12-05-tsu-2026-lab-card.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">裴重恩老師擔任 ICEEIS 2026 議程主席並發表無人機多目標追蹤論文 | Prof. Trong-An Bui Chairs a Session and Presents UAV Tracking Research at ICEEIS 2026</title><link href="https://asvlab.com/2026/11/27/iceeis-2026-session-chair.html" rel="alternate" type="text/html" title="裴重恩老師擔任 ICEEIS 2026 議程主席並發表無人機多目標追蹤論文 | Prof. Trong-An Bui Chairs a Session and Presents UAV Tracking Research at ICEEIS 2026" /><published>2026-11-27T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/11/27/iceeis-2026-session-chair</id><content type="html" xml:base="https://asvlab.com/2026/11/27/iceeis-2026-session-chair.html"><![CDATA[<h2 id="iceeis-2026ho-chi-minh-city-vietnam">ICEEIS 2026｜Ho Chi Minh City, Vietnam</h2>
 
 <p>11 月 26 日至 27 日，<strong>第一屆電機、電子與智慧系統國際研討會（The 1st International Conference on Electrical, Electronics and Intelligent Systems, ICEEIS 2026）</strong> 於越南 <strong>胡志明市科技與工程大學（HCM-UTE）</strong> 舉行，由 HCM-UTE 與 <strong>土龍木大學（Thu Dau Mot University）</strong> 共同主辦，並獲 <strong>IEEE 越南分會系統、人與控制學會（IEEE Vietnam Section SMC Chapter）</strong> 技術協辦。</p>
 
@@ -179,7 +288,7 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 <p>Our thanks to HCM-UTE, Thu Dau Mot University and the ICEEIS 2026 organizing team for a well-run conference and a warm welcome, and especially to <strong>Dr. Tran Vu Hoang</strong> for the invitation and coordination. We look forward to more exchanges and collaboration with our colleagues in Vietnam.</p>
 
 <p><strong>大會網站 Conference website</strong>：<a href="https://iceeis2026.hcmute.edu.vn/">iceeis2026.hcmute.edu.vn</a>
-<strong>HTV 新聞報導 HTV news coverage</strong>：<a href="https://www.youtube.com/watch?v=rzkIOnB-sbs">YouTube</a></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="Session Chair" /><category term="UAV" /><category term="Object Tracking" /><category term="Deep Learning" /><summary type="html"><![CDATA[裴重恩老師於胡志明市 ICEEIS 2026 擔任國際諮詢委員與議程主席，並發表由周書弘主導的無人機多目標追蹤論文。 Prof. Trong-An Bui served on the International Advisory Board, chaired a technical session and presented the team's UAV multi-object tracking paper, led by Shu-Hung Chou, at ICEEIS 2026 in Ho Chi Minh City.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-11-27-iceeis-2026-talk.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-11-27-iceeis-2026-talk.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Aggies in Taiwan：德州農工大學航太博士生訪台交流 | Aggies in Taiwan: Texas A&amp;amp;M Aerospace Ph.D. Students Visit Taiwan</title><link href="https://asvlab.com/2026/11/17/aggies-in-taiwan-tamu-student-visit.html" rel="alternate" type="text/html" title="Aggies in Taiwan：德州農工大學航太博士生訪台交流 | Aggies in Taiwan: Texas A&amp;amp;M Aerospace Ph.D. Students Visit Taiwan" /><published>2026-11-17T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/11/17/aggies-in-taiwan-tamu-student-visit</id><content type="html" xml:base="https://asvlab.com/2026/11/17/aggies-in-taiwan-tamu-student-visit.html"><![CDATA[<h2 id="德州農工大學航太博士生訪台texas-am-aerospace-phd-students-visit-taiwan">德州農工大學航太博士生訪台｜Texas A&amp;M Aerospace Ph.D. Students Visit Taiwan</h2>
+<strong>HTV 新聞報導 HTV news coverage</strong>：<a href="https://www.youtube.com/watch?v=rzkIOnB-sbs">YouTube</a></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="Session Chair" /><category term="UAV" /><category term="Object Tracking" /><category term="Deep Learning" /><summary type="html"><![CDATA[裴重恩老師於胡志明市 ICEEIS 2026 擔任國際諮詢委員與議程主席，並發表由周書弘主導的無人機多目標追蹤論文。 Prof. Trong-An Bui served on the International Advisory Board, chaired a technical session and presented the team's UAV multi-object tracking paper, led by Shu-Hung Chou, at ICEEIS 2026 in Ho Chi Minh City.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-11-27-iceeis-2026-talk.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-11-27-iceeis-2026-talk.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Aggies in Taiwan：德州農工大學航太博士生訪台交流 | Aggies in Taiwan: Texas A&amp;amp;M Aerospace Ph.D. Students Visit Taiwan</title><link href="https://asvlab.com/2026/11/17/aggies-in-taiwan-tamu-student-visit.html" rel="alternate" type="text/html" title="Aggies in Taiwan：德州農工大學航太博士生訪台交流 | Aggies in Taiwan: Texas A&amp;amp;M Aerospace Ph.D. Students Visit Taiwan" /><published>2026-11-17T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/11/17/aggies-in-taiwan-tamu-student-visit</id><content type="html" xml:base="https://asvlab.com/2026/11/17/aggies-in-taiwan-tamu-student-visit.html"><![CDATA[<h2 id="德州農工大學航太博士生訪台texas-am-aerospace-phd-students-visit-taiwan">德州農工大學航太博士生訪台｜Texas A&amp;M Aerospace Ph.D. Students Visit Taiwan</h2>
 
 <p>11 月 7 日至 17 日，美國 <strong>德州農工大學（Texas A&amp;M University）航太工程學系</strong> 的六位博士生來到台灣，展開為期 <strong>11 天</strong> 的交流訪問。這次訪問由 <strong>教育部 UAAT 國際學子團體訪臺交流計畫</strong> 與 Texas A&amp;M 航太工程學系共同支持，也延續了今年 9 月底我們〈<a href="/2026/10/05/texas-am-visit-2026.html">再訪德州農工大學航太工程學系</a>〉時與學生交流團一起討論的規劃。</p>
 
@@ -574,7 +683,7 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 
 <hr />
 
-<p><strong>#TaipeiTech #TexasAM #TAMUS #UAAT #TASTI2026 #TASA #NCU #StudentExchange #SpaceSystems #InternationalCollaboration</strong></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Texas A&amp;M" /><category term="TASA" /><category term="Student Exchange" /><category term="Space Systems" /><summary type="html"><![CDATA[德州農工大學六位航太博士生訪台 11 天，在 TASTI 2026 發表研究，並參訪國家太空中心、中央大學與北科大。 Six Texas A&M aerospace Ph.D. students spent 11 days in Taiwan, presenting at TASTI 2026 and visiting TASA, NCU and Taipei Tech.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-11-17-aggies-in-taiwan-temple.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-11-17-aggies-in-taiwan-temple.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">實驗室於 TASTI 2026 發表一場口頭報告與四篇海報 | Onboard Intelligence for Earth Observation: Our Lab at TASTI 2026</title><link href="https://asvlab.com/2026/11/12/tasti-2026-lab-presentations.html" rel="alternate" type="text/html" title="實驗室於 TASTI 2026 發表一場口頭報告與四篇海報 | Onboard Intelligence for Earth Observation: Our Lab at TASTI 2026" /><published>2026-11-12T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/11/12/tasti-2026-lab-presentations</id><content type="html" xml:base="https://asvlab.com/2026/11/12/tasti-2026-lab-presentations.html"><![CDATA[<h2 id="實驗室在-tasti-2026our-lab-at-tasti-2026">實驗室在 TASTI 2026｜Our Lab at TASTI 2026</h2>
+<p><strong>#TaipeiTech #TexasAM #TAMUS #UAAT #TASTI2026 #TASA #NCU #StudentExchange #SpaceSystems #InternationalCollaboration</strong></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Texas A&amp;M" /><category term="TASA" /><category term="Student Exchange" /><category term="Space Systems" /><summary type="html"><![CDATA[德州農工大學六位航太博士生訪台 11 天，在 TASTI 2026 發表研究，並參訪國家太空中心、中央大學與北科大。 Six Texas A&M aerospace Ph.D. students spent 11 days in Taiwan, presenting at TASTI 2026 and visiting TASA, NCU and Taipei Tech.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-11-17-aggies-in-taiwan-temple.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-11-17-aggies-in-taiwan-temple.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">實驗室於 TASTI 2026 發表一場口頭報告與四篇海報 | Onboard Intelligence for Earth Observation: Our Lab at TASTI 2026</title><link href="https://asvlab.com/2026/11/12/tasti-2026-lab-presentations.html" rel="alternate" type="text/html" title="實驗室於 TASTI 2026 發表一場口頭報告與四篇海報 | Onboard Intelligence for Earth Observation: Our Lab at TASTI 2026" /><published>2026-11-12T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/11/12/tasti-2026-lab-presentations</id><content type="html" xml:base="https://asvlab.com/2026/11/12/tasti-2026-lab-presentations.html"><![CDATA[<h2 id="實驗室在-tasti-2026our-lab-at-tasti-2026">實驗室在 TASTI 2026｜Our Lab at TASTI 2026</h2>
 
 <p>11 月 8 日至 11 日，<strong>TASTI 2026（Taiwan International Assembly of Space Science, Technology, and Industry）</strong> 於台南國際會議中心舉行，由國家太空中心（TASA）與台南市政府共同主辦。北科大太空系統工程研究所的同學在會中帶來 <strong>一場口頭報告與四篇海報</strong>，主題圍繞星載 AI 與邊緣運算在地球觀測上的應用。</p>
 
@@ -665,7 +774,7 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 
 <hr />
 
-<p><strong>#TASTI2026 #TaipeiTech #TASA #OnboardAI #EdgeAI #FPGA #EarthObservation #CubeSat #RemoteSensing</strong></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="TASA" /><category term="Onboard AI" /><category term="Edge AI" /><category term="FPGA" /><category term="Earth Observation" /><category term="CubeSat" /><summary type="html"><![CDATA[實驗室同學於 TASTI 2026 發表一場口頭報告與四篇海報，主題為星載 AI 與邊緣運算在地球觀測上的應用。 Our students gave one oral talk and four posters at TASTI 2026 on onboard AI and edge computing for Earth observation.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-11-12-tasti-2026-group.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-11-12-tasti-2026-group.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">《深度學習與太空科技應用》全系列課程錄影上線 | Deep Learning in Space Technology Applications — Full Lecture Series Now on YouTube</title><link href="https://asvlab.com/2026/10/20/ntut-on-air-deep-learning-space-lecture-series.html" rel="alternate" type="text/html" title="《深度學習與太空科技應用》全系列課程錄影上線 | Deep Learning in Space Technology Applications — Full Lecture Series Now on YouTube" /><published>2026-10-20T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/10/20/ntut-on-air-deep-learning-space-lecture-series</id><content type="html" xml:base="https://asvlab.com/2026/10/20/ntut-on-air-deep-learning-space-lecture-series.html"><![CDATA[<h2 id="課程錄影公開上線full-lecture-series-now-online">課程錄影公開上線｜Full Lecture Series Now Online</h2>
+<p><strong>#TASTI2026 #TaipeiTech #TASA #OnboardAI #EdgeAI #FPGA #EarthObservation #CubeSat #RemoteSensing</strong></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="TASA" /><category term="Onboard AI" /><category term="Edge AI" /><category term="FPGA" /><category term="Earth Observation" /><category term="CubeSat" /><summary type="html"><![CDATA[實驗室同學於 TASTI 2026 發表一場口頭報告與四篇海報，主題為星載 AI 與邊緣運算在地球觀測上的應用。 Our students gave one oral talk and four posters at TASTI 2026 on onboard AI and edge computing for Earth observation.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-11-12-tasti-2026-group.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-11-12-tasti-2026-group.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">《深度學習與太空科技應用》全系列課程錄影上線 | Deep Learning in Space Technology Applications — Full Lecture Series Now on YouTube</title><link href="https://asvlab.com/2026/10/20/ntut-on-air-deep-learning-space-lecture-series.html" rel="alternate" type="text/html" title="《深度學習與太空科技應用》全系列課程錄影上線 | Deep Learning in Space Technology Applications — Full Lecture Series Now on YouTube" /><published>2026-10-20T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/10/20/ntut-on-air-deep-learning-space-lecture-series</id><content type="html" xml:base="https://asvlab.com/2026/10/20/ntut-on-air-deep-learning-space-lecture-series.html"><![CDATA[<h2 id="課程錄影公開上線full-lecture-series-now-online">課程錄影公開上線｜Full Lecture Series Now Online</h2>
 
 <p>由裴重恩老師主講的 <strong>《深度學習與太空科技應用》（Deep Learning in Space Technology Applications）</strong> 全系列課程錄影，已由 <strong>國立臺北科技大學 NTUT ON AIR</strong> 製作完成並公開於 YouTube，共 <strong>6 講</strong>，每講約 50 至 70 分鐘。本課程為北科大 <strong>全英語授課（EMI, English as a Medium of Instruction）</strong> 課程，此系列錄影亦是 NTUT ON AIR 推廣與介紹本校 EMI 課程的節目之一。</p>
 
@@ -726,7 +835,7 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 
 <p>感謝 NTUT ON AIR 團隊的錄製與後製，讓這門課能以開放課程的形式分享給更多人。</p>
 
-<p>Our thanks to the NTUT ON AIR team for recording and producing the series so that the course can be shared as an open resource. Videos © NTUT ON AIR, National Taipei University of Technology.</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Course" /><category term="EMI" /><category term="Deep Learning" /><summary type="html"><![CDATA[《深度學習與太空科技應用》六講全英語課程錄影，已由 NTUT ON AIR 公開於 YouTube。 All six lectures of the English-taught course Deep Learning in Space Technology Applications are now free on YouTube, produced by NTUT ON AIR.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">賀！陳韋銘同學論文於 GTSD 2026 發表並刊登於 IEEE Xplore | Congratulations to Wei-Ming Chen: Paper Presented at GTSD 2026 and Published in IEEE Xplore</title><link href="https://asvlab.com/2026/10/14/gtsd-2026-wei-ming-chen.html" rel="alternate" type="text/html" title="賀！陳韋銘同學論文於 GTSD 2026 發表並刊登於 IEEE Xplore | Congratulations to Wei-Ming Chen: Paper Presented at GTSD 2026 and Published in IEEE Xplore" /><published>2026-10-14T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/10/14/gtsd-2026-wei-ming-chen</id><content type="html" xml:base="https://asvlab.com/2026/10/14/gtsd-2026-wei-ming-chen.html"><![CDATA[<h2 id="恭喜-陳韋銘-同學congratulations-wei-ming-chen">恭喜 陳韋銘 同學！｜Congratulations, Wei-Ming Chen!</h2>
+<p>Our thanks to the NTUT ON AIR team for recording and producing the series so that the course can be shared as an open resource. Videos © NTUT ON AIR, National Taipei University of Technology.</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Course" /><category term="EMI" /><category term="Deep Learning" /><summary type="html"><![CDATA[《深度學習與太空科技應用》六講全英語課程錄影，已由 NTUT ON AIR 公開於 YouTube。 All six lectures of the English-taught course Deep Learning in Space Technology Applications are now free on YouTube, produced by NTUT ON AIR.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-10-20-ntut-on-air-deep-learning-space-banner.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">賀！陳韋銘同學論文於 GTSD 2026 發表並刊登於 IEEE Xplore | Congratulations to Wei-Ming Chen: Paper Presented at GTSD 2026 and Published in IEEE Xplore</title><link href="https://asvlab.com/2026/10/14/gtsd-2026-wei-ming-chen.html" rel="alternate" type="text/html" title="賀！陳韋銘同學論文於 GTSD 2026 發表並刊登於 IEEE Xplore | Congratulations to Wei-Ming Chen: Paper Presented at GTSD 2026 and Published in IEEE Xplore" /><published>2026-10-14T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/10/14/gtsd-2026-wei-ming-chen</id><content type="html" xml:base="https://asvlab.com/2026/10/14/gtsd-2026-wei-ming-chen.html"><![CDATA[<h2 id="恭喜-陳韋銘-同學congratulations-wei-ming-chen">恭喜 陳韋銘 同學！｜Congratulations, Wei-Ming Chen!</h2>
 
 <p>本實驗室成員 <strong>陳韋銘（Wei-Ming Chen）</strong> 於碩士班期間完成的研究，已在 <strong>第 8 屆綠色科技與永續發展國際研討會（8th International Conference on Green Technology and Sustainable Development, GTSD 2026）</strong> 順利發表，論文全文亦已收錄於 <strong>IEEE Xplore</strong> 數位圖書館。韋銘於 2026 年自北科大電子所取得碩士學位。</p>
 
@@ -848,7 +957,7 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 
 <p><small>提供下載的 PDF 為作者接受稿（IEEE 編輯排版前的版本），依 IEEE 作者發布政策公開；正式版本請見 IEEE Xplore。© 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</small></p>
 
-<p><small>The downloadable PDF is the authors’ accepted manuscript (the version before IEEE’s copyediting and typesetting), shared under IEEE’s author posting policy; the final version is available on IEEE Xplore.</small></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="Edge AI" /><category term="FPGA" /><category term="UAV" /><category term="Object Detection" /><category term="Student Achievement" /><summary type="html"><![CDATA[陳韋銘的無人機邊緣 AI 車輛偵測與 900 MHz 結果傳輸論文於 GTSD 2026 發表，並收錄於 IEEE Xplore。 Wei-Ming Chen's paper on edge-AI vehicle detection on a UAV with 900 MHz result transmission was presented at GTSD 2026 and is in IEEE Xplore.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-12-06-gtsd-2026-uav-cover.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-12-06-gtsd-2026-uav-cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">再訪德州農工大學航太工程學系 | Back at Texas A&amp;amp;M Aerospace Engineering</title><link href="https://asvlab.com/2026/10/05/texas-am-visit-2026.html" rel="alternate" type="text/html" title="再訪德州農工大學航太工程學系 | Back at Texas A&amp;amp;M Aerospace Engineering" /><published>2026-10-05T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/10/05/texas-am-visit-2026</id><content type="html" xml:base="https://asvlab.com/2026/10/05/texas-am-visit-2026.html"><![CDATA[<h2 id="再訪德州農工大學航太工程學系back-at-texas-am-aerospace-engineering">再訪德州農工大學航太工程學系｜Back at Texas A&amp;M Aerospace Engineering</h2>
+<p><small>The downloadable PDF is the authors’ accepted manuscript (the version before IEEE’s copyediting and typesetting), shared under IEEE’s author posting policy; the final version is available on IEEE Xplore.</small></p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="Edge AI" /><category term="FPGA" /><category term="UAV" /><category term="Object Detection" /><category term="Student Achievement" /><summary type="html"><![CDATA[陳韋銘的無人機邊緣 AI 車輛偵測與 900 MHz 結果傳輸論文於 GTSD 2026 發表，並收錄於 IEEE Xplore。 Wei-Ming Chen's paper on edge-AI vehicle detection on a UAV with 900 MHz result transmission was presented at GTSD 2026 and is in IEEE Xplore.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-12-06-gtsd-2026-uav-cover.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-12-06-gtsd-2026-uav-cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">再訪德州農工大學航太工程學系 | Back at Texas A&amp;amp;M Aerospace Engineering</title><link href="https://asvlab.com/2026/10/05/texas-am-visit-2026.html" rel="alternate" type="text/html" title="再訪德州農工大學航太工程學系 | Back at Texas A&amp;amp;M Aerospace Engineering" /><published>2026-10-05T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/10/05/texas-am-visit-2026</id><content type="html" xml:base="https://asvlab.com/2026/10/05/texas-am-visit-2026.html"><![CDATA[<h2 id="再訪德州農工大學航太工程學系back-at-texas-am-aerospace-engineering">再訪德州農工大學航太工程學系｜Back at Texas A&amp;M Aerospace Engineering</h2>
 
 <p>9 月 25 日至 10 月 7 日，<strong>太空系統工程研究所所長林信標教授</strong> 與 <strong>裴重恩老師</strong> 再度前往美國 <strong>德州農工大學（Texas A&amp;M University, TAMU）航太工程學系</strong> 進行學術交流，由 <strong>Prof. Daniel Selva</strong> 接待，並獲 <strong>UAAT</strong> 支持。這是繼〈<a href="/2025/12/01/tamu-visit-recap.html">去年 11 月的參訪</a>〉之後，兩校合作的又一步。</p>
 
@@ -878,7 +987,7 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 
 <p>衷心感謝 <strong>Prof. Daniel Selva</strong> 再次熱情接待，也感謝航太工程學系的教師、同仁與同學們。期待兩校的合作持續成長！</p>
 
-<p>Our warm thanks to <strong>Prof. Daniel Selva</strong> for hosting us again, and to the faculty, staff and students of Texas A&amp;M Aerospace Engineering. We look forward to seeing this collaboration keep growing. Gig ‘em!</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Texas A&amp;M" /><category term="UAAT" /><category term="Student Exchange" /><category term="Space Systems" /><summary type="html"><![CDATA[林信標所長與裴重恩老師再訪德州農工大學航太工程學系，討論共授課程與研究生交流。 Prof. Hsin-Piao Lin and Prof. Trong-An Bui returned to Texas A&M Aerospace Engineering to talk about co-taught courses and graduate exchange.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-10-05-tamu-visit-2026-aero-faculty.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-10-05-tamu-visit-2026-aero-faculty.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">新學期開始：歡送畢業生、歡迎新成員 | A New Semester Begins: Farewell and Welcome</title><link href="https://asvlab.com/2026/09/30/new-semester-farewell-and-welcome.html" rel="alternate" type="text/html" title="新學期開始：歡送畢業生、歡迎新成員 | A New Semester Begins: Farewell and Welcome" /><published>2026-09-30T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/09/30/new-semester-farewell-and-welcome</id><content type="html" xml:base="https://asvlab.com/2026/09/30/new-semester-farewell-and-welcome.html"><![CDATA[<h2 id="新學期新成員a-new-semester-new-faces">新學期，新成員｜A New Semester, New Faces</h2>
+<p>Our warm thanks to <strong>Prof. Daniel Selva</strong> for hosting us again, and to the faculty, staff and students of Texas A&amp;M Aerospace Engineering. We look forward to seeing this collaboration keep growing. Gig ‘em!</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Texas A&amp;M" /><category term="UAAT" /><category term="Student Exchange" /><category term="Space Systems" /><summary type="html"><![CDATA[林信標所長與裴重恩老師再訪德州農工大學航太工程學系，討論共授課程與研究生交流。 Prof. Hsin-Piao Lin and Prof. Trong-An Bui returned to Texas A&M Aerospace Engineering to talk about co-taught courses and graduate exchange.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-10-05-tamu-visit-2026-aero-faculty.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-10-05-tamu-visit-2026-aero-faculty.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">新學期開始：歡送畢業生、歡迎新成員 | A New Semester Begins: Farewell and Welcome</title><link href="https://asvlab.com/2026/09/30/new-semester-farewell-and-welcome.html" rel="alternate" type="text/html" title="新學期開始：歡送畢業生、歡迎新成員 | A New Semester Begins: Farewell and Welcome" /><published>2026-09-30T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/09/30/new-semester-farewell-and-welcome</id><content type="html" xml:base="https://asvlab.com/2026/09/30/new-semester-farewell-and-welcome.html"><![CDATA[<h2 id="新學期新成員a-new-semester-new-faces">新學期，新成員｜A New Semester, New Faces</h2>
 
 <p>新學期正式開始。對實驗室來說，這也是一個交接的時刻：我們向今年畢業的同學道別，同時歡迎新加入的夥伴。</p>
 
@@ -906,7 +1015,7 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 
 <p>在 <a href="/team/">團隊頁面</a> 認識每一位成員。</p>
 
-<p>Meet everyone on the <a href="/team/">Team page</a>.</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Graduation" /><category term="New Members" /><summary type="html"><![CDATA[新學期開始，實驗室歡送今年的畢業生，也歡迎新加入的成員。 The new semester begins: the lab says goodbye to this year's graduates and welcomes its new members.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-09-30-new-semester-team-1.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-09-30-new-semester-team-1.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">賀！碩士生論文獲 IEEE MetroAeroSpace 2026 錄取並刊登於 IEEE Xplore | Master’s Students’ Paper Accepted at IEEE MetroAeroSpace 2026 and Published in IEEE Xplore</title><link href="https://asvlab.com/2026/09/08/metroaerospace-2026-ngram-mose.html" rel="alternate" type="text/html" title="賀！碩士生論文獲 IEEE MetroAeroSpace 2026 錄取並刊登於 IEEE Xplore | Master’s Students’ Paper Accepted at IEEE MetroAeroSpace 2026 and Published in IEEE Xplore" /><published>2026-09-08T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/09/08/metroaerospace-2026-ngram-mose</id><content type="html" xml:base="https://asvlab.com/2026/09/08/metroaerospace-2026-ngram-mose.html"><![CDATA[<h2 id="恭喜-黃耘宣莊智宏-同學congratulations-yun-hsuan-huang-and-chih-hung-chuang">恭喜 黃耘宣、莊智宏 同學！｜Congratulations, Yun-Hsuan Huang and Chih-Hung Chuang!</h2>
+<p>Meet everyone on the <a href="/team/">Team page</a>.</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Graduation" /><category term="New Members" /><summary type="html"><![CDATA[新學期開始，實驗室歡送今年的畢業生，也歡迎新加入的成員。 The new semester begins: the lab says goodbye to this year's graduates and welcomes its new members.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-09-30-new-semester-team-1.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-09-30-new-semester-team-1.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">賀！碩士生論文獲 IEEE MetroAeroSpace 2026 錄取並刊登於 IEEE Xplore | Master’s Students’ Paper Accepted at IEEE MetroAeroSpace 2026 and Published in IEEE Xplore</title><link href="https://asvlab.com/2026/09/08/metroaerospace-2026-ngram-mose.html" rel="alternate" type="text/html" title="賀！碩士生論文獲 IEEE MetroAeroSpace 2026 錄取並刊登於 IEEE Xplore | Master’s Students’ Paper Accepted at IEEE MetroAeroSpace 2026 and Published in IEEE Xplore" /><published>2026-09-08T00:00:00+00:00</published><updated>2026-12-26T06:32:07+00:00</updated><id>https://asvlab.com/2026/09/08/metroaerospace-2026-ngram-mose</id><content type="html" xml:base="https://asvlab.com/2026/09/08/metroaerospace-2026-ngram-mose.html"><![CDATA[<h2 id="恭喜-黃耘宣莊智宏-同學congratulations-yun-hsuan-huang-and-chih-hung-chuang">恭喜 黃耘宣、莊智宏 同學！｜Congratulations, Yun-Hsuan Huang and Chih-Hung Chuang!</h2>
 
 <p>本實驗室碩士生 <strong>黃耘宣（Yun-Hsuan Huang）</strong> 與 <strong>莊智宏（Chih-Hung Chuang）</strong> 共同參與的研究論文，已獲 <strong>第 13 屆 IEEE 航太計量國際研討會（13th IEEE International Workshop on Metrology for AeroSpace, MetroAeroSpace 2026）</strong> 正式錄取並發表，論文全文亦已收錄於 <strong>IEEE Xplore</strong> 數位圖書館。</p>
 
@@ -1014,161 +1123,4 @@ Shu-Hung Chou, Trong-An Bui, Wei-Ming Chen, Hsin-Piao Lin</p>
 
 <p>若您對本研究、遙測超解析或星載 AI 推論有興趣，歡迎透過<a href="/contact/">聯絡頁面</a>與我們交流。</p>
 
-<p>If you are interested in this work, remote sensing super-resolution or onboard AI inference, please get in touch through our <a href="/contact/">contact page</a>.</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="Super-Resolution" /><category term="Remote Sensing" /><category term="Deep Learning" /><category term="Student Achievement" /><summary type="html"><![CDATA[黃耘宣與莊智宏的遙測超解析論文 NGram-MoSE 於 IEEE MetroAeroSpace 2026 發表並收錄於 IEEE Xplore。 NGram-MoSE, a remote-sensing super-resolution paper by Yun-Hsuan Huang and Chih-Hung Chuang, was presented at IEEE MetroAeroSpace 2026 and is in IEEE Xplore.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-09-08-metroaerospace-ngram-mose-banner.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-09-08-metroaerospace-ngram-mose-banner.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">北科大 × 德州農工｜Seminar: Towards Autonomous Design and Operations of Satellites and Constellations</title><link href="https://asvlab.com/2026/06/17/iase-selva-autonomous-satellites.html" rel="alternate" type="text/html" title="北科大 × 德州農工｜Seminar: Towards Autonomous Design and Operations of Satellites and Constellations" /><published>2026-06-17T00:00:00+00:00</published><updated>2026-12-26T06:21:19+00:00</updated><id>https://asvlab.com/2026/06/17/iase-selva-autonomous-satellites</id><content type="html" xml:base="https://asvlab.com/2026/06/17/iase-selva-autonomous-satellites.html"><![CDATA[<h1 id="專題演講seminar">專題演講｜Seminar</h1>
-
-<h2 id="towards-autonomous-design-and-operations-of-satellites-and-constellations"><strong>Towards Autonomous Design and Operations of Satellites and Constellations</strong></h2>
-
-<p><strong>主講人 Speaker</strong>：<strong>Dr. Daniel Selva</strong><br />
-Associate Professor of Aerospace Engineering, Texas A&amp;M University<br />
-Director, Systems Engineering, Autonomy, and Knowledge representation（SEAK）Lab</p>
-
-<p><strong>日期 Date</strong>：2026 年 7 月 29 日（星期三｜Wednesday）<br />
-<strong>時間 Time</strong>：13:30–16:00<br />
-<strong>地點 Venue</strong>：億光大樓 集思北科大會議中心 2F 西特廳(204會議室)<br />
-106 台北市大安區忠孝東路三段 1 號 2F<br />
-2F, Xite Hall (Room 204), GIS NTUT Convention Center<br />
-Everlight Building, National Taipei University of Technology<br />
-No. 1, Sec. 3, Zhongxiao E. Rd., Da’an Dist., Taipei City 106, Taiwan</p>
-
-<blockquote>
-  <p><strong>主辦單位｜Organizers</strong><br />
-國立臺北科技大學 太空系統工程研究所（Graduate Institute of Space Systems Engineering, National Taipei University of Technology）<br />
-美國德州農工大學 航太工程學系（Department of Aerospace Engineering, Texas A&amp;M University）<br />
-臺灣學術資安中心（Taiwan Academic Cybersecurity Center, TACC）<br />
-國立臺灣科技大學（National Taiwan University of Science and Technology, NTUST）</p>
-
-  <p><strong>協辦單位｜Partners</strong><br />
-美國德州農工大學系統（The Texas A&amp;M University System, TAMUS）<br />
-國家重點領域國際合作聯盟（University Academic Alliance in Taiwan, UAAT）</p>
-
-  <p><strong>贊助單位｜Sponsors</strong><br />
-國家科學及技術委員會（National Science and Technology Council, NSTC）<br />
-教育部（Ministry of Education, Taiwan, MOE）</p>
-</blockquote>
-
-<hr />
-
-<p align="center">
-  <img src="/images/blogs/2026-07-29-iase-selva-autonomous-satellites-2.jpg" alt="Dr. Daniel Selva 專題演講海報 / Seminar poster" style="max-width: 100%; height: auto;" />
-</p>
-
-<hr />
-
-<h2 id="活動簡介about-the-seminar">活動簡介｜About the Seminar</h2>
-
-<p>本次專題演講將探討地球觀測太空系統在資料數量、品質與時效性需求提高後，衛星與衛星星系任務在設計與運行上所面臨的複雜度挑戰。</p>
-
-<p>This seminar will discuss how Earth observation space systems have become increasingly complex as requirements for data quantity, quality, and timeliness continue to grow.</p>
-
-<p>Dr. Daniel Selva 將介紹其團隊在提升太空載具設計與運行自主性方面的最新研究進展，內容包含強化學習、多目標優化、自主感測網路，以及去中心化市場機制任務分配演算法等主題，並討論這些技術如何提升地球觀測任務的回應能力與效能。</p>
-
-<p>Dr. Daniel Selva will present recent progress toward increasing autonomy in spacecraft design and operations, including reinforcement learning, multi-objective optimization, autonomous sensor webs, and decentralized market-based task allocation algorithms for Earth observation task scheduling.</p>
-
-<hr />
-
-<h2 id="專題演講摘要abstract">專題演講摘要｜Abstract</h2>
-
-<p>隨著地球觀測任務對資料數量、品質與時效性的要求日益嚴格，太空系統的複雜度已快速增加。單一太空載具的複雜度持續提升，而現行與規劃中的系統也愈發依賴大型衛星星系系統及其他分散式架構。這在兩個層面上帶來挑戰：一是如何設計此類複雜系統，二是如何有效運行與管理這些系統。</p>
-
-<p>The complexity of space systems for Earth observation has rapidly increased due to ever more stringent requirements on the quantity, quality, and timeliness of the datasets required. Individual spacecraft complexity has grown, and current and planned systems rely on large constellations and other distributed architectures. This poses challenges at two levels: designing such complex systems and operating them.</p>
-
-<p>同時，生成式 AI 與基礎模型的快速發展正在改變工程領域，並自動化大量任務，也讓一些人認為，衛星與衛星星系系統等複雜系統的端到端自動化設計與運行時代即將到來。</p>
-
-<p>At the same time, extremely rapid advances in generative AI and foundation models have revolutionized engineering, automating many tasks and leading some to believe that the days of end-to-end automated design and operations of complex systems such as satellites and constellations are near.</p>
-
-<p>在本次研討會中，Dr. Daniel Selva 將概述其團隊近期在提升太空載具設計與運行自主性方面的研究進展。首先，他將展示強化學習代理（reinforcement learning agents）如何學習設計合成策略，並在太空載具設計任務中超越多目標優化演算法。接著，他將介紹其團隊為自主感測網路（autonomous sensor webs）所建立的自主性技術堆疊，並展示新開發的去中心化市場機制任務分配演算法，如何在地球觀測任務排程問題上優於現有最先進的集中式與去中心化方法。</p>
-
-<p>In this seminar, Dr. Daniel Selva will provide an overview of his team’s recent progress toward pushing the level of autonomy in both spacecraft design and operations. First, he will show that reinforcement learning agents can learn design synthesis policies that can outperform multi-objective optimization algorithms in spacecraft design tasks. Then, he will discuss their autonomy stack for autonomous sensor webs and show how their new decentralized market-based task allocation algorithms outperform state-of-the-art centralized and decentralized methods in Earth observation task scheduling problems.</p>
-
-<p>這些能力最終有望改變太空任務的構思與運行方式，大幅縮短開發週期，並提升地球觀測系統的回應能力與效能。</p>
-
-<p>Ultimately, these capabilities could transform how space missions are conceived and operated, dramatically reducing development timelines while increasing the responsiveness and effectiveness of Earth observation systems.</p>
-
-<hr />
-
-<h2 id="活動流程schedule">活動流程｜Schedule</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Time</th>
-      <th>Activity</th>
-      <th>Speaker</th>
-      <th>Affiliation</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>13:30–15:30</td>
-      <td>Seminar Talk｜專題演講</td>
-      <td><strong>Dr. Daniel Selva</strong></td>
-      <td>Associate Professor of Aerospace Engineering, Texas A&amp;M University</td>
-    </tr>
-    <tr>
-      <td>15:30–16:00</td>
-      <td>Discussion &amp; Networking｜交流討論</td>
-      <td>Participants &amp; Speaker</td>
-      <td>Open discussion and networking session</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>本次活動包含兩小時專題演講，以及三十分鐘的交流討論時間，歡迎與講者進行互動並拓展學術合作機會。</p>
-
-<p>The event includes a two-hour seminar followed by a 30-minute discussion and networking session, providing opportunities for interaction with the speaker and academic exchange.</p>
-
-<hr />
-
-<h2 id="講者簡介speaker-bio">講者簡介｜Speaker Bio</h2>
-
-<p><strong>Dr. Daniel Selva</strong> 現任美國德州農工大學（Texas A&amp;M University）航太工程系副教授，並主持 Systems Engineering, Autonomy, and Knowledge representation（SEAK）Lab。他的研究聚焦於複雜系統設計與運行中的演算法決策制定與決策支援系統，並特別著重於太空系統相關應用。</p>
-
-<p><strong>Dr. Daniel Selva</strong> is an Associate Professor of Aerospace Engineering at Texas A&amp;M University, where he directs the Systems Engineering, Autonomy, and Knowledge representation（SEAK）Lab. His research focuses on algorithmic decision making and decision support systems for the design and operation of complex systems, with a strong emphasis on space systems.</p>
-
-<p>Dr. Selva 於 2004 年取得巴塞隆納加泰隆尼亞理工大學（Universitat Politècnica de Catalunya）與法國 ISAE-SUPAERO 的電機工程與航太工程雙學位 BS+MEng，並於 2012 年取得麻省理工學院（MIT）太空系統博士學位。2004 至 2008 年間，他曾於法屬圭亞那庫魯（Kourou）擔任 Ariane 5 發射團隊的航電專家，參與並貢獻於 21 次成功發射任務。加入 Texas A&amp;M University 之前，他於 2014 至 2018 年任教於 Cornell University，擔任助理教授。</p>
-
-<p>Dr. Selva received dual BS+MEng degrees in electrical and aerospace engineering from Universitat Politècnica de Catalunya in Barcelona and ISAE-SUPAERO in Toulouse in 2004, and a PhD in Space Systems from MIT in 2012. Between 2004 and 2008, he worked as an avionics specialist on the Ariane 5 launch team in Kourou, French Guiana, contributing to 21 successful launches. Before joining Texas A&amp;M University, he was an Assistant Professor at Cornell University from 2014 to 2018.</p>
-
-<p>Dr. Selva 已共同發表超過 100 篇同儕審查論文，並獲得多項榮譽，包括 2023 Texas A&amp;M Engineering Young Faculty Fellow Award 與 2025 College of Engineering Teaching Impact Award。他也是 AIAA Associate Fellow、<em>Journal of Aerospace Information Systems</em> 副編輯，以及 AIAA Intelligent Systems Technical Committee 的候任主席。</p>
-
-<p>Dr. Selva has co-authored over 100 peer-reviewed publications and received multiple honors, including the 2023 Texas A&amp;M Engineering Young Faculty Fellow Award and the 2025 College of Engineering Teaching Impact Award. He is an AIAA Associate Fellow, an Associate Editor for the <em>Journal of Aerospace Information Systems</em>, and the Chair Elect for the AIAA Intelligent Systems Technical Committee.</p>
-
-<hr />
-
-<h2 id="報名與聯絡registration--contact">報名與聯絡｜Registration &amp; Contact</h2>
-
-<p>國立臺北科技大學太空系統工程研究所誠摯歡迎對航太科技、太空系統、人工智慧、自主系統與地球觀測任務有興趣的師生及產業界夥伴踴躍參加，共同學習與交流。</p>
-
-<p>We warmly welcome students, faculty members, and professionals interested in aerospace technology, space systems, artificial intelligence, autonomous systems, and Earth observation missions to join this engaging and informative event.</p>
-
-<p><strong>報名連結 Registration Link</strong>：<br />
-<a href="https://forms.gle/6RwEvhxJxgewCP7W6">https://forms.gle/6RwEvhxJxgewCP7W6</a></p>
-
-<p><strong>加入 Google Calendar｜Add to Google Calendar</strong>：<br />
-<a href="https://tinyurl.com/3dja5uek">https://tinyurl.com/3dja5uek</a></p>
-
-<p><strong>本活動免費參加，名額有限；若座位額滿，將提前截止報名。</strong><br />
-<strong>This event is free of charge, with limited seats available. Registration will close early once all seats are fully booked.</strong></p>
-
-<p><strong>報名截止 Registration Deadline</strong>：2026 年 7 月 27 日 23:59</p>
-
-<p><strong>聯絡人 Contact</strong>：裴重恩助理教授 Assistant Professor Trong-An Bui<br />
-Email: <a href="mailto:trongan93@ntut.edu.tw">trongan93@ntut.edu.tw</a></p>
-
-<hr />
-
-<blockquote>
-  <p><strong>主辦、協辦與贊助單位｜Organizers, Partners &amp; Sponsors</strong></p>
-</blockquote>
-
-<p align="center">
-  <img src="/images/blogs/taipeitech-logo.jpg" alt="National Taipei University of Technology" height="60" style="margin: 10px;" />
-  <img src="/images/blogs/ntut-iase-logo.png" alt="Graduate Institute of Space Systems Engineering, NTUT" height="60" style="margin: 10px;" />
-  <img src="/images/blogs/tam-logo.jpg" alt="Texas A&amp;M University" height="60" style="margin: 10px;" />
-  <img src="/images/blogs/tacc-logo.jpg" alt="Taiwan Academic Cybersecurity Center" height="60" style="margin: 10px;" />
-  <img src="/images/blogs/tamus-logo.png" alt="The Texas A&amp;M University System" height="60" style="margin: 10px;" />
-  <img src="/images/blogs/taiwantech-logo.png" alt="National Taiwan University of Science and Technology" height="55" style="margin: 10px;" />
-  <img src="/images/blogs/uaat-logo.png" alt="University Academic Alliance in Taiwan" height="60" style="margin: 10px;" />
-  <img src="/images/blogs/nstc-short-logo.png" alt="National Science and Technology Council" height="60" style="margin: 10px;" />
-  <img src="/images/blogs/moe-logo.png" alt="Ministry of Education, Taiwan" height="60" style="margin: 10px;" />
-</p>]]></content><author><name>Graduate Institute of Space Systems Engineering, NTUT</name></author><category term="Invited Talk" /><category term="Texas A&amp;M" /><category term="Autonomy" /><category term="Earth Observation" /><category term="Space Systems" /><summary type="html"><![CDATA[德州農工大學 Daniel Selva 教授 7 月 29 日於北科大演講，主題為衛星與星系的自主設計與營運。 Prof. Daniel Selva of Texas A&M speaks at Taipei Tech on July 29 on the autonomous design and operation of satellites and constellations.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-07-29-iase-selva-autonomous-satellites-2.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-07-29-iase-selva-autonomous-satellites-2.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>If you are interested in this work, remote sensing super-resolution or onboard AI inference, please get in touch through our <a href="/contact/">contact page</a>.</p>]]></content><author><name>AeroSat Vision Lab</name></author><category term="Conference" /><category term="Super-Resolution" /><category term="Remote Sensing" /><category term="Deep Learning" /><category term="Student Achievement" /><summary type="html"><![CDATA[黃耘宣與莊智宏的遙測超解析論文 NGram-MoSE 於 IEEE MetroAeroSpace 2026 發表並收錄於 IEEE Xplore。 NGram-MoSE, a remote-sensing super-resolution paper by Yun-Hsuan Huang and Chih-Hung Chuang, was presented at IEEE MetroAeroSpace 2026 and is in IEEE Xplore.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://asvlab.com/images/blogs/2026-09-08-metroaerospace-ngram-mose-banner.jpg" /><media:content medium="image" url="https://asvlab.com/images/blogs/2026-09-08-metroaerospace-ngram-mose-banner.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
