@@ -228,7 +228,7 @@ export async function play({ replay = false, hold = !replay && new URLSearchPara
     await city.ready; if (state !== "wait") return; standing = true; draw(0, 0);      // until now the poster: an empty canvas would be black
     await Promise.race([fast ? both : earthly, sleep(fast ? 2600 : 900)]); await sleep(40); if (state !== "wait") return;      // what makes the picture stand still for a moment is over before it moves
     while (document.hidden) await sleep(200); if (scrollY > SWIPE) return end();
-    state = "on"; root.dataset.intro = "on"; begun = performance.now();
+    state = "on"; root.dataset.intro = "on"; begun = performance.now(); try { sessionStorage.setItem("flown", "yes"); } catch { /* private window */ }
     if (!hold) raf = requestAnimationFrame(frame);
   } catch (e) { if (e.message !== "no") console.warn("intro:", e.message); if (state === "wait") end(); }
 }
