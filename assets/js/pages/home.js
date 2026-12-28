@@ -412,7 +412,7 @@ for (const a of $$("[data-go]")) a.addEventListener("click", () => {
   }, 100);
 });
 
-// ---------------------------------------------------------------- 「開場動畫 Opening flight」, in the footer beside the switch for motion: the flight from the Everlight Building. It plays only when asked for
+// ---------------------------------------------------------------- 「開場動畫 Opening flight」, in the footer beside the switch for motion: the flight from the Everlight Building once more
 const replay = $(".stage-replay");
 replay?.addEventListener("click", async () => {
   const key = replay.matches(":focus-visible");
