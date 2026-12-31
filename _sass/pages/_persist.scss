@@ -1,0 +1,13 @@
+// Only for this page: start every rule with [data-page="persist"]
+
+[data-page="persist"] {
+  .video video { display: block; width: 100%; height: 100%; }
+  .rows { --cols: 86px 130px minmax(0, 1fr); }
+  .row-date button { min-height: 32px; color: var(--ink); &:hover { color: var(--ac); text-decoration: underline 1px; text-underline-offset: .25em; } }
+  .part-text { max-width: 40em; font-size: var(--t-body); color: var(--ink); }
+  .pronounce { padding-top: clamp(28px, 3.2vw, 44px); ul { margin-top: 12px; } }
+  .pair :is(ol, ul) { margin-block: 10px 20px; }
+  .pair p a { text-decoration: underline 1px; text-underline-offset: .22em; &:hover { color: var(--ac); } }
+  @media (max-width: 900px) { .row-in { grid-template-columns: 86px minmax(0, 1fr); } .part-text { grid-column: 2; } }
+  @media (max-width: 600px) { .row-in.row-in { justify-content: flex-start; } .row-main.row-main { order: 0; width: auto; } .row-title > [lang][lang] { display: inline; } .part-text { order: 1; width: 100%; } .row-date button { min-height: 44px; } }
+}

@@ -49,6 +49,11 @@ defaults:
       type: "courses"
     values:
       layout: course
+  # unlisted: slides and PDF of /persist/ stay out of the sitemap
+  - scope:
+      path: "persist"
+    values:
+      sitemap: false
 
 collections:
   # generate page for each member
