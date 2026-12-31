@@ -25,7 +25,7 @@ sections:
 {% assign members = site.members | where_exp: "m", "m.role != 'pi'" | where_exp: "m", "m.role != 'alumni'" %}
 
 {% capture lead %}
-<p lang="en">At the AeroSat Vision Lab, our team is comprised of dedicated professionals and talented students who are passionate about advancing the fields of artificial intelligence and aerospace technology. Led by Prof. Trong-An Bui, our diverse team combines expertise in engineering, electronic systems, computer science, and space technology to drive innovative research and development projects.</p>
+<p lang="en">At the AeroSat Vision Lab, our team is comprised of dedicated professionals and talented students who are passionate about advancing the fields of artificial intelligence and aerospace technology. Led by Prof. Trong-An Bui (裴重恩), our diverse team combines expertise in engineering, electronic systems, computer science, and space technology to drive innovative research and development projects.</p>
 {% endcapture %}
 {% include opening.html kind="low" scene=page.scene zh="研究團隊" en="Team" lead=lead %}
 {% include scale.html sections=page.sections %}
