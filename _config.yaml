@@ -49,7 +49,7 @@ defaults:
       type: "courses"
     values:
       layout: course
-  # unlisted: slides and PDF of /persist/ stay out of the sitemap
+  # the slides and the PDF of /persist/ stay out of the sitemap; the page itself says `sitemap: true`
   - scope:
       path: "persist"
     values:
