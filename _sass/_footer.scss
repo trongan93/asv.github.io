@@ -2,7 +2,7 @@
 .site-footer a { transition: color var(--fast); &:hover { color: var(--ink); } }
 .foot { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: 32px clamp(32px, 5vw, 80px); padding-block: 30px 24px; }
 .foot-name { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 14px; font-size: 24px; font-weight: 300; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
-.foot-brand p { max-width: 38em; font-size: var(--t-small); line-height: 1.65; }
+.foot-brand p { max-width: 38em; font-size: var(--t-small); line-height: 1.65; + p { margin-top: 8px; } &[lang|="zh"] { color: var(--ink); } }
 .foot-logo { flex: none; padding: 4px 8px; border-radius: 2px; img { display: block; height: 40px; width: auto; } }
 [data-dark="true"] .foot-logo { background: #d6dce2; }
 [data-dark="false"] .foot-logo { padding-left: 0; }
